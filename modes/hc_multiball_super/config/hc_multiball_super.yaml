@@ -124,8 +124,9 @@ ball_holds:
       release_all_events: award_super_jackpot
       reset_events: super_jackpot_start, super_jackpot_stopped
 
-slides:
-  hc_super_slide: []
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ slides:
+#~   hc_super_slide: []
 
 show_player:
   award_simple_super_jackpot:
@@ -153,105 +154,106 @@ slide_player:
 widget_player:
   increase_super_time:
     super_timer_add_widget:
-      action: add
+      action: play
       slide: hc_super_slide
+      expire: 0.9s
 
   slide_hc_super_slide_active:
     gun_1_side:
-      action: add
+      action: play
       slide: hc_super_slide
     gun_2_side:
-      action: add
+      action: play
       slide: hc_super_slide
     gun_3_side:
-      action: add
+      action: play
       slide: hc_super_slide
     hc_super_background_base:
-      action: add
+      action: play
       slide: hc_super_slide
   super_lock_2:
     gun_1_side:
       action: remove
     gun_1_animation:
-      action: add
+      action: play
       slide: hc_super_slide
     gun_1_face:
-      action: add
+      action: play
       slide: hc_super_slide
   super_lock_1:
     gun_2_side:
       action: remove
     gun_2_animation:
-      action: add
+      action: play
       slide: hc_super_slide
     gun_2_face:
-      action: add
+      action: play
       slide: hc_super_slide
   super_lock_3:
     gun_3_side:
       action: remove
     gun_3_animation:
-      action: add
+      action: play
       slide: hc_super_slide
     gun_3_face:
-      action: add
+      action: play
       slide: hc_super_slide
   update_super_text_0_locked:
     mb1_aiming:
-      action: add
+      action: play
       slide: hc_super_slide
     mb2_aiming:
-      action: add
+      action: play
       slide: hc_super_slide
     mb3_aiming:
-      action: add
+      action: play
       slide: hc_super_slide
   update_super_text_1_locked:
     mb1_locked:
-      action: add
+      action: play
       slide: hc_super_slide
     mb2_aiming:
-      action: add
+      action: play
       slide: hc_super_slide
     mb3_aiming:
-      action: add
+      action: play
       slide: hc_super_slide
   update_super_text_2_locked:
     mb1_locked:
-      action: add
+      action: play
       slide: hc_super_slide
     mb2_locked:
-      action: add
+      action: play
       slide: hc_super_slide
     mb3_aiming:
-      action: add
+      action: play
       slide: hc_super_slide
   update_super_text_3_locked:
     mb1_locked:
-      action: add
+      action: play
       slide: hc_super_slide
     mb2_locked:
-      action: add
+      action: play
       slide: hc_super_slide
     mb3_locked:
-      action: add
+      action: play
       slide: hc_super_slide
   update_super_text_1_offline:
     mb3_aiming:
       action: remove
     mb3_offline:
-      action: add
+      action: play
       slide: hc_super_slide
   update_super_text_2_offline:
     mb2_aiming:
       action: remove
     mb2_offline:
-      action: add
+      action: play
       slide: hc_super_slide
     mb3_aiming:
       action: remove
     mb3_offline:
-      action: add
+      action: play
       slide: hc_super_slide
   check_super_text_locked:
     mb1_aiming:
@@ -311,11 +313,11 @@ widget_player:
       action: remove
   start_super_muzzle_1:
     super_muzzle_1:
-      action: add
+      action: play
       slide: hc_super_slide
   fade_in_super_1:
     super_jackpot_1:
-      action: add
+      action: play
       slide: hc_super_slide
   remove_super_muzzle_1:
     super_muzzle_1:
@@ -325,11 +327,11 @@ widget_player:
       action: remove
   start_super_muzzle_2:
     super_muzzle_2:
-      action: add
+      action: play
       slide: hc_super_slide
   fade_in_super_2:
     super_jackpot_2:
-      action: add
+      action: play
       slide: hc_super_slide
   remove_super_muzzle_2:
     super_muzzle_2:
@@ -339,11 +341,11 @@ widget_player:
       action: remove
   start_super_muzzle_3:
     super_muzzle_3:
-      action: add
+      action: play
       slide: hc_super_slide
   fade_in_super_3:
     super_jackpot_3:
-      action: add
+      action: play
       slide: hc_super_slide
   remove_super_muzzle_3:
     super_muzzle_3:
@@ -353,593 +355,594 @@ widget_player:
       action: remove
 
 
-widgets:
-  hc_super_background_base:
-      - type: image
-        image: hc_super_background
-        anchor_x: left
-        anchor_y: top
-        x: left
-        y: top-3
-        z: 300
-        round_anchor_y: top
-        round_anchor_x: right
-        animations:
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-      - type: text
-        text: (score)
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-        anchor_x: left
-        anchor_y: top
-        x: left
-        y: top
-        z: 320
-        number_grouping: true
-        min_digits: 2
-        animations:
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-      - type: text
-        text: (super_time)
-        style: medium
-        color: red
-        x: left+1
-        y: top-7
-        z: 120
-        min_digits: 2
-        anchor_y: top
-        anchor_x: left
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  super_timer_add_widget:
-      - type: text
-        text: "+5"
-        font_size: 0
-        style: medium
-        x: left+22
-        y: top-15
-        z: 120
-        min_digits: 2
-        anchor_y: middle
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        expire: 0.9s
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 2
-              duration: 0.3s
-              easing: in_cubic
-            - property: y
-              value: 4
-              duration: 0.3s
-              relative: true
-              timing: with_previous
-            - property: font_size
-              value: 12
-              duration: 0.2s
-              timing: with_previous
-            - property: font_size
-              value: 7
-              duration: 0.1s
-              timing: after_previous
-            - property: opacity
-              value: 0
-              duration: 0.6s
-              timing: after_previous
-            - property: y
-              value: 8
-              duration: 0.6s
-              relative: true
-              timing: with_previous
-  mb1_aiming:
-      - type: text
-        text: "AIMING"
-        style: small
-        round_anchor_x: right
-        round_anchor_y: top
-        anchor_x: middle
-        anchor_y: top
-        x: right-17
-        y: top
-        z: 320
-        color: FFFF00
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  mb2_aiming:
-      - type: text
-        text: "AIMING"
-        style: small
-        round_anchor_x: right
-        round_anchor_y: top
-        anchor_x: middle
-        anchor_y: top
-        x: right-17
-        y: top-6
-        z: 320
-        color: FFFF00
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  mb3_aiming:
-      - type: text
-        text: "AIMING"
-        style: small
-        round_anchor_x: right
-        round_anchor_y: top
-        anchor_x: middle
-        anchor_y: top
-        x: right-17
-        y: top-12
-        z: 320
-        color: FFFF00
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  mb1_locked:
-      - type: text
-        text: "LOCKED"
-        style: small
-        round_anchor_x: right
-        round_anchor_y: top
-        anchor_x: middle
-        anchor_y: top
-        x: right-17
-        y: top
-        z: 320
-        color: 00FF00
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0.5
-              duration: 0.5s
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.5s
-              repeat: true
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  mb2_locked:
-      - type: text
-        text: "LOCKED"
-        style: small
-        round_anchor_x: right
-        round_anchor_y: top
-        anchor_x: middle
-        anchor_y: top
-        x: right-17
-        y: top-6
-        z: 320
-        color: 00FF00
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0.5
-              duration: 0.5s
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.5s
-              repeat: true
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  mb3_locked:
-      - type: text
-        text: "LOCKED"
-        style: small
-        round_anchor_x: right
-        round_anchor_y: top
-        anchor_x: middle
-        anchor_y: top
-        x: right-17
-        y: top-12
-        z: 320
-        color: 00FF00
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0.5
-              duration: 0.5s
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.5s
-              repeat: true
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  mb1_offline:
-      - type: text
-        text: "OFFLINE"
-        style: small
-        round_anchor_x: right
-        round_anchor_y: top
-        anchor_x: middle
-        anchor_y: top
-        x: right-17
-        y: top
-        z: 320
-        color: FF0000
-        animations:
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  mb2_offline:
-      - type: text
-        text: "OFFLINE"
-        style: small
-        round_anchor_x: right
-        round_anchor_y: top
-        anchor_x: middle
-        anchor_y: top
-        x: right-17
-        y: top-6
-        z: 320
-        color: FF0000
-        animations:
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  mb3_offline:
-      - type: text
-        text: "OFFLINE"
-        style: small
-        round_anchor_x: right
-        round_anchor_y: top
-        anchor_x: middle
-        anchor_y: top
-        x: right-17
-        y: top-12
-        z: 320
-        color: FF0000
-        animations:
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  gun_1_side:
-      - type: image
-        image: gun_side_1
-        anchor_x: left
-        anchor_y: bottom
-        x: 74
-        y: top-24
-        z: 110
-        round_anchor_y: top
-        round_anchor_x: right
-        animations:
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  gun_2_side:
-      - type: image
-        image: gun_side_1
-        anchor_x: left
-        anchor_y: bottom
-        x: 83
-        y: top-26
-        z: 110
-        round_anchor_y: top
-        round_anchor_x: right
-        animations:
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  gun_3_side:
-      - type: image
-        image: gun_side_2
-        anchor_x: left
-        anchor_y: bottom
-        x: 28
-        y: top-24
-        z: 110
-        round_anchor_y: top
-        round_anchor_x: right
-        animations:
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  gun_1_face:
-      - type: image
-        image: gun_face
-        anchor_x: left
-        anchor_y: bottom
-        x: 74
-        y: top-24
-        z: 105
-        round_anchor_y: top
-        round_anchor_x: right
-        animations:
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  gun_2_face:
-      - type: image
-        image: gun_face
-        anchor_x: left
-        anchor_y: bottom
-        x: 83
-        y: top-26
-        z: 105
-        round_anchor_y: top
-        round_anchor_x: right
-        animations:
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  gun_3_face:
-      - type: image
-        image: gun_face
-        anchor_x: left
-        anchor_y: bottom
-        x: 35
-        y: top-24
-        z: 105
-        round_anchor_y: top
-        round_anchor_x: right
-        animations:
-          fade_out_super_screen:
-            - property: opacity
-              value: 0
-              duration: 0.6s
-  gun_1_animation:
-      - type: image
-        image: hc_super_gun_1
-        anchor_x: left
-        anchor_y: bottom
-        x: 74
-        y: top-24
-        z: 110
-        round_anchor_y: top
-        round_anchor_x: right
-        loops: 0
-  gun_2_animation:
-      - type: image
-        image: hc_super_gun_1_2
-        anchor_x: left
-        anchor_y: bottom
-        x: 83
-        y: top-26
-        z: 110
-        round_anchor_y: top
-        round_anchor_x: right
-        loops: 0
-  gun_3_animation:
-      - type: image
-        image: hc_super_gun_2
-        anchor_x: left
-        anchor_y: bottom
-        x: 28
-        y: top-24
-        z: 110
-        round_anchor_y: top
-        round_anchor_x: right
-        loops: 0
-  super_muzzle_1:
-      - type: image
-        image: super_1_muzzle
-        anchor_x: left
-        anchor_y: bottom
-        x: left
-        y: bottom
-        z: 400
-        round_anchor_y: top
-        round_anchor_x: right
-        loops: 0
-  super_muzzle_2:
-      - type: image
-        image: super_2_muzzle
-        anchor_x: left
-        anchor_y: bottom
-        x: left
-        y: bottom
-        z: 400
-        round_anchor_y: top
-        round_anchor_x: right
-        loops: 0
-  super_muzzle_3:
-      - type: image
-        image: super_3_muzzle
-        anchor_x: left
-        anchor_y: bottom
-        x: left
-        y: bottom
-        z: 400
-        round_anchor_y: top
-        round_anchor_x: right
-        loops: 0
-  super_jackpot_1:
-      - type: text
-        text: "SUPER JACKPOT"
-        x: 64
-        y: top-9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 1
-              duration: 0.6s
-      - type: text
-        text: "100M"
-        x: 64
-        y: bottom+9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 1
-              duration: 0.6s
-  super_jackpot_2:
-      - type: text
-        text: "DOUBLE"
-        x: 64
-        y: top
-        z: 120
-        anchor_y: top
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 1
-              duration: 0.6s
-      - type: text
-        text: "SUPER JACKPOT"
-        x: 64
-        y: middle
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 1
-              duration: 0.6s
-      - type: text
-        text: "200M"
-        x: 64
-        y: bottom+1
-        z: 150
-        anchor_y: bottom
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 1
-              duration: 0.6s
-  super_jackpot_3:
-      - type: text
-        text: "TRIPLE"
-        x: 64
-        y: top
-        z: 150
-        anchor_y: top
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 1
-              duration: 0.6s
-      - type: text
-        text: "SUPER JACKPOT"
-        x: 64
-        y: middle
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 1
-              duration: 0.6s
-      - type: text
-        text: "300M"
-        x: 64
-        y: bottom+1
-        z: 150
-        anchor_y: bottom
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 1
-              duration: 0.6s
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ widgets:
+#~   hc_super_background_base:
+#~       - type: image
+#~         image: hc_super_background
+#~         anchor_x: left
+#~         anchor_y: top
+#~         x: left
+#~         y: top-3
+#~         z: 300
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         animations:
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~       - type: text
+#~         text: (score)
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         anchor_x: left
+#~         anchor_y: top
+#~         x: left
+#~         y: top
+#~         z: 320
+#~         number_grouping: true
+#~         min_digits: 2
+#~         animations:
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~       - type: text
+#~         text: (super_time)
+#~         style: medium
+#~         color: red
+#~         x: left+1
+#~         y: top-7
+#~         z: 120
+#~         min_digits: 2
+#~         anchor_y: top
+#~         anchor_x: left
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   super_timer_add_widget:
+#~       - type: text
+#~         text: "+5"
+#~         font_size: 0
+#~         style: medium
+#~         x: left+22
+#~         y: top-15
+#~         z: 120
+#~         min_digits: 2
+#~         anchor_y: middle
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         expire: 0.9s
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 2
+#~               duration: 0.3s
+#~               easing: in_cubic
+#~             - property: y
+#~               value: 4
+#~               duration: 0.3s
+#~               relative: true
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 12
+#~               duration: 0.2s
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 7
+#~               duration: 0.1s
+#~               timing: after_previous
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~               timing: after_previous
+#~             - property: y
+#~               value: 8
+#~               duration: 0.6s
+#~               relative: true
+#~               timing: with_previous
+#~   mb1_aiming:
+#~       - type: text
+#~         text: "AIMING"
+#~         style: small
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         anchor_x: middle
+#~         anchor_y: top
+#~         x: right-17
+#~         y: top
+#~         z: 320
+#~         color: FFFF00
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   mb2_aiming:
+#~       - type: text
+#~         text: "AIMING"
+#~         style: small
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         anchor_x: middle
+#~         anchor_y: top
+#~         x: right-17
+#~         y: top-6
+#~         z: 320
+#~         color: FFFF00
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   mb3_aiming:
+#~       - type: text
+#~         text: "AIMING"
+#~         style: small
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         anchor_x: middle
+#~         anchor_y: top
+#~         x: right-17
+#~         y: top-12
+#~         z: 320
+#~         color: FFFF00
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   mb1_locked:
+#~       - type: text
+#~         text: "LOCKED"
+#~         style: small
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         anchor_x: middle
+#~         anchor_y: top
+#~         x: right-17
+#~         y: top
+#~         z: 320
+#~         color: 00FF00
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0.5
+#~               duration: 0.5s
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.5s
+#~               repeat: true
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   mb2_locked:
+#~       - type: text
+#~         text: "LOCKED"
+#~         style: small
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         anchor_x: middle
+#~         anchor_y: top
+#~         x: right-17
+#~         y: top-6
+#~         z: 320
+#~         color: 00FF00
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0.5
+#~               duration: 0.5s
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.5s
+#~               repeat: true
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   mb3_locked:
+#~       - type: text
+#~         text: "LOCKED"
+#~         style: small
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         anchor_x: middle
+#~         anchor_y: top
+#~         x: right-17
+#~         y: top-12
+#~         z: 320
+#~         color: 00FF00
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0.5
+#~               duration: 0.5s
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.5s
+#~               repeat: true
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   mb1_offline:
+#~       - type: text
+#~         text: "OFFLINE"
+#~         style: small
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         anchor_x: middle
+#~         anchor_y: top
+#~         x: right-17
+#~         y: top
+#~         z: 320
+#~         color: FF0000
+#~         animations:
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   mb2_offline:
+#~       - type: text
+#~         text: "OFFLINE"
+#~         style: small
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         anchor_x: middle
+#~         anchor_y: top
+#~         x: right-17
+#~         y: top-6
+#~         z: 320
+#~         color: FF0000
+#~         animations:
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   mb3_offline:
+#~       - type: text
+#~         text: "OFFLINE"
+#~         style: small
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         anchor_x: middle
+#~         anchor_y: top
+#~         x: right-17
+#~         y: top-12
+#~         z: 320
+#~         color: FF0000
+#~         animations:
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   gun_1_side:
+#~       - type: image
+#~         image: gun_side_1
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         x: 74
+#~         y: top-24
+#~         z: 110
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         animations:
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   gun_2_side:
+#~       - type: image
+#~         image: gun_side_1
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         x: 83
+#~         y: top-26
+#~         z: 110
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         animations:
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   gun_3_side:
+#~       - type: image
+#~         image: gun_side_2
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         x: 28
+#~         y: top-24
+#~         z: 110
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         animations:
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   gun_1_face:
+#~       - type: image
+#~         image: gun_face
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         x: 74
+#~         y: top-24
+#~         z: 105
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         animations:
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   gun_2_face:
+#~       - type: image
+#~         image: gun_face
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         x: 83
+#~         y: top-26
+#~         z: 105
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         animations:
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   gun_3_face:
+#~       - type: image
+#~         image: gun_face
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         x: 35
+#~         y: top-24
+#~         z: 105
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         animations:
+#~           fade_out_super_screen:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~   gun_1_animation:
+#~       - type: image
+#~         image: hc_super_gun_1
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         x: 74
+#~         y: top-24
+#~         z: 110
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         loops: 0
+#~   gun_2_animation:
+#~       - type: image
+#~         image: hc_super_gun_1_2
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         x: 83
+#~         y: top-26
+#~         z: 110
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         loops: 0
+#~   gun_3_animation:
+#~       - type: image
+#~         image: hc_super_gun_2
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         x: 28
+#~         y: top-24
+#~         z: 110
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         loops: 0
+#~   super_muzzle_1:
+#~       - type: image
+#~         image: super_1_muzzle
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         x: left
+#~         y: bottom
+#~         z: 400
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         loops: 0
+#~   super_muzzle_2:
+#~       - type: image
+#~         image: super_2_muzzle
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         x: left
+#~         y: bottom
+#~         z: 400
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         loops: 0
+#~   super_muzzle_3:
+#~       - type: image
+#~         image: super_3_muzzle
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         x: left
+#~         y: bottom
+#~         z: 400
+#~         round_anchor_y: top
+#~         round_anchor_x: right
+#~         loops: 0
+#~   super_jackpot_1:
+#~       - type: text
+#~         text: "SUPER JACKPOT"
+#~         x: 64
+#~         y: top-9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 1
+#~               duration: 0.6s
+#~       - type: text
+#~         text: "100M"
+#~         x: 64
+#~         y: bottom+9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 1
+#~               duration: 0.6s
+#~   super_jackpot_2:
+#~       - type: text
+#~         text: "DOUBLE"
+#~         x: 64
+#~         y: top
+#~         z: 120
+#~         anchor_y: top
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 1
+#~               duration: 0.6s
+#~       - type: text
+#~         text: "SUPER JACKPOT"
+#~         x: 64
+#~         y: middle
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 1
+#~               duration: 0.6s
+#~       - type: text
+#~         text: "200M"
+#~         x: 64
+#~         y: bottom+1
+#~         z: 150
+#~         anchor_y: bottom
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 1
+#~               duration: 0.6s
+#~   super_jackpot_3:
+#~       - type: text
+#~         text: "TRIPLE"
+#~         x: 64
+#~         y: top
+#~         z: 150
+#~         anchor_y: top
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 1
+#~               duration: 0.6s
+#~       - type: text
+#~         text: "SUPER JACKPOT"
+#~         x: 64
+#~         y: middle
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 1
+#~               duration: 0.6s
+#~       - type: text
+#~         text: "300M"
+#~         x: 64
+#~         y: bottom+1
+#~         z: 150
+#~         anchor_y: bottom
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 1
+#~               duration: 0.6s
 

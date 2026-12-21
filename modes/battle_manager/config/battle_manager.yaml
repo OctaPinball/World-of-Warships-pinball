@@ -48,83 +48,84 @@ variable_player:
 
 
 
-slides:
-  battle_advance_slide:
-      - type: rectangle
-        x: 1
-        y: top-1
-        z: 115
-        anchor_y: top
-        anchor_x: left
-        width: 126
-        height: 30
-        opacity: 1
-        color: black
-      - type: rectangle
-        x: 0
-        y: top
-        z: 110
-        anchor_y: top
-        anchor_x: left
-        width: 128
-        height: 32
-        color: white
-      - type: text
-        text: (battle_lit_score) MORE
-        x: 64
-        y: top-9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FF0000
-      - type: text
-        text: "TO ACCESS BATTLE"
-        x: 64
-        y: bottom+9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FFFF00
-  battle_lit_slide:
-      - type: rectangle
-        x: 1
-        y: top-1
-        z: 115
-        anchor_y: top
-        anchor_x: left
-        width: 126
-        height: 30
-        opacity: 1
-        color: black
-      - type: rectangle
-        x: 0
-        y: top
-        z: 110
-        anchor_y: top
-        anchor_x: left
-        width: 128
-        height: 32
-        color: white
-      - type: text
-        text: BATTLE
-        x: 64
-        y: top-9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FF0000
-      - type: text
-        text: "READY"
-        x: 64
-        y: bottom+9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ slides:
+#~   battle_advance_slide:
+#~       - type: rectangle
+#~         x: 1
+#~         y: top-1
+#~         z: 115
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 126
+#~         height: 30
+#~         opacity: 1
+#~         color: black
+#~       - type: rectangle
+#~         x: 0
+#~         y: top
+#~         z: 110
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 128
+#~         height: 32
+#~         color: white
+#~       - type: text
+#~         text: (battle_lit_score) MORE
+#~         x: 64
+#~         y: top-9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FF0000
+#~       - type: text
+#~         text: "TO ACCESS BATTLE"
+#~         x: 64
+#~         y: bottom+9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FFFF00
+#~   battle_lit_slide:
+#~       - type: rectangle
+#~         x: 1
+#~         y: top-1
+#~         z: 115
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 126
+#~         height: 30
+#~         opacity: 1
+#~         color: black
+#~       - type: rectangle
+#~         x: 0
+#~         y: top
+#~         z: 110
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 128
+#~         height: 32
+#~         color: white
+#~       - type: text
+#~         text: BATTLE
+#~         x: 64
+#~         y: top-9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FF0000
+#~       - type: text
+#~         text: "READY"
+#~         x: 64
+#~         y: bottom+9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
 
 
 #variable_player:

@@ -40,14 +40,33 @@ def rel(root: str, path: str) -> str:
     return os.path.relpath(path, root).replace("\\", "/")
 
 
-def load_all(root: str = settings.PROJECT_ROOT) -> list:
-    """Loads all config and show files. A show file's root is a list, not a dict."""
+# comment_out_yaml.py comments migrated slides:/widgets: blocks out with this prefix on
+# every line (and a "#~~" header line). Stripping it gives back the original yaml.
+MIGRATED_MARKER = "#~ "
+
+
+def _restore_migrated(text: str) -> str:
+    return "".join(line[len(MIGRATED_MARKER):] if line.startswith(MIGRATED_MARKER) else line
+                   for line in text.splitlines(keepends=True))
+
+
+def load_all(root: str = settings.PROJECT_ROOT, include_migrated: bool = False) -> list:
+    """Loads all config and show files. A show file's root is a list, not a dict.
+
+    include_migrated=True also reads the slides:/widgets: blocks that comment_out_yaml.py
+    has commented out (phase 2 needs their animations: blocks).
+    """
     yaml = YamlInterface()  # load() is not a classmethod, it needs an instance
     files = []
     for kind, dirs in (("config", settings.CONFIG_DIRS), ("show", settings.SHOW_DIRS)):
         for rel_dir in dirs:
             for path in _yaml_files(root, rel_dir):
-                data = yaml.load(path)
+                if include_migrated:
+                    with open(path, encoding="utf-8") as fh:
+                        text = fh.read()
+                    data = YamlInterface.to_plain_dict(YamlInterface.process(_restore_migrated(text)))
+                else:
+                    data = yaml.load(path)
                 if data is None:
                     data = [] if kind == "show" else {}
                 files.append(SourceFile(rel(root, path), kind, data))

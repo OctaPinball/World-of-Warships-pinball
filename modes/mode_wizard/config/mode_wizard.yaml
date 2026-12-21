@@ -17,35 +17,36 @@ multiballs:
     start_events: mode_mode_wizard_started
     debug: true
 
-slides:
-  wizard_mode_slide:
-      - type: image
-        image: cons_wizard_background
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: CONSUMABLE MBALL
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-        anchor_x: middle
-        anchor_y: top
-        x: middle
-        y: 14
-        z: 150
-        color: FF8000
-      - type: text
-        text: (score)
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-        anchor_x: middle
-        anchor_y: top
-        x: middle
-        y: 7
-        z: 150
-        min_digits: 2
-        number_grouping: true
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ slides:
+#~   wizard_mode_slide:
+#~       - type: image
+#~         image: cons_wizard_background
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: CONSUMABLE MBALL
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         anchor_x: middle
+#~         anchor_y: top
+#~         x: middle
+#~         y: 14
+#~         z: 150
+#~         color: FF8000
+#~       - type: text
+#~         text: (score)
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         anchor_x: middle
+#~         anchor_y: top
+#~         x: middle
+#~         y: 7
+#~         z: 150
+#~         min_digits: 2
+#~         number_grouping: true
 
 variable_player:
   mode_mode_wizard_started:
@@ -246,33 +247,43 @@ widget_player:
   show_wizard_value_widget_1:
     wizard_value_widget_1:
       slide: wizard_mode_slide
+      expire: 0.9s
   show_wizard_value_widget_2:
     wizard_value_widget_2:
       slide: wizard_mode_slide
+      expire: 0.9s
   show_wizard_value_widget_3:
     wizard_value_widget_3:
       slide: wizard_mode_slide
+      expire: 0.9s
   show_wizard_value_widget_4:
     wizard_value_widget_4:
       slide: wizard_mode_slide
+      expire: 0.9s
   show_wizard_value_widget_5:
     wizard_value_widget_5:
       slide: wizard_mode_slide
+      expire: 0.9s
   show_wizard_value_widget_6:
     wizard_value_widget_6:
       slide: wizard_mode_slide
+      expire: 0.9s
   show_wizard_value_widget_7:
     wizard_value_widget_7:
       slide: wizard_mode_slide
+      expire: 0.9s
   show_wizard_value_widget_8:
     wizard_value_widget_8:
       slide: wizard_mode_slide
+      expire: 0.9s
   show_wizard_value_widget_9:
     wizard_value_widget_9:
       slide: wizard_mode_slide
+      expire: 0.9s
   show_wizard_value_widget_10:
     wizard_value_widget_10:
       slide: wizard_mode_slide
+      expire: 0.9s
   player_m1_shot_need{value == 0}:
     m1_square:
       slide: wizard_mode_slide
@@ -329,924 +340,925 @@ random_event_player:
       - show_wizard_value_widget_10
 
 
-widgets:
-  m1_square:
-    - type: text
-      text: (m1_shot_need)
-      style: medium
-      #font_size: 16
-      color: red
-      x: 24
-      y: 24
-      z: 120
-      anchor_y: middle
-      anchor_x: middle
-      round_anchor_x: left
-      round_anchor_y: top
-    - type: rectangle
-      x: 16
-      y: 16
-      z: 110
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 16
-      opacity: 0.3
-      color: 00FF80
-      animations:
-            advance_m1_progress:
-                - property: height
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 16
-      y: 31
-      z: 115
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 0.8
-      color: 00FF80
-      animations:
-            advance_m1_progress:
-                - property: y
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 16
-      y: 15
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 1
-      color: black
-  m2_square:
-    - type: text
-      text: (m2_shot_need)
-      style: medium
-      #font_size: 16
-      color: red
-      x: 40
-      y: 24
-      z: 120
-      anchor_y: middle
-      anchor_x: middle
-      round_anchor_x: left
-      round_anchor_y: top
-    - type: rectangle
-      x: 32
-      y: 16
-      z: 110
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 16
-      opacity: 0.3
-      color: 00FF80
-      animations:
-            player_m2_countdown_progress_2:
-                - property: height
-                  relative: false
-                  value: (value)
-    - type: rectangle
-      x: 32
-      y: 31
-      z: 115
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 0.8
-      color: 00FF80
-      animations:
-            player_m2_countdown_progress_1:
-                - property: y
-                  relative: false
-                  value: (value)
-  m3_square:
-    - type: text
-      text: (m3_shot_need)
-      style: medium
-      #font_size: 16
-      color: red
-      x: 56
-      y: 24
-      z: 120
-      anchor_y: middle
-      anchor_x: middle
-      round_anchor_x: left
-      round_anchor_y: top
-    - type: rectangle
-      x: 48
-      y: 16
-      z: 110
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 16
-      opacity: 0.3
-      color: 00FF80
-      animations:
-            advance_m3_progress:
-                - property: height
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 48
-      y: 31
-      z: 115
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 0.8
-      color: 00FF80
-      animations:
-            advance_m3_progress:
-                - property: y
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 48
-      y: 15
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 1
-      color: black
-  m4_square:
-    - type: text
-      text: (m4_shot_need)
-      style: medium
-      #font_size: 16
-      color: red
-      x: 72
-      y: 24
-      z: 120
-      anchor_y: middle
-      anchor_x: middle
-      round_anchor_x: left
-      round_anchor_y: top
-    - type: rectangle
-      x: 64
-      y: 16
-      z: 110
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 16
-      opacity: 0.3
-      color: 00FF80
-      animations:
-            advance_m4_progress:
-                - property: height
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 64
-      y: 31
-      z: 115
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 0.8
-      color: 00FF80
-      animations:
-            advance_m4_progress:
-                - property: y
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 64
-      y: 15
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 1
-      color: black
-  m5_square:
-    - type: text
-      text: (m5_shot_need)
-      style: medium
-      #font_size: 16
-      color: red
-      x: 88
-      y: 24
-      z: 120
-      anchor_y: middle
-      anchor_x: middle
-      round_anchor_x: left
-      round_anchor_y: top
-    - type: rectangle
-      x: 80
-      y: 16
-      z: 110
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 16
-      opacity: 0.3
-      color: 00FF80
-      animations:
-            advance_m5_progress:
-                - property: height
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 80
-      y: 31
-      z: 115
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 0.8
-      color: 00FF80
-      animations:
-            advance_m5_progress:
-                - property: y
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 80
-      y: 15
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 1
-      color: black
-  m6_square:
-    - type: text
-      text: (m6_shot_need)
-      style: medium
-      #font_size: 16
-      color: red
-      x: 104
-      y: 24
-      z: 120
-      anchor_y: middle
-      anchor_x: middle
-      round_anchor_x: left
-      round_anchor_y: top
-    - type: rectangle
-      x: 96
-      y: 16
-      z: 110
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 16
-      opacity: 0.3
-      color: 00FF80
-      animations:
-            advance_m6_progress:
-                - property: height
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 96
-      y: 31
-      z: 115
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 0.8
-      color: 00FF80
-      animations:
-            advance_m6_progress:
-                - property: y
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 96
-      y: 15
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 1
-      color: black
-  m7_square:
-    - type: text
-      text: (m7_shot_need)
-      style: medium
-      #font_size: 16
-      color: red
-      x: 120
-      y: 24
-      z: 120
-      anchor_y: middle
-      anchor_x: middle
-      round_anchor_x: left
-      round_anchor_y: top
-    - type: rectangle
-      x: 112
-      y: 16
-      z: 110
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 16
-      opacity: 0.3
-      color: 00FF80
-      animations:
-            advance_m7_progress:
-                - property: height
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 112
-      y: 31
-      z: 115
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 0.8
-      color: 00FF80
-      animations:
-            advance_m7_progress:
-                - property: y
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 112
-      y: 15
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 1
-      color: black
-  m8_square:
-    - type: text
-      text: (m8_shot_need)
-      style: medium
-      #font_size: 16
-      color: red
-      x: 120
-      y: 8
-      z: 140
-      anchor_y: middle
-      anchor_x: middle
-      round_anchor_x: left
-      round_anchor_y: top
-    - type: rectangle
-      x: 112
-      y: 0
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 16
-      opacity: 0.3
-      color: 00FF80
-      animations:
-            advance_m8_progress:
-                - property: height
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 112
-      y: 15
-      z: 135
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 0.8
-      color: 00FF80
-      animations:
-            advance_m8_progress:
-                - property: y
-                  relative: true
-                  value: -4
-  m9_square:
-    - type: text
-      text: (m9_shot_need)
-      style: medium
-      #font_size: 16
-      color: red
-      x: 8
-      y: 8
-      z: 140
-      anchor_y: middle
-      anchor_x: middle
-      round_anchor_x: left
-      round_anchor_y: top
-    - type: rectangle
-      x: 0
-      y: 0
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 16
-      opacity: 0.3
-      color: 00FF80
-      animations:
-            advance_m9_progress:
-                - property: height
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 0
-      y: 15
-      z: 135
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 0.8
-      color: 00FF80
-      animations:
-            advance_m9_progress:
-                - property: y
-                  relative: true
-                  value: -4
-  m10_square:
-    - type: text
-      text: (m10_shot_need)
-      style: medium
-      #font_size: 16
-      color: red
-      x: 8
-      y: 24
-      z: 120
-      anchor_y: middle
-      anchor_x: middle
-      round_anchor_x: left
-      round_anchor_y: top
-    - type: rectangle
-      x: 0
-      y: 16
-      z: 110
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 16
-      opacity: 0.3
-      color: 00FF80
-      animations:
-            advance_m10_progress:
-                - property: height
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 0
-      y: 31
-      z: 115
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 0.8
-      color: 00FF80
-      animations:
-            advance_m10_progress:
-                - property: y
-                  relative: true
-                  value: -4
-    - type: rectangle
-      x: 0
-      y: 15
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 16
-      height: 1
-      opacity: 1
-      color: black
-  wizard_value_widget_1:
-      - type: text
-        text: (wizard_mode_value)M
-        font_size: 0
-        style: medium
-        x: left+22
-        y: top-15
-        z: 200
-        anchor_y: middle
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        expire: 0.9s
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 2
-              duration: 0.3s
-              easing: in_cubic
-            - property: y
-              value: 4
-              duration: 0.3s
-              relative: true
-              timing: with_previous
-            - property: font_size
-              value: 12
-              duration: 0.2s
-              timing: with_previous
-            - property: font_size
-              value: 7
-              duration: 0.1s
-              timing: after_previous
-            - property: opacity
-              value: 0
-              duration: 0.6s
-              timing: after_previous
-            - property: y
-              value: 8
-              duration: 0.6s
-              relative: true
-              timing: with_previous
-  wizard_value_widget_2:
-      - type: text
-        text: (wizard_mode_value)M
-        font_size: 0
-        style: medium
-        x: left+86
-        y: top-20
-        z: 200
-        anchor_y: middle
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        expire: 0.9s
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 2
-              duration: 0.3s
-              easing: in_cubic
-            - property: y
-              value: 4
-              duration: 0.3s
-              relative: true
-              timing: with_previous
-            - property: font_size
-              value: 12
-              duration: 0.2s
-              timing: with_previous
-            - property: font_size
-              value: 7
-              duration: 0.1s
-              timing: after_previous
-            - property: opacity
-              value: 0
-              duration: 0.6s
-              timing: after_previous
-            - property: y
-              value: 8
-              duration: 0.6s
-              relative: true
-              timing: with_previous
-  wizard_value_widget_3:
-      - type: text
-        text: (wizard_mode_value)M
-        font_size: 0
-        style: medium
-        x: left+47
-        y: top-10
-        z: 200
-        anchor_y: middle
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        expire: 0.9s
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 2
-              duration: 0.3s
-              easing: in_cubic
-            - property: y
-              value: 4
-              duration: 0.3s
-              relative: true
-              timing: with_previous
-            - property: font_size
-              value: 12
-              duration: 0.2s
-              timing: with_previous
-            - property: font_size
-              value: 7
-              duration: 0.1s
-              timing: after_previous
-            - property: opacity
-              value: 0
-              duration: 0.6s
-              timing: after_previous
-            - property: y
-              value: 8
-              duration: 0.6s
-              relative: true
-              timing: with_previous
-  wizard_value_widget_4:
-      - type: text
-        text: (wizard_mode_value)M
-        font_size: 0
-        style: medium
-        x: left+100
-        y: top-23
-        z: 200
-        anchor_y: middle
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        expire: 0.9s
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 2
-              duration: 0.3s
-              easing: in_cubic
-            - property: y
-              value: 4
-              duration: 0.3s
-              relative: true
-              timing: with_previous
-            - property: font_size
-              value: 12
-              duration: 0.2s
-              timing: with_previous
-            - property: font_size
-              value: 7
-              duration: 0.1s
-              timing: after_previous
-            - property: opacity
-              value: 0
-              duration: 0.6s
-              timing: after_previous
-            - property: y
-              value: 8
-              duration: 0.6s
-              relative: true
-              timing: with_previous
-  wizard_value_widget_5:
-      - type: text
-        text: (wizard_mode_value)M
-        font_size: 0
-        style: medium
-        x: left+79
-        y: top-24
-        z: 200
-        anchor_y: middle
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        expire: 0.9s
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 2
-              duration: 0.3s
-              easing: in_cubic
-            - property: y
-              value: 4
-              duration: 0.3s
-              relative: true
-              timing: with_previous
-            - property: font_size
-              value: 12
-              duration: 0.2s
-              timing: with_previous
-            - property: font_size
-              value: 7
-              duration: 0.1s
-              timing: after_previous
-            - property: opacity
-              value: 0
-              duration: 0.6s
-              timing: after_previous
-            - property: y
-              value: 8
-              duration: 0.6s
-              relative: true
-              timing: with_previous
-  wizard_value_widget_6:
-      - type: text
-        text: (wizard_mode_value)M
-        font_size: 0
-        style: medium
-        x: left+112
-        y: top-8
-        z: 200
-        anchor_y: middle
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        expire: 0.9s
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 2
-              duration: 0.3s
-              easing: in_cubic
-            - property: y
-              value: 4
-              duration: 0.3s
-              relative: true
-              timing: with_previous
-            - property: font_size
-              value: 12
-              duration: 0.2s
-              timing: with_previous
-            - property: font_size
-              value: 7
-              duration: 0.1s
-              timing: after_previous
-            - property: opacity
-              value: 0
-              duration: 0.6s
-              timing: after_previous
-            - property: y
-              value: 8
-              duration: 0.6s
-              relative: true
-              timing: with_previous
-  wizard_value_widget_7:
-      - type: text
-        text: (wizard_mode_value)M
-        font_size: 0
-        style: medium
-        x: left+69
-        y: top-18
-        z: 200
-        anchor_y: middle
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        expire: 0.9s
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 2
-              duration: 0.3s
-              easing: in_cubic
-            - property: y
-              value: 4
-              duration: 0.3s
-              relative: true
-              timing: with_previous
-            - property: font_size
-              value: 12
-              duration: 0.2s
-              timing: with_previous
-            - property: font_size
-              value: 7
-              duration: 0.1s
-              timing: after_previous
-            - property: opacity
-              value: 0
-              duration: 0.6s
-              timing: after_previous
-            - property: y
-              value: 8
-              duration: 0.6s
-              relative: true
-              timing: with_previous
-  wizard_value_widget_8:
-      - type: text
-        text: (wizard_mode_value)M
-        font_size: 0
-        style: medium
-        x: left+120
-        y: top-28
-        z: 200
-        anchor_y: middle
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        expire: 0.9s
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 2
-              duration: 0.3s
-              easing: in_cubic
-            - property: y
-              value: 4
-              duration: 0.3s
-              relative: true
-              timing: with_previous
-            - property: font_size
-              value: 12
-              duration: 0.2s
-              timing: with_previous
-            - property: font_size
-              value: 7
-              duration: 0.1s
-              timing: after_previous
-            - property: opacity
-              value: 0
-              duration: 0.6s
-              timing: after_previous
-            - property: y
-              value: 8
-              duration: 0.6s
-              relative: true
-              timing: with_previous
-  wizard_value_widget_9:
-      - type: text
-        text: (wizard_mode_value)M
-        font_size: 0
-        style: medium
-        x: left+58
-        y: top-10
-        z: 200
-        anchor_y: middle
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        expire: 0.9s
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 2
-              duration: 0.3s
-              easing: in_cubic
-            - property: y
-              value: 4
-              duration: 0.3s
-              relative: true
-              timing: with_previous
-            - property: font_size
-              value: 12
-              duration: 0.2s
-              timing: with_previous
-            - property: font_size
-              value: 7
-              duration: 0.1s
-              timing: after_previous
-            - property: opacity
-              value: 0
-              duration: 0.6s
-              timing: after_previous
-            - property: y
-              value: 8
-              duration: 0.6s
-              relative: true
-              timing: with_previous
-  wizard_value_widget_10:
-      - type: text
-        text: (wizard_mode_value)M
-        font_size: 0
-        style: medium
-        x: left+12
-        y: top-15
-        z: 200
-        anchor_y: middle
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        expire: 0.9s
-        opacity: 0
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 2
-              duration: 0.3s
-              easing: in_cubic
-            - property: y
-              value: 4
-              duration: 0.3s
-              relative: true
-              timing: with_previous
-            - property: font_size
-              value: 12
-              duration: 0.2s
-              timing: with_previous
-            - property: font_size
-              value: 7
-              duration: 0.1s
-              timing: after_previous
-            - property: opacity
-              value: 0
-              duration: 0.6s
-              timing: after_previous
-            - property: y
-              value: 8
-              duration: 0.6s
-              relative: true
-              timing: with_previous
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ widgets:
+#~   m1_square:
+#~     - type: text
+#~       text: (m1_shot_need)
+#~       style: medium
+#~       #font_size: 16
+#~       color: red
+#~       x: 24
+#~       y: 24
+#~       z: 120
+#~       anchor_y: middle
+#~       anchor_x: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~     - type: rectangle
+#~       x: 16
+#~       y: 16
+#~       z: 110
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 16
+#~       opacity: 0.3
+#~       color: 00FF80
+#~       animations:
+#~             advance_m1_progress:
+#~                 - property: height
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 16
+#~       y: 31
+#~       z: 115
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 0.8
+#~       color: 00FF80
+#~       animations:
+#~             advance_m1_progress:
+#~                 - property: y
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 16
+#~       y: 15
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 1
+#~       color: black
+#~   m2_square:
+#~     - type: text
+#~       text: (m2_shot_need)
+#~       style: medium
+#~       #font_size: 16
+#~       color: red
+#~       x: 40
+#~       y: 24
+#~       z: 120
+#~       anchor_y: middle
+#~       anchor_x: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~     - type: rectangle
+#~       x: 32
+#~       y: 16
+#~       z: 110
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 16
+#~       opacity: 0.3
+#~       color: 00FF80
+#~       animations:
+#~             player_m2_countdown_progress_2:
+#~                 - property: height
+#~                   relative: false
+#~                   value: (value)
+#~     - type: rectangle
+#~       x: 32
+#~       y: 31
+#~       z: 115
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 0.8
+#~       color: 00FF80
+#~       animations:
+#~             player_m2_countdown_progress_1:
+#~                 - property: y
+#~                   relative: false
+#~                   value: (value)
+#~   m3_square:
+#~     - type: text
+#~       text: (m3_shot_need)
+#~       style: medium
+#~       #font_size: 16
+#~       color: red
+#~       x: 56
+#~       y: 24
+#~       z: 120
+#~       anchor_y: middle
+#~       anchor_x: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~     - type: rectangle
+#~       x: 48
+#~       y: 16
+#~       z: 110
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 16
+#~       opacity: 0.3
+#~       color: 00FF80
+#~       animations:
+#~             advance_m3_progress:
+#~                 - property: height
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 48
+#~       y: 31
+#~       z: 115
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 0.8
+#~       color: 00FF80
+#~       animations:
+#~             advance_m3_progress:
+#~                 - property: y
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 48
+#~       y: 15
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 1
+#~       color: black
+#~   m4_square:
+#~     - type: text
+#~       text: (m4_shot_need)
+#~       style: medium
+#~       #font_size: 16
+#~       color: red
+#~       x: 72
+#~       y: 24
+#~       z: 120
+#~       anchor_y: middle
+#~       anchor_x: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~     - type: rectangle
+#~       x: 64
+#~       y: 16
+#~       z: 110
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 16
+#~       opacity: 0.3
+#~       color: 00FF80
+#~       animations:
+#~             advance_m4_progress:
+#~                 - property: height
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 64
+#~       y: 31
+#~       z: 115
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 0.8
+#~       color: 00FF80
+#~       animations:
+#~             advance_m4_progress:
+#~                 - property: y
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 64
+#~       y: 15
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 1
+#~       color: black
+#~   m5_square:
+#~     - type: text
+#~       text: (m5_shot_need)
+#~       style: medium
+#~       #font_size: 16
+#~       color: red
+#~       x: 88
+#~       y: 24
+#~       z: 120
+#~       anchor_y: middle
+#~       anchor_x: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~     - type: rectangle
+#~       x: 80
+#~       y: 16
+#~       z: 110
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 16
+#~       opacity: 0.3
+#~       color: 00FF80
+#~       animations:
+#~             advance_m5_progress:
+#~                 - property: height
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 80
+#~       y: 31
+#~       z: 115
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 0.8
+#~       color: 00FF80
+#~       animations:
+#~             advance_m5_progress:
+#~                 - property: y
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 80
+#~       y: 15
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 1
+#~       color: black
+#~   m6_square:
+#~     - type: text
+#~       text: (m6_shot_need)
+#~       style: medium
+#~       #font_size: 16
+#~       color: red
+#~       x: 104
+#~       y: 24
+#~       z: 120
+#~       anchor_y: middle
+#~       anchor_x: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~     - type: rectangle
+#~       x: 96
+#~       y: 16
+#~       z: 110
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 16
+#~       opacity: 0.3
+#~       color: 00FF80
+#~       animations:
+#~             advance_m6_progress:
+#~                 - property: height
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 96
+#~       y: 31
+#~       z: 115
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 0.8
+#~       color: 00FF80
+#~       animations:
+#~             advance_m6_progress:
+#~                 - property: y
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 96
+#~       y: 15
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 1
+#~       color: black
+#~   m7_square:
+#~     - type: text
+#~       text: (m7_shot_need)
+#~       style: medium
+#~       #font_size: 16
+#~       color: red
+#~       x: 120
+#~       y: 24
+#~       z: 120
+#~       anchor_y: middle
+#~       anchor_x: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~     - type: rectangle
+#~       x: 112
+#~       y: 16
+#~       z: 110
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 16
+#~       opacity: 0.3
+#~       color: 00FF80
+#~       animations:
+#~             advance_m7_progress:
+#~                 - property: height
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 112
+#~       y: 31
+#~       z: 115
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 0.8
+#~       color: 00FF80
+#~       animations:
+#~             advance_m7_progress:
+#~                 - property: y
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 112
+#~       y: 15
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 1
+#~       color: black
+#~   m8_square:
+#~     - type: text
+#~       text: (m8_shot_need)
+#~       style: medium
+#~       #font_size: 16
+#~       color: red
+#~       x: 120
+#~       y: 8
+#~       z: 140
+#~       anchor_y: middle
+#~       anchor_x: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~     - type: rectangle
+#~       x: 112
+#~       y: 0
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 16
+#~       opacity: 0.3
+#~       color: 00FF80
+#~       animations:
+#~             advance_m8_progress:
+#~                 - property: height
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 112
+#~       y: 15
+#~       z: 135
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 0.8
+#~       color: 00FF80
+#~       animations:
+#~             advance_m8_progress:
+#~                 - property: y
+#~                   relative: true
+#~                   value: -4
+#~   m9_square:
+#~     - type: text
+#~       text: (m9_shot_need)
+#~       style: medium
+#~       #font_size: 16
+#~       color: red
+#~       x: 8
+#~       y: 8
+#~       z: 140
+#~       anchor_y: middle
+#~       anchor_x: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~     - type: rectangle
+#~       x: 0
+#~       y: 0
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 16
+#~       opacity: 0.3
+#~       color: 00FF80
+#~       animations:
+#~             advance_m9_progress:
+#~                 - property: height
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 0
+#~       y: 15
+#~       z: 135
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 0.8
+#~       color: 00FF80
+#~       animations:
+#~             advance_m9_progress:
+#~                 - property: y
+#~                   relative: true
+#~                   value: -4
+#~   m10_square:
+#~     - type: text
+#~       text: (m10_shot_need)
+#~       style: medium
+#~       #font_size: 16
+#~       color: red
+#~       x: 8
+#~       y: 24
+#~       z: 120
+#~       anchor_y: middle
+#~       anchor_x: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~     - type: rectangle
+#~       x: 0
+#~       y: 16
+#~       z: 110
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 16
+#~       opacity: 0.3
+#~       color: 00FF80
+#~       animations:
+#~             advance_m10_progress:
+#~                 - property: height
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 0
+#~       y: 31
+#~       z: 115
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 0.8
+#~       color: 00FF80
+#~       animations:
+#~             advance_m10_progress:
+#~                 - property: y
+#~                   relative: true
+#~                   value: -4
+#~     - type: rectangle
+#~       x: 0
+#~       y: 15
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 16
+#~       height: 1
+#~       opacity: 1
+#~       color: black
+#~   wizard_value_widget_1:
+#~       - type: text
+#~         text: (wizard_mode_value)M
+#~         font_size: 0
+#~         style: medium
+#~         x: left+22
+#~         y: top-15
+#~         z: 200
+#~         anchor_y: middle
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         expire: 0.9s
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 2
+#~               duration: 0.3s
+#~               easing: in_cubic
+#~             - property: y
+#~               value: 4
+#~               duration: 0.3s
+#~               relative: true
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 12
+#~               duration: 0.2s
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 7
+#~               duration: 0.1s
+#~               timing: after_previous
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~               timing: after_previous
+#~             - property: y
+#~               value: 8
+#~               duration: 0.6s
+#~               relative: true
+#~               timing: with_previous
+#~   wizard_value_widget_2:
+#~       - type: text
+#~         text: (wizard_mode_value)M
+#~         font_size: 0
+#~         style: medium
+#~         x: left+86
+#~         y: top-20
+#~         z: 200
+#~         anchor_y: middle
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         expire: 0.9s
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 2
+#~               duration: 0.3s
+#~               easing: in_cubic
+#~             - property: y
+#~               value: 4
+#~               duration: 0.3s
+#~               relative: true
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 12
+#~               duration: 0.2s
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 7
+#~               duration: 0.1s
+#~               timing: after_previous
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~               timing: after_previous
+#~             - property: y
+#~               value: 8
+#~               duration: 0.6s
+#~               relative: true
+#~               timing: with_previous
+#~   wizard_value_widget_3:
+#~       - type: text
+#~         text: (wizard_mode_value)M
+#~         font_size: 0
+#~         style: medium
+#~         x: left+47
+#~         y: top-10
+#~         z: 200
+#~         anchor_y: middle
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         expire: 0.9s
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 2
+#~               duration: 0.3s
+#~               easing: in_cubic
+#~             - property: y
+#~               value: 4
+#~               duration: 0.3s
+#~               relative: true
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 12
+#~               duration: 0.2s
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 7
+#~               duration: 0.1s
+#~               timing: after_previous
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~               timing: after_previous
+#~             - property: y
+#~               value: 8
+#~               duration: 0.6s
+#~               relative: true
+#~               timing: with_previous
+#~   wizard_value_widget_4:
+#~       - type: text
+#~         text: (wizard_mode_value)M
+#~         font_size: 0
+#~         style: medium
+#~         x: left+100
+#~         y: top-23
+#~         z: 200
+#~         anchor_y: middle
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         expire: 0.9s
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 2
+#~               duration: 0.3s
+#~               easing: in_cubic
+#~             - property: y
+#~               value: 4
+#~               duration: 0.3s
+#~               relative: true
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 12
+#~               duration: 0.2s
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 7
+#~               duration: 0.1s
+#~               timing: after_previous
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~               timing: after_previous
+#~             - property: y
+#~               value: 8
+#~               duration: 0.6s
+#~               relative: true
+#~               timing: with_previous
+#~   wizard_value_widget_5:
+#~       - type: text
+#~         text: (wizard_mode_value)M
+#~         font_size: 0
+#~         style: medium
+#~         x: left+79
+#~         y: top-24
+#~         z: 200
+#~         anchor_y: middle
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         expire: 0.9s
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 2
+#~               duration: 0.3s
+#~               easing: in_cubic
+#~             - property: y
+#~               value: 4
+#~               duration: 0.3s
+#~               relative: true
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 12
+#~               duration: 0.2s
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 7
+#~               duration: 0.1s
+#~               timing: after_previous
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~               timing: after_previous
+#~             - property: y
+#~               value: 8
+#~               duration: 0.6s
+#~               relative: true
+#~               timing: with_previous
+#~   wizard_value_widget_6:
+#~       - type: text
+#~         text: (wizard_mode_value)M
+#~         font_size: 0
+#~         style: medium
+#~         x: left+112
+#~         y: top-8
+#~         z: 200
+#~         anchor_y: middle
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         expire: 0.9s
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 2
+#~               duration: 0.3s
+#~               easing: in_cubic
+#~             - property: y
+#~               value: 4
+#~               duration: 0.3s
+#~               relative: true
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 12
+#~               duration: 0.2s
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 7
+#~               duration: 0.1s
+#~               timing: after_previous
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~               timing: after_previous
+#~             - property: y
+#~               value: 8
+#~               duration: 0.6s
+#~               relative: true
+#~               timing: with_previous
+#~   wizard_value_widget_7:
+#~       - type: text
+#~         text: (wizard_mode_value)M
+#~         font_size: 0
+#~         style: medium
+#~         x: left+69
+#~         y: top-18
+#~         z: 200
+#~         anchor_y: middle
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         expire: 0.9s
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 2
+#~               duration: 0.3s
+#~               easing: in_cubic
+#~             - property: y
+#~               value: 4
+#~               duration: 0.3s
+#~               relative: true
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 12
+#~               duration: 0.2s
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 7
+#~               duration: 0.1s
+#~               timing: after_previous
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~               timing: after_previous
+#~             - property: y
+#~               value: 8
+#~               duration: 0.6s
+#~               relative: true
+#~               timing: with_previous
+#~   wizard_value_widget_8:
+#~       - type: text
+#~         text: (wizard_mode_value)M
+#~         font_size: 0
+#~         style: medium
+#~         x: left+120
+#~         y: top-28
+#~         z: 200
+#~         anchor_y: middle
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         expire: 0.9s
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 2
+#~               duration: 0.3s
+#~               easing: in_cubic
+#~             - property: y
+#~               value: 4
+#~               duration: 0.3s
+#~               relative: true
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 12
+#~               duration: 0.2s
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 7
+#~               duration: 0.1s
+#~               timing: after_previous
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~               timing: after_previous
+#~             - property: y
+#~               value: 8
+#~               duration: 0.6s
+#~               relative: true
+#~               timing: with_previous
+#~   wizard_value_widget_9:
+#~       - type: text
+#~         text: (wizard_mode_value)M
+#~         font_size: 0
+#~         style: medium
+#~         x: left+58
+#~         y: top-10
+#~         z: 200
+#~         anchor_y: middle
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         expire: 0.9s
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 2
+#~               duration: 0.3s
+#~               easing: in_cubic
+#~             - property: y
+#~               value: 4
+#~               duration: 0.3s
+#~               relative: true
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 12
+#~               duration: 0.2s
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 7
+#~               duration: 0.1s
+#~               timing: after_previous
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~               timing: after_previous
+#~             - property: y
+#~               value: 8
+#~               duration: 0.6s
+#~               relative: true
+#~               timing: with_previous
+#~   wizard_value_widget_10:
+#~       - type: text
+#~         text: (wizard_mode_value)M
+#~         font_size: 0
+#~         style: medium
+#~         x: left+12
+#~         y: top-15
+#~         z: 200
+#~         anchor_y: middle
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         expire: 0.9s
+#~         opacity: 0
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 2
+#~               duration: 0.3s
+#~               easing: in_cubic
+#~             - property: y
+#~               value: 4
+#~               duration: 0.3s
+#~               relative: true
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 12
+#~               duration: 0.2s
+#~               timing: with_previous
+#~             - property: font_size
+#~               value: 7
+#~               duration: 0.1s
+#~               timing: after_previous
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.6s
+#~               timing: after_previous
+#~             - property: y
+#~               value: 8
+#~               duration: 0.6s
+#~               relative: true
+#~               timing: with_previous

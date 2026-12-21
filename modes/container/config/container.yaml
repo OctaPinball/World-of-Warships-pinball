@@ -117,10 +117,11 @@ slide_player:
       priority: 200
       expire: 1s
 
-slides:
-    container_time:
-      - type: image
-        image: container_time
-    container_time_text:
-      - type: image
-        image: container_time_text
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ slides:
+#~     container_time:
+#~       - type: image
+#~         image: container_time
+#~     container_time_text:
+#~       - type: image
+#~         image: container_time_text

@@ -123,32 +123,33 @@ random_event_player:
     - found_aa_fire_3
     - found_aa_fire_4
 
-slides:
-  mode_2_shot_made_slide:
-    - type: image
-      image: match_ship
-      anchor_x: left
-      anchor_y: bottom
-      x: 27
-      y: bottom
-    - type: text
-      text: "(m2shotremaining) MORE"
-      x: right-2
-      anchor_x: right
-      anchor_y: top
-      y: top-11
-      style: small
-      round_anchor_x: left
-      round_anchor_y: top
-    - type: text
-      text: "DEF. AA"
-      x: right-2
-      anchor_x: right
-      anchor_y: top
-      y: top-2
-      style: medium
-      round_anchor_x: left
-      round_anchor_y: top
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ slides:
+#~   mode_2_shot_made_slide:
+#~     - type: image
+#~       image: match_ship
+#~       anchor_x: left
+#~       anchor_y: bottom
+#~       x: 27
+#~       y: bottom
+#~     - type: text
+#~       text: "(m2shotremaining) MORE"
+#~       x: right-2
+#~       anchor_x: right
+#~       anchor_y: top
+#~       y: top-11
+#~       style: small
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~     - type: text
+#~       text: "DEF. AA"
+#~       x: right-2
+#~       anchor_x: right
+#~       anchor_y: top
+#~       y: top-2
+#~       style: medium
+#~       round_anchor_x: left
+#~       round_anchor_y: top
 
 
 slide_player:
@@ -176,64 +177,69 @@ widget_player:
   found_aa_fire_1:
     aa_fire_1:
       slide: mode_2_shot_made_slide
-      action: add
+      action: play
+      expire: 0.9s
   found_aa_fire_2:
     aa_fire_2:
       slide: mode_2_shot_made_slide
-      action: add
+      action: play
+      expire: 1.2s
   found_aa_fire_3:
     aa_fire_3:
       slide: mode_2_shot_made_slide
-      action: add
+      action: play
+      expire: 1.3s
   found_aa_fire_4:
     aa_fire_4:
       slide: mode_2_shot_made_slide
-      action: add
+      action: play
+      expire: 1.2s
 
 
-widgets:
-  aa_fire_1:
-    - type: image
-      image: aa_1
-      anchor_x: left
-      anchor_y: top
-      x: 0
-      y: top
-      z: 110
-      loops: 0
-      auto_play: true
-      expire: 0.9s
-  aa_fire_2:
-    - type: image
-      image: aa_2
-      anchor_x: left
-      anchor_y: top
-      x: 0
-      y: top
-      z: 110
-      loops: 0
-      auto_play: true
-      expire: 1.2s
-  aa_fire_3:
-    - type: image
-      image: aa_3
-      anchor_x: left
-      anchor_y: top
-      x: 0
-      y: top
-      z: 110
-      loops: 0
-      auto_play: true
-      expire: 1.3s
-  aa_fire_4:
-    - type: image
-      image: aa_4
-      anchor_x: left
-      anchor_y: top
-      x: 0
-      y: top
-      z: 110
-      loops: 0
-      auto_play: true
-      expire: 1.2s
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ widgets:
+#~   aa_fire_1:
+#~     - type: image
+#~       image: aa_1
+#~       anchor_x: left
+#~       anchor_y: top
+#~       x: 0
+#~       y: top
+#~       z: 110
+#~       loops: 0
+#~       auto_play: true
+#~       expire: 0.9s
+#~   aa_fire_2:
+#~     - type: image
+#~       image: aa_2
+#~       anchor_x: left
+#~       anchor_y: top
+#~       x: 0
+#~       y: top
+#~       z: 110
+#~       loops: 0
+#~       auto_play: true
+#~       expire: 1.2s
+#~   aa_fire_3:
+#~     - type: image
+#~       image: aa_3
+#~       anchor_x: left
+#~       anchor_y: top
+#~       x: 0
+#~       y: top
+#~       z: 110
+#~       loops: 0
+#~       auto_play: true
+#~       expire: 1.3s
+#~   aa_fire_4:
+#~     - type: image
+#~       image: aa_4
+#~       anchor_x: left
+#~       anchor_y: top
+#~       x: 0
+#~       y: top
+#~       z: 110
+#~       loops: 0
+#~       auto_play: true
+#~       expire: 1.2s
 

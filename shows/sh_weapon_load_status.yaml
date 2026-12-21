@@ -4,6 +4,7 @@
   widgets:
     load_status_widget_1:
       slide: battle_slide
+      expire: 0.5s
 - time: "+0.5"
   events:
     - check_reload_status

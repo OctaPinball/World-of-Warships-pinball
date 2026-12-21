@@ -83,6 +83,8 @@ class Exporter:
         # --- slide merges: yaml slide name -> design scene name --------------
         slide_target = {s: s for s in c.slides}
         for merged, parts in settings.SLIDE_MERGES.items():
+            if merged in existing["design_slides"]:
+                continue  # already imported; its yaml parts are commented out by now
             for part in parts:
                 if part in slide_target:
                     slide_target[part] = merged

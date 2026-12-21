@@ -97,9 +97,11 @@ class HandMigratedTests(unittest.TestCase):
 
     def test_against_high_caliber(self):
         from mpf_yaml.images import ImageIndex
-        from mpf_yaml.loader import YamlInterface
+        from mpf_yaml.loader import YamlInterface, _restore_migrated
         root = settings.PROJECT_ROOT
-        yaml = YamlInterface().load(os.path.join(root, "modes/hc_multiball/config/hc_multiball.yaml"))
+        # The widgets: block is commented out since the migration; read it back.
+        with open(os.path.join(root, "modes/hc_multiball/config/hc_multiball.yaml"), encoding="utf-8") as fh:
+            yaml = YamlInterface.process(_restore_migrated(fh.read()))
         with open(os.path.join(root, "design/high_caliber.tscn"), encoding="utf-8") as fh:
             tscn = fh.read()
         images = ImageIndex(root)
