@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="1_7cpyu"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="2_d24m1"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3_wd03b"]
+
+[node name="mode_1_shot_made_score_widget" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_7cpyu")
+metadata/mpf_source = "modes/mode_1/config/mode_1.yaml"
+
+[node name="Label" type="Label" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = -64.0
+offset_top = -31.0
+offset_right = 192.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "(m1value)"
+label_settings = ExtResource("2_d24m1")
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("3_wd03b")
+variable_name = "m1value"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/mode_1/config/mode_1.yaml: mode_1_shot_made_score_widget #1"

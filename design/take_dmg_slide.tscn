@@ -1,0 +1,101 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_61ql2"]
+[ext_resource type="Texture2D" path="res://images/take_dmg_ship.png" id="2_uutoy"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="3_csrgu"]
+[ext_resource type="Texture2D" path="res://images/take_dmg_explosion_spritesheet.png" id="4_28jx3"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="5_2lkm2"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="6_65b05"]
+
+[node name="take_dmg_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_61ql2")
+metadata/mpf_source = "modes/drednaught/config/drednaught.yaml"
+
+[node name="take_dmg_ship" type="Sprite2D" parent="."]
+z_index = 300
+texture = ExtResource("2_uutoy")
+centered = false
+metadata/mpf_source = "modes/drednaught/config/drednaught.yaml: take_dmg_slide #1"
+
+[node name="take_dmg_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("3_csrgu")
+metadata/mpf_source = "modes/drednaught/config/drednaught.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="take_dmg_explosion" type="Sprite2D" parent="take_dmg_widget"]
+z_index = 310
+texture = ExtResource("4_28jx3")
+centered = false
+hframes = 13
+metadata/mpf_source = "modes/drednaught/config/drednaught.yaml: take_dmg_widget #1"
+
+[node name="take_dmg_widget_percent" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("3_csrgu")
+metadata/mpf_source = "modes/drednaught/config/drednaught.yaml"
+
+[node name="Label" type="Label" parent="take_dmg_widget_percent"]
+self_modulate = Color(0, 0, 1, 1)
+z_index = 320
+layout_mode = 0
+offset_left = -83.0
+offset_top = 19.0
+offset_right = 173.0
+offset_bottom = 83.0
+grow_horizontal = 2
+text = "(ReceivedDMGshow)%"
+label_settings = ExtResource("5_2lkm2")
+horizontal_alignment = 1
+script = ExtResource("6_65b05")
+variable_name = "ReceivedDMGshow"
+template_string = "%s%%"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/drednaught/config/drednaught.yaml: take_dmg_widget_percent #1"
+
+[node name="Label_2" type="Label" parent="take_dmg_widget_percent"]
+z_index = 320
+layout_mode = 0
+offset_left = -83.0
+offset_top = 11.0
+offset_right = 173.0
+offset_bottom = 75.0
+grow_horizontal = 2
+text = "RECIVED DAMAGE"
+label_settings = ExtResource("5_2lkm2")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/drednaught/config/drednaught.yaml: take_dmg_widget_percent #2"
+
+[node name="take_dmg_widget_score" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("3_csrgu")
+metadata/mpf_source = "modes/drednaught/config/drednaught.yaml"
+
+[node name="Label" type="Label" parent="take_dmg_widget_score"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 320
+layout_mode = 0
+offset_left = -83.0
+offset_right = 173.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "(take_dmg_score)"
+label_settings = ExtResource("5_2lkm2")
+horizontal_alignment = 1
+script = ExtResource("6_65b05")
+variable_name = "take_dmg_score"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/drednaught/config/drednaught.yaml: take_dmg_widget_score #1"

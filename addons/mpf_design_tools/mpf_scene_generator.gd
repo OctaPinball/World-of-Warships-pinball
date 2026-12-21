@@ -13,13 +13,22 @@ extends RefCounted
 ##   res://slides/_generated/<slide_name>.tscn
 ##   res://widgets/_generated/<widget_name>.tscn
 ##
-## DESIGN SCENE RULES (v1)
-##   * The root node is an MPFSlide. The design FILE name becomes the GMC slide name
+## DESIGN SCENE RULES
+##   * A design scene's root is an MPFSlide or an MPFWidget (recognised by node type,
+##     not by folder or name).
+##   * MPFSlide root: the design FILE name becomes the GMC slide name
 ##     (res://design/game.tscn -> slide "game").
-##   * Every MPFWidget that is a DIRECT child of that root becomes its own widget scene.
-##     Its NODE name in snake_case becomes the GMC widget name
-##     (PlayerScoreWidget -> "player_score_widget").
-##   * Everything else stays in the slide.
+##     - Every MPFWidget that is a DIRECT child of that root becomes its own widget scene.
+##       Its NODE name in snake_case becomes the GMC widget name
+##       (PlayerScoreWidget -> "player_score_widget").
+##     - Everything else stays in the slide.
+##   * MPFWidget root (a SHARED widget, e.g. res://design/shared/widget_a.tscn): exactly
+##     one widget scene, no slide. The design FILE name becomes the GMC widget name.
+##   * A slide may INSTANCE a shared widget scene (drag it into the slide) to compose with
+##     it. The instance is only a preview: the shared scene produces the one output widget,
+##     so the instance is dropped from the slide. Because of that, any per-instance change
+##     (moving it, modulate, visibility, editing its children...) would be lost silently,
+##     so it is an ERROR. Change the shared scene instead.
 ##   * Names must be unique across the whole design directory AND must not clash with
 ##     hand-made scenes in res://slides, res://widgets or res://modes/*/(slides|widgets),
 ##     because GMC identifies scenes by file name only.
@@ -165,8 +174,10 @@ func _build_from_design_scene(path: String) -> Array[Output]:
 	# their overridden properties) instead of flattening them.
 	var root := packed.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 
+	if root is MPFWidget:
+		return _build_from_widget_design_scene(path, root)
 	if not (root is MPFSlide):
-		_error("%s: the root node '%s' must be an MPFSlide, but it is %s." % [path, root.name, _type_name(root)])
+		_error("%s: the root node '%s' must be an MPFSlide or an MPFWidget, but it is %s." % [path, root.name, _type_name(root)])
 		root.free()
 		return result
 
@@ -176,14 +187,28 @@ func _build_from_design_scene(path: String) -> Array[Output]:
 
 	var widgets := _collect_widgets(path, root)
 	_check_layering(path, root)
+	# Instances of shared widgets still count as widgets here, so a slide animation
+	# track that reaches into one is reported as crossing the slide/widget boundary.
 	_check_slide_animation_player(path, root, widgets)
 	_check_animation_tracks(path, root, widgets)
+	var instances: Array[Control] = []
 	for widget in widgets:
-		_check_widget(path, root, widget)
+		if widget.scene_file_path != "":
+			_check_shared_instance(path, packed.get_state(), root, widget)
+			instances.append(widget)
+		else:
+			_check_widget(path, root, widget)
 
 	if errors.size() != errors_before:
 		root.free()
 		return result
+
+	# Shared widget instances are a design-time preview only: their own design scene
+	# produces the output widget. Drop them from the slide.
+	for instance in instances:
+		widgets.erase(instance)
+		root.remove_child(instance)
+		instance.free()
 
 	# "Editable Children" flags are stored on the design root by node PATH, so they
 	# must be read before any node is moved.
@@ -224,11 +249,83 @@ func _collect_widgets(path: String, root: Node) -> Array[Control]:
 	return widgets
 
 
+## A design scene whose root is an MPFWidget: one shared widget, no slide.
+func _build_from_widget_design_scene(path: String, root: Control) -> Array[Output]:
+	var result: Array[Output] = []
+	var errors_before := errors.size()
+
+	# The instantiated root remembers the file it came from; the output is a new file.
+	root.scene_file_path = ""
+	var widget_name := path.get_file().get_basename()
+	if not _name_regex.search(widget_name):
+		_error("%s: shared widget name '%s' (the file name) must be snake_case: a-z, 0-9, _." % [path, widget_name])
+	if String(root.name).to_snake_case() != widget_name:
+		_warn("%s: the root node is called '%s' but the file name '%s' is the widget name. Renaming the root to match." % [path, root.name, widget_name])
+
+	for node in _descendants(root):
+		if node is MPFSlide or node is MPFWidget:
+			_error("%s: node '%s' is an %s inside a shared widget. Nested slides/widgets are not supported." % [path, root.get_path_to(node), _type_name(node)])
+	_check_widget(path, root, root)
+	var self_as_widget: Array[Control] = [root]
+	_check_animation_tracks(path, root, self_as_widget)
+
+	if errors.size() != errors_before:
+		root.free()
+		return result
+
+	# _pack_widget names the output after the node, so the node takes the file name.
+	root.name = widget_name
+	var output := _pack_widget(path, root, [])
+	if output:
+		result.append(output)
+	root.free()
+	return result
+
+
+## Properties an instance may carry without changing the output. The editor writes
+## these on every instanced Control by itself; they only describe editor layout state.
+const INSTANCE_ALLOWED_PROPERTIES := ["layout_mode", "anchors_preset"]
+
+
+## Checks an instanced shared widget in a slide. The instance is dropped from the slide
+## (see DESIGN SCENE RULES), so it must be an unchanged copy of a shared design scene.
+func _check_shared_instance(path: String, state: SceneState, root: Node, instance: Control) -> void:
+	var where := "%s: widget '%s'" % [path, instance.name]
+	var source := instance.scene_file_path
+	if not source.begins_with(DESIGN_DIR + "/"):
+		_error("%s is an instance of '%s'. Only shared widget scenes from %s can be instanced in a slide." % [where, source, DESIGN_DIR])
+		return
+	if String(instance.name) != source.get_file().get_basename():
+		_warn("%s is an instance of '%s' but is named differently. GMC knows it as '%s'." % [where, source, source.get_file().get_basename()])
+
+	# The design scene's SceneState lists, for every instanced node, only what was
+	# CHANGED compared with the instanced scene: overridden properties, and new nodes.
+	var instance_path := String(root.get_path_to(instance))
+	for idx in state.get_node_count():
+		# SceneState paths look like "./widget_a/A"; get_path_to() gives "widget_a".
+		var node_path := String(state.get_node_path(idx)).trim_prefix("./")
+		if node_path != instance_path and not node_path.begins_with(instance_path + "/"):
+			continue
+		var node_where := where if node_path == instance_path else "%s: node '%s'" % [where, node_path]
+		# Nodes that come from the instanced scene have no type here; a type means the
+		# node was ADDED to the instance in the slide.
+		if node_path != instance_path and state.get_node_type(idx) != &"":
+			_error("%s was added to the instance. It would be lost: add it in %s instead." % [node_where, source])
+			continue
+		var changed: PackedStringArray = []
+		for prop in state.get_node_property_count(idx):
+			var prop_name := String(state.get_node_property_name(idx, prop))
+			if not prop_name in INSTANCE_ALLOWED_PROPERTIES:
+				changed.append(prop_name)
+		if not changed.is_empty():
+			_error("%s overrides %s on the instance. The instance is only a preview and the change would be lost: change %s instead, or right-click the property > Revert." % [node_where, ", ".join(changed), source])
+
+
 func _check_widget(path: String, root: Node, widget: Control) -> void:
 	var where := "%s: widget '%s'" % [path, widget.name]
 
 	if widget.scene_file_path != "":
-		_error("%s is an instance of '%s'. v1 requires widgets to be authored directly in the design scene." % [where, widget.scene_file_path])
+		_error("%s is an instance of '%s'. Widgets must be authored in a design scene or instanced from a shared widget scene." % [where, widget.scene_file_path])
 
 	var widget_name := String(widget.name).to_snake_case()
 	if not _name_regex.search(widget_name):
@@ -352,10 +449,14 @@ func _pack_widget(design_path: String, widget: Control, editable_instances: Arra
 	var layout := Control.new()
 	layout.name = LAYOUT_NODE_NAME
 	layout.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for child in widget.get_children():
+	# The owner is cleared while moving (Godot warns about a node whose owner is not
+	# an ancestor during the move); step 2 below sets every owner again.
+	var children := widget.get_children()
+	widget.add_child(layout)
+	for child in children:
+		child.owner = null
 		widget.remove_child(child)
 		layout.add_child(child)
-	widget.add_child(layout)
 
 	layout.position = widget.position
 	layout.size = widget.size

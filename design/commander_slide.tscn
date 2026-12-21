@@ -1,0 +1,1230 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_lahlg"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_kkyvr"]
+[ext_resource type="Texture2D" path="res://images/c_blue.png" id="3_j40iy"]
+[ext_resource type="Texture2D" path="res://images/c_black.png" id="4_oaffi"]
+[ext_resource type="Texture2D" path="res://images/c_green.png" id="5_5ly06"]
+[ext_resource type="Texture2D" path="res://images/c_red.png" id="6_rfh3r"]
+[ext_resource type="Texture2D" path="res://images/c_white.png" id="7_84vwg"]
+[ext_resource type="Texture2D" path="res://images/c_yellow.png" id="8_ajmpm"]
+[ext_resource type="Texture2D" path="res://images/ca_blue.png" id="9_ufk2l"]
+[ext_resource type="Texture2D" path="res://images/ca_green.png" id="10_gs1to"]
+[ext_resource type="Texture2D" path="res://images/ca_red.png" id="11_5mo7i"]
+[ext_resource type="Texture2D" path="res://images/ca_yellow.png" id="12_wswu1"]
+
+[node name="commander_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_lahlg")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_1_widget_b" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_blue" type="Sprite2D" parent="c_1_widget_b"]
+position = Vector2(0, 1)
+texture = ExtResource("3_j40iy")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_1_widget_b #1"
+
+[node name="c_1_widget_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_black" type="Sprite2D" parent="c_1_widget_bl"]
+position = Vector2(0, 1)
+texture = ExtResource("4_oaffi")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_1_widget_bl #1"
+
+[node name="c_1_widget_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_green" type="Sprite2D" parent="c_1_widget_g"]
+position = Vector2(0, 1)
+texture = ExtResource("5_5ly06")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_1_widget_g #1"
+
+[node name="c_1_widget_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_red" type="Sprite2D" parent="c_1_widget_r"]
+position = Vector2(0, 1)
+texture = ExtResource("6_rfh3r")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_1_widget_r #1"
+
+[node name="c_1_widget_w" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_white" type="Sprite2D" parent="c_1_widget_w"]
+position = Vector2(0, 1)
+texture = ExtResource("7_84vwg")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_1_widget_w #1"
+
+[node name="c_1_widget_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_yellow" type="Sprite2D" parent="c_1_widget_y"]
+position = Vector2(0, 1)
+texture = ExtResource("8_ajmpm")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_1_widget_y #1"
+
+[node name="c_2_widget_b" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_blue" type="Sprite2D" parent="c_2_widget_b"]
+position = Vector2(32, 1)
+texture = ExtResource("3_j40iy")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_2_widget_b #1"
+
+[node name="c_2_widget_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_black" type="Sprite2D" parent="c_2_widget_bl"]
+position = Vector2(32, 1)
+texture = ExtResource("4_oaffi")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_2_widget_bl #1"
+
+[node name="c_2_widget_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_green" type="Sprite2D" parent="c_2_widget_g"]
+position = Vector2(32, 1)
+texture = ExtResource("5_5ly06")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_2_widget_g #1"
+
+[node name="c_2_widget_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_red" type="Sprite2D" parent="c_2_widget_r"]
+position = Vector2(32, 1)
+texture = ExtResource("6_rfh3r")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_2_widget_r #1"
+
+[node name="c_2_widget_w" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_white" type="Sprite2D" parent="c_2_widget_w"]
+position = Vector2(32, 1)
+texture = ExtResource("7_84vwg")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_2_widget_w #1"
+
+[node name="c_2_widget_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_yellow" type="Sprite2D" parent="c_2_widget_y"]
+position = Vector2(32, 1)
+texture = ExtResource("8_ajmpm")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_2_widget_y #1"
+
+[node name="c_3_widget_b" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_blue" type="Sprite2D" parent="c_3_widget_b"]
+position = Vector2(64, 1)
+texture = ExtResource("3_j40iy")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_3_widget_b #1"
+
+[node name="c_3_widget_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_black" type="Sprite2D" parent="c_3_widget_bl"]
+position = Vector2(64, 1)
+texture = ExtResource("4_oaffi")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_3_widget_bl #1"
+
+[node name="c_3_widget_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_green" type="Sprite2D" parent="c_3_widget_g"]
+position = Vector2(64, 1)
+texture = ExtResource("5_5ly06")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_3_widget_g #1"
+
+[node name="c_3_widget_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_red" type="Sprite2D" parent="c_3_widget_r"]
+position = Vector2(64, 1)
+texture = ExtResource("6_rfh3r")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_3_widget_r #1"
+
+[node name="c_3_widget_w" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_white" type="Sprite2D" parent="c_3_widget_w"]
+position = Vector2(64, 1)
+texture = ExtResource("7_84vwg")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_3_widget_w #1"
+
+[node name="c_3_widget_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_yellow" type="Sprite2D" parent="c_3_widget_y"]
+position = Vector2(64, 1)
+texture = ExtResource("8_ajmpm")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_3_widget_y #1"
+
+[node name="c_4_widget_b" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_blue" type="Sprite2D" parent="c_4_widget_b"]
+position = Vector2(96, 1)
+texture = ExtResource("3_j40iy")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_4_widget_b #1"
+
+[node name="c_4_widget_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_black" type="Sprite2D" parent="c_4_widget_bl"]
+position = Vector2(96, 1)
+texture = ExtResource("4_oaffi")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_4_widget_bl #1"
+
+[node name="c_4_widget_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_green" type="Sprite2D" parent="c_4_widget_g"]
+position = Vector2(96, 1)
+texture = ExtResource("5_5ly06")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_4_widget_g #1"
+
+[node name="c_4_widget_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_red" type="Sprite2D" parent="c_4_widget_r"]
+position = Vector2(96, 1)
+texture = ExtResource("6_rfh3r")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_4_widget_r #1"
+
+[node name="c_4_widget_w" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_white" type="Sprite2D" parent="c_4_widget_w"]
+position = Vector2(96, 1)
+texture = ExtResource("7_84vwg")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_4_widget_w #1"
+
+[node name="c_4_widget_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="c_yellow" type="Sprite2D" parent="c_4_widget_y"]
+position = Vector2(96, 1)
+texture = ExtResource("8_ajmpm")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: c_4_widget_y #1"
+
+[node name="ca_1_1_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_1_1_bl"]
+z_index = 110
+position = Vector2(27, 1)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_1_bl #1"
+
+[node name="ca_1_1_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_1_1_g"]
+z_index = 110
+position = Vector2(27, 1)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_1_g #1"
+
+[node name="ca_1_1_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_1_1_r"]
+z_index = 110
+position = Vector2(27, 1)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_1_r #1"
+
+[node name="ca_1_1_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_1_1_y"]
+z_index = 110
+position = Vector2(27, 1)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_1_y #1"
+
+[node name="ca_1_2_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_1_2_bl"]
+z_index = 110
+position = Vector2(27, 5)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_2_bl #1"
+
+[node name="ca_1_2_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_1_2_g"]
+z_index = 110
+position = Vector2(27, 5)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_2_g #1"
+
+[node name="ca_1_2_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_1_2_r"]
+z_index = 110
+position = Vector2(27, 5)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_2_r #1"
+
+[node name="ca_1_2_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_1_2_y"]
+z_index = 110
+position = Vector2(27, 5)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_2_y #1"
+
+[node name="ca_1_3_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_1_3_bl"]
+z_index = 110
+position = Vector2(27, 9)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_3_bl #1"
+
+[node name="ca_1_3_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_1_3_g"]
+z_index = 110
+position = Vector2(27, 9)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_3_g #1"
+
+[node name="ca_1_3_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_1_3_r"]
+z_index = 110
+position = Vector2(27, 9)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_3_r #1"
+
+[node name="ca_1_3_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_1_3_y"]
+z_index = 110
+position = Vector2(27, 9)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_3_y #1"
+
+[node name="ca_1_4_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_1_4_bl"]
+z_index = 110
+position = Vector2(27, 13)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_4_bl #1"
+
+[node name="ca_1_4_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_1_4_g"]
+z_index = 110
+position = Vector2(27, 13)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_4_g #1"
+
+[node name="ca_1_4_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_1_4_r"]
+z_index = 110
+position = Vector2(27, 13)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_4_r #1"
+
+[node name="ca_1_4_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_1_4_y"]
+z_index = 110
+position = Vector2(27, 13)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_1_4_y #1"
+
+[node name="ca_2_1_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_2_1_bl"]
+z_index = 110
+position = Vector2(59, 1)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_1_bl #1"
+
+[node name="ca_2_1_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_2_1_g"]
+z_index = 110
+position = Vector2(59, 1)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_1_g #1"
+
+[node name="ca_2_1_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_2_1_r"]
+z_index = 110
+position = Vector2(59, 1)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_1_r #1"
+
+[node name="ca_2_1_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_2_1_y"]
+z_index = 110
+position = Vector2(59, 1)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_1_y #1"
+
+[node name="ca_2_2_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_2_2_bl"]
+z_index = 110
+position = Vector2(59, 5)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_2_bl #1"
+
+[node name="ca_2_2_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_2_2_g"]
+z_index = 110
+position = Vector2(59, 5)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_2_g #1"
+
+[node name="ca_2_2_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_2_2_r"]
+z_index = 110
+position = Vector2(59, 5)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_2_r #1"
+
+[node name="ca_2_2_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_2_2_y"]
+z_index = 110
+position = Vector2(59, 5)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_2_y #1"
+
+[node name="ca_2_3_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_2_3_bl"]
+z_index = 110
+position = Vector2(59, 9)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_3_bl #1"
+
+[node name="ca_2_3_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_2_3_g"]
+z_index = 110
+position = Vector2(59, 9)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_3_g #1"
+
+[node name="ca_2_3_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_2_3_r"]
+z_index = 110
+position = Vector2(59, 9)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_3_r #1"
+
+[node name="ca_2_3_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_2_3_y"]
+z_index = 110
+position = Vector2(59, 9)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_3_y #1"
+
+[node name="ca_2_4_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_2_4_bl"]
+z_index = 110
+position = Vector2(59, 13)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_4_bl #1"
+
+[node name="ca_2_4_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_2_4_g"]
+z_index = 110
+position = Vector2(59, 13)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_4_g #1"
+
+[node name="ca_2_4_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_2_4_r"]
+z_index = 110
+position = Vector2(59, 13)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_4_r #1"
+
+[node name="ca_2_4_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_2_4_y"]
+z_index = 110
+position = Vector2(59, 13)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_2_4_y #1"
+
+[node name="ca_3_1_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_3_1_bl"]
+z_index = 110
+position = Vector2(91, 1)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_1_bl #1"
+
+[node name="ca_3_1_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_3_1_g"]
+z_index = 110
+position = Vector2(91, 1)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_1_g #1"
+
+[node name="ca_3_1_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_3_1_r"]
+z_index = 110
+position = Vector2(91, 1)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_1_r #1"
+
+[node name="ca_3_1_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_3_1_y"]
+z_index = 110
+position = Vector2(91, 1)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_1_y #1"
+
+[node name="ca_3_2_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_3_2_bl"]
+z_index = 110
+position = Vector2(91, 5)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_2_bl #1"
+
+[node name="ca_3_2_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_3_2_g"]
+z_index = 110
+position = Vector2(91, 5)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_2_g #1"
+
+[node name="ca_3_2_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_3_2_r"]
+z_index = 110
+position = Vector2(91, 5)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_2_r #1"
+
+[node name="ca_3_2_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_3_2_y"]
+z_index = 110
+position = Vector2(91, 5)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_2_y #1"
+
+[node name="ca_3_3_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_3_3_bl"]
+z_index = 110
+position = Vector2(91, 9)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_3_bl #1"
+
+[node name="ca_3_3_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_3_3_g"]
+z_index = 110
+position = Vector2(91, 9)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_3_g #1"
+
+[node name="ca_3_3_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_3_3_r"]
+z_index = 110
+position = Vector2(91, 9)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_3_r #1"
+
+[node name="ca_3_3_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_3_3_y"]
+z_index = 110
+position = Vector2(91, 9)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_3_y #1"
+
+[node name="ca_3_4_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_3_4_bl"]
+z_index = 110
+position = Vector2(91, 13)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_4_bl #1"
+
+[node name="ca_3_4_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_3_4_g"]
+z_index = 110
+position = Vector2(91, 13)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_4_g #1"
+
+[node name="ca_3_4_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_3_4_r"]
+z_index = 110
+position = Vector2(91, 13)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_4_r #1"
+
+[node name="ca_3_4_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_3_4_y"]
+z_index = 110
+position = Vector2(91, 13)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_3_4_y #1"
+
+[node name="ca_4_1_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_4_1_bl"]
+z_index = 110
+position = Vector2(123, 1)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_1_bl #1"
+
+[node name="ca_4_1_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_4_1_g"]
+z_index = 110
+position = Vector2(123, 1)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_1_g #1"
+
+[node name="ca_4_1_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_4_1_r"]
+z_index = 110
+position = Vector2(123, 1)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_1_r #1"
+
+[node name="ca_4_1_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_4_1_y"]
+z_index = 110
+position = Vector2(123, 1)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_1_y #1"
+
+[node name="ca_4_2_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_4_2_bl"]
+z_index = 110
+position = Vector2(123, 5)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_2_bl #1"
+
+[node name="ca_4_2_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_4_2_g"]
+z_index = 110
+position = Vector2(123, 5)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_2_g #1"
+
+[node name="ca_4_2_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_4_2_r"]
+z_index = 110
+position = Vector2(123, 5)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_2_r #1"
+
+[node name="ca_4_2_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_4_2_y"]
+z_index = 110
+position = Vector2(123, 5)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_2_y #1"
+
+[node name="ca_4_3_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_4_3_bl"]
+z_index = 110
+position = Vector2(123, 9)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_3_bl #1"
+
+[node name="ca_4_3_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_4_3_g"]
+z_index = 110
+position = Vector2(123, 9)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_3_g #1"
+
+[node name="ca_4_3_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_4_3_r"]
+z_index = 110
+position = Vector2(123, 9)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_3_r #1"
+
+[node name="ca_4_3_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_4_3_y"]
+z_index = 110
+position = Vector2(123, 9)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_3_y #1"
+
+[node name="ca_4_4_bl" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_blue" type="Sprite2D" parent="ca_4_4_bl"]
+z_index = 110
+position = Vector2(123, 13)
+texture = ExtResource("9_ufk2l")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_4_bl #1"
+
+[node name="ca_4_4_g" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_green" type="Sprite2D" parent="ca_4_4_g"]
+z_index = 110
+position = Vector2(123, 13)
+texture = ExtResource("10_gs1to")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_4_g #1"
+
+[node name="ca_4_4_r" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_red" type="Sprite2D" parent="ca_4_4_r"]
+z_index = 110
+position = Vector2(123, 13)
+texture = ExtResource("11_5mo7i")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_4_r #1"
+
+[node name="ca_4_4_y" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_kkyvr")
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
+
+[node name="ca_yellow" type="Sprite2D" parent="ca_4_4_y"]
+z_index = 110
+position = Vector2(123, 13)
+texture = ExtResource("12_wswu1")
+centered = false
+metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml: ca_4_4_y #1"

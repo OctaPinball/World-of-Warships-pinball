@@ -2,3 +2,10 @@
 .godot/
 /android/
 /logs
+
+# MPF design tools build artifacts (regenerated from design/*.tscn)
+/slides/_generated/
+/widgets/_generated/
+
+/tools/mpf_yaml_import/out/
+__pycache__/

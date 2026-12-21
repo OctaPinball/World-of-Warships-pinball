@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="1_nhi44"]
+[ext_resource type="Texture2D" path="res://images/E.png" id="2_xypdi"]
+
+[node name="widget_e" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_nhi44")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+
+[node name="E" type="Sprite2D" parent="."]
+z_index = 140
+texture = ExtResource("2_xypdi")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: widget_e #1"

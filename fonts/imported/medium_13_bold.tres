@@ -1,0 +1,12 @@
+[gd_resource type="LabelSettings" load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://fonts/Minecraftia.ttf" id="1_r0lqm"]
+
+[sub_resource type="FontVariation" id="FontVariation_h8waj"]
+base_font = ExtResource("1_r0lqm")
+variation_embolden = 0.6
+
+[resource]
+line_spacing = 1.0
+font = SubResource("FontVariation_h8waj")
+font_size = 13

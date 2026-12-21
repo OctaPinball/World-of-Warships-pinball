@@ -37,18 +37,28 @@ The DMD resolution is **128 × 32**. `slides/dmd_window.tscn` renders it at 2× 
 design/*.tscn  ──(mpf_design_tools)──>  slides/_generated/  +  widgets/_generated/
 ```
 
-- **`design/` is the source.** A design scene's root is an `MPFSlide` and the widgets are its
-  direct children, so the whole composition can be authored in one scene.
-- **The `_generated` directories are build artifacts.** Never edit them by hand and never treat
-  them as source. Every run is a full rebuild: the contents are deleted and rewritten.
+- **`design/` is the source.** A design scene's root is an `MPFSlide` (the widgets are its
+  direct children, so the whole composition can be authored in one scene) or an `MPFWidget`
+  (a shared widget, `design/shared/`, named after its file). A slide may *instance* a shared
+  widget to compose with it; the instance is dropped from the output, so any per-instance
+  override or added child is a generator error.
+- **The `_generated` directories are build artifacts** (gitignored). Never edit them by hand and
+  never treat them as source. Every run is a full rebuild: the contents are deleted and rewritten.
 - Deletion is gated by the `.mpf_generated` marker file. Without it the generator deletes nothing.
 - **To run it:** open `addons/mpf_design_tools/generate_all_mpf_scenes.gd` in the Godot editor,
-  then **File → Run** (Ctrl+Shift+X). There is no command-line entry point.
+  then **File → Run** (Ctrl+Shift+X). Headless: `tools/mpf_yaml_import/godot_cli/run_generator.gd`
+  (see the README there — GMC classes must be loaded after the first frame).
 - The generator wraps each widget's contents in an inner `Control` named `_design_layout`. That
   is not cosmetic — see the GMC pitfalls below.
 
 Scenes under `design/` are meant to be hand-edited. The migration importer writes into this
 directory and will not overwrite an existing design scene unless explicitly told to.
+
+**The yaml migration** is two steps: `tools/mpf_yaml_import/export_mpf_yaml.py` (venv python;
+yaml → `out/design_import.json` + `out/report.txt`, all yaml decisions live in
+`mpf_yaml/settings.py`), then `addons/mpf_design_tools/import_mpf_yaml.gd` (File → Run;
+JSON → `design/`). Font variants go to `fonts/imported/` — referenced by design scenes, so
+versioned, not generated.
 
 ## GMC pitfalls
 

@@ -1,0 +1,499 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_nrp3b"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_n41i1"]
+[ext_resource type="Texture2D" path="res://images/capture_1_spritesheet.png" id="3_5x5cp"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="4_8aby7"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="5_rwohn"]
+[ext_resource type="Texture2D" path="res://images/capture_bracket.png" id="6_ppd1k"]
+[ext_resource type="Texture2D" path="res://images/capturing_1_still.png" id="7_smg8w"]
+[ext_resource type="Texture2D" path="res://images/capture_2_spritesheet.png" id="8_c8vf3"]
+[ext_resource type="Texture2D" path="res://images/capturing_2_still.png" id="9_p1b4j"]
+[ext_resource type="Texture2D" path="res://images/capture_3_spritesheet.png" id="10_0hmwl"]
+[ext_resource type="Texture2D" path="res://images/capturing_3_still.png" id="11_y3850"]
+[ext_resource type="Texture2D" path="res://images/capture_4_spritesheet.png" id="12_jnigq"]
+[ext_resource type="Texture2D" path="res://images/capturing_4_still.png" id="13_tp365"]
+[ext_resource type="Texture2D" path="res://images/capture_5_spritesheet.png" id="14_p2j40"]
+[ext_resource type="Texture2D" path="res://images/capturing_5_still.png" id="15_kevk5"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_a.tscn" id="16_sg8dh"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_b.tscn" id="17_ivcmj"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_c.tscn" id="18_4svja"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_d.tscn" id="19_da0p7"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_e.tscn" id="20_v84f8"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_flag.tscn" id="21_guk22"]
+
+[node name="capturing_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_nrp3b")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+
+[node name="capturing_1_widget_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_n41i1")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="capture_1" type="Sprite2D" parent="capturing_1_widget_1"]
+z_index = 120
+texture = ExtResource("3_5x5cp")
+centered = false
+hframes = 6
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_1_widget_1 #1"
+
+[node name="Label" type="Label" parent="capturing_1_widget_1"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "CAPTURING AREA"
+label_settings = ExtResource("4_8aby7")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_1_widget_1 #2"
+
+[node name="Label_2" type="Label" parent="capturing_1_widget_1"]
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "5 MORE"
+label_settings = ExtResource("5_rwohn")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_1_widget_1 #3"
+
+[node name="capture_bracket" type="Sprite2D" parent="capturing_1_widget_1"]
+z_index = 140
+texture = ExtResource("6_ppd1k")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_1_widget_1 #4"
+
+[node name="capturing_1_widget_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_n41i1")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+
+[node name="capturing_1_still" type="Sprite2D" parent="capturing_1_widget_2"]
+texture = ExtResource("7_smg8w")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_1_widget_2 #1"
+
+[node name="Label" type="Label" parent="capturing_1_widget_2"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "CAPTURING AREA"
+label_settings = ExtResource("4_8aby7")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_1_widget_2 #2"
+
+[node name="Label_2" type="Label" parent="capturing_1_widget_2"]
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "5 MORE"
+label_settings = ExtResource("5_rwohn")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_1_widget_2 #3"
+
+[node name="capturing_2_widget_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_n41i1")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="capture_2" type="Sprite2D" parent="capturing_2_widget_1"]
+z_index = 120
+texture = ExtResource("8_c8vf3")
+centered = false
+hframes = 6
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_2_widget_1 #1"
+
+[node name="Label" type="Label" parent="capturing_2_widget_1"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "CAPTURING AREA"
+label_settings = ExtResource("4_8aby7")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_2_widget_1 #2"
+
+[node name="Label_2" type="Label" parent="capturing_2_widget_1"]
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "4 MORE"
+label_settings = ExtResource("5_rwohn")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_2_widget_1 #3"
+
+[node name="capture_bracket" type="Sprite2D" parent="capturing_2_widget_1"]
+z_index = 140
+texture = ExtResource("6_ppd1k")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_2_widget_1 #4"
+
+[node name="capturing_2_widget_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_n41i1")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+
+[node name="capturing_2_still" type="Sprite2D" parent="capturing_2_widget_2"]
+texture = ExtResource("9_p1b4j")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_2_widget_2 #1"
+
+[node name="Label" type="Label" parent="capturing_2_widget_2"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "CAPTURING AREA"
+label_settings = ExtResource("4_8aby7")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_2_widget_2 #2"
+
+[node name="Label_2" type="Label" parent="capturing_2_widget_2"]
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "4 MORE"
+label_settings = ExtResource("5_rwohn")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_2_widget_2 #3"
+
+[node name="capturing_3_widget_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_n41i1")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="capture_3" type="Sprite2D" parent="capturing_3_widget_1"]
+z_index = 120
+texture = ExtResource("10_0hmwl")
+centered = false
+hframes = 6
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_3_widget_1 #1"
+
+[node name="Label" type="Label" parent="capturing_3_widget_1"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "CAPTURING AREA"
+label_settings = ExtResource("4_8aby7")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_3_widget_1 #2"
+
+[node name="Label_2" type="Label" parent="capturing_3_widget_1"]
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "3 MORE"
+label_settings = ExtResource("5_rwohn")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_3_widget_1 #3"
+
+[node name="capture_bracket" type="Sprite2D" parent="capturing_3_widget_1"]
+z_index = 140
+texture = ExtResource("6_ppd1k")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_3_widget_1 #4"
+
+[node name="capturing_3_widget_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_n41i1")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+
+[node name="capturing_3_still" type="Sprite2D" parent="capturing_3_widget_2"]
+texture = ExtResource("11_y3850")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_3_widget_2 #1"
+
+[node name="Label" type="Label" parent="capturing_3_widget_2"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "CAPTURING AREA"
+label_settings = ExtResource("4_8aby7")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_3_widget_2 #2"
+
+[node name="Label_2" type="Label" parent="capturing_3_widget_2"]
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "3 MORE"
+label_settings = ExtResource("5_rwohn")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_3_widget_2 #3"
+
+[node name="capturing_4_widget_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_n41i1")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="capture_4" type="Sprite2D" parent="capturing_4_widget_1"]
+z_index = 120
+texture = ExtResource("12_jnigq")
+centered = false
+hframes = 6
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_4_widget_1 #1"
+
+[node name="Label" type="Label" parent="capturing_4_widget_1"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "CAPTURING AREA"
+label_settings = ExtResource("4_8aby7")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_4_widget_1 #2"
+
+[node name="Label_2" type="Label" parent="capturing_4_widget_1"]
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "2 MORE"
+label_settings = ExtResource("5_rwohn")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_4_widget_1 #3"
+
+[node name="capture_bracket" type="Sprite2D" parent="capturing_4_widget_1"]
+z_index = 140
+texture = ExtResource("6_ppd1k")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_4_widget_1 #4"
+
+[node name="capturing_4_widget_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_n41i1")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+
+[node name="capturing_4_still" type="Sprite2D" parent="capturing_4_widget_2"]
+texture = ExtResource("13_tp365")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_4_widget_2 #1"
+
+[node name="Label" type="Label" parent="capturing_4_widget_2"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "CAPTURING AREA"
+label_settings = ExtResource("4_8aby7")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_4_widget_2 #2"
+
+[node name="Label_2" type="Label" parent="capturing_4_widget_2"]
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "2 MORE"
+label_settings = ExtResource("5_rwohn")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_4_widget_2 #3"
+
+[node name="capturing_5_widget_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_n41i1")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="capture_5" type="Sprite2D" parent="capturing_5_widget_1"]
+z_index = 120
+texture = ExtResource("14_p2j40")
+centered = false
+hframes = 6
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_5_widget_1 #1"
+
+[node name="Label" type="Label" parent="capturing_5_widget_1"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "CAPTURING AREA"
+label_settings = ExtResource("4_8aby7")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_5_widget_1 #2"
+
+[node name="Label_2" type="Label" parent="capturing_5_widget_1"]
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "1 MORE"
+label_settings = ExtResource("5_rwohn")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_5_widget_1 #3"
+
+[node name="capture_bracket" type="Sprite2D" parent="capturing_5_widget_1"]
+z_index = 140
+texture = ExtResource("6_ppd1k")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_5_widget_1 #4"
+
+[node name="capturing_5_widget_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_n41i1")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+
+[node name="capturing_5_still" type="Sprite2D" parent="capturing_5_widget_2"]
+texture = ExtResource("15_kevk5")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_5_widget_2 #1"
+
+[node name="Label" type="Label" parent="capturing_5_widget_2"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "CAPTURING AREA"
+label_settings = ExtResource("4_8aby7")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_5_widget_2 #2"
+
+[node name="Label_2" type="Label" parent="capturing_5_widget_2"]
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "1 MORE"
+label_settings = ExtResource("5_rwohn")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_5_widget_2 #3"
+
+[node name="widget_a" parent="." instance=ExtResource("16_sg8dh")]
+layout_mode = 0
+
+[node name="widget_b" parent="." instance=ExtResource("17_ivcmj")]
+layout_mode = 0
+
+[node name="widget_c" parent="." instance=ExtResource("18_4svja")]
+layout_mode = 0
+
+[node name="widget_d" parent="." instance=ExtResource("19_da0p7")]
+layout_mode = 0
+
+[node name="widget_e" parent="." instance=ExtResource("20_v84f8")]
+layout_mode = 0
+
+[node name="widget_flag" parent="." instance=ExtResource("21_guk22")]
+layout_mode = 0

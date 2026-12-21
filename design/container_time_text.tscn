@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_ijhr6"]
+[ext_resource type="Texture2D" path="res://images/container_time_text.png" id="2_hnov4"]
+
+[node name="container_time_text" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_ijhr6")
+metadata/mpf_source = "modes/container/config/container.yaml"
+
+[node name="container_time_text" type="Sprite2D" parent="."]
+texture = ExtResource("2_hnov4")
+centered = false
+metadata/mpf_source = "modes/container/config/container.yaml: container_time_text #1"

@@ -62,7 +62,7 @@ variable_player:
         action: add
         int: 500000
     logicblock_bonusX_counter_updated:
-      bonusX_progress_number:
+      bonusx_progress_number:
         action: set
         int: device.counters.bonusX_counter.value
     logicblock_bomb_counter_updated:
@@ -117,11 +117,11 @@ queue_event_player:
 
 slide_player:
   logicblock_bonusX_counter_hit{device.counters.bonusX_counter.value != 3}:
-    bonusX_progress:
+    bonusx_progress:
       action: play
       expire: 1s
   advance_bonusX:
-    bonusX_advanced:
+    bonusx_advanced:
       action: play
       expire: 1s
   sw_dmg_target{current_player.DMGValue != 200000000}:
@@ -348,7 +348,7 @@ widgets:
         color: 7401DF
 
 slides:
-    bonusX_progress:
+    bonusx_progress:
       - type: rectangle
         x: 1
         y: top-1
@@ -369,7 +369,7 @@ slides:
         height: 32
         color: white
       - type: text
-        text: (bonusX_progress_number) MORE
+        text: (bonusx_progress_number) MORE
         x: 64
         y: top-9
         z: 120
@@ -386,7 +386,7 @@ slides:
         round_anchor_x: left
         round_anchor_y: top
         color: FFFF00
-    bonusX_advanced:
+    bonusx_advanced:
       - type: rectangle
         x: 1
         y: top-1

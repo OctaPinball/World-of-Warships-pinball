@@ -1,0 +1,173 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_km5yl"]
+[ext_resource type="Texture2D" path="res://images/consumable_bomb_background.png" id="2_rb5ep"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="3_ftuv5"]
+[ext_resource type="Texture2D" path="res://images/consumable_bomb_mover.png" id="4_6uwyg"]
+[ext_resource type="Texture2D" path="res://images/consumable_bomb_container.png" id="5_wstxd"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="6_75nbn"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="7_cooye"]
+
+[node name="bomb_advance_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_km5yl")
+metadata/mpf_source = "modes/main_play/config/main_play.yaml"
+
+[node name="consumable_bomb_background" type="Sprite2D" parent="."]
+z_index = 100
+texture = ExtResource("2_rb5ep")
+centered = false
+metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_advance_slide #1"
+
+[node name="bomb_1_advance_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("3_ftuv5")
+metadata/mpf_source = "modes/main_play/config/main_play.yaml"
+
+[node name="consumable_bomb_mover" type="Sprite2D" parent="bomb_1_advance_widget"]
+z_index = 110
+position = Vector2(7, 0)
+texture = ExtResource("4_6uwyg")
+centered = false
+metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_1_advance_widget #1"
+
+[node name="consumable_bomb_container" type="Sprite2D" parent="bomb_1_advance_widget"]
+z_index = 105
+position = Vector2(5, 4)
+texture = ExtResource("5_wstxd")
+centered = false
+metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_1_advance_widget #2"
+
+[node name="bomb_2_advance_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("3_ftuv5")
+metadata/mpf_source = "modes/main_play/config/main_play.yaml"
+
+[node name="consumable_bomb_mover" type="Sprite2D" parent="bomb_2_advance_widget"]
+z_index = 110
+position = Vector2(7, 0)
+texture = ExtResource("4_6uwyg")
+centered = false
+metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_2_advance_widget #1"
+
+[node name="consumable_bomb_container" type="Sprite2D" parent="bomb_2_advance_widget"]
+z_index = 105
+position = Vector2(5, -11)
+texture = ExtResource("5_wstxd")
+centered = false
+metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_2_advance_widget #2"
+
+[node name="bomb_3_advance_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("3_ftuv5")
+metadata/mpf_source = "modes/main_play/config/main_play.yaml"
+
+[node name="consumable_bomb_mover" type="Sprite2D" parent="bomb_3_advance_widget"]
+z_index = 110
+position = Vector2(111, 0)
+texture = ExtResource("4_6uwyg")
+centered = false
+metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_3_advance_widget #1"
+
+[node name="consumable_bomb_container" type="Sprite2D" parent="bomb_3_advance_widget"]
+z_index = 105
+position = Vector2(109, -11)
+texture = ExtResource("5_wstxd")
+centered = false
+metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_3_advance_widget #2"
+
+[node name="bomb_advance_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("3_ftuv5")
+metadata/mpf_source = "modes/main_play/config/main_play.yaml"
+
+[node name="Label" type="Label" parent="bomb_advance_widget"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 120
+layout_mode = 0
+offset_left = -64.0
+offset_top = 15.0
+offset_right = 192.0
+offset_bottom = 79.0
+grow_horizontal = 2
+text = "(bomb_progress_number) MORE FOR BOMB"
+label_settings = ExtResource("6_75nbn")
+horizontal_alignment = 1
+script = ExtResource("7_cooye")
+variable_name = "bomb_progress_number"
+template_string = "%s MORE FOR BOMB"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_advance_widget #1"
+
+[node name="Label_2" type="Label" parent="bomb_advance_widget"]
+self_modulate = Color(0.45490196, 0.003921569, 0.8745098, 1)
+z_index = 120
+layout_mode = 0
+offset_left = -64.0
+offset_top = -32.0
+offset_right = 192.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "TOTAL BOMBS: (bomb_number)"
+label_settings = ExtResource("6_75nbn")
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("7_cooye")
+variable_name = "bomb_number"
+template_string = "TOTAL BOMBS: %s"
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_advance_widget #2"
+
+[node name="bomb_complete_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("3_ftuv5")
+metadata/mpf_source = "modes/main_play/config/main_play.yaml"
+
+[node name="Label" type="Label" parent="bomb_complete_widget"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 120
+layout_mode = 0
+offset_left = -64.0
+offset_top = 15.0
+offset_right = 192.0
+offset_bottom = 79.0
+grow_horizontal = 2
+text = "BOMB AWARDED"
+label_settings = ExtResource("6_75nbn")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_complete_widget #1"
+
+[node name="Label_2" type="Label" parent="bomb_complete_widget"]
+self_modulate = Color(0.45490196, 0.003921569, 0.8745098, 1)
+z_index = 120
+layout_mode = 0
+offset_left = -64.0
+offset_top = -32.0
+offset_right = 192.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "TOTAL BOMBS: (bomb_number)"
+label_settings = ExtResource("6_75nbn")
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("7_cooye")
+variable_name = "bomb_number"
+template_string = "TOTAL BOMBS: %s"
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_complete_widget #2"

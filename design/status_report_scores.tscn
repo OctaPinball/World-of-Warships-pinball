@@ -1,0 +1,316 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_58jqt"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_v8i7c"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="3_ixifl"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_yidow"]
+[ext_resource type="LabelSettings" path="res://fonts/imported/big_14.tres" id="5_kdlfg"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="6_c8yvt"]
+
+[node name="status_report_scores" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_58jqt")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="sr_base_ball_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_v8i7c")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="Label" type="Label" parent="sr_base_ball_widget"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -30.0
+offset_right = 257.0
+offset_bottom = 34.0
+grow_vertical = 0
+text = "BALL (ball)"
+label_settings = ExtResource("3_ixifl")
+vertical_alignment = 2
+script = ExtResource("4_yidow")
+variable_name = "ball"
+template_string = "BALL %s"
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "config/support/config_support_status_report.yaml: sr_base_ball_widget #1"
+
+[node name="sr_base_level_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_v8i7c")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="Label" type="Label" parent="sr_base_level_widget"]
+layout_mode = 0
+offset_left = -129.0
+offset_top = -30.0
+offset_right = 127.0
+offset_bottom = 34.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "FREE PLAY"
+label_settings = ExtResource("3_ixifl")
+horizontal_alignment = 2
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "config/support/config_support_status_report.yaml: sr_base_level_widget #1"
+
+[node name="sr_base_score_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_v8i7c")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="Label" type="Label" parent="sr_base_score_widget"]
+layout_mode = 0
+offset_left = -64.0
+offset_top = -14.0
+offset_right = 192.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(score)"
+label_settings = ExtResource("5_kdlfg")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_yidow")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = 2.0
+metadata/mpf_source = "config/support/config_support_status_report.yaml: sr_base_score_widget #1"
+
+[node name="sr_mp_name_widget_player_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_v8i7c")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="Label" type="Label" parent="sr_mp_name_widget_player_1"]
+layout_mode = 0
+offset_left = -194.0
+offset_top = -1.0
+offset_right = 62.0
+offset_bottom = 63.0
+grow_horizontal = 0
+text = "(machine|last_career_player_1)"
+label_settings = ExtResource("3_ixifl")
+horizontal_alignment = 2
+script = ExtResource("4_yidow")
+variable_type = 2
+variable_name = "last_career_player_1"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "config/support/config_support_status_report.yaml: sr_mp_name_widget_player_1 #1"
+
+[node name="sr_mp_name_widget_player_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_v8i7c")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="Label" type="Label" parent="sr_mp_name_widget_player_2"]
+layout_mode = 0
+offset_left = -130.0
+offset_top = -1.0
+offset_right = 126.0
+offset_bottom = 63.0
+grow_horizontal = 0
+text = "(machine|last_career_player_2)"
+label_settings = ExtResource("3_ixifl")
+horizontal_alignment = 2
+script = ExtResource("4_yidow")
+variable_type = 2
+variable_name = "last_career_player_2"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "config/support/config_support_status_report.yaml: sr_mp_name_widget_player_2 #1"
+
+[node name="sr_mp_name_widget_player_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_v8i7c")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="Label" type="Label" parent="sr_mp_name_widget_player_3"]
+layout_mode = 0
+offset_left = -194.0
+offset_top = -36.0
+offset_right = 62.0
+offset_bottom = 28.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "(machine|last_career_player_3)"
+label_settings = ExtResource("3_ixifl")
+horizontal_alignment = 2
+vertical_alignment = 2
+script = ExtResource("4_yidow")
+variable_type = 2
+variable_name = "last_career_player_3"
+min_digits = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "config/support/config_support_status_report.yaml: sr_mp_name_widget_player_3 #1"
+
+[node name="sr_mp_name_widget_player_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_v8i7c")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="Label" type="Label" parent="sr_mp_name_widget_player_4"]
+layout_mode = 0
+offset_left = -130.0
+offset_top = -36.0
+offset_right = 126.0
+offset_bottom = 28.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "(machine|last_career_player_4)"
+label_settings = ExtResource("3_ixifl")
+horizontal_alignment = 2
+vertical_alignment = 2
+script = ExtResource("4_yidow")
+variable_type = 2
+variable_name = "last_career_player_4"
+min_digits = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "config/support/config_support_status_report.yaml: sr_mp_name_widget_player_4 #1"
+
+[node name="sr_mp_score_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_v8i7c")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="Label" type="Label" parent="sr_mp_score_widget"]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 8.0
+offset_right = 192.0
+offset_bottom = 72.0
+grow_horizontal = 2
+text = "(score)"
+label_settings = ExtResource("6_c8yvt")
+horizontal_alignment = 1
+script = ExtResource("4_yidow")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_status_report.yaml: sr_mp_score_widget #1"
+
+[node name="sr_mp_score_widget_player_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_v8i7c")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="Label" type="Label" parent="sr_mp_score_widget_player_1"]
+layout_mode = 0
+offset_left = -194.0
+offset_top = -1.0
+offset_right = 62.0
+offset_bottom = 63.0
+grow_horizontal = 0
+text = "(player1|score)"
+label_settings = ExtResource("3_ixifl")
+horizontal_alignment = 2
+script = ExtResource("4_yidow")
+variable_type = 4
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "config/support/config_support_status_report.yaml: sr_mp_score_widget_player_1 #1"
+
+[node name="sr_mp_score_widget_player_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_v8i7c")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="Label" type="Label" parent="sr_mp_score_widget_player_2"]
+layout_mode = 0
+offset_left = -130.0
+offset_top = -1.0
+offset_right = 126.0
+offset_bottom = 63.0
+grow_horizontal = 0
+text = "(player2|score)"
+label_settings = ExtResource("3_ixifl")
+horizontal_alignment = 2
+script = ExtResource("4_yidow")
+variable_type = 5
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "config/support/config_support_status_report.yaml: sr_mp_score_widget_player_2 #1"
+
+[node name="sr_mp_score_widget_player_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_v8i7c")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="Label" type="Label" parent="sr_mp_score_widget_player_3"]
+layout_mode = 0
+offset_left = -194.0
+offset_top = -36.0
+offset_right = 62.0
+offset_bottom = 28.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "(player3|score)"
+label_settings = ExtResource("3_ixifl")
+horizontal_alignment = 2
+vertical_alignment = 2
+script = ExtResource("4_yidow")
+variable_type = 6
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "config/support/config_support_status_report.yaml: sr_mp_score_widget_player_3 #1"
+
+[node name="sr_mp_score_widget_player_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_v8i7c")
+metadata/mpf_source = "config/support/config_support_status_report.yaml"
+
+[node name="Label" type="Label" parent="sr_mp_score_widget_player_4"]
+layout_mode = 0
+offset_left = -130.0
+offset_top = -36.0
+offset_right = 126.0
+offset_bottom = 28.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "(player4|score)"
+label_settings = ExtResource("3_ixifl")
+horizontal_alignment = 2
+vertical_alignment = 2
+script = ExtResource("4_yidow")
+variable_type = 7
+variable_name = "score"
+min_digits = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "config/support/config_support_status_report.yaml: sr_mp_score_widget_player_4 #1"

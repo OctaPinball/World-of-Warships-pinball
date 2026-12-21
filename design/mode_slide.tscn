@@ -1,0 +1,1133 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_bwvbk"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_os6tp"]
+[ext_resource type="Texture2D" path="res://images/def_aa_icon.png" id="3_clhww"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="4_5k1p4"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="5_ommcw"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="6_2u1w0"]
+[ext_resource type="Texture2D" path="res://images/engine_icon.png" id="7_bpgur"]
+[ext_resource type="Texture2D" path="res://images/fighter_icon.png" id="8_nvayd"]
+[ext_resource type="Texture2D" path="res://images/frozen.png" id="9_wv6oi"]
+[ext_resource type="Texture2D" path="res://images/frozen_0.png" id="10_713x0"]
+[ext_resource type="Texture2D" path="res://images/frozen_1.png" id="11_7wexm"]
+[ext_resource type="Texture2D" path="res://images/frozen_10.png" id="12_ilo7g"]
+[ext_resource type="Texture2D" path="res://images/frozen_11.png" id="13_a2mdd"]
+[ext_resource type="Texture2D" path="res://images/frozen_12.png" id="14_dyk6o"]
+[ext_resource type="Texture2D" path="res://images/frozen_13.png" id="15_ym4gy"]
+[ext_resource type="Texture2D" path="res://images/frozen_14.png" id="16_mc1gq"]
+[ext_resource type="Texture2D" path="res://images/frozen_15.png" id="17_cdblf"]
+[ext_resource type="Texture2D" path="res://images/frozen_2.png" id="18_a0q6l"]
+[ext_resource type="Texture2D" path="res://images/frozen_3.png" id="19_q3mu1"]
+[ext_resource type="Texture2D" path="res://images/frozen_4.png" id="20_vrwr6"]
+[ext_resource type="Texture2D" path="res://images/frozen_5.png" id="21_ueiw4"]
+[ext_resource type="Texture2D" path="res://images/frozen_6.png" id="22_4iiks"]
+[ext_resource type="Texture2D" path="res://images/frozen_7.png" id="23_th6eq"]
+[ext_resource type="Texture2D" path="res://images/frozen_8.png" id="24_2k0wk"]
+[ext_resource type="Texture2D" path="res://images/frozen_9.png" id="25_lakbp"]
+[ext_resource type="Texture2D" path="res://images/hydro_icon.png" id="26_bjpvg"]
+[ext_resource type="Texture2D" path="res://images/main_icon.png" id="27_atlal"]
+[ext_resource type="LabelSettings" path="res://fonts/imported/big_16.tres" id="28_k6s4f"]
+[ext_resource type="Texture2D" path="res://images/radar_icon.png" id="29_3a1a5"]
+[ext_resource type="Texture2D" path="res://images/repair_party_icon.png" id="30_jybdi"]
+[ext_resource type="Texture2D" path="res://images/smokde_icon.png" id="31_e4nhg"]
+[ext_resource type="Texture2D" path="res://images/torpedo_icon.png" id="32_rp6p0"]
+
+[node name="mode_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_bwvbk")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="def_aa_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="def_aa_icon" type="Sprite2D" parent="def_aa_widget"]
+z_index = 100
+position = Vector2(2, 2)
+texture = ExtResource("3_clhww")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: def_aa_widget #1"
+
+[node name="Label" type="Label" parent="def_aa_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -1.0
+offset_right = 208.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "DEFENSIVE AA"
+label_settings = ExtResource("4_5k1p4")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: def_aa_widget #2"
+
+[node name="Label_2" type="Label" parent="def_aa_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 6.0
+offset_right = 208.0
+offset_bottom = 70.0
+grow_horizontal = 2
+text = "VALUE = (m2value)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "m2value"
+comma_separate = true
+template_string = "VALUE = %s"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: def_aa_widget #3"
+
+[node name="Label_3" type="Label" parent="def_aa_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 12.0
+offset_right = 208.0
+offset_bottom = 76.0
+grow_horizontal = 2
+text = "SHOOT JET BUMPERS"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: def_aa_widget #4"
+
+[node name="Label_4" type="Label" parent="def_aa_widget"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 18.0
+offset_right = 321.0
+offset_bottom = 82.0
+text = "(m2shotremaining) MORE"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m2shotremaining"
+template_string = "%s MORE"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: def_aa_widget #5"
+
+[node name="Label_5" type="Label" parent="def_aa_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 88.0
+grow_horizontal = 2
+text = "(score)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: def_aa_widget #6"
+
+[node name="engine_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="engine_icon" type="Sprite2D" parent="engine_widget"]
+z_index = 100
+position = Vector2(2, 2)
+texture = ExtResource("7_bpgur")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: engine_widget #1"
+
+[node name="Label" type="Label" parent="engine_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -1.0
+offset_right = 208.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "ENGINE BOOST"
+label_settings = ExtResource("4_5k1p4")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: engine_widget #2"
+
+[node name="Label_2" type="Label" parent="engine_widget"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 6.0
+offset_right = 294.0
+offset_bottom = 70.0
+text = "VALUE = (m5value)"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m5value"
+comma_separate = true
+template_string = "VALUE = %s"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: engine_widget #3"
+
+[node name="Label_3" type="Label" parent="engine_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 12.0
+offset_right = 208.0
+offset_bottom = 76.0
+grow_horizontal = 2
+text = "SHOOT ORBITS"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: engine_widget #4"
+
+[node name="Label_4" type="Label" parent="engine_widget"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 18.0
+offset_right = 321.0
+offset_bottom = 82.0
+text = "(m5shotremaining) MORE"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m5shotremaining"
+template_string = "%s MORE"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: engine_widget #5"
+
+[node name="Label_5" type="Label" parent="engine_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 88.0
+grow_horizontal = 2
+text = "(score)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: engine_widget #6"
+
+[node name="fighter_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="fighter_icon" type="Sprite2D" parent="fighter_widget"]
+z_index = 100
+position = Vector2(2, 2)
+texture = ExtResource("8_nvayd")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: fighter_widget #1"
+
+[node name="Label" type="Label" parent="fighter_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -1.0
+offset_right = 208.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "FIGHTER"
+label_settings = ExtResource("4_5k1p4")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: fighter_widget #2"
+
+[node name="Label_2" type="Label" parent="fighter_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 6.0
+offset_right = 208.0
+offset_bottom = 70.0
+grow_horizontal = 2
+text = "VALUE = (m3value)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "m3value"
+comma_separate = true
+template_string = "VALUE = %s"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: fighter_widget #3"
+
+[node name="Label_3" type="Label" parent="fighter_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 12.0
+offset_right = 208.0
+offset_bottom = 76.0
+grow_horizontal = 2
+text = "SHOOT PEN. TARGETS"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: fighter_widget #4"
+
+[node name="Label_4" type="Label" parent="fighter_widget"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 18.0
+offset_right = 321.0
+offset_bottom = 82.0
+text = "(m3shotremaining) MORE"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m3shotremaining"
+template_string = "%s MORE"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: fighter_widget #5"
+
+[node name="Label_5" type="Label" parent="fighter_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 88.0
+grow_horizontal = 2
+text = "(score)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: fighter_widget #6"
+
+[node name="frozen_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen" type="Sprite2D" parent="frozen_widget"]
+z_index = 200
+texture = ExtResource("9_wv6oi")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget #1"
+
+[node name="frozen_widget_0" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_0" type="Sprite2D" parent="frozen_widget_0"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("10_713x0")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_0 #1"
+
+[node name="frozen_widget_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_1" type="Sprite2D" parent="frozen_widget_1"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("11_7wexm")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_1 #1"
+
+[node name="frozen_widget_10" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_10" type="Sprite2D" parent="frozen_widget_10"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("12_ilo7g")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_10 #1"
+
+[node name="frozen_widget_11" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_11" type="Sprite2D" parent="frozen_widget_11"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("13_a2mdd")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_11 #1"
+
+[node name="frozen_widget_12" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_12" type="Sprite2D" parent="frozen_widget_12"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("14_dyk6o")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_12 #1"
+
+[node name="frozen_widget_13" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_13" type="Sprite2D" parent="frozen_widget_13"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("15_ym4gy")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_13 #1"
+
+[node name="frozen_widget_14" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_14" type="Sprite2D" parent="frozen_widget_14"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("16_mc1gq")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_14 #1"
+
+[node name="frozen_widget_15" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_15" type="Sprite2D" parent="frozen_widget_15"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("17_cdblf")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_15 #1"
+
+[node name="frozen_widget_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_2" type="Sprite2D" parent="frozen_widget_2"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("18_a0q6l")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_2 #1"
+
+[node name="frozen_widget_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_3" type="Sprite2D" parent="frozen_widget_3"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("19_q3mu1")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_3 #1"
+
+[node name="frozen_widget_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_4" type="Sprite2D" parent="frozen_widget_4"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("20_vrwr6")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_4 #1"
+
+[node name="frozen_widget_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_5" type="Sprite2D" parent="frozen_widget_5"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("21_ueiw4")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_5 #1"
+
+[node name="frozen_widget_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_6" type="Sprite2D" parent="frozen_widget_6"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("22_4iiks")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_6 #1"
+
+[node name="frozen_widget_7" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_7" type="Sprite2D" parent="frozen_widget_7"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("23_th6eq")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_7 #1"
+
+[node name="frozen_widget_8" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_8" type="Sprite2D" parent="frozen_widget_8"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("24_2k0wk")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_8 #1"
+
+[node name="frozen_widget_9" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="frozen_9" type="Sprite2D" parent="frozen_widget_9"]
+z_index = 220
+position = Vector2(17, 15)
+texture = ExtResource("25_lakbp")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: frozen_widget_9 #1"
+
+[node name="hydro_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="hydro_icon" type="Sprite2D" parent="hydro_widget"]
+z_index = 100
+position = Vector2(2, 2)
+texture = ExtResource("26_bjpvg")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: hydro_widget #1"
+
+[node name="Label" type="Label" parent="hydro_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -1.0
+offset_right = 208.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "HYDROAC. SEARCH"
+label_settings = ExtResource("4_5k1p4")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: hydro_widget #2"
+
+[node name="Label_2" type="Label" parent="hydro_widget"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 6.0
+offset_right = 294.0
+offset_bottom = 70.0
+text = "VALUE = (m6value)"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m6value"
+comma_separate = true
+template_string = "VALUE = %s"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: hydro_widget #3"
+
+[node name="Label_3" type="Label" parent="hydro_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 12.0
+offset_right = 208.0
+offset_bottom = 76.0
+grow_horizontal = 2
+text = "SHOOT STANDUPS"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: hydro_widget #4"
+
+[node name="Label_4" type="Label" parent="hydro_widget"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 18.0
+offset_right = 321.0
+offset_bottom = 82.0
+text = "(m6shotremaining) MORE"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m6shotremaining"
+template_string = "%s MORE"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: hydro_widget #5"
+
+[node name="Label_5" type="Label" parent="hydro_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 88.0
+grow_horizontal = 2
+text = "(score)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: hydro_widget #6"
+
+[node name="main_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="main_icon" type="Sprite2D" parent="main_widget"]
+z_index = 100
+position = Vector2(3, 3)
+texture = ExtResource("27_atlal")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: main_widget #1"
+
+[node name="Label" type="Label" parent="main_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -1.0
+offset_right = 208.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "MAIN. B. R. BOOST."
+label_settings = ExtResource("4_5k1p4")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: main_widget #2"
+
+[node name="Label_2" type="Label" parent="main_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 6.0
+offset_right = 208.0
+offset_bottom = 70.0
+grow_horizontal = 2
+text = "VALUE = (m9value)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "m9value"
+comma_separate = true
+template_string = "VALUE = %s"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: main_widget #3"
+
+[node name="Label_3" type="Label" parent="main_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 12.0
+offset_right = 208.0
+offset_bottom = 76.0
+grow_horizontal = 2
+text = "SHOOT CITADEL"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: main_widget #4"
+
+[node name="Label_4" type="Label" parent="main_widget"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 18.0
+offset_right = 321.0
+offset_bottom = 82.0
+text = "(m9shotremaining) MORE"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m9shotremaining"
+template_string = "%s MORE"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: main_widget #5"
+
+[node name="Label_5" type="Label" parent="main_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 88.0
+grow_horizontal = 2
+text = "(score)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: main_widget #6"
+
+[node name="mode_time_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="Label" type="Label" parent="mode_time_widget"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 120
+layout_mode = 0
+offset_left = -110.0
+offset_top = -14.0
+offset_right = 146.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(countdown_bar_progress)"
+label_settings = ExtResource("28_k6s4f")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "countdown_bar_progress"
+min_digits = 2
+metadata/mpf_ink_shift = 2.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: mode_time_widget #1"
+
+[node name="ColorRect" type="ColorRect" parent="mode_time_widget"]
+z_index = 90
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: mode_time_widget #2"
+
+[node name="ColorRect_2" type="ColorRect" parent="mode_time_widget"]
+z_index = 80
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: mode_time_widget #3"
+
+[node name="ColorRect_3" type="ColorRect" parent="mode_time_widget"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 110
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: mode_time_widget #4"
+
+[node name="ColorRect_4" type="ColorRect" parent="mode_time_widget"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 115
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 31.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: mode_time_widget #5"
+
+[node name="radar_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="radar_icon" type="Sprite2D" parent="radar_widget"]
+z_index = 100
+position = Vector2(2, 2)
+texture = ExtResource("29_3a1a5")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: radar_widget #1"
+
+[node name="Label" type="Label" parent="radar_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -1.0
+offset_right = 208.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "SURV. RADAR"
+label_settings = ExtResource("4_5k1p4")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: radar_widget #2"
+
+[node name="Label_2" type="Label" parent="radar_widget"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 6.0
+offset_right = 294.0
+offset_bottom = 70.0
+text = "VALUE = (m8value)"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m8value"
+comma_separate = true
+template_string = "VALUE = %s"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: radar_widget #3"
+
+[node name="Label_3" type="Label" parent="radar_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 12.0
+offset_right = 208.0
+offset_bottom = 76.0
+grow_horizontal = 2
+text = "SHOOT RAMPS"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: radar_widget #4"
+
+[node name="Label_4" type="Label" parent="radar_widget"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 18.0
+offset_right = 321.0
+offset_bottom = 82.0
+text = "(m8shotremaining) MORE"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m8shotremaining"
+template_string = "%s MORE"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: radar_widget #5"
+
+[node name="Label_5" type="Label" parent="radar_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 88.0
+grow_horizontal = 2
+text = "(score)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: radar_widget #6"
+
+[node name="repair_party_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="repair_party_icon" type="Sprite2D" parent="repair_party_widget"]
+z_index = 100
+position = Vector2(3, 2)
+texture = ExtResource("30_jybdi")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: repair_party_widget #1"
+
+[node name="Label" type="Label" parent="repair_party_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -1.0
+offset_right = 208.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "REPAIR PARTY"
+label_settings = ExtResource("4_5k1p4")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: repair_party_widget #2"
+
+[node name="Label_2" type="Label" parent="repair_party_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 6.0
+offset_right = 208.0
+offset_bottom = 70.0
+grow_horizontal = 2
+text = "VALUE = (m1value)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "m1value"
+comma_separate = true
+template_string = "VALUE = %s"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: repair_party_widget #3"
+
+[node name="Label_3" type="Label" parent="repair_party_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 12.0
+offset_right = 208.0
+offset_bottom = 76.0
+grow_horizontal = 2
+text = "SHOOT DMG TARGETS"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: repair_party_widget #4"
+
+[node name="Label_4" type="Label" parent="repair_party_widget"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 18.0
+offset_right = 321.0
+offset_bottom = 82.0
+text = "(m1shotremaining) MORE"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m1shotremaining"
+template_string = "%s MORE"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: repair_party_widget #5"
+
+[node name="Label_5" type="Label" parent="repair_party_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 88.0
+grow_horizontal = 2
+text = "(score)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: repair_party_widget #6"
+
+[node name="smoke_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="smokde_icon" type="Sprite2D" parent="smoke_widget"]
+z_index = 100
+position = Vector2(5, 5)
+texture = ExtResource("31_e4nhg")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: smoke_widget #1"
+
+[node name="Label" type="Label" parent="smoke_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -1.0
+offset_right = 208.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "SMOKE GENERATOR"
+label_settings = ExtResource("4_5k1p4")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: smoke_widget #2"
+
+[node name="Label_2" type="Label" parent="smoke_widget"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 6.0
+offset_right = 294.0
+offset_bottom = 70.0
+text = "VALUE = (m4value)"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m4value"
+comma_separate = true
+template_string = "VALUE = %s"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: smoke_widget #3"
+
+[node name="Label_3" type="Label" parent="smoke_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 12.0
+offset_right = 208.0
+offset_bottom = 76.0
+grow_horizontal = 2
+text = "SHOOT UNDERGROUND"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: smoke_widget #4"
+
+[node name="Label_4" type="Label" parent="smoke_widget"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 18.0
+offset_right = 321.0
+offset_bottom = 82.0
+text = "(m4shotremaining) MORE"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m4shotremaining"
+template_string = "%s MORE"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: smoke_widget #5"
+
+[node name="Label_5" type="Label" parent="smoke_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 88.0
+grow_horizontal = 2
+text = "(score)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: smoke_widget #6"
+
+[node name="torpedo_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_os6tp")
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml"
+
+[node name="torpedo_icon" type="Sprite2D" parent="torpedo_widget"]
+z_index = 100
+position = Vector2(3, 3)
+texture = ExtResource("32_rp6p0")
+centered = false
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: torpedo_widget #1"
+
+[node name="Label" type="Label" parent="torpedo_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -1.0
+offset_right = 208.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TORP. R. BOOSTER"
+label_settings = ExtResource("4_5k1p4")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: torpedo_widget #2"
+
+[node name="Label_2" type="Label" parent="torpedo_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 6.0
+offset_right = 208.0
+offset_bottom = 70.0
+grow_horizontal = 2
+text = "VALUE = (m7value)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "m7value"
+comma_separate = true
+template_string = "VALUE = %s"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: torpedo_widget #3"
+
+[node name="Label_3" type="Label" parent="torpedo_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 12.0
+offset_right = 208.0
+offset_bottom = 76.0
+grow_horizontal = 2
+text = "SHOOT TORPEDO"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: torpedo_widget #4"
+
+[node name="Label_4" type="Label" parent="torpedo_widget"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 18.0
+offset_right = 321.0
+offset_bottom = 82.0
+text = "(m7shotremaining) MORE"
+label_settings = ExtResource("5_ommcw")
+script = ExtResource("6_2u1w0")
+variable_name = "m7shotremaining"
+template_string = "%s MORE"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: torpedo_widget #5"
+
+[node name="Label_5" type="Label" parent="torpedo_widget"]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 88.0
+grow_horizontal = 2
+text = "(score)"
+label_settings = ExtResource("5_ommcw")
+horizontal_alignment = 1
+script = ExtResource("6_2u1w0")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: torpedo_widget #6"

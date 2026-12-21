@@ -1,0 +1,276 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_xp5x2"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_hwwcg"]
+[ext_resource type="Texture2D" path="res://images/captured_base_spritesheet.png" id="3_b2spx"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="4_h6ljr"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="5_mmjgi"]
+[ext_resource type="Texture2D" path="res://images/captured_base_still.png" id="6_kgepn"]
+[ext_resource type="Texture2D" path="res://images/captured_spritesheet.png" id="7_l50mm"]
+[ext_resource type="Texture2D" path="res://images/captured_still.png" id="8_hc70k"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_a.tscn" id="9_ogvtp"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_b.tscn" id="10_22yo7"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_c.tscn" id="11_cw7rg"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_d.tscn" id="12_ny2jr"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_e.tscn" id="13_poeo5"]
+
+[node name="captured_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_xp5x2")
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml"
+
+[node name="captured_base_widget_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_hwwcg")
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="captured_base" type="Sprite2D" parent="captured_base_widget_1"]
+texture = ExtResource("3_b2spx")
+centered = false
+hframes = 7
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_base_widget_1 #1"
+
+[node name="Label" type="Label" parent="captured_base_widget_1"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "BASE CAPTURED"
+label_settings = ExtResource("4_h6ljr")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_base_widget_1 #2"
+
+[node name="Label_2" type="Label" parent="captured_base_widget_1"]
+self_modulate = Color(1, 1, 0, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "AWARD ALL"
+label_settings = ExtResource("5_mmjgi")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_base_widget_1 #3"
+
+[node name="Label_3" type="Label" parent="captured_base_widget_1"]
+self_modulate = Color(1, 1, 0, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = -29.0
+offset_right = 208.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "CAPTURE REWARD"
+label_settings = ExtResource("5_mmjgi")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 5.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_base_widget_1 #4"
+
+[node name="captured_base_widget_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_hwwcg")
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml"
+
+[node name="captured_base_still" type="Sprite2D" parent="captured_base_widget_2"]
+texture = ExtResource("6_kgepn")
+centered = false
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_base_widget_2 #1"
+
+[node name="Label" type="Label" parent="captured_base_widget_2"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "BASE CAPTURED"
+label_settings = ExtResource("4_h6ljr")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_base_widget_2 #2"
+
+[node name="Label_2" type="Label" parent="captured_base_widget_2"]
+self_modulate = Color(1, 1, 0, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "AWARD ALL"
+label_settings = ExtResource("5_mmjgi")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_base_widget_2 #3"
+
+[node name="Label_3" type="Label" parent="captured_base_widget_2"]
+self_modulate = Color(1, 1, 0, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = -29.0
+offset_right = 208.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "CAPTURE REWARD"
+label_settings = ExtResource("5_mmjgi")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 5.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_base_widget_2 #4"
+
+[node name="captured_widget_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_hwwcg")
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="captured" type="Sprite2D" parent="captured_widget_1"]
+texture = ExtResource("7_l50mm")
+centered = false
+hframes = 7
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_widget_1 #1"
+
+[node name="Label" type="Label" parent="captured_widget_1"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "AREA CAPTURED"
+label_settings = ExtResource("4_h6ljr")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_widget_1 #2"
+
+[node name="Label_2" type="Label" parent="captured_widget_1"]
+self_modulate = Color(1, 1, 0, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "CHOOSE CAPTURE"
+label_settings = ExtResource("5_mmjgi")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_widget_1 #3"
+
+[node name="Label_3" type="Label" parent="captured_widget_1"]
+self_modulate = Color(1, 1, 0, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = -29.0
+offset_right = 208.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "REWARD"
+label_settings = ExtResource("5_mmjgi")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 5.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_widget_1 #4"
+
+[node name="captured_widget_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_hwwcg")
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml"
+
+[node name="captured_still" type="Sprite2D" parent="captured_widget_2"]
+texture = ExtResource("8_hc70k")
+centered = false
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_widget_2 #1"
+
+[node name="Label" type="Label" parent="captured_widget_2"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "AREA CAPTURED"
+label_settings = ExtResource("4_h6ljr")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_widget_2 #2"
+
+[node name="Label_2" type="Label" parent="captured_widget_2"]
+self_modulate = Color(1, 1, 0, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "CHOOSE CAPTURE"
+label_settings = ExtResource("5_mmjgi")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_widget_2 #3"
+
+[node name="Label_3" type="Label" parent="captured_widget_2"]
+self_modulate = Color(1, 1, 0, 1)
+z_index = 130
+layout_mode = 0
+offset_left = -48.0
+offset_top = -29.0
+offset_right = 208.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "REWARD"
+label_settings = ExtResource("5_mmjgi")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 5.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: captured_widget_2 #4"
+
+[node name="widget_a" parent="." instance=ExtResource("9_ogvtp")]
+layout_mode = 0
+
+[node name="widget_b" parent="." instance=ExtResource("10_22yo7")]
+layout_mode = 0
+
+[node name="widget_c" parent="." instance=ExtResource("11_cw7rg")]
+layout_mode = 0
+
+[node name="widget_d" parent="." instance=ExtResource("12_ny2jr")]
+layout_mode = 0
+
+[node name="widget_e" parent="." instance=ExtResource("13_poeo5")]
+layout_mode = 0

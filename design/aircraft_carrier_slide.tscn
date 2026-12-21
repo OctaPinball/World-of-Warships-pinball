@@ -1,0 +1,885 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_syf8n"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_cjhl1"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_background.png" id="3_2fsbk"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_explosion_spritesheet.png" id="4_x1sf2"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_island_1.png" id="5_hq773"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_island_2.png" id="6_284ne"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_island_3.png" id="7_1t4rf"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_island_4.png" id="8_r1d32"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_plane.png" id="9_kxvln"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_center_up_spritesheet.png" id="10_oohj4"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_up_spritesheet.png" id="11_faqtd"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_down_spritesheet.png" id="12_h116f"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_center_down_spritesheet.png" id="13_1sb12"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_ship.png" id="14_0nbk2"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_aa_shell_1_spritesheet.png" id="15_iu7v4"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_aa_shell_2_spritesheet.png" id="16_ygb3a"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_aa_shell_3_spritesheet.png" id="17_dafno"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_aa_shell_4_spritesheet.png" id="18_1ume6"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_crash_spritesheet.png" id="19_7h1cj"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_plane_explosion_spritesheet.png" id="20_dlw54"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_splash_spritesheet.png" id="21_06bir"]
+[ext_resource type="Texture2D" path="res://images/aircraft_carrier_torpedo_spritesheet.png" id="22_v188i"]
+
+[node name="aircraft_carrier_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_syf8n")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircarft_carrier_background_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_background" type="Sprite2D" parent="aircarft_carrier_background_1"]
+z_index = 100
+position = Vector2(128, 0)
+texture = ExtResource("3_2fsbk")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_background_1 #1"
+
+[node name="aircarft_carrier_background_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_background" type="Sprite2D" parent="aircarft_carrier_background_2"]
+z_index = 100
+position = Vector2(128, 0)
+texture = ExtResource("3_2fsbk")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_background_2 #1"
+
+[node name="aircarft_carrier_background_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_background" type="Sprite2D" parent="aircarft_carrier_background_3"]
+z_index = 100
+position = Vector2(128, 0)
+texture = ExtResource("3_2fsbk")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_background_3 #1"
+
+[node name="aircarft_carrier_explosion" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_explosion" type="Sprite2D" parent="aircarft_carrier_explosion"]
+z_index = 108
+position = Vector2(21, 0)
+texture = ExtResource("4_x1sf2")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_explosion #1"
+
+[node name="aircarft_carrier_island_1_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_1" type="Sprite2D" parent="aircarft_carrier_island_1_1"]
+z_index = 105
+position = Vector2(128, -3)
+texture = ExtResource("5_hq773")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_1_1 #1"
+
+[node name="aircarft_carrier_island_1_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_2" type="Sprite2D" parent="aircarft_carrier_island_1_2"]
+z_index = 105
+position = Vector2(128, -4)
+texture = ExtResource("6_284ne")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_1_2 #1"
+
+[node name="aircarft_carrier_island_1_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_3" type="Sprite2D" parent="aircarft_carrier_island_1_3"]
+z_index = 105
+position = Vector2(128, -3)
+texture = ExtResource("7_1t4rf")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_1_3 #1"
+
+[node name="aircarft_carrier_island_1_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_4" type="Sprite2D" parent="aircarft_carrier_island_1_4"]
+z_index = 105
+position = Vector2(128, -3)
+texture = ExtResource("8_r1d32")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_1_4 #1"
+
+[node name="aircarft_carrier_island_2_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_1" type="Sprite2D" parent="aircarft_carrier_island_2_1"]
+z_index = 105
+position = Vector2(128, 6)
+texture = ExtResource("5_hq773")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_2_1 #1"
+
+[node name="aircarft_carrier_island_2_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_2" type="Sprite2D" parent="aircarft_carrier_island_2_2"]
+z_index = 105
+position = Vector2(128, 5)
+texture = ExtResource("6_284ne")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_2_2 #1"
+
+[node name="aircarft_carrier_island_2_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_3" type="Sprite2D" parent="aircarft_carrier_island_2_3"]
+z_index = 105
+position = Vector2(128, 6)
+texture = ExtResource("7_1t4rf")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_2_3 #1"
+
+[node name="aircarft_carrier_island_2_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_4" type="Sprite2D" parent="aircarft_carrier_island_2_4"]
+z_index = 105
+position = Vector2(128, 6)
+texture = ExtResource("8_r1d32")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_2_4 #1"
+
+[node name="aircarft_carrier_island_3_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_1" type="Sprite2D" parent="aircarft_carrier_island_3_1"]
+z_index = 105
+position = Vector2(128, 17)
+texture = ExtResource("5_hq773")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_3_1 #1"
+
+[node name="aircarft_carrier_island_3_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_2" type="Sprite2D" parent="aircarft_carrier_island_3_2"]
+z_index = 105
+position = Vector2(128, 16)
+texture = ExtResource("6_284ne")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_3_2 #1"
+
+[node name="aircarft_carrier_island_3_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_3" type="Sprite2D" parent="aircarft_carrier_island_3_3"]
+z_index = 105
+position = Vector2(128, 17)
+texture = ExtResource("7_1t4rf")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_3_3 #1"
+
+[node name="aircarft_carrier_island_3_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_4" type="Sprite2D" parent="aircarft_carrier_island_3_4"]
+z_index = 105
+position = Vector2(128, 17)
+texture = ExtResource("8_r1d32")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_3_4 #1"
+
+[node name="aircarft_carrier_island_4_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_1" type="Sprite2D" parent="aircarft_carrier_island_4_1"]
+z_index = 105
+position = Vector2(128, 27)
+texture = ExtResource("5_hq773")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_4_1 #1"
+
+[node name="aircarft_carrier_island_4_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_2" type="Sprite2D" parent="aircarft_carrier_island_4_2"]
+z_index = 105
+position = Vector2(128, 26)
+texture = ExtResource("6_284ne")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_4_2 #1"
+
+[node name="aircarft_carrier_island_4_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_3" type="Sprite2D" parent="aircarft_carrier_island_4_3"]
+z_index = 105
+position = Vector2(128, 27)
+texture = ExtResource("7_1t4rf")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_4_3 #1"
+
+[node name="aircarft_carrier_island_4_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_island_4" type="Sprite2D" parent="aircarft_carrier_island_4_4"]
+z_index = 105
+position = Vector2(128, 27)
+texture = ExtResource("8_r1d32")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_island_4_4 #1"
+
+[node name="aircarft_carrier_plane_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_plane" type="Sprite2D" parent="aircarft_carrier_plane_1"]
+z_index = 110
+position = Vector2(23, 12)
+texture = ExtResource("9_kxvln")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_plane_1 #1"
+
+[node name="aircarft_carrier_plane_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_plane" type="Sprite2D" parent="aircarft_carrier_plane_2"]
+z_index = 110
+position = Vector2(17, 1)
+texture = ExtResource("9_kxvln")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_plane_2 #1"
+
+[node name="aircarft_carrier_plane_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_plane" type="Sprite2D" parent="aircarft_carrier_plane_3"]
+z_index = 110
+position = Vector2(17, 23)
+texture = ExtResource("9_kxvln")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_plane_3 #1"
+
+[node name="aircarft_carrier_plane_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_plane" type="Sprite2D" parent="aircarft_carrier_plane_4"]
+z_index = 110
+position = Vector2(7, 12)
+texture = ExtResource("9_kxvln")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_plane_4 #1"
+
+[node name="aircarft_carrier_plane_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_plane" type="Sprite2D" parent="aircarft_carrier_plane_5"]
+z_index = 110
+position = Vector2(1, 1)
+texture = ExtResource("9_kxvln")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_plane_5 #1"
+
+[node name="aircarft_carrier_plane_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_plane" type="Sprite2D" parent="aircarft_carrier_plane_6"]
+z_index = 110
+position = Vector2(1, 23)
+texture = ExtResource("9_kxvln")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_plane_6 #1"
+
+[node name="aircarft_carrier_plane_drop_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_center_up" type="Sprite2D" parent="aircarft_carrier_plane_drop_1"]
+z_index = 110
+texture = ExtResource("10_oohj4")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_plane_drop_1 #1"
+
+[node name="aircarft_carrier_plane_drop_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_up" type="Sprite2D" parent="aircarft_carrier_plane_drop_2"]
+z_index = 110
+texture = ExtResource("11_faqtd")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_plane_drop_2 #1"
+
+[node name="aircarft_carrier_plane_drop_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_down" type="Sprite2D" parent="aircarft_carrier_plane_drop_3"]
+z_index = 110
+texture = ExtResource("12_h116f")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_plane_drop_3 #1"
+
+[node name="aircarft_carrier_plane_drop_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_center_down" type="Sprite2D" parent="aircarft_carrier_plane_drop_4"]
+z_index = 110
+position = Vector2(-16, 0)
+texture = ExtResource("13_1sb12")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_plane_drop_4 #1"
+
+[node name="aircarft_carrier_plane_drop_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_up" type="Sprite2D" parent="aircarft_carrier_plane_drop_5"]
+z_index = 110
+position = Vector2(-16, 0)
+texture = ExtResource("11_faqtd")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_plane_drop_5 #1"
+
+[node name="aircarft_carrier_plane_drop_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_down" type="Sprite2D" parent="aircarft_carrier_plane_drop_6"]
+z_index = 110
+position = Vector2(-16, 0)
+texture = ExtResource("12_h116f")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_plane_drop_6 #1"
+
+[node name="aircarft_carrier_ship" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+
+[node name="aircraft_carrier_ship" type="Sprite2D" parent="aircarft_carrier_ship"]
+z_index = 105
+position = Vector2(128, 2)
+texture = ExtResource("14_0nbk2")
+centered = false
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircarft_carrier_ship #1"
+
+[node name="aircraft_carrier_aa_shell_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_aa_shell_1" type="Sprite2D" parent="aircraft_carrier_aa_shell_1"]
+z_index = 103
+texture = ExtResource("15_iu7v4")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_aa_shell_1 #1"
+
+[node name="aircraft_carrier_aa_shell_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_aa_shell_2" type="Sprite2D" parent="aircraft_carrier_aa_shell_2"]
+z_index = 103
+position = Vector2(-6, -11)
+texture = ExtResource("16_ygb3a")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_aa_shell_2 #1"
+
+[node name="aircraft_carrier_aa_shell_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_aa_shell_3" type="Sprite2D" parent="aircraft_carrier_aa_shell_3"]
+z_index = 103
+position = Vector2(-6, 11)
+texture = ExtResource("17_dafno")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_aa_shell_3 #1"
+
+[node name="aircraft_carrier_aa_shell_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_aa_shell_4" type="Sprite2D" parent="aircraft_carrier_aa_shell_4"]
+z_index = 103
+position = Vector2(-16, 0)
+texture = ExtResource("18_1ume6")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_aa_shell_4 #1"
+
+[node name="aircraft_carrier_crash_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_crash" type="Sprite2D" parent="aircraft_carrier_crash_1"]
+z_index = 111
+position = Vector2(-33, 0)
+texture = ExtResource("19_7h1cj")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_crash_1 #1"
+
+[node name="aircraft_carrier_crash_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_crash" type="Sprite2D" parent="aircraft_carrier_crash_2"]
+z_index = 111
+position = Vector2(-39, -11)
+texture = ExtResource("19_7h1cj")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_crash_2 #1"
+
+[node name="aircraft_carrier_crash_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_crash" type="Sprite2D" parent="aircraft_carrier_crash_3"]
+z_index = 111
+position = Vector2(-39, 11)
+texture = ExtResource("19_7h1cj")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_crash_3 #1"
+
+[node name="aircraft_carrier_crash_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_crash" type="Sprite2D" parent="aircraft_carrier_crash_4"]
+z_index = 111
+position = Vector2(-49, 0)
+texture = ExtResource("19_7h1cj")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_crash_4 #1"
+
+[node name="aircraft_carrier_plane_explosion_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_plane_explosion" type="Sprite2D" parent="aircraft_carrier_plane_explosion_1"]
+z_index = 112
+position = Vector2(-28, 0)
+texture = ExtResource("20_dlw54")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_plane_explosion_1 #1"
+
+[node name="aircraft_carrier_plane_explosion_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_plane_explosion" type="Sprite2D" parent="aircraft_carrier_plane_explosion_2"]
+z_index = 112
+position = Vector2(-34, -11)
+texture = ExtResource("20_dlw54")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_plane_explosion_2 #1"
+
+[node name="aircraft_carrier_plane_explosion_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_plane_explosion" type="Sprite2D" parent="aircraft_carrier_plane_explosion_3"]
+z_index = 112
+position = Vector2(-34, 11)
+texture = ExtResource("20_dlw54")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_plane_explosion_3 #1"
+
+[node name="aircraft_carrier_plane_explosion_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_plane_explosion" type="Sprite2D" parent="aircraft_carrier_plane_explosion_4"]
+z_index = 112
+position = Vector2(-44, 0)
+texture = ExtResource("20_dlw54")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_plane_explosion_4 #1"
+
+[node name="aircraft_carrier_splash_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_splash" type="Sprite2D" parent="aircraft_carrier_splash_1"]
+z_index = 103
+position = Vector2(-30, 0)
+texture = ExtResource("21_06bir")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_splash_1 #1"
+
+[node name="aircraft_carrier_splash_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_splash" type="Sprite2D" parent="aircraft_carrier_splash_2"]
+z_index = 103
+position = Vector2(-36, -11)
+texture = ExtResource("21_06bir")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_splash_2 #1"
+
+[node name="aircraft_carrier_splash_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_splash" type="Sprite2D" parent="aircraft_carrier_splash_3"]
+z_index = 103
+position = Vector2(-36, 11)
+texture = ExtResource("21_06bir")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_splash_3 #1"
+
+[node name="aircraft_carrier_splash_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_splash" type="Sprite2D" parent="aircraft_carrier_splash_4"]
+z_index = 103
+position = Vector2(-46, 0)
+texture = ExtResource("21_06bir")
+centered = false
+hframes = 11
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_splash_4 #1"
+
+[node name="aircraft_carrier_torpedo_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_torpedo" type="Sprite2D" parent="aircraft_carrier_torpedo_1"]
+z_index = 104
+position = Vector2(-13, 0)
+texture = ExtResource("22_v188i")
+centered = false
+hframes = 5
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_torpedo_1 #1"
+
+[node name="aircraft_carrier_torpedo_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_torpedo" type="Sprite2D" parent="aircraft_carrier_torpedo_2"]
+z_index = 104
+position = Vector2(-13, -11)
+texture = ExtResource("22_v188i")
+centered = false
+hframes = 5
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_torpedo_2 #1"
+
+[node name="aircraft_carrier_torpedo_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_torpedo" type="Sprite2D" parent="aircraft_carrier_torpedo_3"]
+z_index = 104
+position = Vector2(-13, 11)
+texture = ExtResource("22_v188i")
+centered = false
+hframes = 5
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_torpedo_3 #1"
+
+[node name="aircraft_carrier_torpedo_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_torpedo" type="Sprite2D" parent="aircraft_carrier_torpedo_4"]
+z_index = 104
+position = Vector2(-29, 0)
+texture = ExtResource("22_v188i")
+centered = false
+hframes = 5
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_torpedo_4 #1"
+
+[node name="aircraft_carrier_torpedo_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_torpedo" type="Sprite2D" parent="aircraft_carrier_torpedo_5"]
+z_index = 104
+position = Vector2(-29, -11)
+texture = ExtResource("22_v188i")
+centered = false
+hframes = 5
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_torpedo_5 #1"
+
+[node name="aircraft_carrier_torpedo_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_cjhl1")
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="aircraft_carrier_torpedo" type="Sprite2D" parent="aircraft_carrier_torpedo_6"]
+z_index = 104
+position = Vector2(-29, 11)
+texture = ExtResource("22_v188i")
+centered = false
+hframes = 5
+metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml: aircraft_carrier_torpedo_6 #1"

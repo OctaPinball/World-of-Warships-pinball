@@ -1,0 +1,82 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_srgjf"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="2_x65qk"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3_6f12t"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="4_iluu5"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="5_jl1ow"]
+
+[node name="high_score_enter_initials" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_srgjf")
+metadata/mpf_source = "modes/high_score/config/high_score.yaml"
+
+[node name="Label" type="Label" parent="."]
+self_modulate = Color(1, 1, 0, 1)
+layout_mode = 0
+offset_left = -64.0
+offset_top = -2.0
+offset_right = 192.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "PLAYER (player_num)"
+label_settings = ExtResource("2_x65qk")
+horizontal_alignment = 1
+script = ExtResource("3_6f12t")
+variable_name = "player_num"
+template_string = "PLAYER %s"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/high_score/config/high_score.yaml: high_score_enter_initials #1"
+
+[node name="Label_2" type="Label" parent="."]
+self_modulate = Color(0.9411765, 0.9411765, 0.9411765, 1)
+layout_mode = 0
+offset_left = -65.0
+offset_top = -21.0
+offset_right = 191.0
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(award)"
+label_settings = ExtResource("4_iluu5")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_6f12t")
+variable_type = 1
+variable_name = "award"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/high_score/config/high_score.yaml: high_score_enter_initials #2"
+
+[node name="Label_3" type="Label" parent="."]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_left = -64.0
+offset_top = -31.0
+offset_right = 192.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "<       >"
+label_settings = ExtResource("2_x65qk")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/high_score/config/high_score.yaml: high_score_enter_initials #4"
+
+[node name="Label_4" type="Label" parent="."]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 0
+offset_left = -64.0
+offset_top = -12.0
+offset_right = 192.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = ExtResource("5_jl1ow")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/high_score/config/high_score.yaml: high_score_enter_initials #5"

@@ -5,5 +5,5 @@
 - time: "+1.1"
   widgets:
     mode_1_shot_made_score_widget:
-      slide: mode_1_shot_made_slide_1
+      slide: mode_1_shot_made_1
 - time: "+2"

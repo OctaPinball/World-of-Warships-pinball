@@ -1,0 +1,286 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_vt8p6"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_hiiti"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="3_sugfe"]
+[ext_resource type="Texture2D" path="res://images/dmg_con_party_icon.png" id="4_a2jnv"]
+[ext_resource type="Texture2D" path="res://images/mode_10_completed_spritesheet.png" id="5_u58vr"]
+[ext_resource type="Texture2D" path="res://images/mode_10_desc_still.png" id="6_mo6wr"]
+[ext_resource type="Texture2D" path="res://images/mode_10_desc_rev_spritesheet.png" id="7_sxcid"]
+[ext_resource type="Texture2D" path="res://images/mode_10_progress_spritesheet.png" id="8_nldol"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="9_lorg6"]
+
+[node name="dmg_con_total_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_vt8p6")
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
+
+[node name="end_mode_10_completed" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_hiiti")
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
+
+[node name="Label" type="Label" parent="end_mode_10_completed"]
+z_index = 105
+layout_mode = 0
+offset_left = -48.0
+offset_top = -2.0
+offset_right = 208.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "DAMAGE CONTROL"
+label_settings = ExtResource("3_sugfe")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_completed #1"
+
+[node name="Label_2" type="Label" parent="end_mode_10_completed"]
+z_index = 105
+layout_mode = 0
+offset_left = -48.0
+offset_top = 9.0
+offset_right = 208.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "PARTY"
+label_settings = ExtResource("3_sugfe")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_completed #2"
+
+[node name="dmg_con_party_icon" type="Sprite2D" parent="end_mode_10_completed"]
+z_index = 150
+position = Vector2(2, 2)
+texture = ExtResource("4_a2jnv")
+centered = false
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_completed #3"
+
+[node name="Label_3" type="Label" parent="end_mode_10_completed"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 105
+layout_mode = 0
+offset_left = -47.0
+offset_top = 20.0
+offset_right = 209.0
+offset_bottom = 84.0
+grow_horizontal = 2
+text = "COMPLETED"
+label_settings = ExtResource("3_sugfe")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_completed #4"
+
+[node name="end_mode_10_completed_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_hiiti")
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="mode_10_completed" type="Sprite2D" parent="end_mode_10_completed_transition"]
+z_index = 200
+texture = ExtResource("5_u58vr")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_completed_transition #1"
+
+[node name="end_mode_10_description" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_hiiti")
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
+
+[node name="mode_10_desc_still" type="Sprite2D" parent="end_mode_10_description"]
+z_index = 200
+texture = ExtResource("6_mo6wr")
+centered = false
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_description #1"
+
+[node name="end_mode_10_description_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_hiiti")
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="mode_10_desc_rev" type="Sprite2D" parent="end_mode_10_description_transition"]
+z_index = 200
+texture = ExtResource("7_sxcid")
+centered = false
+hframes = 45
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_description_transition #1"
+
+[node name="end_mode_10_progress" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_hiiti")
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
+
+[node name="dmg_con_party_icon" type="Sprite2D" parent="end_mode_10_progress"]
+z_index = 150
+position = Vector2(2, 2)
+texture = ExtResource("4_a2jnv")
+centered = false
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_10_progress"]
+z_index = 105
+layout_mode = 0
+offset_left = -48.0
+offset_top = -2.0
+offset_right = 208.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "DAMAGE CONTROL"
+label_settings = ExtResource("3_sugfe")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_10_progress"]
+z_index = 105
+layout_mode = 0
+offset_left = -48.0
+offset_top = 9.0
+offset_right = 208.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "PARTY"
+label_settings = ExtResource("3_sugfe")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_10_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 105
+layout_mode = 0
+offset_left = -48.0
+offset_top = 20.0
+offset_right = 208.0
+offset_bottom = 84.0
+grow_horizontal = 2
+text = "INCOMPLETE"
+label_settings = ExtResource("3_sugfe")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_progress #4"
+
+[node name="end_mode_10_progress_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_hiiti")
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="mode_10_progress" type="Sprite2D" parent="end_mode_10_progress_transition"]
+z_index = 200
+texture = ExtResource("8_nldol")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_progress_transition #1"
+
+[node name="end_mode_10_total" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_hiiti")
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
+
+[node name="dmg_con_party_icon" type="Sprite2D" parent="end_mode_10_total"]
+z_index = 150
+position = Vector2(98, 2)
+texture = ExtResource("4_a2jnv")
+centered = false
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_total #1"
+
+[node name="Label" type="Label" parent="end_mode_10_total"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 115
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_sugfe")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_total #2"
+
+[node name="Label_2" type="Label" parent="end_mode_10_total"]
+z_index = 115
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(dmg_con_total)"
+label_settings = ExtResource("3_sugfe")
+horizontal_alignment = 1
+script = ExtResource("9_lorg6")
+variable_name = "dmg_con_total"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_total #3"
+
+[node name="end_mode_10_total_progress" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_hiiti")
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
+
+[node name="dmg_con_party_icon" type="Sprite2D" parent="end_mode_10_total_progress"]
+z_index = 150
+position = Vector2(98, 2)
+texture = ExtResource("4_a2jnv")
+centered = false
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_total_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_10_total_progress"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 115
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_sugfe")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_total_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_10_total_progress"]
+z_index = 115
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(dmg_con_total)"
+label_settings = ExtResource("3_sugfe")
+horizontal_alignment = 1
+script = ExtResource("9_lorg6")
+variable_name = "dmg_con_total"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_total_progress #3"
