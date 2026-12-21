@@ -1,0 +1,106 @@
+# wows-godot — guide for Claude Code
+
+A World of Warships pinball machine. **MPF 0.80** runs the game logic, **GMC (Godot Media
+Controller)** drives the display, on **Godot 4.5**. Active branch: `migrate-to-0.80`.
+
+The project is mid-migration: the old MPF-MC `slides:` / `widgets:` yaml blocks are being
+replaced by Godot scenes. The detailed plan lives here, and **you must read it before touching
+anything migration-related**: https://claude.ai/artifact/DNu7HDVrFQTmcT9124SzcZ
+
+## Environment
+
+| What | Where |
+| --- | --- |
+| Godot 4.5 | `E:\MPF\wows\godot\Godot_v4.5-stable_win64.exe` (4.3 and 4.7.2 are also present — **4.5 is the one in use**) |
+| MPF 0.80 venv | `E:\MPF\wows\venv\mpf`, python at `E:\MPF\wows\venv\mpf\Scripts\python.exe` |
+| mpf-mc | **NOT installed.** Old MC semantics (widget defaults, `widget_styles`) cannot be verified from source. If such a question comes up, ask the user — do not guess. |
+
+The venv has **no `pyyaml`**. Read the config yaml with MPF's own loader, and note it must be
+instantiated — `load` is not a classmethod:
+
+```python
+import sys; sys.path.insert(0, r"E:\MPF\wows\venv\mpf\Lib\site-packages")
+from mpf.file_interfaces.yaml_interface import YamlInterface
+data = YamlInterface().load(path)   # YamlInterface.load(path) raises
+```
+
+A `shows/*.yaml` file's root is a **list**, not a dict — any parser must handle both.
+
+## The display
+
+The DMD resolution is **128 × 32**. `slides/dmd_window.tscn` renders it at 2× scale inside a
+256 × 64 window. Every position calculation is against the 128 × 32 canvas.
+
+## The design → generated pipeline
+
+```
+design/*.tscn  ──(mpf_design_tools)──>  slides/_generated/  +  widgets/_generated/
+```
+
+- **`design/` is the source.** A design scene's root is an `MPFSlide` and the widgets are its
+  direct children, so the whole composition can be authored in one scene.
+- **The `_generated` directories are build artifacts.** Never edit them by hand and never treat
+  them as source. Every run is a full rebuild: the contents are deleted and rewritten.
+- Deletion is gated by the `.mpf_generated` marker file. Without it the generator deletes nothing.
+- **To run it:** open `addons/mpf_design_tools/generate_all_mpf_scenes.gd` in the Godot editor,
+  then **File → Run** (Ctrl+Shift+X). There is no command-line entry point.
+- The generator wraps each widget's contents in an inner `Control` named `_design_layout`. That
+  is not cosmetic — see the GMC pitfalls below.
+
+Scenes under `design/` are meant to be hand-edited. The migration importer writes into this
+directory and will not overwrite an existing design scene unless explicitly told to.
+
+## GMC pitfalls
+
+**GMC looks scenes up by file basename only.** `media.gd` walks `res://slides`, `res://widgets`,
+`modes/*/slides|widgets` and GMC's own bundled defaults, building a `<basename> → PackedScene`
+dictionary. Two `.tscn` files with the same basename **silently override each other**, so every
+slide and widget name must be globally unique.
+
+**`MPFWidget.initialize()` overwrites the root node's `position`** with the widget_player `x`/`y`
+values (0,0 by default in MPF 0.80). The design-time position must therefore never live on the
+widget root — that is why the generator emits the `_design_layout` wrapper.
+
+**`MPFSlide.process_widget()`** puts widgets into a `_<name>_widgets` container that is added
+*after* all slide content, so at runtime a widget always draws above the slide beneath it.
+
+**The `animation_player` export** (on `MPFSceneBase`) drives the `created` / `active` /
+`inactive` / `removed` animations and the widget_player `action: animation` call. If it is empty,
+none of those work.
+
+**`MPFVariable.variable_type` enum order** (`addons/mpf-gmc/classes/const.gd`):
+`CURRENT_PLAYER=0`, `EVENT_ARG=1`, `MACHINE_VAR=2`, `SETTING=3`, `PLAYER_1=4` … `PLAYER_4=7`.
+
+## Godot editor pitfalls
+
+**`Script.can_instantiate()` returns false inside the editor for every non-`@tool` script.** The
+GMC classes are not `@tool`, so this cannot be used to check whether they loaded. Use
+`script.get_instance_base_type() != &""` and `script.get_global_name()` instead.
+
+**`PackedScene.pack(root)`** only saves nodes whose `owner` is the root. After reparenting a node
+you must set its owner again.
+
+**`PackedScene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)`** preserves nested sub-scenes as
+instances; a plain `instantiate()` flattens them.
+
+## Conventions
+
+- Slide and widget names must match `^[a-z0-9_]+$`. The generator enforces this.
+- Spritesheets are horizontal strips. The frame count is derivable:
+  `hframes = width of <name>_spritesheet.png / width of <name>.gif`, `vframes = 1`.
+- **Frame animations always run at 10 FPS**, no exceptions. The generator creates one
+  automatically for any widget that contains a multi-frame `Sprite2D` but has no `AnimationPlayer`
+  of its own. Override via metadata on the widget node: `anim_fps`, `anim_name`, `anim_loop`,
+  `anim_autoplay`, `no_anim` (the last also works on an individual `Sprite2D`).
+- The generator never touches a hand-authored `AnimationPlayer`.
+- Style → font mapping, replacing the lost mpf-mc `widget_styles`:
+  `big` = `fonts/font_10_b.tres`, `medium` = `fonts/font_8_m.tres`, `small` = `fonts/font_5px.tres`.
+- In the yaml, `loops: 1` means play once and `loops: 0` means loop forever.
+
+## Working style
+
+- **The user communicates in Hungarian — reply in Hungarian.** They are not an expert in Godot
+  editor tooling, so explain Godot-specific APIs briefly and comment generated code generously.
+- Do not guess at the GMC or MPF API. The installed GMC source is under `addons/mpf-gmc/` and MPF
+  is in the venv. Read them instead of working from memory.
+- `logs/` and `.godot/` are not version-controlled.
