@@ -1,61 +1,66 @@
 events:
   game_ended: 6
-  game_started: 723
+  game_started: 729
 missing_switches:
-  s_action_button: 30
-  s_bumper_2: 70
-  s_bumper_3: 2
-  s_center_ramp: 2
-  s_citadel: 2
-  s_conning_tower: 70
-  s_detonation: 70
-  s_detonation_lit: 70
-  s_dmg_1: 36
-  s_dmg_2: 36
-  s_dmg_3: 23
-  s_dmg_4: 20
-  s_dmg_5: 70
-  s_dmg_6: 36
-  s_dmg_7: 70
-  s_drop_target: 2
-  s_kickback: 70
-  s_kickback_target_1: 70
-  s_kickback_target_2: 70
-  s_kickback_target_3: 70
-  s_left_flipper: 70
-  s_left_inlane: 70
-  s_left_loop_pre: 70
-  s_left_mid_inlane: 70
-  s_left_outlane: 70
-  s_left_ramp_pre: 70
-  s_left_slingshot: 23
-  s_main_hole: 21
-  s_pen_1: 70
-  s_pen_2: 70
-  s_pen_3: 70
-  s_plunger_button: 30
-  s_right_flipper: 21
-  s_right_inlane: 70
-  s_right_loop_made: 70
-  s_right_loop_pre: 70
-  s_right_outlane: 70
-  s_right_ramp_pre: 70
-  s_right_slingshot: 20
-  s_right_tunnel: 70
-  s_saucer: 70
-  s_side_hole: 70
-  s_side_ramp_pre: 70
-  s_spinner: 70
-  s_start: 29
-  s_torpedo: 2
-  s_torpedo_pre: 70
-  s_trough1: 29
-  s_trough2: 70
-  s_trough3: 70
-  s_trough4: 70
-  s_trough5: 70
-  s_trough6: 70
-  s_trough_jam: 70
+  s_action_button: 36
+  s_bumper_1: 6
+  s_bumper_2: 76
+  s_bumper_3: 8
+  s_center_ramp: 8
+  s_citadel: 8
+  s_conning_tower: 76
+  s_detonation: 76
+  s_detonation_lit: 76
+  s_dmg_1: 42
+  s_dmg_2: 42
+  s_dmg_3: 29
+  s_dmg_4: 26
+  s_dmg_5: 76
+  s_dmg_6: 42
+  s_dmg_7: 76
+  s_drop_target: 1
+  s_kickback: 76
+  s_kickback_target_1: 76
+  s_kickback_target_2: 76
+  s_kickback_target_3: 76
+  s_left_flipper: 76
+  s_left_inlane: 76
+  s_left_loop_made: 6
+  s_left_loop_pre: 76
+  s_left_mid_inlane: 76
+  s_left_outlane: 76
+  s_left_ramp_pre: 76
+  s_left_slingshot: 29
+  s_main_hole: 1
+  s_pen_1: 76
+  s_pen_2: 76
+  s_pen_3: 76
+  s_plunger_button: 36
+  s_ricochet_1: 6
+  s_ricochet_2: 6
+  s_ricochet_3: 6
+  s_ricochet_4: 6
+  s_right_flipper: 27
+  s_right_inlane: 76
+  s_right_loop_made: 76
+  s_right_loop_pre: 76
+  s_right_outlane: 76
+  s_right_ramp_pre: 76
+  s_right_slingshot: 26
+  s_right_tunnel: 76
+  s_saucer: 76
+  s_side_hole: 76
+  s_side_ramp_pre: 76
+  s_spinner: 76
+  s_start: 35
+  s_torpedo_pre: 76
+  s_trough1: 1
+  s_trough2: 1
+  s_trough3: 1
+  s_trough4: 76
+  s_trough5: 76
+  s_trough6: 76
+  s_trough_jam: 76
 player:
   score:
     average: 0
@@ -88,7 +93,7 @@ shots:
   dmg_con_add_time_3: 24
   dmg_con_add_time_4: 21
   jackpot_1: 94
-  jackpot_2: 117
+  jackpot_2: 119
   jackpot_3: 93
   jackpot_4: 44
   jackpot_5: 44
@@ -98,8 +103,8 @@ shots:
   lane_C: 350
   lane_D: 363
   lane_E: 140
-  lock_lit_1: 1683
-  lock_lit_2: 1597
+  lock_lit_1: 1689
+  lock_lit_2: 1603
   ricochet_1: 173
   ricochet_2: 685
   ricochet_3: 91
@@ -123,7 +128,7 @@ switches:
   s_dmg_5: 27
   s_dmg_6: 141
   s_dmg_7: 293
-  s_drop_target: 2097
+  s_drop_target: 2098
   s_jet_hole: 0
   s_jet_lane: 1
   s_kickback: 0
@@ -138,21 +143,21 @@ switches:
   s_left_loop_pre: 201
   s_left_mid_inlane: 147
   s_left_outlane: 125
-  s_left_ramp_made: 2110
+  s_left_ramp_made: 2119
   s_left_ramp_pre: 275
   s_left_slingshot: 39
-  s_lock_1: 459
-  s_lock_2: 471
-  s_lock_3: 555
+  s_lock_1: 462
+  s_lock_2: 474
+  s_lock_3: 558
   s_magnet_switch: 0
-  s_main_hole: 1067
+  s_main_hole: 1068
   s_pen_1: 820
   s_pen_2: 96
   s_pen_3: 322
   s_pen_4: 5
   s_pen_5: 2
   s_pen_6: 8
-  s_plunger: 4364
+  s_plunger: 4374
   s_plunger_button: 66
   s_ricochet_1: 199
   s_ricochet_2: 693
@@ -165,23 +170,23 @@ switches:
   s_right_loop_made: 84
   s_right_loop_pre: 72
   s_right_outlane: 142
-  s_right_ramp_made: 1798
+  s_right_ramp_made: 1804
   s_right_ramp_pre: 83
   s_right_slingshot: 146
   s_right_small_ramp: 0
   s_right_tunnel: 1
   s_saucer: 1
   s_side_hole: 319
-  s_side_ramp_made: 1147
+  s_side_ramp_made: 1153
   s_side_ramp_pre: 113
   s_spinner: 0
   s_start: 178
-  s_torpedo: 742
+  s_torpedo: 744
   s_torpedo_lane: 2
   s_torpedo_pre: 0
-  s_trough1: 803
-  s_trough2: 108
-  s_trough3: 84
+  s_trough1: 804
+  s_trough2: 109
+  s_trough3: 85
   s_trough4: 36
   s_trough5: 2
   s_trough6: 1
