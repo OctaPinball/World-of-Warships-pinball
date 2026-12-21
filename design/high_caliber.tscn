@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://cxmhjutr35ww"]
+[gd_scene load_steps=21 format=3 uid="uid://cxmhjutr35ww"]
 
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_fe0ex"]
 [ext_resource type="LabelSettings" uid="uid://bhlkpxr6drej3" path="res://fonts/font_8_m.tres" id="2_2dy3w"]
@@ -11,148 +11,15 @@
 [ext_resource type="Texture2D" uid="uid://doo35se0kgk5t" path="res://images/hc_5.png" id="7_fqsb8"]
 [ext_resource type="Texture2D" uid="uid://b3l6vdc6m77g" path="res://images/hc_6.png" id="8_7r2uw"]
 [ext_resource type="Texture2D" uid="uid://c0jdmejrajuoa" path="res://images/sec_ap_1_shell_spritesheet.png" id="11_7r2uw"]
+[ext_resource type="Texture2D" uid="uid://bpwq47rff3fke" path="res://images/sec_he_2_shell_2_spritesheet.png" id="11_qle7i"]
 [ext_resource type="Texture2D" uid="uid://ce1bxbeh5dbku" path="res://images/sec_ap_1_shell_2_spritesheet.png" id="12_7f5ty"]
+[ext_resource type="Texture2D" uid="uid://d30nmp6gmll8l" path="res://images/sec_ap_2_shell_2_spritesheet.png" id="12_g10dq"]
 [ext_resource type="Texture2D" uid="uid://daigbjjnc4f67" path="res://images/sec_he_1_shell_spritesheet.png" id="12_otsai"]
+[ext_resource type="Texture2D" uid="uid://c4ao1lhcmk8xg" path="res://images/sec_he_2_shell_spritesheet.png" id="13_a3ke7"]
+[ext_resource type="Texture2D" uid="uid://cci4h1dgd8kxd" path="res://images/sec_ap_2_shell_spritesheet.png" id="14_8mwst"]
 [ext_resource type="Texture2D" uid="uid://u7wctao1s7ka" path="res://images/fire_start_spritesheet.png" id="14_i7efy"]
-
-[sub_resource type="Animation" id="Animation_i7efy"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Animation_7f5ty"]
-resource_name = "fire_start_1"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.100000024, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [0, 1, 2]
-}
-
-[sub_resource type="Animation" id="Animation_u3sq0"]
-resource_name = "sec_shell_1"
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-}
-
-[sub_resource type="Animation" id="Animation_fiq2q"]
-resource_name = "sec_shell_2"
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-}
-
-[sub_resource type="Animation" id="Animation_uusrj"]
-resource_name = "sec_shell_3"
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 2, 3, 4, 5, 6, 7, 8, 9]
-}
-
-[sub_resource type="Animation" id="Animation_6xwuo"]
-resource_name = "sec_shell_4"
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-}
-
-[sub_resource type="Animation" id="Animation_5lg3v"]
-resource_name = "sec_shell_5"
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-}
-
-[sub_resource type="Animation" id="Animation_2v7mo"]
-resource_name = "sec_shell_6"
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_fiq2q"]
-_data = {
-&"RESET": SubResource("Animation_i7efy"),
-&"fire_start_1": SubResource("Animation_7f5ty"),
-&"sec_shell_1": SubResource("Animation_u3sq0"),
-&"sec_shell_2": SubResource("Animation_fiq2q"),
-&"sec_shell_3": SubResource("Animation_uusrj"),
-&"sec_shell_4": SubResource("Animation_6xwuo"),
-&"sec_shell_5": SubResource("Animation_5lg3v"),
-&"sec_shell_6": SubResource("Animation_2v7mo")
-}
+[ext_resource type="Texture2D" uid="uid://b0by4futp1t4b" path="res://images/sec_he_1_shell_2_spritesheet.png" id="15_db6mc"]
+[ext_resource type="Texture2D" uid="uid://coohbbsyu5wkc" path="res://images/fire_start_2_spritesheet.png" id="20_g10dq"]
 
 [node name="high_caliber" type="Control"]
 layout_mode = 3
@@ -255,7 +122,6 @@ texture = ExtResource("8_7r2uw")
 centered = false
 
 [node name="sec_shell_12" type="Control" parent="."]
-visible = false
 z_index = 110
 anchors_preset = 0
 offset_right = 40.0
@@ -264,13 +130,12 @@ script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
 [node name="Sprite2D" type="Sprite2D" parent="sec_shell_12"]
-position = Vector2(60, 0)
-texture = ExtResource("11_7r2uw")
+position = Vector2(90, 8)
+texture = ExtResource("11_qle7i")
 centered = false
 hframes = 10
 
 [node name="sec_shell_11" type="Control" parent="."]
-visible = false
 z_index = 110
 anchors_preset = 0
 offset_right = 40.0
@@ -279,13 +144,12 @@ script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
 [node name="Sprite2D" type="Sprite2D" parent="sec_shell_11"]
-position = Vector2(60, 0)
-texture = ExtResource("11_7r2uw")
+position = Vector2(80, 0)
+texture = ExtResource("12_g10dq")
 centered = false
 hframes = 10
 
 [node name="sec_shell_10" type="Control" parent="."]
-visible = false
 z_index = 110
 anchors_preset = 0
 offset_right = 40.0
@@ -294,13 +158,12 @@ script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
 [node name="Sprite2D" type="Sprite2D" parent="sec_shell_10"]
-position = Vector2(60, 0)
-texture = ExtResource("11_7r2uw")
+position = Vector2(115, 2)
+texture = ExtResource("12_g10dq")
 centered = false
 hframes = 10
 
 [node name="sec_shell_9" type="Control" parent="."]
-visible = false
 z_index = 110
 anchors_preset = 0
 offset_right = 40.0
@@ -309,13 +172,12 @@ script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
 [node name="Sprite2D" type="Sprite2D" parent="sec_shell_9"]
-position = Vector2(60, 0)
-texture = ExtResource("11_7r2uw")
+position = Vector2(105, 4)
+texture = ExtResource("11_qle7i")
 centered = false
 hframes = 10
 
 [node name="sec_shell_8" type="Control" parent="."]
-visible = false
 z_index = 110
 anchors_preset = 0
 offset_right = 40.0
@@ -324,13 +186,12 @@ script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
 [node name="Sprite2D" type="Sprite2D" parent="sec_shell_8"]
-position = Vector2(60, 0)
-texture = ExtResource("11_7r2uw")
+position = Vector2(38, 8)
+texture = ExtResource("13_a3ke7")
 centered = false
 hframes = 10
 
 [node name="sec_shell_7" type="Control" parent="."]
-visible = false
 z_index = 110
 anchors_preset = 0
 offset_right = 40.0
@@ -339,8 +200,8 @@ script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
 [node name="Sprite2D" type="Sprite2D" parent="sec_shell_7"]
-position = Vector2(60, 0)
-texture = ExtResource("11_7r2uw")
+position = Vector2(42, 0)
+texture = ExtResource("14_8mwst")
 centered = false
 hframes = 10
 
@@ -353,16 +214,10 @@ script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
 [node name="Sprite2D" type="Sprite2D" parent="sec_shell_6"]
-position = Vector2(60, 0)
-texture = ExtResource("11_7r2uw")
+position = Vector2(13, 4)
+texture = ExtResource("14_8mwst")
 centered = false
 hframes = 10
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="sec_shell_6"]
-libraries = {
-&"": SubResource("AnimationLibrary_fiq2q")
-}
-autoplay = "sec_shell_6"
 
 [node name="sec_shell_5" type="Control" parent="."]
 z_index = 110
@@ -373,16 +228,10 @@ script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
 [node name="Sprite2D" type="Sprite2D" parent="sec_shell_5"]
-position = Vector2(60, 0)
-texture = ExtResource("11_7r2uw")
+position = Vector2(18, 0)
+texture = ExtResource("13_a3ke7")
 centered = false
 hframes = 10
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="sec_shell_5"]
-libraries = {
-&"": SubResource("AnimationLibrary_fiq2q")
-}
-autoplay = "sec_shell_5"
 
 [node name="sec_shell_4" type="Control" parent="."]
 z_index = 110
@@ -393,16 +242,10 @@ script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
 [node name="Sprite2D" type="Sprite2D" parent="sec_shell_4"]
-position = Vector2(60, 0)
-texture = ExtResource("11_7r2uw")
+position = Vector2(77, 5)
+texture = ExtResource("15_db6mc")
 centered = false
 hframes = 10
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="sec_shell_4"]
-libraries = {
-&"": SubResource("AnimationLibrary_fiq2q")
-}
-autoplay = "sec_shell_4"
 
 [node name="sec_shell_3" type="Control" parent="."]
 z_index = 110
@@ -413,16 +256,10 @@ script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
 [node name="Sprite2D" type="Sprite2D" parent="sec_shell_3"]
-position = Vector2(68, 0)
+position = Vector2(67, 5)
 texture = ExtResource("12_7f5ty")
 centered = false
 hframes = 10
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="sec_shell_3"]
-libraries = {
-&"": SubResource("AnimationLibrary_fiq2q")
-}
-autoplay = "sec_shell_3"
 
 [node name="sec_shell_1" type="Control" parent="."]
 z_index = 110
@@ -438,12 +275,6 @@ texture = ExtResource("11_7r2uw")
 centered = false
 hframes = 10
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="sec_shell_1"]
-libraries = {
-&"": SubResource("AnimationLibrary_fiq2q")
-}
-autoplay = "sec_shell_1"
-
 [node name="sec_shell_2" type="Control" parent="."]
 z_index = 110
 anchors_preset = 0
@@ -458,19 +289,12 @@ texture = ExtResource("12_otsai")
 centered = false
 hframes = 10
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="sec_shell_2"]
-libraries = {
-&"": SubResource("AnimationLibrary_fiq2q")
-}
-autoplay = "sec_shell_2"
-
-[node name="fire_start_1" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+[node name="fire_start_1" type="Control" parent="."]
 z_index = 400
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_ehg3t")
-animation_player = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
 [node name="Sprite2D" type="Sprite2D" parent="fire_start_1"]
@@ -479,8 +303,72 @@ texture = ExtResource("14_i7efy")
 centered = false
 hframes = 3
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="fire_start_1"]
-libraries = {
-&"": SubResource("AnimationLibrary_fiq2q")
-}
-autoplay = "fire_start_1"
+[node name="fire_start_2" type="Control" parent="."]
+z_index = 400
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="fire_start_2"]
+position = Vector2(27, 0)
+texture = ExtResource("14_i7efy")
+centered = false
+hframes = 3
+
+[node name="fire_start_3" type="Control" parent="."]
+z_index = 400
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="fire_start_3"]
+position = Vector2(49, -1)
+texture = ExtResource("14_i7efy")
+centered = false
+hframes = 3
+
+[node name="fire_start_4" type="Control" parent="."]
+z_index = 400
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="fire_start_4"]
+position = Vector2(67, -1)
+texture = ExtResource("20_g10dq")
+centered = false
+hframes = 3
+
+[node name="fire_start_5" type="Control" parent="."]
+z_index = 400
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="fire_start_5"]
+position = Vector2(89, 0)
+texture = ExtResource("20_g10dq")
+centered = false
+hframes = 3
+
+[node name="fire_start_6" type="Control" parent="."]
+z_index = 400
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="fire_start_6"]
+position = Vector2(111, 10)
+texture = ExtResource("20_g10dq")
+centered = false
+hframes = 3

@@ -20,3 +20,8 @@ sec_shell_3.tscn  <-  res://design/high_caliber.tscn : sec_shell_3
 sec_shell_1.tscn  <-  res://design/high_caliber.tscn : sec_shell_1
 sec_shell_2.tscn  <-  res://design/high_caliber.tscn : sec_shell_2
 fire_start_1.tscn  <-  res://design/high_caliber.tscn : fire_start_1
+fire_start_2.tscn  <-  res://design/high_caliber.tscn : fire_start_2
+fire_start_3.tscn  <-  res://design/high_caliber.tscn : fire_start_3
+fire_start_4.tscn  <-  res://design/high_caliber.tscn : fire_start_4
+fire_start_5.tscn  <-  res://design/high_caliber.tscn : fire_start_5
+fire_start_6.tscn  <-  res://design/high_caliber.tscn : fire_start_6
