@@ -44,6 +44,22 @@ extends RefCounted
 ##   * An AnimationPlayer in the slide content may only animate slide content.
 ##   Every track of every animation is checked; a track crossing the slide/widget
 ##   boundary is an error, because it would silently stop working in the generated scenes.
+##
+## FRAME ANIMATIONS (generated automatically)
+##   Spritesheet widgets are always built the same way: step through every frame of a
+##   Sprite2D at a fixed rate. The generator writes that animation for you, so the design
+##   scene only needs the Sprite2D with its hframes/vframes set.
+##   A widget gets a generated AnimationPlayer when:
+##     * it does NOT already contain an AnimationPlayer or AnimationTree (hand-made
+##       animations are always left untouched), and
+##     * it contains at least one Sprite2D with more than one frame.
+##   The animation is named after the widget, plays every frame once at 10 FPS with
+##   discrete (non-interpolated) steps, starts by itself (autoplay), and is also assigned
+##   to the widget's `animation_player` property for widget_player 'action: animation'.
+##   Override per widget with node metadata (Inspector -> Add Metadata):
+##     anim_fps (float, default 10)      anim_name (String, default the widget name)
+##     anim_loop (bool, default false)   anim_autoplay (bool, default true)
+##     no_anim (bool) on the widget skips it; on a single Sprite2D skips that sprite.
 
 # --- Configuration ------------------------------------------------------------
 
@@ -65,6 +81,9 @@ const DISPLAY_SIZE := Vector2(128, 32)
 
 const GENERATED_NOTICE := "THIS FILE IS GENERATED from res://design. DO NOT EDIT MANUALLY - it is deleted and rebuilt on every generation."
 
+## Frame rate of generated spritesheet animations (see FRAME ANIMATIONS).
+const DEFAULT_ANIM_FPS := 10.0
+
 const MPF_SLIDE_SCRIPT := "res://addons/mpf-gmc/classes/mpf_slide.gd"
 const MPF_WIDGET_SCRIPT := "res://addons/mpf-gmc/classes/mpf_widget.gd"
 
@@ -81,6 +100,8 @@ class Output:
 var errors: PackedStringArray = []
 var warnings: PackedStringArray = []
 
+var _generated_animations := 0
+
 var _name_regex := RegEx.create_from_string("^[a-z0-9_]+$")
 
 
@@ -91,6 +112,7 @@ var _name_regex := RegEx.create_from_string("^[a-z0-9_]+$")
 func generate_all() -> bool:
 	errors.clear()
 	warnings.clear()
+	_generated_animations = 0
 	_info("Full rebuild: %s -> %s , %s" % [DESIGN_DIR, SLIDE_OUTPUT_DIR, WIDGET_OUTPUT_DIR])
 
 	# ---- Phase A: build + validate in memory. Nothing on disk changes here. ----
@@ -121,7 +143,7 @@ func generate_all() -> bool:
 		return _finish(false, "Some scenes failed to save. Output is INCOMPLETE - fix the error and run again.")
 
 	var slide_count := outputs.filter(func(o: Output): return o.kind == "slide").size()
-	return _finish(true, "Generated %d slide(s) and %d widget(s)." % [slide_count, outputs.size() - slide_count])
+	return _finish(true, "Generated %d slide(s) and %d widget(s), including %d frame animation(s)." % [slide_count, outputs.size() - slide_count, _generated_animations])
 
 
 # --- Building one design scene ------------------------------------------------
@@ -351,6 +373,10 @@ func _pack_widget(design_path: String, widget: Control, editable_instances: Arra
 	widget.modulate = Color.WHITE
 	widget.clip_contents = false
 
+	# Build the repetitive spritesheet animation, if this widget needs one.
+	if _add_frame_animation(widget, layout, widget_name, source):
+		_generated_animations += 1
+
 	# GMC sends "widget_<node name>_removed", so the node name should equal the GMC name.
 	widget.name = widget_name
 
@@ -366,6 +392,61 @@ func _pack_widget(design_path: String, widget: Control, editable_instances: Arra
 
 	_stamp(widget, source)
 	return _pack("widget", widget_name, source, WIDGET_OUTPUT_DIR, widget)
+
+
+## Creates the "step through the spritesheet" AnimationPlayer described in the header.
+## Returns true if an animation was generated. The player is added inside `layout`, so
+## its track paths ("Sprite2D:frame") look exactly like a hand-made one.
+func _add_frame_animation(widget: Control, layout: Control, widget_name: String, source: String) -> bool:
+	if bool(widget.get_meta(&"no_anim", false)):
+		return false
+	# Hand-made animations win: touch nothing if the widget already has a player.
+	for node in _descendants(widget):
+		if node is AnimationMixer:  # base class of AnimationPlayer and AnimationTree
+			return false
+
+	var sprites: Array[Sprite2D] = []
+	for node in _descendants(widget):
+		var sprite := node as Sprite2D
+		if sprite and sprite.hframes * sprite.vframes > 1 and not bool(sprite.get_meta(&"no_anim", false)):
+			sprites.append(sprite)
+	if sprites.is_empty():
+		return false
+
+	var fps := float(widget.get_meta(&"anim_fps", DEFAULT_ANIM_FPS))
+	if fps <= 0.0:
+		_error("%s: metadata 'anim_fps' must be greater than 0 (it is %s)." % [source, fps])
+		return false
+	var animation_name := str(widget.get_meta(&"anim_name", widget_name))
+
+	var animation := Animation.new()
+	animation.resource_name = animation_name
+	animation.step = 1.0 / fps  # the editor's snap when you open the generated scene
+	animation.loop_mode = Animation.LOOP_LINEAR if bool(widget.get_meta(&"anim_loop", false)) else Animation.LOOP_NONE
+	var length := 0.0
+	for sprite in sprites:
+		var frame_count := sprite.hframes * sprite.vframes
+		var track := animation.add_track(Animation.TYPE_VALUE)
+		animation.track_set_path(track, NodePath("%s:frame" % layout.get_path_to(sprite)))
+		# Discrete: the frame jumps to the next whole number instead of being interpolated.
+		animation.value_track_set_update_mode(track, Animation.UPDATE_DISCRETE)
+		for frame in frame_count:
+			animation.track_insert_key(track, frame / fps, frame)
+		length = maxf(length, frame_count / fps)
+	animation.length = length
+
+	var library := AnimationLibrary.new()
+	library.add_animation(animation_name, animation)
+	var player := AnimationPlayer.new()
+	player.name = "AnimationPlayer"
+	layout.add_child(player)
+	player.add_animation_library("", library)
+	if bool(widget.get_meta(&"anim_autoplay", true)):
+		# Godot starts this by itself when the widget appears on the slide.
+		player.autoplay = animation_name
+	# GMC uses this for widget_player 'action: animation'.
+	widget.set("animation_player", player)
+	return true
 
 
 func _pack(kind: String, gmc_name: String, source: String, out_dir: String, root: Node) -> Output:
