@@ -94,8 +94,9 @@ MANUAL_WIDGET_SLIDES = {
     "dmg_con_party_countdown": "dmg_con_party_slide",
     # Never added (only removed) - unfinished branch, imported like mb2/mb3_offline.
     "mb1_offline": "hc_super_slide",
-    # The mode_7 torpedo widgets are not added by any widget_player/show; they belong
-    # to the single mode_7_shot_made design scene (decision 2026-12-21).
+    # The mode_7 torpedo widgets were not added by any widget_player/show when imported; they
+    # belong to the single mode_7_shot_made design scene (decision 2026-12-21). Wired since
+    # 2026-12-22: mode_7.yaml plays them on slide_mode_7_shot_made_created.
     "m7_torpedo_1": "mode_7_shot_made",
     "m7_torpedo_2": "mode_7_shot_made",
     "m7_torpedo_3": "mode_7_shot_made",

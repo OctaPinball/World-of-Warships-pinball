@@ -10,6 +10,12 @@ mode:
 event_player:
  s_torpedo_active{current_player.mode_shot_enabled == 1}:
   - m7calculate
+ # Torpedoes (2026-12-22, see widget_player): once the slide and its widgets are there, place
+ # the torpedoes already earned and launch the new one. Posted from the slide's creation, so it
+ # is queued after the widget plays of the same event and the widgets exist when it runs
+ # (the 2021 show posted it at +0.01 s for the same reason).
+ slide_mode_7_shot_made_created:
+  - refresh_m7_widgets
  refresh_m7_widgets{current_player.m7shotmade == 1}:
   - m7_torpedo_1_active
  refresh_m7_widgets{current_player.m7shotmade == 2}:
@@ -109,6 +115,23 @@ show_player:
       priority: 400
 
 widget_player:
+  # The torpedo picture (2026-12-22): the three torpedoes and the foreground that hides them
+  # at their start position go on mode_7_shot_made when it is created. Nothing played them
+  # since the 2022 rework (the 2021 sh_mode_7_shot_made did, with slide_1), so the torpedo
+  # animations below (m7_torpedo_N_active: launch, _instant: already launched) never showed.
+  # The TORPEDO LOADED text and its black page appear 1.2 s after the slide's creation, after
+  # the launch (the 2021 show played slide_2 1 s after slide_1): the hand-made TextReveal
+  # player in design/mode_7_shot_made.tscn.
+  slide_mode_7_shot_made_created:
+    m7_foreground:
+      slide: mode_7_shot_made
+    m7_torpedo_1:
+      slide: mode_7_shot_made
+    m7_torpedo_2:
+      slide: mode_7_shot_made
+    m7_torpedo_3:
+      slide: mode_7_shot_made
+
   # Migrated mpf-mc animation (phase 2): starts the widget's 'm7_torpedo_1_active' animation.
   m7_torpedo_1_active:
     m7_torpedo_1:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_ci3pr"]
 [ext_resource type="Texture2D" path="res://images/cons_7_background.png" id="2_ryo1m"]
@@ -134,6 +134,50 @@ _data = {
 &"created": SubResource("anim_4e02662301")
 }
 
+[sub_resource type="Animation" id="anim_m7_text_reveal"]
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("text_background:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label_2:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m7_text_reveal"]
+_data = {
+&"text_reveal": SubResource("anim_m7_text_reveal")
+}
+
 [node name="mode_7_shot_made" type="Control" node_paths=PackedStringArray("animation_player")]
 layout_mode = 3
 anchors_preset = 0
@@ -155,9 +199,19 @@ texture = ExtResource("2_ryo1m")
 centered = false
 metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: mode_7_shot_made_slide_1 #1"
 
+[node name="text_background" type="ColorRect" parent="."]
+visible = false
+z_index = 70
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="Label" type="Label" parent="."]
+visible = false
 self_modulate = Color(0, 1, 1, 1)
-z_index = 40
+z_index = 80
 layout_mode = 0
 offset_left = -64.0
 offset_right = 192.0
@@ -170,7 +224,8 @@ metadata/mpf_ink_shift = -2.0
 metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: mode_7_shot_made_slide_2 #1"
 
 [node name="Label_2" type="Label" parent="."]
-z_index = 40
+visible = false
+z_index = 80
 layout_mode = 0
 offset_left = -64.0
 offset_top = -30.0
@@ -274,3 +329,10 @@ libraries = {
 &"": SubResource("lib_89229da9e0")
 }
 metadata/mpf_animations = true
+
+[node name="TextReveal" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2026-12-22): the torpedo launch shows first, then the TORPEDO LOADED page on black (the 2021 show played slide_2 1 s after slide_1). Not rebuilt by the importer."
+libraries = {
+&"": SubResource("lib_m7_text_reveal")
+}
+autoplay = "text_reveal"
