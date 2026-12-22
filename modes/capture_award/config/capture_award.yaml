@@ -13,6 +13,7 @@ slide_player:
   mode_capture_award_started:
     capture_award_slide:
       action: play
+      priority: 30   # above the capture chain, see capture_hurryup.yaml
 
 achievements:
   hold_bonus:
@@ -78,41 +79,51 @@ widget_player:
       slide: capture_award_slide
     hold_bonus_selected:
       action: remove
+      slide: capture_award_slide
     hold_jet_selected:
       action: remove
+      slide: capture_award_slide
     hold_dmg_selected:
       action: remove
+      slide: capture_award_slide
     max_jet_selected:
       action: remove
+      slide: capture_award_slide
     max_dmg_selected:
       action: remove
+      slide: capture_award_slide
   check_capture_award_slides{device.achievements.hold_bonus.state == "completed"}:
     hold_bonus_lit:
       action: remove
+      slide: capture_award_slide
     hold_bonus_not_lit:
       action: play
       slide: capture_award_slide
   check_capture_award_slides{device.achievements.hold_jet.state == "completed"}:
     hold_jet_lit:
       action: remove
+      slide: capture_award_slide
     hold_jet_not_lit:
       action: play
       slide: capture_award_slide
   check_capture_award_slides{device.achievements.hold_dmg.state == "completed"}:
     hold_dmg_lit:
       action: remove
+      slide: capture_award_slide
     hold_dmg_not_lit:
       action: play
       slide: capture_award_slide
   check_capture_award_slides{device.achievements.max_jet.state == "completed"}:
     max_jet_lit:
       action: remove
+      slide: capture_award_slide
     max_jet_not_lit:
       action: play
       slide: capture_award_slide
   check_capture_award_slides{device.achievements.max_dmg.state == "completed"}:
     max_dmg_lit:
       action: remove
+      slide: capture_award_slide
     max_dmg_not_lit:
       action: play
       slide: capture_award_slide

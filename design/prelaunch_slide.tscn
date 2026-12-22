@@ -19,6 +19,13 @@ offset_bottom = 32.0
 script = ExtResource("1_f41tl")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="skill_shot_select_widget_1" type="Control" parent="."]
 anchors_preset = 0
 offset_right = 128.0
@@ -87,7 +94,7 @@ script = ExtResource("2_hj662")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_down_player_1_widget"]
-z_index = 105
+z_index = 50
 layout_mode = 0
 offset_left = 1.0
 offset_top = -2.0
@@ -111,7 +118,7 @@ script = ExtResource("2_hj662")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_down_player_2_widget"]
-z_index = 105
+z_index = 50
 layout_mode = 0
 offset_left = -128.0
 offset_top = -2.0
@@ -137,7 +144,7 @@ script = ExtResource("2_hj662")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_down_player_3_widget"]
-z_index = 105
+z_index = 50
 layout_mode = 0
 offset_left = 1.0
 offset_top = 4.0
@@ -161,7 +168,7 @@ script = ExtResource("2_hj662")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_down_player_4_widget"]
-z_index = 105
+z_index = 50
 layout_mode = 0
 offset_left = -128.0
 offset_top = 4.0
@@ -187,7 +194,7 @@ script = ExtResource("2_hj662")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_down_selected_player_3_widget"]
-z_index = 105
+z_index = 50
 layout_mode = 0
 offset_left = 1.0
 offset_top = 11.0
@@ -211,7 +218,7 @@ script = ExtResource("2_hj662")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_down_selected_player_4_widget"]
-z_index = 105
+z_index = 50
 layout_mode = 0
 offset_left = -128.0
 offset_top = 11.0
@@ -237,7 +244,7 @@ script = ExtResource("2_hj662")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_up_player_1_widget"]
-z_index = 105
+z_index = 50
 layout_mode = 0
 offset_left = 1.0
 offset_top = 6.0
@@ -261,7 +268,7 @@ script = ExtResource("2_hj662")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_up_player_2_widget"]
-z_index = 105
+z_index = 50
 layout_mode = 0
 offset_left = -128.0
 offset_top = 6.0
@@ -287,7 +294,7 @@ script = ExtResource("2_hj662")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_up_player_3_widget"]
-z_index = 105
+z_index = 50
 layout_mode = 0
 offset_left = 1.0
 offset_top = 12.0
@@ -311,7 +318,7 @@ script = ExtResource("2_hj662")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_up_player_4_widget"]
-z_index = 105
+z_index = 50
 layout_mode = 0
 offset_left = -128.0
 offset_top = 12.0
@@ -337,7 +344,7 @@ script = ExtResource("2_hj662")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_up_selected_player_1_widget"]
-z_index = 105
+z_index = 50
 layout_mode = 0
 offset_left = 1.0
 offset_top = -1.0
@@ -361,7 +368,7 @@ script = ExtResource("2_hj662")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_up_selected_player_2_widget"]
-z_index = 105
+z_index = 50
 layout_mode = 0
 offset_left = -128.0
 offset_top = -1.0

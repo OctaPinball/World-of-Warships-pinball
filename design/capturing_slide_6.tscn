@@ -25,6 +25,13 @@ offset_bottom = 32.0
 script = ExtResource("1_fxk61")
 metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="capture_counter_widget" type="Control" parent="."]
 anchors_preset = 0
 offset_right = 128.0
@@ -33,7 +40,7 @@ script = ExtResource("2_wm55s")
 metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml"
 
 [node name="Label" type="Label" parent="capture_counter_widget"]
-z_index = 150
+z_index = 70
 layout_mode = 0
 offset_left = -111.0
 offset_top = -14.0
@@ -60,7 +67,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="capture_6" type="Sprite2D" parent="capturing_6_widget_1"]
-z_index = 120
+z_index = 40
 texture = ExtResource("5_2uan6")
 centered = false
 hframes = 6
@@ -68,7 +75,7 @@ metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_1 #
 
 [node name="Label" type="Label" parent="capturing_6_widget_1"]
 self_modulate = Color(0, 1, 1, 1)
-z_index = 130
+z_index = 50
 layout_mode = 0
 offset_left = -48.0
 offset_right = 208.0
@@ -81,7 +88,7 @@ metadata/mpf_ink_shift = -2.0
 metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_1 #2"
 
 [node name="Label_2" type="Label" parent="capturing_6_widget_1"]
-z_index = 130
+z_index = 50
 layout_mode = 0
 offset_left = -48.0
 offset_top = 14.0
@@ -95,7 +102,7 @@ metadata/mpf_ink_shift = -2.0
 metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_1 #3"
 
 [node name="capture_bracket" type="Sprite2D" parent="capturing_6_widget_1"]
-z_index = 140
+z_index = 60
 texture = ExtResource("8_1dvtg")
 centered = false
 metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_1 #4"
@@ -114,7 +121,7 @@ metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_2 #
 
 [node name="Label" type="Label" parent="capturing_6_widget_2"]
 self_modulate = Color(0, 1, 1, 1)
-z_index = 130
+z_index = 50
 layout_mode = 0
 offset_left = -48.0
 offset_right = 208.0
@@ -127,7 +134,7 @@ metadata/mpf_ink_shift = -2.0
 metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_2 #2"
 
 [node name="Label_2" type="Label" parent="capturing_6_widget_2"]
-z_index = 130
+z_index = 50
 layout_mode = 0
 offset_left = -48.0
 offset_top = 14.0
@@ -142,7 +149,7 @@ metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_2 #
 
 [node name="Label_3" type="Label" parent="capturing_6_widget_2"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 130
+z_index = 50
 layout_mode = 0
 offset_left = -48.0
 offset_top = -31.0

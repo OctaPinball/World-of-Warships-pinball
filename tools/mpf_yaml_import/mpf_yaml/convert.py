@@ -272,17 +272,19 @@ class Converter:
             fps = element.get("fps")
             if fps is not None and int(fps) != settings.FRAME_FPS:
                 self.report.note("fps is not 10 (10 is used)", "%s: fps %s" % (where, fps))
-            # loops: 0 = forever, 1 = once. A missing loops means forever, like
-            # mpf-mc's default (confirmed by the user, 2026-12-21).
+            # mpf-mc >= 0.50 (mc/widgets/image.md): loops -1 = forever, and -1 is the
+            # default, so a missing loops loops forever. loops: 0 and loops: 1 both play
+            # ONCE (decision 2026-12-22, replacing the earlier "0 = forever"; the machine
+            # ran mpf-mc 0.54). Other counts are not supported: played once, reported.
             loops = element.get("loops")
-            if loops not in (None, 0, 1):
-                self.report.warn("loops", "%s: loops %r is neither 0 (forever) nor 1 (once); played once" % (where, loops))
+            if loops not in (None, -1, 0, 1):
+                self.report.warn("loops", "%s: loops %r is not -1 (forever), 0 or 1 (once); played once" % (where, loops))
             if loops is None:
                 self.report.note("animated image without loops (loops forever)", where)
             if "auto_play" not in element:
                 self.report.note("animated image without auto_play (autoplay on)", where)
             node["frame_anim"] = {
-                "loop": loops in (None, 0),
+                "loop": loops in (None, -1),
                 "autoplay": bool(element.get("auto_play", True)),
             }
         elif any(k in element for k in ("fps", "loops", "auto_play")):

@@ -1,66 +1,66 @@
 events:
   game_ended: 6
-  game_started: 729
+  game_started: 732
 missing_switches:
-  s_action_button: 36
-  s_bumper_1: 6
-  s_bumper_2: 76
-  s_bumper_3: 8
-  s_center_ramp: 8
-  s_citadel: 8
-  s_conning_tower: 76
-  s_detonation: 76
-  s_detonation_lit: 76
-  s_dmg_1: 42
-  s_dmg_2: 42
-  s_dmg_3: 29
-  s_dmg_4: 26
-  s_dmg_5: 76
-  s_dmg_6: 42
-  s_dmg_7: 76
-  s_drop_target: 1
-  s_kickback: 76
-  s_kickback_target_1: 76
-  s_kickback_target_2: 76
-  s_kickback_target_3: 76
-  s_left_flipper: 76
-  s_left_inlane: 76
-  s_left_loop_made: 6
-  s_left_loop_pre: 76
-  s_left_mid_inlane: 76
-  s_left_outlane: 76
-  s_left_ramp_pre: 76
-  s_left_slingshot: 29
-  s_main_hole: 1
-  s_pen_1: 76
-  s_pen_2: 76
-  s_pen_3: 76
-  s_plunger_button: 36
-  s_ricochet_1: 6
-  s_ricochet_2: 6
-  s_ricochet_3: 6
-  s_ricochet_4: 6
-  s_right_flipper: 27
-  s_right_inlane: 76
-  s_right_loop_made: 76
-  s_right_loop_pre: 76
-  s_right_outlane: 76
-  s_right_ramp_pre: 76
-  s_right_slingshot: 26
-  s_right_tunnel: 76
-  s_saucer: 76
-  s_side_hole: 76
-  s_side_ramp_pre: 76
-  s_spinner: 76
-  s_start: 35
-  s_torpedo_pre: 76
-  s_trough1: 1
+  s_action_button: 39
+  s_bumper_1: 9
+  s_bumper_2: 79
+  s_bumper_3: 11
+  s_center_ramp: 11
+  s_citadel: 11
+  s_conning_tower: 79
+  s_detonation: 79
+  s_detonation_lit: 79
+  s_dmg_1: 45
+  s_dmg_2: 45
+  s_dmg_3: 32
+  s_dmg_4: 29
+  s_dmg_5: 79
+  s_dmg_6: 45
+  s_dmg_7: 79
+  s_drop_target: 4
+  s_kickback: 79
+  s_kickback_target_1: 79
+  s_kickback_target_2: 79
+  s_kickback_target_3: 79
+  s_left_flipper: 79
+  s_left_inlane: 79
+  s_left_loop_made: 9
+  s_left_loop_pre: 79
+  s_left_mid_inlane: 79
+  s_left_outlane: 79
+  s_left_ramp_pre: 79
+  s_left_slingshot: 32
+  s_main_hole: 4
+  s_pen_1: 79
+  s_pen_2: 79
+  s_pen_3: 79
+  s_plunger_button: 39
+  s_ricochet_1: 9
+  s_ricochet_2: 9
+  s_ricochet_3: 9
+  s_ricochet_4: 9
+  s_right_flipper: 30
+  s_right_inlane: 79
+  s_right_loop_made: 79
+  s_right_loop_pre: 79
+  s_right_outlane: 79
+  s_right_ramp_pre: 79
+  s_right_slingshot: 29
+  s_right_tunnel: 79
+  s_saucer: 79
+  s_side_hole: 79
+  s_side_ramp_pre: 79
+  s_spinner: 79
+  s_start: 38
+  s_torpedo_pre: 79
+  s_trough1: 4
   s_trough2: 1
   s_trough3: 1
-  s_trough4: 76
-  s_trough5: 76
-  s_trough6: 76
-  s_trough_jam: 76
+  s_trough4: 79
+  s_trough5: 79
+  s_trough6: 79
+  s_trough_jam: 79
 player:
   score:
     average: 0
@@ -93,7 +93,7 @@ shots:
   dmg_con_add_time_3: 24
   dmg_con_add_time_4: 21
   jackpot_1: 94
-  jackpot_2: 119
+  jackpot_2: 120
   jackpot_3: 93
   jackpot_4: 44
   jackpot_5: 44
@@ -103,8 +103,8 @@ shots:
   lane_C: 350
   lane_D: 363
   lane_E: 140
-  lock_lit_1: 1689
-  lock_lit_2: 1603
+  lock_lit_1: 1698
+  lock_lit_2: 1612
   ricochet_1: 173
   ricochet_2: 685
   ricochet_3: 91
@@ -143,12 +143,12 @@ switches:
   s_left_loop_pre: 201
   s_left_mid_inlane: 147
   s_left_outlane: 125
-  s_left_ramp_made: 2119
+  s_left_ramp_made: 2129
   s_left_ramp_pre: 275
   s_left_slingshot: 39
-  s_lock_1: 462
-  s_lock_2: 474
-  s_lock_3: 558
+  s_lock_1: 468
+  s_lock_2: 480
+  s_lock_3: 564
   s_magnet_switch: 0
   s_main_hole: 1068
   s_pen_1: 820
@@ -157,7 +157,7 @@ switches:
   s_pen_4: 5
   s_pen_5: 2
   s_pen_6: 8
-  s_plunger: 4374
+  s_plunger: 4383
   s_plunger_button: 66
   s_ricochet_1: 199
   s_ricochet_2: 693
@@ -170,23 +170,23 @@ switches:
   s_right_loop_made: 84
   s_right_loop_pre: 72
   s_right_outlane: 142
-  s_right_ramp_made: 1804
+  s_right_ramp_made: 1813
   s_right_ramp_pre: 83
   s_right_slingshot: 146
   s_right_small_ramp: 0
   s_right_tunnel: 1
   s_saucer: 1
   s_side_hole: 319
-  s_side_ramp_made: 1153
+  s_side_ramp_made: 1176
   s_side_ramp_pre: 113
   s_spinner: 0
   s_start: 178
-  s_torpedo: 744
+  s_torpedo: 747
   s_torpedo_lane: 2
   s_torpedo_pre: 0
   s_trough1: 804
-  s_trough2: 109
-  s_trough3: 85
+  s_trough2: 110
+  s_trough3: 86
   s_trough4: 36
   s_trough5: 2
   s_trough6: 1

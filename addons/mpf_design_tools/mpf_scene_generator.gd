@@ -68,7 +68,19 @@ extends RefCounted
 ##   Override per widget with node metadata (Inspector -> Add Metadata):
 ##     anim_fps (float, default 10)      anim_name (String, default the widget name)
 ##     anim_loop (bool, default false)   anim_autoplay (bool, default true)
+##     anim_hide_at_end (bool, default true): a NON-looping animation hides the widget's
+##       contents when it ends (set false to stay on the last frame)
 ##     no_anim (bool) on the widget skips it; on a single Sprite2D skips that sprite.
+##
+## Z BANDS (decision 2026-12-22)
+##   GMC keeps every slide of the stack on screen and Godot's z_index is global, so a
+##   high-z element of a LOWER slide would draw over the slide above it. Each slide
+##   therefore owns a band of Z_BAND values: the display gives the slide root
+##   z = Z_BAND * (its place in the stack), and every element adds its own z to that
+##   (z_as_relative). Inside a design scene the EFFECTIVE z of every element (its own z
+##   plus its parents' z) must stay in 0 .. Z_BAND-1, and the root itself stays at 0.
+##   Values outside are reported as warnings. The per-slide level rule (0 = bottom /
+##   background, other levels 10 apart around 50) is in tools/mpf_yaml_import/normalize_z.py.
 
 # --- Configuration ------------------------------------------------------------
 
@@ -92,6 +104,9 @@ const GENERATED_NOTICE := "THIS FILE IS GENERATED from res://design. DO NOT EDIT
 
 ## Frame rate of generated spritesheet animations (see FRAME ANIMATIONS).
 const DEFAULT_ANIM_FPS := 10.0
+
+## Size of one slide's z band (see Z BANDS): effective z must be 0 <= z < Z_BAND.
+const Z_BAND := 100
 
 const MPF_SLIDE_SCRIPT := "res://addons/mpf-gmc/classes/mpf_slide.gd"
 const MPF_WIDGET_SCRIPT := "res://addons/mpf-gmc/classes/mpf_widget.gd"
@@ -187,6 +202,7 @@ func _build_from_design_scene(path: String) -> Array[Output]:
 
 	var widgets := _collect_widgets(path, root)
 	_check_layering(path, root)
+	_check_z_band(path, root)
 	# Instances of shared widgets still count as widgets here, so a slide animation
 	# track that reaches into one is reported as crossing the slide/widget boundary.
 	_check_slide_animation_player(path, root, widgets)
@@ -266,6 +282,7 @@ func _build_from_widget_design_scene(path: String, root: Control) -> Array[Outpu
 		if node is MPFSlide or node is MPFWidget:
 			_error("%s: node '%s' is an %s inside a shared widget. Nested slides/widgets are not supported." % [path, root.get_path_to(node), _type_name(node)])
 	_check_widget(path, root, root)
+	_check_z_band(path, root, false)
 	var self_as_widget: Array[Control] = [root]
 	_check_animation_tracks(path, root, self_as_widget)
 
@@ -280,6 +297,38 @@ func _build_from_widget_design_scene(path: String, root: Control) -> Array[Outpu
 		result.append(output)
 	root.free()
 	return result
+
+
+## Warns about z values that leave the slide's band (see Z BANDS).
+## `root_is_slide`: a slide root's own z is replaced at runtime by the display, so it
+## must be 0 and does not count; a shared widget's root does count, because the whole
+## widget sits inside the band of the slide it is played on.
+func _check_z_band(path: String, root: Node, root_is_slide := true) -> void:
+	if root_is_slide and root is CanvasItem and root.z_index != 0:
+		_warn("%s: the slide root has z_index %d. The display gives every slide its own z band at runtime and overwrites this; put the value on the elements instead." % [path, root.z_index])
+	var nodes: Array[Node] = [root]
+	nodes.append_array(_descendants(root))
+	for node in nodes:
+		if not (node is CanvasItem):
+			continue
+		var where := "%s: node '%s'" % [path, root.get_path_to(node)]
+		if not node.z_as_relative:
+			_warn("%s has 'Z As Relative' turned off: its z_index is absolute, so it ignores the slide's z band and can draw over other slides." % where)
+			continue
+		# Effective z inside the slide = own z + every ancestor's z (z_as_relative adds
+		# them up), up to - but not including - a slide root.
+		var effective := 0
+		var current: Node = node
+		while current != null:
+			if current == root and root_is_slide:
+				break
+			if current is CanvasItem:
+				effective += current.z_index
+			if current == root:
+				break
+			current = current.get_parent()
+		if effective < 0 or effective >= Z_BAND:
+			_warn("%s has an effective z of %d (its own z_index plus its parents'). It must stay in 0..%d, or it draws into the band of a neighbouring slide." % [where, effective, Z_BAND - 1])
 
 
 ## Properties an instance may carry without changing the output. The editor writes
@@ -535,6 +584,19 @@ func _add_frame_animation(widget: Control, layout: Control, widget_name: String,
 			animation.track_insert_key(track, frame / fps, frame)
 		length = maxf(length, frame_count / fps)
 	animation.length = length
+
+	# A one-shot animation disappears when it ends (decision 2026-12-22): e.g. the HC
+	# super gun turns in once, then only the static gun widget below it is seen. A
+	# discrete "visible" track on the layout node: shown at 0, hidden at the very end.
+	# Re-playing the widget creates a new instance, which starts visible again.
+	# Opt out per widget with metadata anim_hide_at_end = false (then it stays on its
+	# last frame).
+	if animation.loop_mode == Animation.LOOP_NONE and bool(widget.get_meta(&"anim_hide_at_end", true)):
+		var visible_track := animation.add_track(Animation.TYPE_VALUE)
+		animation.track_set_path(visible_track, NodePath(".:visible"))
+		animation.value_track_set_update_mode(visible_track, Animation.UPDATE_DISCRETE)
+		animation.track_insert_key(visible_track, 0.0, true)
+		animation.track_insert_key(visible_track, length, false)
 
 	var library := AnimationLibrary.new()
 	library.add_animation(animation_name, animation)

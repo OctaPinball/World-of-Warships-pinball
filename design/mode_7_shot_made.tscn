@@ -16,6 +16,13 @@ offset_bottom = 32.0
 script = ExtResource("1_ci3pr")
 metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="cons_7_background" type="Sprite2D" parent="."]
 texture = ExtResource("2_ryo1m")
 centered = false
@@ -23,7 +30,7 @@ metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: mode_7_shot_made_slide_1
 
 [node name="Label" type="Label" parent="."]
 self_modulate = Color(0, 1, 1, 1)
-z_index = 2
+z_index = 40
 layout_mode = 0
 offset_left = -64.0
 offset_right = 192.0
@@ -36,7 +43,7 @@ metadata/mpf_ink_shift = -2.0
 metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: mode_7_shot_made_slide_2 #1"
 
 [node name="Label_2" type="Label" parent="."]
-z_index = 2
+z_index = 40
 layout_mode = 0
 offset_left = -64.0
 offset_top = -30.0
@@ -63,7 +70,7 @@ script = ExtResource("5_vxngp")
 metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
 
 [node name="cons_7_foreground" type="Sprite2D" parent="m7_foreground"]
-z_index = 102
+z_index = 60
 texture = ExtResource("6_p0226")
 centered = false
 metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: m7_foreground #1"
@@ -76,7 +83,7 @@ script = ExtResource("5_vxngp")
 metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
 
 [node name="cons_7_torp" type="Sprite2D" parent="m7_torpedo_1"]
-z_index = 101
+z_index = 50
 position = Vector2(13, 22)
 texture = ExtResource("7_1ri7l")
 centered = false
@@ -90,7 +97,7 @@ script = ExtResource("5_vxngp")
 metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
 
 [node name="cons_7_torp" type="Sprite2D" parent="m7_torpedo_2"]
-z_index = 101
+z_index = 50
 position = Vector2(13, 12)
 texture = ExtResource("7_1ri7l")
 centered = false
@@ -104,7 +111,7 @@ script = ExtResource("5_vxngp")
 metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
 
 [node name="cons_7_torp" type="Sprite2D" parent="m7_torpedo_3"]
-z_index = 101
+z_index = 50
 position = Vector2(13, 2)
 texture = ExtResource("7_1ri7l")
 centered = false

@@ -1001,74 +1001,107 @@ widget_player:
   timer_mode_freeze_complete:
     frozen_widget:
       action: remove
+      slide: mode_slide
     frozen_widget_0:
       action: remove
+      slide: mode_slide
     frozen_widget_1:
       action: remove
+      slide: mode_slide
     frozen_widget_2:
       action: remove
+      slide: mode_slide
     frozen_widget_3:
       action: remove
+      slide: mode_slide
     frozen_widget_4:
       action: remove
+      slide: mode_slide
     frozen_widget_5:
       action: remove
+      slide: mode_slide
     frozen_widget_6:
       action: remove
+      slide: mode_slide
     frozen_widget_7:
       action: remove
+      slide: mode_slide
     frozen_widget_8:
       action: remove
+      slide: mode_slide
     frozen_widget_9:
       action: remove
+      slide: mode_slide
     frozen_widget_10:
       action: remove
+      slide: mode_slide
     frozen_widget_11:
       action: remove
+      slide: mode_slide
     frozen_widget_12:
       action: remove
+      slide: mode_slide
     frozen_widget_13:
       action: remove
+      slide: mode_slide
     frozen_widget_14:
       action: remove
+      slide: mode_slide
     frozen_widget_15:
       action: remove
+      slide: mode_slide
   player_mode_timer_mode_freeze_tick{value != 16}:
     frozen_widget:
       slide: mode_slide
       action: play
     frozen_widget_0:
       action: remove
+      slide: mode_slide
     frozen_widget_1:
       action: remove
+      slide: mode_slide
     frozen_widget_2:
       action: remove
+      slide: mode_slide
     frozen_widget_3:
       action: remove
+      slide: mode_slide
     frozen_widget_4:
       action: remove
+      slide: mode_slide
     frozen_widget_5:
       action: remove
+      slide: mode_slide
     frozen_widget_6:
       action: remove
+      slide: mode_slide
     frozen_widget_7:
       action: remove
+      slide: mode_slide
     frozen_widget_8:
       action: remove
+      slide: mode_slide
     frozen_widget_9:
       action: remove
+      slide: mode_slide
     frozen_widget_10:
       action: remove
+      slide: mode_slide
     frozen_widget_11:
       action: remove
+      slide: mode_slide
     frozen_widget_12:
       action: remove
+      slide: mode_slide
     frozen_widget_13:
       action: remove
+      slide: mode_slide
     frozen_widget_14:
       action: remove
+      slide: mode_slide
     frozen_widget_15:
       action: remove
+      slide: mode_slide
   player_mode_timer_mode_freeze_tick{value == 1}:
     frozen_widget_0:
       slide: mode_slide

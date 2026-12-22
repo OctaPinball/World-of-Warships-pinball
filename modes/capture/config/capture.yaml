@@ -52,16 +52,22 @@ widget_player:
   check_capturing_letter:
     widget_a:
       action: remove
+      slide: capturing_slide
     widget_b:
       action: remove
+      slide: capturing_slide
     widget_c:
       action: remove
+      slide: capturing_slide
     widget_d:
       action: remove
+      slide: capturing_slide
     widget_e:
       action: remove
+      slide: capturing_slide
     widget_flag:
       action: remove
+      slide: capturing_slide
   check_capturing_letter{device.counters.capture_global_counter.value == 6}:
     widget_a:
       action: play
@@ -93,6 +99,7 @@ widget_player:
   remove_capturing_widget_1_1:
     capturing_1_widget_1:
       action: remove
+      slide: capturing_slide
   active_capturing_widget_1_2:
     capturing_1_widget_2:
       action: play
@@ -100,6 +107,7 @@ widget_player:
   remove_capturing_widget_1_2:
     capturing_1_widget_2:
       action: remove
+      slide: capturing_slide
 
   active_capturing_widget_2_1:
     capturing_2_widget_1:
@@ -108,6 +116,7 @@ widget_player:
   remove_capturing_widget_2_1:
     capturing_2_widget_1:
       action: remove
+      slide: capturing_slide
   active_capturing_widget_2_2:
     capturing_2_widget_2:
       action: play
@@ -115,6 +124,7 @@ widget_player:
   remove_capturing_widget_2_2:
     capturing_2_widget_2:
       action: remove
+      slide: capturing_slide
 
   active_capturing_widget_3_1:
     capturing_3_widget_1:
@@ -123,6 +133,7 @@ widget_player:
   remove_capturing_widget_3_1:
     capturing_3_widget_1:
       action: remove
+      slide: capturing_slide
   active_capturing_widget_3_2:
     capturing_3_widget_2:
       action: play
@@ -130,6 +141,7 @@ widget_player:
   remove_capturing_widget_3_2:
     capturing_3_widget_2:
       action: remove
+      slide: capturing_slide
 
   active_capturing_widget_4_1:
     capturing_4_widget_1:
@@ -138,6 +150,7 @@ widget_player:
   remove_capturing_widget_4_1:
     capturing_4_widget_1:
       action: remove
+      slide: capturing_slide
   active_capturing_widget_4_2:
     capturing_4_widget_2:
       action: play
@@ -145,6 +158,7 @@ widget_player:
   remove_capturing_widget_4_2:
     capturing_4_widget_2:
       action: remove
+      slide: capturing_slide
 
   active_capturing_widget_5_1:
     capturing_5_widget_1:
@@ -153,6 +167,7 @@ widget_player:
   remove_capturing_widget_5_1:
     capturing_5_widget_1:
       action: remove
+      slide: capturing_slide
   active_capturing_widget_5_2:
     capturing_5_widget_2:
       action: play
@@ -160,6 +175,7 @@ widget_player:
   remove_capturing_widget_5_2:
     capturing_5_widget_2:
       action: remove
+      slide: capturing_slide
 
 
 #  remove_capturing_letter:

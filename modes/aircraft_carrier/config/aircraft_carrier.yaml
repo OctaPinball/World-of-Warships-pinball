@@ -97,53 +97,65 @@ widget_player:
   aircraft_carrier_middle_planes_remove:
     aircarft_carrier_plane_drop_1:
       action: remove
+      slide: aircraft_carrier_slide
     aircarft_carrier_plane_drop_4:
       action: remove
+      slide: aircraft_carrier_slide
   aircraft_carrier_side_planes_remove:
     aircarft_carrier_plane_drop_2:
       action: remove
+      slide: aircraft_carrier_slide
     aircarft_carrier_plane_drop_3:
       action: remove
+      slide: aircraft_carrier_slide
     aircarft_carrier_plane_drop_5:
       action: remove
+      slide: aircraft_carrier_slide
     aircarft_carrier_plane_drop_6:
       action: remove
+      slide: aircraft_carrier_slide
   aircarft_carrier_plane_drop_1_check:
     aircarft_carrier_plane_drop_1:
       action: play
       slide: aircraft_carrier_slide
     aircarft_carrier_plane_1:
       action: remove
+      slide: aircraft_carrier_slide
   aircarft_carrier_plane_drop_2_check:
     aircarft_carrier_plane_drop_2:
       action: play
       slide: aircraft_carrier_slide
     aircarft_carrier_plane_2:
       action: remove
+      slide: aircraft_carrier_slide
   aircarft_carrier_plane_drop_3_check:
     aircarft_carrier_plane_drop_3:
       action: play
       slide: aircraft_carrier_slide
     aircarft_carrier_plane_3:
       action: remove
+      slide: aircraft_carrier_slide
   aircarft_carrier_plane_drop_4_check:
     aircarft_carrier_plane_drop_4:
       action: play
       slide: aircraft_carrier_slide
     aircarft_carrier_plane_4:
       action: remove
+      slide: aircraft_carrier_slide
   aircarft_carrier_plane_drop_5_check:
     aircarft_carrier_plane_drop_5:
       action: play
       slide: aircraft_carrier_slide
     aircarft_carrier_plane_5:
       action: remove
+      slide: aircraft_carrier_slide
   aircarft_carrier_plane_drop_6_check:
     aircarft_carrier_plane_drop_6:
       action: play
       slide: aircraft_carrier_slide
     aircarft_carrier_plane_6:
       action: remove
+      slide: aircraft_carrier_slide
   aircraft_carrier_torpedo_1_check:
     aircraft_carrier_torpedo_1:
       action: play
@@ -267,6 +279,7 @@ widget_player:
   aircarft_carrier_background_2_remove:
     aircarft_carrier_background_2:
       action: remove
+      slide: aircraft_carrier_slide
   aircarft_carrier_background_2_start:
     aircarft_carrier_background_2:
       action: play
@@ -274,6 +287,7 @@ widget_player:
   aircarft_carrier_background_3_remove:
     aircarft_carrier_background_3:
       action: remove
+      slide: aircraft_carrier_slide
   aircarft_carrier_background_3_start:
     aircarft_carrier_background_3:
       action: play
@@ -281,6 +295,7 @@ widget_player:
   aircarft_carrier_background_1_remove:
     aircarft_carrier_background_1:
       action: remove
+      slide: aircraft_carrier_slide
 
 
   start_aircraft_carrier_plane_explosion_1:
@@ -293,9 +308,11 @@ widget_player:
       slide: aircraft_carrier_slide
     aircarft_carrier_plane_1:
       action: remove
+      slide: aircraft_carrier_slide
   end_aircraft_carrier_plane_explosion_1:
     aircraft_carrier_plane_explosion_1:
       action: remove
+      slide: aircraft_carrier_slide
   start_aircraft_carrier_splash_1:
     aircraft_carrier_splash_1:
       action: play
@@ -303,9 +320,11 @@ widget_player:
   end_aircraft_carrier_crash_1:
     aircraft_carrier_crash_1:
       action: remove
+      slide: aircraft_carrier_slide
   end_aircraft_carrier_splash_1:
     aircraft_carrier_splash_1:
       action: remove
+      slide: aircraft_carrier_slide
   start_aircraft_carrier_aa_shell_1:
     aircraft_carrier_aa_shell_1:
       action: play
@@ -313,6 +332,7 @@ widget_player:
   end_aircraft_carrier_aa_shell_1:
     aircraft_carrier_aa_shell_1:
       action: remove
+      slide: aircraft_carrier_slide
 
 
   start_aircraft_carrier_plane_explosion_2:
@@ -325,9 +345,11 @@ widget_player:
       slide: aircraft_carrier_slide
     aircarft_carrier_plane_2:
       action: remove
+      slide: aircraft_carrier_slide
   end_aircraft_carrier_plane_explosion_2:
     aircraft_carrier_plane_explosion_2:
       action: remove
+      slide: aircraft_carrier_slide
   start_aircraft_carrier_splash_2:
     aircraft_carrier_splash_2:
       action: play
@@ -335,9 +357,11 @@ widget_player:
   end_aircraft_carrier_crash_2:
     aircraft_carrier_crash_2:
       action: remove
+      slide: aircraft_carrier_slide
   end_aircraft_carrier_splash_2:
     aircraft_carrier_splash_2:
       action: remove
+      slide: aircraft_carrier_slide
   start_aircraft_carrier_aa_shell_2:
     aircraft_carrier_aa_shell_2:
       action: play
@@ -345,6 +369,7 @@ widget_player:
   end_aircraft_carrier_aa_shell_2:
     aircraft_carrier_aa_shell_2:
       action: remove
+      slide: aircraft_carrier_slide
 
 
   start_aircraft_carrier_plane_explosion_3:
@@ -357,9 +382,11 @@ widget_player:
       slide: aircraft_carrier_slide
     aircarft_carrier_plane_3:
       action: remove
+      slide: aircraft_carrier_slide
   end_aircraft_carrier_plane_explosion_3:
     aircraft_carrier_plane_explosion_3:
       action: remove
+      slide: aircraft_carrier_slide
   start_aircraft_carrier_splash_3:
     aircraft_carrier_splash_3:
       action: play
@@ -367,9 +394,11 @@ widget_player:
   end_aircraft_carrier_crash_3:
     aircraft_carrier_crash_3:
       action: remove
+      slide: aircraft_carrier_slide
   end_aircraft_carrier_splash_3:
     aircraft_carrier_splash_3:
       action: remove
+      slide: aircraft_carrier_slide
   start_aircraft_carrier_aa_shell_3:
     aircraft_carrier_aa_shell_3:
       action: play
@@ -377,6 +406,7 @@ widget_player:
   end_aircraft_carrier_aa_shell_3:
     aircraft_carrier_aa_shell_3:
       action: remove
+      slide: aircraft_carrier_slide
 
 
   start_aircraft_carrier_plane_explosion_4:
@@ -389,9 +419,11 @@ widget_player:
       slide: aircraft_carrier_slide
     aircarft_carrier_plane_4:
       action: remove
+      slide: aircraft_carrier_slide
   end_aircraft_carrier_plane_explosion_4:
     aircraft_carrier_plane_explosion_4:
       action: remove
+      slide: aircraft_carrier_slide
   start_aircraft_carrier_splash_4:
     aircraft_carrier_splash_4:
       action: play
@@ -399,9 +431,11 @@ widget_player:
   end_aircraft_carrier_crash_4:
     aircraft_carrier_crash_4:
       action: remove
+      slide: aircraft_carrier_slide
   end_aircraft_carrier_splash_4:
     aircraft_carrier_splash_4:
       action: remove
+      slide: aircraft_carrier_slide
   start_aircraft_carrier_aa_shell_4:
     aircraft_carrier_aa_shell_4:
       action: play
@@ -409,6 +443,7 @@ widget_player:
   end_aircraft_carrier_aa_shell_4:
     aircraft_carrier_aa_shell_4:
       action: remove
+      slide: aircraft_carrier_slide
 
 
   s_left_loop_made_active:

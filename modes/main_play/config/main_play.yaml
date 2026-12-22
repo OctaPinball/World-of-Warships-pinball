@@ -151,8 +151,10 @@ widget_player:
   logicblock_bomb_counter_hit{current_player.bomb_animation_no_more == 0}:
     bomb_complete_widget:
       action: remove
+      slide: bomb_advance_slide
     bomb_advance_widget:
       action: remove
+      slide: bomb_advance_slide
   logicblock_bomb_counter_hit{device.counters.bomb_counter.value == 3 and current_player.bomb_animation_no_more == 0}:
     bomb_complete_widget:
       action: play
@@ -164,10 +166,13 @@ widget_player:
   start_advance_bomb_animation:
     bomb_1_advance_widget:
       action: remove
+      slide: bomb_advance_slide
     bomb_2_advance_widget:
       action: remove
+      slide: bomb_advance_slide
     bomb_3_advance_widget:
       action: remove
+      slide: bomb_advance_slide
   start_advance_bomb_animation_1:
     bomb_1_advance_widget:
       slide: bomb_advance_slide

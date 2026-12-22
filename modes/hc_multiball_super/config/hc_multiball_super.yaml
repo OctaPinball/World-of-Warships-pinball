@@ -174,6 +174,7 @@ widget_player:
   super_lock_2:
     gun_1_side:
       action: remove
+      slide: hc_super_slide
     gun_1_animation:
       action: play
       slide: hc_super_slide
@@ -183,6 +184,7 @@ widget_player:
   super_lock_1:
     gun_2_side:
       action: remove
+      slide: hc_super_slide
     gun_2_animation:
       action: play
       slide: hc_super_slide
@@ -192,6 +194,7 @@ widget_player:
   super_lock_3:
     gun_3_side:
       action: remove
+      slide: hc_super_slide
     gun_3_animation:
       action: play
       slide: hc_super_slide
@@ -241,76 +244,106 @@ widget_player:
   update_super_text_1_offline:
     mb3_aiming:
       action: remove
+      slide: hc_super_slide
     mb3_offline:
       action: play
       slide: hc_super_slide
   update_super_text_2_offline:
     mb2_aiming:
       action: remove
+      slide: hc_super_slide
     mb2_offline:
       action: play
       slide: hc_super_slide
     mb3_aiming:
       action: remove
+      slide: hc_super_slide
     mb3_offline:
       action: play
       slide: hc_super_slide
   check_super_text_locked:
     mb1_aiming:
       action: remove
+      slide: hc_super_slide
     mb2_aiming:
       action: remove
+      slide: hc_super_slide
     mb3_aiming:
       action: remove
+      slide: hc_super_slide
     mb1_locked:
       action: remove
+      slide: hc_super_slide
     mb2_locked:
       action: remove
+      slide: hc_super_slide
     mb3_locked:
       action: remove
+      slide: hc_super_slide
     mb1_offline:
       action: remove
+      slide: hc_super_slide
     mb2_offline:
       action: remove
+      slide: hc_super_slide
     mb3_offline:
       action: remove
+      slide: hc_super_slide
   remove_super_screen:
     mb1_aiming:
       action: remove
+      slide: hc_super_slide
     mb2_aiming:
       action: remove
+      slide: hc_super_slide
     mb3_aiming:
       action: remove
+      slide: hc_super_slide
     mb1_locked:
       action: remove
+      slide: hc_super_slide
     mb2_locked:
       action: remove
+      slide: hc_super_slide
     mb3_locked:
       action: remove
+      slide: hc_super_slide
     mb1_offline:
       action: remove
+      slide: hc_super_slide
     mb2_offline:
       action: remove
+      slide: hc_super_slide
     mb3_offline:
       action: remove
+      slide: hc_super_slide
     gun_1_side:
       action: remove
+      slide: hc_super_slide
     gun_2_side:
       action: remove
+      slide: hc_super_slide
     gun_3_side:
       action: remove
+      slide: hc_super_slide
     gun_1_face:
       action: remove
+      slide: hc_super_slide
     gun_2_face:
       action: remove
+      slide: hc_super_slide
     gun_3_face:
       action: remove
+      slide: hc_super_slide
     gun_1_animation:
       action: remove
+      slide: hc_super_slide
     gun_2_animation:
       action: remove
+      slide: hc_super_slide
     gun_3_animation:
       action: remove
+      slide: hc_super_slide
   start_super_muzzle_1:
     super_muzzle_1:
       action: play
@@ -322,9 +355,11 @@ widget_player:
   remove_super_muzzle_1:
     super_muzzle_1:
       action: remove
+      slide: hc_super_slide
   remove_super_text_1:
     super_jackpot_1:
       action: remove
+      slide: hc_super_slide
   start_super_muzzle_2:
     super_muzzle_2:
       action: play
@@ -336,9 +371,11 @@ widget_player:
   remove_super_muzzle_2:
     super_muzzle_2:
       action: remove
+      slide: hc_super_slide
   remove_super_text_2:
     super_jackpot_2:
       action: remove
+      slide: hc_super_slide
   start_super_muzzle_3:
     super_muzzle_3:
       action: play
@@ -350,9 +387,11 @@ widget_player:
   remove_super_muzzle_3:
     super_muzzle_3:
       action: remove
+      slide: hc_super_slide
   remove_super_text_3:
     super_jackpot_3:
       action: remove
+      slide: hc_super_slide
 
 
 #~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.

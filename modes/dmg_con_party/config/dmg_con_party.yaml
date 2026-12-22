@@ -386,28 +386,38 @@ widget_player:
       slide: dmg_con_party_slide
     flood:
       action: remove
+      slide: dmg_con_party_slide
     module_steering_gear:
       action: remove
+      slide: dmg_con_party_slide
     module_torpedo:
       action: remove
+      slide: dmg_con_party_slide
     module_main_battery:
       action: remove
+      slide: dmg_con_party_slide
     fire:
       action: remove
+      slide: dmg_con_party_slide
     module_engine:
       action: remove
+      slide: dmg_con_party_slide
     dmg_con_jackpot_widget:
       action: play
       slide: dmg_con_party_slide
     dmg_con_jackpot_value_widget:
       action: remove
+      slide: dmg_con_party_slide
     dmg_con_timer_widget: 
       action: remove
+      slide: dmg_con_party_slide
   clear_state_end:
     dmg_con_jackpot_widget:
       action: remove
+      slide: dmg_con_party_slide
     dmg_con_clear_widget:
       action: remove
+      slide: dmg_con_party_slide
     dmg_con_jackpot_value_widget:
       action: play
       slide: dmg_con_party_slide

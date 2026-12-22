@@ -22,6 +22,13 @@ offset_bottom = 32.0
 script = ExtResource("1_laeif")
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="Label" type="Label" parent="."]
 layout_mode = 0
 offset_left = -48.0
@@ -36,7 +43,7 @@ metadata/mpf_ink_shift = -3.0
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_slide #1"
 
 [node name="ColorRect" type="ColorRect" parent="."]
-z_index = 110
+z_index = 60
 layout_mode = 0
 offset_left = 64.0
 offset_right = 67.0
@@ -46,7 +53,7 @@ color = Color(0, 0, 0, 1)
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_slide #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="."]
-z_index = 110
+z_index = 60
 layout_mode = 0
 offset_left = 99.0
 offset_right = 102.0
@@ -56,7 +63,7 @@ color = Color(0, 0, 0, 1)
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_slide #3"
 
 [node name="dmg_con_party_icon" type="Sprite2D" parent="."]
-z_index = 100
+z_index = 50
 position = Vector2(2, 2)
 texture = ExtResource("3_7h6dt")
 centered = false
@@ -91,7 +98,7 @@ metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
 
 [node name="Label" type="Label" parent="dmg_con_clear_widget"]
 self_modulate = Color(0, 1, 0.7490196, 1)
-z_index = 120
+z_index = 80
 layout_mode = 0
 offset_left = -110.0
 offset_top = -14.0
@@ -110,7 +117,7 @@ metadata/mpf_ink_shift = 2.0
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_clear_widget #1"
 
 [node name="ColorRect" type="ColorRect" parent="dmg_con_clear_widget"]
-z_index = 90
+z_index = 40
 layout_mode = 0
 offset_left = 1.0
 offset_top = 1.0
@@ -121,7 +128,7 @@ color = Color(0, 0, 0, 1)
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_clear_widget #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="dmg_con_clear_widget"]
-z_index = 80
+z_index = 30
 layout_mode = 0
 offset_right = 32.0
 offset_bottom = 32.0
@@ -131,7 +138,7 @@ metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_cl
 
 [node name="ColorRect_3" type="ColorRect" parent="dmg_con_clear_widget"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 110
+z_index = 60
 layout_mode = 0
 offset_left = 1.0
 offset_top = 1.0
@@ -143,7 +150,7 @@ metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_cl
 
 [node name="ColorRect_4" type="ColorRect" parent="dmg_con_clear_widget"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 115
+z_index = 70
 layout_mode = 0
 offset_left = 1.0
 offset_top = -1.0
@@ -229,7 +236,7 @@ metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
 
 [node name="Label" type="Label" parent="dmg_con_party_countdown"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 120
+z_index = 80
 layout_mode = 0
 offset_left = -110.0
 offset_top = -14.0
@@ -248,7 +255,7 @@ metadata/mpf_ink_shift = 2.0
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_countdown #1"
 
 [node name="ColorRect" type="ColorRect" parent="dmg_con_party_countdown"]
-z_index = 90
+z_index = 40
 layout_mode = 0
 offset_left = 1.0
 offset_top = 1.0
@@ -259,7 +266,7 @@ color = Color(0, 0, 0, 1)
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_countdown #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="dmg_con_party_countdown"]
-z_index = 80
+z_index = 30
 layout_mode = 0
 offset_right = 32.0
 offset_bottom = 32.0
@@ -269,7 +276,7 @@ metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_pa
 
 [node name="ColorRect_3" type="ColorRect" parent="dmg_con_party_countdown"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 110
+z_index = 60
 layout_mode = 0
 offset_left = 1.0
 offset_top = 1.0
@@ -281,7 +288,7 @@ metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_pa
 
 [node name="ColorRect_4" type="ColorRect" parent="dmg_con_party_countdown"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 115
+z_index = 70
 layout_mode = 0
 offset_left = 1.0
 offset_top = -1.0
@@ -299,7 +306,7 @@ metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
 
 [node name="Label" type="Label" parent="dmg_con_timer_widget"]
 self_modulate = Color(0.98039216, 0.8, 0.18039216, 1)
-z_index = 120
+z_index = 80
 layout_mode = 0
 offset_left = -110.0
 offset_top = -14.0
@@ -318,7 +325,7 @@ metadata/mpf_ink_shift = 2.0
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_timer_widget #1"
 
 [node name="ColorRect" type="ColorRect" parent="dmg_con_timer_widget"]
-z_index = 90
+z_index = 40
 layout_mode = 0
 offset_left = 1.0
 offset_top = 1.0
@@ -329,7 +336,7 @@ color = Color(0, 0, 0, 1)
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_timer_widget #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="dmg_con_timer_widget"]
-z_index = 80
+z_index = 30
 layout_mode = 0
 offset_right = 32.0
 offset_bottom = 32.0
@@ -339,7 +346,7 @@ metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_ti
 
 [node name="ColorRect_3" type="ColorRect" parent="dmg_con_timer_widget"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 110
+z_index = 60
 layout_mode = 0
 offset_left = 1.0
 offset_top = 1.0
@@ -351,7 +358,7 @@ metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_ti
 
 [node name="ColorRect_4" type="ColorRect" parent="dmg_con_timer_widget"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 115
+z_index = 70
 layout_mode = 0
 offset_left = 1.0
 offset_top = -1.0
@@ -368,7 +375,7 @@ script = ExtResource("5_o1s85")
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
 
 [node name="module_fire" type="Sprite2D" parent="fire"]
-z_index = 110
+z_index = 60
 position = Vector2(96, 7)
 texture = ExtResource("8_fen15")
 centered = false
@@ -382,7 +389,7 @@ script = ExtResource("5_o1s85")
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
 
 [node name="flood" type="Sprite2D" parent="flood"]
-z_index = 110
+z_index = 60
 position = Vector2(32, 7)
 texture = ExtResource("9_nvrbb")
 centered = false
@@ -396,7 +403,7 @@ script = ExtResource("5_o1s85")
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
 
 [node name="module_engine" type="Sprite2D" parent="module_engine"]
-z_index = 110
+z_index = 60
 position = Vector2(112, 7)
 texture = ExtResource("10_xn5p2")
 centered = false
@@ -410,7 +417,7 @@ script = ExtResource("5_o1s85")
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
 
 [node name="module_main_battery" type="Sprite2D" parent="module_main_battery"]
-z_index = 110
+z_index = 60
 position = Vector2(80, 7)
 texture = ExtResource("11_jwrf2")
 centered = false
@@ -424,7 +431,7 @@ script = ExtResource("5_o1s85")
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
 
 [node name="module_steering_gear" type="Sprite2D" parent="module_steering_gear"]
-z_index = 110
+z_index = 60
 position = Vector2(48, 7)
 texture = ExtResource("12_gm4su")
 centered = false
@@ -438,7 +445,7 @@ script = ExtResource("5_o1s85")
 metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
 
 [node name="module_torpedo" type="Sprite2D" parent="module_torpedo"]
-z_index = 110
+z_index = 60
 position = Vector2(64, 7)
 texture = ExtResource("13_hgww6")
 centered = false

@@ -21,6 +21,13 @@ offset_bottom = 32.0
 script = ExtResource("1_lahlg")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="c_1_widget_b" type="Control" parent="."]
 anchors_preset = 0
 offset_right = 128.0
@@ -341,7 +348,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_1_1_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 1)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -355,7 +362,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_1_1_g"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 1)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -369,7 +376,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_1_1_r"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 1)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -383,7 +390,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_1_1_y"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 1)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -397,7 +404,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_1_2_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 5)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -411,7 +418,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_1_2_g"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 5)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -425,7 +432,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_1_2_r"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 5)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -439,7 +446,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_1_2_y"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 5)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -453,7 +460,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_1_3_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 9)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -467,7 +474,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_1_3_g"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 9)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -481,7 +488,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_1_3_r"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 9)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -495,7 +502,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_1_3_y"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 9)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -509,7 +516,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_1_4_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 13)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -523,7 +530,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_1_4_g"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 13)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -537,7 +544,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_1_4_r"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 13)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -551,7 +558,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_1_4_y"]
-z_index = 110
+z_index = 50
 position = Vector2(27, 13)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -565,7 +572,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_2_1_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 1)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -579,7 +586,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_2_1_g"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 1)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -593,7 +600,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_2_1_r"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 1)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -607,7 +614,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_2_1_y"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 1)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -621,7 +628,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_2_2_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 5)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -635,7 +642,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_2_2_g"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 5)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -649,7 +656,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_2_2_r"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 5)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -663,7 +670,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_2_2_y"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 5)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -677,7 +684,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_2_3_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 9)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -691,7 +698,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_2_3_g"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 9)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -705,7 +712,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_2_3_r"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 9)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -719,7 +726,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_2_3_y"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 9)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -733,7 +740,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_2_4_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 13)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -747,7 +754,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_2_4_g"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 13)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -761,7 +768,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_2_4_r"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 13)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -775,7 +782,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_2_4_y"]
-z_index = 110
+z_index = 50
 position = Vector2(59, 13)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -789,7 +796,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_3_1_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 1)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -803,7 +810,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_3_1_g"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 1)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -817,7 +824,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_3_1_r"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 1)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -831,7 +838,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_3_1_y"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 1)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -845,7 +852,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_3_2_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 5)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -859,7 +866,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_3_2_g"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 5)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -873,7 +880,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_3_2_r"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 5)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -887,7 +894,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_3_2_y"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 5)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -901,7 +908,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_3_3_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 9)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -915,7 +922,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_3_3_g"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 9)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -929,7 +936,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_3_3_r"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 9)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -943,7 +950,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_3_3_y"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 9)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -957,7 +964,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_3_4_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 13)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -971,7 +978,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_3_4_g"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 13)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -985,7 +992,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_3_4_r"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 13)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -999,7 +1006,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_3_4_y"]
-z_index = 110
+z_index = 50
 position = Vector2(91, 13)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -1013,7 +1020,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_4_1_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 1)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -1027,7 +1034,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_4_1_g"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 1)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -1041,7 +1048,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_4_1_r"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 1)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -1055,7 +1062,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_4_1_y"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 1)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -1069,7 +1076,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_4_2_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 5)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -1083,7 +1090,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_4_2_g"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 5)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -1097,7 +1104,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_4_2_r"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 5)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -1111,7 +1118,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_4_2_y"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 5)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -1125,7 +1132,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_4_3_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 9)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -1139,7 +1146,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_4_3_g"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 9)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -1153,7 +1160,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_4_3_r"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 9)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -1167,7 +1174,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_4_3_y"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 9)
 texture = ExtResource("12_wswu1")
 centered = false
@@ -1181,7 +1188,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_blue" type="Sprite2D" parent="ca_4_4_bl"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 13)
 texture = ExtResource("9_ufk2l")
 centered = false
@@ -1195,7 +1202,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_green" type="Sprite2D" parent="ca_4_4_g"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 13)
 texture = ExtResource("10_gs1to")
 centered = false
@@ -1209,7 +1216,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_red" type="Sprite2D" parent="ca_4_4_r"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 13)
 texture = ExtResource("11_5mo7i")
 centered = false
@@ -1223,7 +1230,7 @@ script = ExtResource("2_kkyvr")
 metadata/mpf_source = "modes/commander_skill_manager/config/commander_skill_manager.yaml"
 
 [node name="ca_yellow" type="Sprite2D" parent="ca_4_4_y"]
-z_index = 110
+z_index = 50
 position = Vector2(123, 13)
 texture = ExtResource("12_wswu1")
 centered = false

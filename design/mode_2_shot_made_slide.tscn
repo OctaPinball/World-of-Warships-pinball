@@ -19,6 +19,13 @@ offset_bottom = 32.0
 script = ExtResource("1_jpeq0")
 metadata/mpf_source = "modes/mode_2/config/mode_2.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="match_ship" type="Sprite2D" parent="."]
 position = Vector2(27, 20)
 texture = ExtResource("2_23tlh")
@@ -59,12 +66,12 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("6_er3v7")
 metadata/mpf_source = "modes/mode_2/config/mode_2.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 metadata/mpf_expire = "0.9s"
 
 [node name="aa_1" type="Sprite2D" parent="aa_fire_1"]
-z_index = 110
+z_index = 50
 texture = ExtResource("7_klarp")
 centered = false
 hframes = 9
@@ -76,12 +83,12 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("6_er3v7")
 metadata/mpf_source = "modes/mode_2/config/mode_2.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 metadata/mpf_expire = "1.2s"
 
 [node name="aa_2" type="Sprite2D" parent="aa_fire_2"]
-z_index = 110
+z_index = 50
 texture = ExtResource("8_2j8qb")
 centered = false
 hframes = 12
@@ -93,12 +100,12 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("6_er3v7")
 metadata/mpf_source = "modes/mode_2/config/mode_2.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 metadata/mpf_expire = "1.3s"
 
 [node name="aa_3" type="Sprite2D" parent="aa_fire_3"]
-z_index = 110
+z_index = 50
 texture = ExtResource("9_3coeb")
 centered = false
 hframes = 13
@@ -110,12 +117,12 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("6_er3v7")
 metadata/mpf_source = "modes/mode_2/config/mode_2.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 metadata/mpf_expire = "1.2s"
 
 [node name="aa_4" type="Sprite2D" parent="aa_fire_4"]
-z_index = 110
+z_index = 50
 texture = ExtResource("10_ep72b")
 centered = false
 hframes = 12

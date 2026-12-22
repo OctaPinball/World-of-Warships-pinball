@@ -5,10 +5,15 @@ slide_player:
     hc_multiball_total_slide:
       priority: 600
       expire: 1.5s
+  # Hand-over without a gap (2026-12-22): slide_2 is started by sh_jackpot_to_super at
+  # +2 s. If slide_1 expired on its own at 2 s, GMC's timer would beat the event coming
+  # over BCP and hc_super_slide would flash in between. So slide_1 gets a longer safety
+  # expire and is removed in the SAME event that plays slide_2: play first, then remove
+  # (one BCP message, one frame, no slide becomes active in between).
   activate_super_transition_slide_1:
     super_transition_slide_1:
       priority: 600
-      expire: 2s
+      expire: 2.5s
       transition:
         type: fade
         duration: 0.3s
@@ -19,6 +24,8 @@ slide_player:
       transition:
         type: fade
         duration: 0.3s
+    super_transition_slide_1:
+      action: remove
   activate_jackpot_to_super:
     high_caliber:
       action: remove

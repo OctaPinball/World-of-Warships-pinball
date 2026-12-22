@@ -13,6 +13,13 @@ offset_bottom = 32.0
 script = ExtResource("1_mp3qe")
 metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="cm_3_2" type="Sprite2D" parent="."]
 texture = ExtResource("2_gb0rl")
 centered = false

@@ -26,6 +26,7 @@ from mpf_yaml.convert import Converter                          # noqa: E402
 from mpf_yaml.images import ImageIndex                          # noqa: E402
 from mpf_yaml.loader import included_config_files, load_all     # noqa: E402
 from mpf_yaml.report import Report                              # noqa: E402
+from mpf_yaml.z_levels import Groups, level_map                 # noqa: E402
 
 NAME_RE = re.compile(r"^[a-z0-9_]+$")
 # Characters Godot does not allow in node names.
@@ -162,6 +163,7 @@ class Exporter:
                                                   ", ".join(w["name"] for w in item["widgets"])))
 
         self._check_names(scenes, shared_scenes, existing)
+        self._normalize_z(scenes, shared_scenes, existing_scenes_out)
         r.stats["design scenes (slides)"] = len(scenes)
         r.stats["design scenes (shared widgets)"] = len(shared_scenes)
         r.stats["widgets for existing design scenes"] = sum(len(i["widgets"]) for i in existing_scenes_out)
@@ -256,6 +258,43 @@ class Exporter:
         result["path"] = "res://%s/%s.tscn" % (settings.SHARED_WIDGET_DIR, w)
         result["used_on"] = targets
         return result
+
+    def _normalize_z(self, scenes, shared_scenes, existing_scenes_out):
+        """yaml z values (50..500) -> each slide's 0..99 band, by the rule in z_levels.py.
+
+        Same grouping as normalize_z.py: a slide with its widgets is one group, and a
+        shared widget joins every slide it is used on. Widgets appended to an existing
+        design scene are fitted only among themselves: the existing scene's own z values
+        are not read here, so the report asks for a manual check.
+        """
+        groups = Groups()
+        nodes_of = defaultdict(list)       # group member -> its node dicts
+        for s in scenes:
+            member = "slide:" + s["name"]
+            groups.add(member)
+            nodes_of[member] += s["content"] + [n for w in s["widgets"] for n in w["elements"]]
+        for w in shared_scenes:
+            member = "shared:" + w["name"]
+            nodes_of[member] += w["elements"]
+            for target in w["used_on"]:
+                groups.join(member, "slide:" + target)
+        for item in existing_scenes_out:
+            member = "slide:" + item["name"]
+            groups.add(member)
+            nodes_of[member] += [n for w in item["widgets"] for n in w["elements"]]
+            if item["widgets"]:
+                self.report.warn("z fitted without the existing scene",
+                                 "%s: the appended widgets got 0..99 z values among themselves; "
+                                 "check them against the scene's own elements" % item["name"])
+        for members in groups.groups():
+            nodes = [n for m in members for n in nodes_of[m]]
+            try:
+                mapping = level_map(n["z_index"] for n in nodes)
+            except ValueError as err:
+                self.report.error("z levels", "%s: %s" % (", ".join(members), err))
+                continue
+            for n in nodes:
+                n["z_index"] = mapping[n["z_index"]]
 
     def _check_names(self, scenes, shared_scenes, existing):
         r = self.report

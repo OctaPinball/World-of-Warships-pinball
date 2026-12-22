@@ -193,6 +193,18 @@ func _make_slide(data: Dictionary) -> void:
 	root.size = DISPLAY_SIZE
 	root.set_meta(&"mpf_source", ", ".join(data.get("sources", [])))
 
+	# Opaque black background, the very first child (bottom of the slide, z 0).
+	# mpf-mc gave every slide background_color 000000ff by default, so a yaml slide always
+	# hid the slides below it; GMC draws the whole stack, so the background must be a real
+	# node. Delete it in the design scene where the slide should be see-through.
+	# (Same node as tools/mpf_yaml_import/add_slide_backgrounds.py; decision 2026-12-22.)
+	var background := ColorRect.new()
+	background.name = "background"
+	background.size = DISPLAY_SIZE
+	background.color = Color.BLACK
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(background)
+
 	# Slide content first: at runtime every widget draws above slide content anyway,
 	# and the generator warns about content placed after widgets.
 	var animated: Array[Sprite2D] = []

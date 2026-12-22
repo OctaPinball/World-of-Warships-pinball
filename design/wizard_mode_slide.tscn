@@ -15,6 +15,13 @@ offset_bottom = 32.0
 script = ExtResource("1_vkj5f")
 metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="cons_wizard_background" type="Sprite2D" parent="."]
 texture = ExtResource("2_0ichm")
 centered = false
@@ -22,7 +29,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_mode_sl
 
 [node name="Label" type="Label" parent="."]
 self_modulate = Color(1, 0.5019608, 0, 1)
-z_index = 150
+z_index = 80
 layout_mode = 0
 offset_left = -64.0
 offset_top = 15.0
@@ -36,7 +43,7 @@ metadata/mpf_ink_shift = -3.0
 metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_mode_slide #2"
 
 [node name="Label_2" type="Label" parent="."]
-z_index = 150
+z_index = 80
 layout_mode = 0
 offset_left = -64.0
 offset_top = 22.0
@@ -62,7 +69,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
 
 [node name="Label" type="Label" parent="m10_square"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -120.0
 offset_top = -23.0
@@ -81,7 +88,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m10_square #1"
 
 [node name="ColorRect" type="ColorRect" parent="m10_square"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 110
+z_index = 20
 layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
@@ -91,7 +98,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m10_square #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="m10_square"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 115
+z_index = 30
 layout_mode = 0
 offset_right = 16.0
 offset_bottom = 1.0
@@ -100,7 +107,7 @@ color = Color(0, 1, 0.5019608, 1)
 metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m10_square #3"
 
 [node name="ColorRect_3" type="ColorRect" parent="m10_square"]
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_top = 16.0
 offset_right = 16.0
@@ -118,7 +125,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
 
 [node name="Label" type="Label" parent="m1_square"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -104.0
 offset_top = -23.0
@@ -137,7 +144,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m1_square #1"
 
 [node name="ColorRect" type="ColorRect" parent="m1_square"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 110
+z_index = 20
 layout_mode = 0
 offset_left = 16.0
 offset_right = 32.0
@@ -148,7 +155,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m1_square #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="m1_square"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 115
+z_index = 30
 layout_mode = 0
 offset_left = 16.0
 offset_right = 32.0
@@ -158,7 +165,7 @@ color = Color(0, 1, 0.5019608, 1)
 metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m1_square #3"
 
 [node name="ColorRect_3" type="ColorRect" parent="m1_square"]
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = 16.0
 offset_top = 16.0
@@ -177,7 +184,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
 
 [node name="Label" type="Label" parent="m2_square"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -88.0
 offset_top = -23.0
@@ -196,7 +203,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m2_square #1"
 
 [node name="ColorRect" type="ColorRect" parent="m2_square"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 110
+z_index = 20
 layout_mode = 0
 offset_left = 32.0
 offset_right = 48.0
@@ -207,7 +214,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m2_square #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="m2_square"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 115
+z_index = 30
 layout_mode = 0
 offset_left = 32.0
 offset_right = 48.0
@@ -225,7 +232,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
 
 [node name="Label" type="Label" parent="m3_square"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -72.0
 offset_top = -23.0
@@ -244,7 +251,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m3_square #1"
 
 [node name="ColorRect" type="ColorRect" parent="m3_square"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 110
+z_index = 20
 layout_mode = 0
 offset_left = 48.0
 offset_right = 64.0
@@ -255,7 +262,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m3_square #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="m3_square"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 115
+z_index = 30
 layout_mode = 0
 offset_left = 48.0
 offset_right = 64.0
@@ -265,7 +272,7 @@ color = Color(0, 1, 0.5019608, 1)
 metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m3_square #3"
 
 [node name="ColorRect_3" type="ColorRect" parent="m3_square"]
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = 48.0
 offset_top = 16.0
@@ -284,7 +291,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
 
 [node name="Label" type="Label" parent="m4_square"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -56.0
 offset_top = -23.0
@@ -303,7 +310,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m4_square #1"
 
 [node name="ColorRect" type="ColorRect" parent="m4_square"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 110
+z_index = 20
 layout_mode = 0
 offset_left = 64.0
 offset_right = 80.0
@@ -314,7 +321,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m4_square #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="m4_square"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 115
+z_index = 30
 layout_mode = 0
 offset_left = 64.0
 offset_right = 80.0
@@ -324,7 +331,7 @@ color = Color(0, 1, 0.5019608, 1)
 metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m4_square #3"
 
 [node name="ColorRect_3" type="ColorRect" parent="m4_square"]
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = 64.0
 offset_top = 16.0
@@ -343,7 +350,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
 
 [node name="Label" type="Label" parent="m5_square"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -40.0
 offset_top = -23.0
@@ -362,7 +369,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m5_square #1"
 
 [node name="ColorRect" type="ColorRect" parent="m5_square"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 110
+z_index = 20
 layout_mode = 0
 offset_left = 80.0
 offset_right = 96.0
@@ -373,7 +380,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m5_square #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="m5_square"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 115
+z_index = 30
 layout_mode = 0
 offset_left = 80.0
 offset_right = 96.0
@@ -383,7 +390,7 @@ color = Color(0, 1, 0.5019608, 1)
 metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m5_square #3"
 
 [node name="ColorRect_3" type="ColorRect" parent="m5_square"]
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = 80.0
 offset_top = 16.0
@@ -402,7 +409,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
 
 [node name="Label" type="Label" parent="m6_square"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -24.0
 offset_top = -23.0
@@ -421,7 +428,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m6_square #1"
 
 [node name="ColorRect" type="ColorRect" parent="m6_square"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 110
+z_index = 20
 layout_mode = 0
 offset_left = 96.0
 offset_right = 112.0
@@ -432,7 +439,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m6_square #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="m6_square"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 115
+z_index = 30
 layout_mode = 0
 offset_left = 96.0
 offset_right = 112.0
@@ -442,7 +449,7 @@ color = Color(0, 1, 0.5019608, 1)
 metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m6_square #3"
 
 [node name="ColorRect_3" type="ColorRect" parent="m6_square"]
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = 96.0
 offset_top = 16.0
@@ -461,7 +468,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
 
 [node name="Label" type="Label" parent="m7_square"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -8.0
 offset_top = -23.0
@@ -480,7 +487,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m7_square #1"
 
 [node name="ColorRect" type="ColorRect" parent="m7_square"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 110
+z_index = 20
 layout_mode = 0
 offset_left = 112.0
 offset_right = 128.0
@@ -491,7 +498,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m7_square #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="m7_square"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 115
+z_index = 30
 layout_mode = 0
 offset_left = 112.0
 offset_right = 128.0
@@ -501,7 +508,7 @@ color = Color(0, 1, 0.5019608, 1)
 metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m7_square #3"
 
 [node name="ColorRect_3" type="ColorRect" parent="m7_square"]
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = 112.0
 offset_top = 16.0
@@ -520,7 +527,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
 
 [node name="Label" type="Label" parent="m8_square"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 140
+z_index = 70
 layout_mode = 0
 offset_left = -8.0
 offset_top = -7.0
@@ -539,7 +546,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m8_square #1"
 
 [node name="ColorRect" type="ColorRect" parent="m8_square"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 130
+z_index = 50
 layout_mode = 0
 offset_left = 112.0
 offset_top = 16.0
@@ -551,7 +558,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m8_square #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="m8_square"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 135
+z_index = 60
 layout_mode = 0
 offset_left = 112.0
 offset_top = 16.0
@@ -570,7 +577,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
 
 [node name="Label" type="Label" parent="m9_square"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 140
+z_index = 70
 layout_mode = 0
 offset_left = -120.0
 offset_top = -7.0
@@ -589,7 +596,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m9_square #1"
 
 [node name="ColorRect" type="ColorRect" parent="m9_square"]
 modulate = Color(1, 1, 1, 0.3)
-z_index = 130
+z_index = 50
 layout_mode = 0
 offset_top = 16.0
 offset_right = 16.0
@@ -600,7 +607,7 @@ metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m9_square #2"
 
 [node name="ColorRect_2" type="ColorRect" parent="m9_square"]
 modulate = Color(1, 1, 1, 0.8)
-z_index = 135
+z_index = 60
 layout_mode = 0
 offset_top = 16.0
 offset_right = 16.0
@@ -619,7 +626,7 @@ metadata/mpf_expire = "0.9s"
 
 [node name="Label" type="Label" parent="wizard_value_widget_1"]
 modulate = Color(1, 1, 1, 0)
-z_index = 200
+z_index = 90
 layout_mode = 0
 offset_left = -106.0
 offset_top = -16.0
@@ -647,7 +654,7 @@ metadata/mpf_expire = "0.9s"
 
 [node name="Label" type="Label" parent="wizard_value_widget_10"]
 modulate = Color(1, 1, 1, 0)
-z_index = 200
+z_index = 90
 layout_mode = 0
 offset_left = -116.0
 offset_top = -16.0
@@ -675,7 +682,7 @@ metadata/mpf_expire = "0.9s"
 
 [node name="Label" type="Label" parent="wizard_value_widget_2"]
 modulate = Color(1, 1, 1, 0)
-z_index = 200
+z_index = 90
 layout_mode = 0
 offset_left = -42.0
 offset_top = -11.0
@@ -703,7 +710,7 @@ metadata/mpf_expire = "0.9s"
 
 [node name="Label" type="Label" parent="wizard_value_widget_3"]
 modulate = Color(1, 1, 1, 0)
-z_index = 200
+z_index = 90
 layout_mode = 0
 offset_left = -81.0
 offset_top = -21.0
@@ -731,7 +738,7 @@ metadata/mpf_expire = "0.9s"
 
 [node name="Label" type="Label" parent="wizard_value_widget_4"]
 modulate = Color(1, 1, 1, 0)
-z_index = 200
+z_index = 90
 layout_mode = 0
 offset_left = -28.0
 offset_top = -8.0
@@ -759,7 +766,7 @@ metadata/mpf_expire = "0.9s"
 
 [node name="Label" type="Label" parent="wizard_value_widget_5"]
 modulate = Color(1, 1, 1, 0)
-z_index = 200
+z_index = 90
 layout_mode = 0
 offset_left = -49.0
 offset_top = -7.0
@@ -787,7 +794,7 @@ metadata/mpf_expire = "0.9s"
 
 [node name="Label" type="Label" parent="wizard_value_widget_6"]
 modulate = Color(1, 1, 1, 0)
-z_index = 200
+z_index = 90
 layout_mode = 0
 offset_left = -16.0
 offset_top = -23.0
@@ -815,7 +822,7 @@ metadata/mpf_expire = "0.9s"
 
 [node name="Label" type="Label" parent="wizard_value_widget_7"]
 modulate = Color(1, 1, 1, 0)
-z_index = 200
+z_index = 90
 layout_mode = 0
 offset_left = -59.0
 offset_top = -13.0
@@ -843,7 +850,7 @@ metadata/mpf_expire = "0.9s"
 
 [node name="Label" type="Label" parent="wizard_value_widget_8"]
 modulate = Color(1, 1, 1, 0)
-z_index = 200
+z_index = 90
 layout_mode = 0
 offset_left = -8.0
 offset_top = -3.0
@@ -871,7 +878,7 @@ metadata/mpf_expire = "0.9s"
 
 [node name="Label" type="Label" parent="wizard_value_widget_9"]
 modulate = Color(1, 1, 1, 0)
-z_index = 200
+z_index = 90
 layout_mode = 0
 offset_left = -70.0
 offset_top = -21.0

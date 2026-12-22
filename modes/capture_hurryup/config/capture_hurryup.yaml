@@ -35,13 +35,25 @@ variable_player:
 #~   captured_slide: []
 
 slide_player:
+  # GMC sorts equal priorities in no fixed order, and every capture slide comes from a
+  # priority 100 mode: the small offsets keep the chain capturing_slide (100) <
+  # capturing_slide_6 (110) < captured_slide (120) < capture_award_slide (130).
   mode_capture_hurryup_started:
     capturing_slide_6:
       action: play
+      priority: 10
   play_captured_slide:
     captured_slide:
       action: play
+      priority: 20
+  # Hand-over without a gap (2026-12-22): captured_slide's removal stops this mode via
+  # MPF (slide_captured_slide_removed -> deactivate_capture), and that clear arrives a
+  # few frames later; capturing_slide_6 would flash and restart sh_capturing_6 in
+  # between. So both go in this one event: the covered capturing_slide_6 first, the
+  # visible captured_slide last, so no slide becomes active in between.
   remove_captured_slide:
+    capturing_slide_6:
+      action: remove
     captured_slide:
       action: remove
 
@@ -67,16 +79,22 @@ widget_player:
   check_capturing_letter_hurryup:
     widget_a:
       action: remove
+      slide: capturing_slide_6
     widget_b:
       action: remove
+      slide: capturing_slide_6
     widget_c:
       action: remove
+      slide: capturing_slide_6
     widget_d:
       action: remove
+      slide: capturing_slide_6
     widget_e:
       action: remove
+      slide: capturing_slide_6
     widget_flag:
       action: remove
+      slide: capturing_slide_6
   check_capturing_letter_hurryup{device.counters.capture_global_counter.value == 6}:
     widget_a:
       action: play
@@ -131,18 +149,25 @@ widget_player:
   remove_capturing_widget_6_1:
     capturing_6_widget_1:
       action: remove
+      slide: capturing_slide_6
     widget_a:
       action: remove
+      slide: capturing_slide_6
     widget_b:
       action: remove
+      slide: capturing_slide_6
     widget_c:
       action: remove
+      slide: capturing_slide_6
     widget_d:
       action: remove
+      slide: capturing_slide_6
     widget_e:
       action: remove
+      slide: capturing_slide_6
     widget_flag:
       action: remove
+      slide: capturing_slide_6
   active_capturing_widget_6_2:
     capturing_6_widget_2:
       action: play
@@ -162,8 +187,10 @@ widget_player:
   remove_captured_widget_1:
     captured_widget_1:
       action: remove
+      slide: captured_slide
     captured_base_widget_1:
       action: remove
+      slide: captured_slide
   active_captured_widget_2{device.counters.capture_global_counter.value == 1}:
     captured_base_widget_2:
       action: play
@@ -175,8 +202,10 @@ widget_player:
   remove_captured_widget_2:
     captured_widget_2:
       action: remove
+      slide: captured_slide
     captured_base_widget_2:
       action: remove
+      slide: captured_slide
 
 #~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
 #~ widgets:

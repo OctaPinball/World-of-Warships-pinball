@@ -54,6 +54,7 @@ widget_player:
   player_turn_started{number==1}:
     sr_mp_score_widget_player_1:
       action: remove
+      slide: status_report_scores
     sr_mp_name_widget_player_1:
       slide: status_report_scores
   player_turn_ended{number==1}:
@@ -61,9 +62,11 @@ widget_player:
       slide: status_report_scores
     sr_mp_name_widget_player_1:
       action: remove
+      slide: status_report_scores
   player_turn_started{number==2}:
     sr_mp_score_widget_player_2:
       action: remove
+      slide: status_report_scores
     sr_mp_name_widget_player_2:
       slide: status_report_scores
   player_turn_ended{number==2}:
@@ -71,9 +74,11 @@ widget_player:
       slide: status_report_scores
     sr_mp_name_widget_player_2:
       action: remove
+      slide: status_report_scores
   player_turn_started{number==3}:
     sr_mp_score_widget_player_3:
       action: remove
+      slide: status_report_scores
     sr_mp_name_widget_player_3:
       slide: status_report_scores
   player_turn_ended{number==3}:
@@ -81,9 +86,11 @@ widget_player:
       slide: status_report_scores
     sr_mp_name_widget_player_3:
       action: remove
+      slide: status_report_scores
   player_turn_started{number==4}:
     sr_mp_score_widget_player_4:
       action: remove
+      slide: status_report_scores
     sr_mp_name_widget_player_4:
       slide: status_report_scores
   player_turn_ended{number==4}:
@@ -91,6 +98,7 @@ widget_player:
       slide: status_report_scores
     sr_mp_name_widget_player_4:
       action: remove
+      slide: status_report_scores
 
 
 #~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.

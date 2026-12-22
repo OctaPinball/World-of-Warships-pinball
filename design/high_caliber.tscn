@@ -80,8 +80,15 @@ offset_bottom = 40.0
 script = ExtResource("1_fe0ex")
 metadata/_custom_type_script = "uid://dru3usokwlhd3"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="hc_score" type="Label" parent="."]
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_top = 10.0
 offset_right = 128.0
@@ -96,10 +103,11 @@ comma_separate = true
 min_digits = 2
 
 [node name="hc_1" type="Control" parent="."]
-z_index = 100
+z_index = 30
 anchors_preset = 0
+offset_top = -1.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 39.0
 script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
@@ -108,10 +116,11 @@ texture = ExtResource("3_52yrp")
 centered = false
 
 [node name="hc_2" type="Control" parent="."]
-z_index = 100
+z_index = 30
 anchors_preset = 0
+offset_top = -1.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 39.0
 script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
@@ -121,10 +130,11 @@ texture = ExtResource("4_7aryq")
 centered = false
 
 [node name="hc_3" type="Control" parent="."]
-z_index = 100
+z_index = 30
 anchors_preset = 0
+offset_top = -1.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 39.0
 script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
@@ -134,10 +144,11 @@ texture = ExtResource("5_5krbj")
 centered = false
 
 [node name="hc_4" type="Control" parent="."]
-z_index = 100
+z_index = 30
 anchors_preset = 0
+offset_top = -1.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 39.0
 script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
@@ -147,10 +158,11 @@ texture = ExtResource("6_2dy3w")
 centered = false
 
 [node name="hc_5" type="Control" parent="."]
-z_index = 100
+z_index = 30
 anchors_preset = 0
+offset_top = -1.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 39.0
 script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
@@ -160,10 +172,11 @@ texture = ExtResource("7_fqsb8")
 centered = false
 
 [node name="hc_6" type="Control" parent="."]
-z_index = 100
+z_index = 30
 anchors_preset = 0
+offset_top = -1.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 39.0
 script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
@@ -173,7 +186,7 @@ texture = ExtResource("8_7r2uw")
 centered = false
 
 [node name="sec_shell_12" type="Control" parent="."]
-z_index = 110
+z_index = 35
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -187,7 +200,7 @@ centered = false
 hframes = 10
 
 [node name="sec_shell_11" type="Control" parent="."]
-z_index = 110
+z_index = 35
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -201,7 +214,7 @@ centered = false
 hframes = 10
 
 [node name="sec_shell_10" type="Control" parent="."]
-z_index = 110
+z_index = 35
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -215,7 +228,7 @@ centered = false
 hframes = 10
 
 [node name="sec_shell_9" type="Control" parent="."]
-z_index = 110
+z_index = 35
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -229,7 +242,7 @@ centered = false
 hframes = 10
 
 [node name="sec_shell_8" type="Control" parent="."]
-z_index = 110
+z_index = 35
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -243,7 +256,7 @@ centered = false
 hframes = 10
 
 [node name="sec_shell_7" type="Control" parent="."]
-z_index = 110
+z_index = 35
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -257,7 +270,7 @@ centered = false
 hframes = 10
 
 [node name="sec_shell_6" type="Control" parent="."]
-z_index = 110
+z_index = 35
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -271,7 +284,7 @@ centered = false
 hframes = 10
 
 [node name="sec_shell_5" type="Control" parent="."]
-z_index = 110
+z_index = 35
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -285,7 +298,7 @@ centered = false
 hframes = 10
 
 [node name="sec_shell_4" type="Control" parent="."]
-z_index = 110
+z_index = 35
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -299,7 +312,7 @@ centered = false
 hframes = 10
 
 [node name="sec_shell_3" type="Control" parent="."]
-z_index = 110
+z_index = 35
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -313,7 +326,7 @@ centered = false
 hframes = 10
 
 [node name="sec_shell_1" type="Control" parent="."]
-z_index = 110
+z_index = 35
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -327,7 +340,7 @@ centered = false
 hframes = 10
 
 [node name="sec_shell_2" type="Control" parent="."]
-z_index = 110
+z_index = 35
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -341,7 +354,7 @@ centered = false
 hframes = 10
 
 [node name="fire_start_1" type="Control" parent="."]
-z_index = 400
+z_index = 70
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -355,7 +368,7 @@ centered = false
 hframes = 3
 
 [node name="fire_start_2" type="Control" parent="."]
-z_index = 400
+z_index = 70
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -369,7 +382,7 @@ centered = false
 hframes = 3
 
 [node name="fire_start_3" type="Control" parent="."]
-z_index = 400
+z_index = 70
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -383,7 +396,7 @@ centered = false
 hframes = 3
 
 [node name="fire_start_4" type="Control" parent="."]
-z_index = 400
+z_index = 70
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -397,7 +410,7 @@ centered = false
 hframes = 3
 
 [node name="fire_start_5" type="Control" parent="."]
-z_index = 400
+z_index = 70
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -411,7 +424,7 @@ centered = false
 hframes = 3
 
 [node name="fire_start_6" type="Control" parent="."]
-z_index = 400
+z_index = 70
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -434,7 +447,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="kulso_agyu" type="Sprite2D" parent="agyu_1"]
-z_index = 350
+z_index = 65
 position = Vector2(12, 23)
 texture = ExtResource("21_8v4cd")
 centered = false
@@ -449,7 +462,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="kulso_agyu_marad" type="Sprite2D" parent="agyu_1_marad"]
-z_index = 350
+z_index = 65
 position = Vector2(12, 23)
 texture = ExtResource("22_p48wj")
 centered = false
@@ -465,7 +478,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="kozep_agyu" type="Sprite2D" parent="agyu_2"]
-z_index = 350
+z_index = 65
 position = Vector2(28, 9)
 texture = ExtResource("23_cfn15")
 centered = false
@@ -480,7 +493,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="kozep_agyu_marad" type="Sprite2D" parent="agyu_2_marad"]
-z_index = 350
+z_index = 65
 position = Vector2(28, 11)
 texture = ExtResource("24_sn3xr")
 centered = false
@@ -496,7 +509,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="belso_agyu" type="Sprite2D" parent="agyu_3"]
-z_index = 350
+z_index = 65
 position = Vector2(51, 10)
 texture = ExtResource("25_nb3pl")
 centered = false
@@ -511,7 +524,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="belso_agyu_marad" type="Sprite2D" parent="agyu_3_marad"]
-z_index = 350
+z_index = 65
 position = Vector2(51, 10)
 texture = ExtResource("26_sx6av")
 centered = false
@@ -527,7 +540,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="belso_agyu_2" type="Sprite2D" parent="agyu_4"]
-z_index = 350
+z_index = 65
 position = Vector2(68, 10)
 texture = ExtResource("27_nbqv4")
 centered = false
@@ -542,7 +555,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="belso_agyu_marad_2" type="Sprite2D" parent="agyu_4_marad"]
-z_index = 350
+z_index = 65
 position = Vector2(68, 10)
 texture = ExtResource("28_mvmgy")
 centered = false
@@ -558,7 +571,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="kozep_agyu_2" type="Sprite2D" parent="agyu_5"]
-z_index = 350
+z_index = 65
 position = Vector2(86, 9)
 texture = ExtResource("29_jwjbu")
 centered = false
@@ -573,7 +586,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="kozep_agyu_marad_2" type="Sprite2D" parent="agyu_5_marad"]
-z_index = 350
+z_index = 65
 position = Vector2(86, 11)
 texture = ExtResource("30_671td")
 centered = false
@@ -589,7 +602,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="kulso_agyu_2" type="Sprite2D" parent="agyu_6"]
-z_index = 350
+z_index = 65
 position = Vector2(105, 23)
 texture = ExtResource("31_hgg7p")
 centered = false
@@ -604,7 +617,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="kulso_agyu_marad_2" type="Sprite2D" parent="agyu_6_marad"]
-z_index = 350
+z_index = 65
 position = Vector2(105, 23)
 texture = ExtResource("32_tn24r")
 centered = false
@@ -618,14 +631,14 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="DOUBLE JACKPOT" type="Sprite2D" parent="double_jackpot"]
-z_index = 500
+z_index = 75
 position = Vector2(24, 23)
 texture = ExtResource("33_2xpnt")
 centered = false
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: double_jackpot #1"
 
 [node name="ColorRect" type="ColorRect" parent="double_jackpot"]
-z_index = 150
+z_index = 45
 layout_mode = 0
 offset_left = 22.0
 offset_top = 23.0
@@ -645,7 +658,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="small_explosion" type="Sprite2D" parent="explosion_1"]
-z_index = 300
+z_index = 55
 position = Vector2(1, 12)
 texture = ExtResource("34_so1l5")
 centered = false
@@ -662,7 +675,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="small_explosion" type="Sprite2D" parent="explosion_2"]
-z_index = 500
+z_index = 75
 position = Vector2(22, 3)
 texture = ExtResource("34_so1l5")
 centered = false
@@ -679,7 +692,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="small_explosion" type="Sprite2D" parent="explosion_3"]
-z_index = 500
+z_index = 75
 position = Vector2(43, 2)
 texture = ExtResource("34_so1l5")
 centered = false
@@ -696,7 +709,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="small_explosion_2" type="Sprite2D" parent="explosion_4"]
-z_index = 500
+z_index = 75
 position = Vector2(65, 2)
 texture = ExtResource("35_aknax")
 centered = false
@@ -713,7 +726,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="small_explosion_2" type="Sprite2D" parent="explosion_5"]
-z_index = 500
+z_index = 75
 position = Vector2(86, 3)
 texture = ExtResource("35_aknax")
 centered = false
@@ -730,7 +743,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="small_explosion_2" type="Sprite2D" parent="explosion_6"]
-z_index = 300
+z_index = 55
 position = Vector2(107, 12)
 texture = ExtResource("35_aknax")
 centered = false
@@ -747,7 +760,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="kulso_felepitmeny" type="Sprite2D" parent="felepitmeny_1"]
-z_index = 300
+z_index = 55
 position = Vector2(0, 8)
 texture = ExtResource("36_3v405")
 centered = false
@@ -764,7 +777,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="kozep_felepitmeny" type="Sprite2D" parent="felepitmeny_2"]
-z_index = 300
+z_index = 55
 position = Vector2(21, -1)
 texture = ExtResource("37_v1rxw")
 centered = false
@@ -781,7 +794,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="belso_felepitmeny" type="Sprite2D" parent="felepitmeny_3"]
-z_index = 300
+z_index = 55
 position = Vector2(43, -1)
 texture = ExtResource("38_jy8lp")
 centered = false
@@ -798,7 +811,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="belso_felepitmeny_2" type="Sprite2D" parent="felepitmeny_4"]
-z_index = 300
+z_index = 55
 position = Vector2(65, -1)
 texture = ExtResource("39_8dnnk")
 centered = false
@@ -815,7 +828,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="kozep_felepitmeny_2" type="Sprite2D" parent="felepitmeny_5"]
-z_index = 300
+z_index = 55
 position = Vector2(86, -1)
 texture = ExtResource("40_87wsk")
 centered = false
@@ -832,7 +845,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="kulso_felepitmeny_2" type="Sprite2D" parent="felepitmeny_6"]
-z_index = 300
+z_index = 55
 position = Vector2(107, 8)
 texture = ExtResource("41_qda4f")
 centered = false
@@ -849,7 +862,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="fire" type="Sprite2D" parent="fire_1"]
-z_index = 400
+z_index = 70
 position = Vector2(6, 9)
 texture = ExtResource("42_tdrwj")
 centered = false
@@ -866,7 +879,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="fire" type="Sprite2D" parent="fire_2"]
-z_index = 500
+z_index = 75
 position = Vector2(27, 0)
 texture = ExtResource("42_tdrwj")
 centered = false
@@ -883,7 +896,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="fire" type="Sprite2D" parent="fire_3"]
-z_index = 500
+z_index = 75
 position = Vector2(49, -1)
 texture = ExtResource("42_tdrwj")
 centered = false
@@ -900,7 +913,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="fire_2" type="Sprite2D" parent="fire_4"]
-z_index = 500
+z_index = 75
 position = Vector2(70, -1)
 texture = ExtResource("43_1iphu")
 centered = false
@@ -917,7 +930,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="fire_2" type="Sprite2D" parent="fire_5"]
-z_index = 500
+z_index = 75
 position = Vector2(92, 0)
 texture = ExtResource("43_1iphu")
 centered = false
@@ -934,7 +947,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="fire_2" type="Sprite2D" parent="fire_6"]
-z_index = 400
+z_index = 70
 position = Vector2(113, 9)
 texture = ExtResource("43_1iphu")
 centered = false
@@ -949,7 +962,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="kulso_hajotest" type="Sprite2D" parent="hajotest_1"]
-z_index = 150
+z_index = 45
 position = Vector2(3, 16)
 texture = ExtResource("44_8h1yx")
 centered = false
@@ -963,7 +976,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="kozep_hajotest" type="Sprite2D" parent="hajotest_2"]
-z_index = 150
+z_index = 45
 position = Vector2(26, 7)
 texture = ExtResource("45_l11dr")
 centered = false
@@ -977,7 +990,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="belso_hajotest" type="Sprite2D" parent="hajotest_3"]
-z_index = 150
+z_index = 45
 position = Vector2(48, 6)
 texture = ExtResource("46_8efd1")
 centered = false
@@ -991,7 +1004,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="belso_hajotest" type="Sprite2D" parent="hajotest_4"]
-z_index = 150
+z_index = 45
 position = Vector2(69, 6)
 texture = ExtResource("46_8efd1")
 centered = false
@@ -1005,7 +1018,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="kozep_hajotest_2" type="Sprite2D" parent="hajotest_5"]
-z_index = 150
+z_index = 45
 position = Vector2(91, 7)
 texture = ExtResource("47_ej74b")
 centered = false
@@ -1019,7 +1032,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="kulso_hajotest_2" type="Sprite2D" parent="hajotest_6"]
-z_index = 150
+z_index = 45
 position = Vector2(110, 16)
 texture = ExtResource("48_qx1m1")
 centered = false
@@ -1035,7 +1048,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="kulso_izzo" type="Sprite2D" parent="hajotest_izzo_1"]
-z_index = 320
+z_index = 60
 position = Vector2(6, 18)
 texture = ExtResource("49_wdsv3")
 centered = false
@@ -1052,7 +1065,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="kozep_izzo" type="Sprite2D" parent="hajotest_izzo_2"]
-z_index = 320
+z_index = 60
 position = Vector2(28, 9)
 texture = ExtResource("50_jvvyg")
 centered = false
@@ -1069,7 +1082,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="belso_izzo" type="Sprite2D" parent="hajotest_izzo_3"]
-z_index = 320
+z_index = 60
 position = Vector2(50, 8)
 texture = ExtResource("51_xqmkh")
 centered = false
@@ -1086,7 +1099,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="belso_izzo_2" type="Sprite2D" parent="hajotest_izzo_4"]
-z_index = 320
+z_index = 60
 position = Vector2(71, 8)
 texture = ExtResource("52_r38af")
 centered = false
@@ -1103,7 +1116,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="kozep_izzo_2" type="Sprite2D" parent="hajotest_izzo_5"]
-z_index = 320
+z_index = 60
 position = Vector2(92, 9)
 texture = ExtResource("53_3dvue")
 centered = false
@@ -1120,7 +1133,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="kulso_izzo_2" type="Sprite2D" parent="hajotest_izzo_6"]
-z_index = 320
+z_index = 60
 position = Vector2(111, 18)
 texture = ExtResource("54_ynh5c")
 centered = false
@@ -1135,7 +1148,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="kulso_hatso_agyu" type="Sprite2D" parent="hatso_agyu_1"]
-z_index = 200
+z_index = 50
 position = Vector2(5, 17)
 texture = ExtResource("55_cobha")
 centered = false
@@ -1149,7 +1162,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="kulso_hatso_agyu_2" type="Sprite2D" parent="hatso_agyu_6"]
-z_index = 200
+z_index = 50
 position = Vector2(117, 17)
 texture = ExtResource("56_bbuth")
 centered = false
@@ -1163,14 +1176,14 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="JACKPOT" type="Sprite2D" parent="jackpot"]
-z_index = 500
+z_index = 75
 position = Vector2(43, 23)
 texture = ExtResource("57_jdaw2")
 centered = false
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: jackpot #1"
 
 [node name="ColorRect" type="ColorRect" parent="jackpot"]
-z_index = 150
+z_index = 45
 layout_mode = 0
 offset_left = 22.0
 offset_top = 23.0
@@ -1190,7 +1203,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="kulso_muzzle_flash" type="Sprite2D" parent="muzzle_flash_1"]
-z_index = 350
+z_index = 65
 position = Vector2(14, 24)
 texture = ExtResource("58_opjtr")
 centered = false
@@ -1207,7 +1220,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="kozep_muzzle_flash" type="Sprite2D" parent="muzzle_flash_2"]
-z_index = 350
+z_index = 65
 position = Vector2(26, 16)
 texture = ExtResource("59_wih77")
 centered = false
@@ -1224,7 +1237,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="belso_muzzle_flash" type="Sprite2D" parent="muzzle_flash_3"]
-z_index = 350
+z_index = 65
 position = Vector2(47, 15)
 texture = ExtResource("60_cmkl6")
 centered = false
@@ -1241,7 +1254,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="belso_muzzle_flash" type="Sprite2D" parent="muzzle_flash_4"]
-z_index = 350
+z_index = 65
 position = Vector2(68, 15)
 texture = ExtResource("60_cmkl6")
 centered = false
@@ -1258,7 +1271,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="kozep_muzzle_flash_2" type="Sprite2D" parent="muzzle_flash_5"]
-z_index = 350
+z_index = 65
 position = Vector2(79, 16)
 texture = ExtResource("61_ttudd")
 centered = false
@@ -1275,7 +1288,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="kulso_muzzle_flash_2" type="Sprite2D" parent="muzzle_flash_6"]
-z_index = 350
+z_index = 65
 position = Vector2(105, 24)
 texture = ExtResource("62_4l42x")
 centered = false
@@ -1292,7 +1305,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="explosion" type="Sprite2D" parent="robbanas_1"]
-z_index = 350
+z_index = 65
 position = Vector2(0, 9)
 texture = ExtResource("63_r2s8j")
 centered = false
@@ -1309,7 +1322,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="explosion" type="Sprite2D" parent="robbanas_2"]
-z_index = 350
+z_index = 65
 position = Vector2(20, -2)
 texture = ExtResource("63_r2s8j")
 centered = false
@@ -1326,7 +1339,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="explosion" type="Sprite2D" parent="robbanas_3"]
-z_index = 350
+z_index = 65
 position = Vector2(42, -3)
 texture = ExtResource("63_r2s8j")
 centered = false
@@ -1343,7 +1356,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="explosion" type="Sprite2D" parent="robbanas_4"]
-z_index = 350
+z_index = 65
 position = Vector2(63, -3)
 texture = ExtResource("63_r2s8j")
 centered = false
@@ -1360,7 +1373,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="explosion_2" type="Sprite2D" parent="robbanas_5"]
-z_index = 350
+z_index = 65
 position = Vector2(86, -2)
 texture = ExtResource("64_pblou")
 centered = false
@@ -1377,7 +1390,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="explosion" type="Sprite2D" parent="robbanas_6"]
-z_index = 350
+z_index = 65
 position = Vector2(106, 9)
 texture = ExtResource("63_r2s8j")
 centered = false
@@ -1394,7 +1407,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell" type="Sprite2D" parent="shell_1"]
-z_index = 500
+z_index = 75
 position = Vector2(8, 10)
 texture = ExtResource("65_ke3ml")
 centered = false
@@ -1411,7 +1424,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell" type="Sprite2D" parent="shell_2"]
-z_index = 500
+z_index = 75
 position = Vector2(29, 0)
 texture = ExtResource("65_ke3ml")
 centered = false
@@ -1428,7 +1441,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell" type="Sprite2D" parent="shell_3"]
-z_index = 500
+z_index = 75
 position = Vector2(50, 0)
 texture = ExtResource("65_ke3ml")
 centered = false
@@ -1445,7 +1458,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_2" type="Sprite2D" parent="shell_4"]
-z_index = 500
+z_index = 75
 position = Vector2(64, 0)
 texture = ExtResource("66_1oekv")
 centered = false
@@ -1462,7 +1475,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_2" type="Sprite2D" parent="shell_5"]
-z_index = 500
+z_index = 75
 position = Vector2(85, 0)
 texture = ExtResource("66_1oekv")
 centered = false
@@ -1479,7 +1492,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_2" type="Sprite2D" parent="shell_6"]
-z_index = 500
+z_index = 75
 position = Vector2(106, 10)
 texture = ExtResource("66_1oekv")
 centered = false
@@ -1496,7 +1509,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_double" type="Sprite2D" parent="shell_double_1"]
-z_index = 500
+z_index = 75
 position = Vector2(8, 10)
 texture = ExtResource("67_uxdrb")
 centered = false
@@ -1513,7 +1526,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_double" type="Sprite2D" parent="shell_double_2"]
-z_index = 500
+z_index = 75
 position = Vector2(29, 0)
 texture = ExtResource("67_uxdrb")
 centered = false
@@ -1530,7 +1543,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_double" type="Sprite2D" parent="shell_double_3"]
-z_index = 500
+z_index = 75
 position = Vector2(50, 0)
 texture = ExtResource("67_uxdrb")
 centered = false
@@ -1547,7 +1560,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_double_2" type="Sprite2D" parent="shell_double_4"]
-z_index = 500
+z_index = 75
 position = Vector2(64, 0)
 texture = ExtResource("68_bd72a")
 centered = false
@@ -1564,7 +1577,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_double_2" type="Sprite2D" parent="shell_double_5"]
-z_index = 500
+z_index = 75
 position = Vector2(85, 0)
 texture = ExtResource("68_bd72a")
 centered = false
@@ -1581,7 +1594,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_double_2" type="Sprite2D" parent="shell_double_6"]
-z_index = 500
+z_index = 75
 position = Vector2(106, 10)
 texture = ExtResource("68_bd72a")
 centered = false
@@ -1598,7 +1611,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_triple" type="Sprite2D" parent="shell_triple_1"]
-z_index = 500
+z_index = 75
 position = Vector2(8, 10)
 texture = ExtResource("69_d5xvd")
 centered = false
@@ -1615,7 +1628,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_triple" type="Sprite2D" parent="shell_triple_2"]
-z_index = 500
+z_index = 75
 position = Vector2(29, 0)
 texture = ExtResource("69_d5xvd")
 centered = false
@@ -1632,7 +1645,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_triple" type="Sprite2D" parent="shell_triple_3"]
-z_index = 500
+z_index = 75
 position = Vector2(50, 0)
 texture = ExtResource("69_d5xvd")
 centered = false
@@ -1649,7 +1662,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_triple_2" type="Sprite2D" parent="shell_triple_4"]
-z_index = 500
+z_index = 75
 position = Vector2(64, 0)
 texture = ExtResource("70_jfk7x")
 centered = false
@@ -1666,7 +1679,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_triple_2" type="Sprite2D" parent="shell_triple_5"]
-z_index = 500
+z_index = 75
 position = Vector2(85, 0)
 texture = ExtResource("70_jfk7x")
 centered = false
@@ -1683,7 +1696,7 @@ metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="shell_triple_2" type="Sprite2D" parent="shell_triple_6"]
-z_index = 500
+z_index = 75
 position = Vector2(106, 10)
 texture = ExtResource("70_jfk7x")
 centered = false
@@ -1698,14 +1711,14 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 
 [node name="TRIPLE JACKPOT" type="Sprite2D" parent="triple_jackpot"]
-z_index = 500
+z_index = 75
 position = Vector2(25, 23)
 texture = ExtResource("71_acfts")
 centered = false
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: triple_jackpot #1"
 
 [node name="ColorRect" type="ColorRect" parent="triple_jackpot"]
-z_index = 150
+z_index = 45
 layout_mode = 0
 offset_left = 22.0
 offset_top = 23.0
@@ -1714,10 +1727,3 @@ offset_bottom = 32.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: triple_jackpot #2"
-
-[node name="ColorRect" type="ColorRect" parent="."]
-z_index = 110
-layout_mode = 0
-offset_right = 128.0
-offset_bottom = 32.0
-color = Color(0, 0, 0, 1)

@@ -349,71 +349,103 @@ widget_player:
   check_t_1_widgets:
     t_1_1_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_2_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_3_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_4_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_o_widget:
       action: remove
+      slide: commander_skill_slide
   check_t_2_widgets:
     t_2_1_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_2_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_3_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_4_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_o_widget:
       action: remove
+      slide: commander_skill_slide
   check_t_3_widgets:
     t_3_1_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_2_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_3_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_4_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_o_widget:
       action: remove
+      slide: commander_skill_slide
   check_t_4_widgets:
     t_4_1_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_2_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_3_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_4_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_o_widget:
       action: remove
+      slide: commander_skill_slide
 
   check_t_1_widgets{device.achievements.t_1_1_a.state == "completed" and current_player.current_skill_level == 0}:
     t_1_o_widget:

@@ -31,6 +31,13 @@ offset_bottom = 32.0
 script = ExtResource("1_syf8n")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="aircarft_carrier_background_1" type="Control" parent="."]
 anchors_preset = 0
 offset_right = 128.0
@@ -39,7 +46,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_background" type="Sprite2D" parent="aircarft_carrier_background_1"]
-z_index = 100
+z_index = 20
 position = Vector2(128, 0)
 texture = ExtResource("3_2fsbk")
 centered = false
@@ -53,7 +60,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_background" type="Sprite2D" parent="aircarft_carrier_background_2"]
-z_index = 100
+z_index = 20
 position = Vector2(128, 0)
 texture = ExtResource("3_2fsbk")
 centered = false
@@ -67,7 +74,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_background" type="Sprite2D" parent="aircarft_carrier_background_3"]
-z_index = 100
+z_index = 20
 position = Vector2(128, 0)
 texture = ExtResource("3_2fsbk")
 centered = false
@@ -83,7 +90,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_explosion" type="Sprite2D" parent="aircarft_carrier_explosion"]
-z_index = 108
+z_index = 60
 position = Vector2(21, 0)
 texture = ExtResource("4_x1sf2")
 centered = false
@@ -98,7 +105,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_1" type="Sprite2D" parent="aircarft_carrier_island_1_1"]
-z_index = 105
+z_index = 50
 position = Vector2(128, -3)
 texture = ExtResource("5_hq773")
 centered = false
@@ -112,7 +119,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_2" type="Sprite2D" parent="aircarft_carrier_island_1_2"]
-z_index = 105
+z_index = 50
 position = Vector2(128, -4)
 texture = ExtResource("6_284ne")
 centered = false
@@ -126,7 +133,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_3" type="Sprite2D" parent="aircarft_carrier_island_1_3"]
-z_index = 105
+z_index = 50
 position = Vector2(128, -3)
 texture = ExtResource("7_1t4rf")
 centered = false
@@ -140,7 +147,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_4" type="Sprite2D" parent="aircarft_carrier_island_1_4"]
-z_index = 105
+z_index = 50
 position = Vector2(128, -3)
 texture = ExtResource("8_r1d32")
 centered = false
@@ -154,7 +161,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_1" type="Sprite2D" parent="aircarft_carrier_island_2_1"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 6)
 texture = ExtResource("5_hq773")
 centered = false
@@ -168,7 +175,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_2" type="Sprite2D" parent="aircarft_carrier_island_2_2"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 5)
 texture = ExtResource("6_284ne")
 centered = false
@@ -182,7 +189,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_3" type="Sprite2D" parent="aircarft_carrier_island_2_3"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 6)
 texture = ExtResource("7_1t4rf")
 centered = false
@@ -196,7 +203,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_4" type="Sprite2D" parent="aircarft_carrier_island_2_4"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 6)
 texture = ExtResource("8_r1d32")
 centered = false
@@ -210,7 +217,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_1" type="Sprite2D" parent="aircarft_carrier_island_3_1"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 17)
 texture = ExtResource("5_hq773")
 centered = false
@@ -224,7 +231,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_2" type="Sprite2D" parent="aircarft_carrier_island_3_2"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 16)
 texture = ExtResource("6_284ne")
 centered = false
@@ -238,7 +245,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_3" type="Sprite2D" parent="aircarft_carrier_island_3_3"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 17)
 texture = ExtResource("7_1t4rf")
 centered = false
@@ -252,7 +259,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_4" type="Sprite2D" parent="aircarft_carrier_island_3_4"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 17)
 texture = ExtResource("8_r1d32")
 centered = false
@@ -266,7 +273,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_1" type="Sprite2D" parent="aircarft_carrier_island_4_1"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 27)
 texture = ExtResource("5_hq773")
 centered = false
@@ -280,7 +287,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_2" type="Sprite2D" parent="aircarft_carrier_island_4_2"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 26)
 texture = ExtResource("6_284ne")
 centered = false
@@ -294,7 +301,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_3" type="Sprite2D" parent="aircarft_carrier_island_4_3"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 27)
 texture = ExtResource("7_1t4rf")
 centered = false
@@ -308,7 +315,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_island_4" type="Sprite2D" parent="aircarft_carrier_island_4_4"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 27)
 texture = ExtResource("8_r1d32")
 centered = false
@@ -322,7 +329,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_plane" type="Sprite2D" parent="aircarft_carrier_plane_1"]
-z_index = 110
+z_index = 70
 position = Vector2(23, 12)
 texture = ExtResource("9_kxvln")
 centered = false
@@ -336,7 +343,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_plane" type="Sprite2D" parent="aircarft_carrier_plane_2"]
-z_index = 110
+z_index = 70
 position = Vector2(17, 1)
 texture = ExtResource("9_kxvln")
 centered = false
@@ -350,7 +357,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_plane" type="Sprite2D" parent="aircarft_carrier_plane_3"]
-z_index = 110
+z_index = 70
 position = Vector2(17, 23)
 texture = ExtResource("9_kxvln")
 centered = false
@@ -364,7 +371,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_plane" type="Sprite2D" parent="aircarft_carrier_plane_4"]
-z_index = 110
+z_index = 70
 position = Vector2(7, 12)
 texture = ExtResource("9_kxvln")
 centered = false
@@ -378,7 +385,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_plane" type="Sprite2D" parent="aircarft_carrier_plane_5"]
-z_index = 110
+z_index = 70
 position = Vector2(1, 1)
 texture = ExtResource("9_kxvln")
 centered = false
@@ -392,7 +399,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_plane" type="Sprite2D" parent="aircarft_carrier_plane_6"]
-z_index = 110
+z_index = 70
 position = Vector2(1, 23)
 texture = ExtResource("9_kxvln")
 centered = false
@@ -408,7 +415,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_center_up" type="Sprite2D" parent="aircarft_carrier_plane_drop_1"]
-z_index = 110
+z_index = 70
 texture = ExtResource("10_oohj4")
 centered = false
 hframes = 11
@@ -424,7 +431,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_up" type="Sprite2D" parent="aircarft_carrier_plane_drop_2"]
-z_index = 110
+z_index = 70
 texture = ExtResource("11_faqtd")
 centered = false
 hframes = 11
@@ -440,7 +447,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_down" type="Sprite2D" parent="aircarft_carrier_plane_drop_3"]
-z_index = 110
+z_index = 70
 texture = ExtResource("12_h116f")
 centered = false
 hframes = 11
@@ -456,7 +463,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_center_down" type="Sprite2D" parent="aircarft_carrier_plane_drop_4"]
-z_index = 110
+z_index = 70
 position = Vector2(-16, 0)
 texture = ExtResource("13_1sb12")
 centered = false
@@ -473,7 +480,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_up" type="Sprite2D" parent="aircarft_carrier_plane_drop_5"]
-z_index = 110
+z_index = 70
 position = Vector2(-16, 0)
 texture = ExtResource("11_faqtd")
 centered = false
@@ -490,7 +497,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_down" type="Sprite2D" parent="aircarft_carrier_plane_drop_6"]
-z_index = 110
+z_index = 70
 position = Vector2(-16, 0)
 texture = ExtResource("12_h116f")
 centered = false
@@ -505,7 +512,7 @@ script = ExtResource("2_cjhl1")
 metadata/mpf_source = "modes/aircraft_carrier/config/aircraft_carrier.yaml"
 
 [node name="aircraft_carrier_ship" type="Sprite2D" parent="aircarft_carrier_ship"]
-z_index = 105
+z_index = 50
 position = Vector2(128, 2)
 texture = ExtResource("14_0nbk2")
 centered = false
@@ -521,7 +528,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_aa_shell_1" type="Sprite2D" parent="aircraft_carrier_aa_shell_1"]
-z_index = 103
+z_index = 30
 texture = ExtResource("15_iu7v4")
 centered = false
 hframes = 11
@@ -537,7 +544,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_aa_shell_2" type="Sprite2D" parent="aircraft_carrier_aa_shell_2"]
-z_index = 103
+z_index = 30
 position = Vector2(-6, -11)
 texture = ExtResource("16_ygb3a")
 centered = false
@@ -554,7 +561,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_aa_shell_3" type="Sprite2D" parent="aircraft_carrier_aa_shell_3"]
-z_index = 103
+z_index = 30
 position = Vector2(-6, 11)
 texture = ExtResource("17_dafno")
 centered = false
@@ -571,7 +578,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_aa_shell_4" type="Sprite2D" parent="aircraft_carrier_aa_shell_4"]
-z_index = 103
+z_index = 30
 position = Vector2(-16, 0)
 texture = ExtResource("18_1ume6")
 centered = false
@@ -588,7 +595,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_crash" type="Sprite2D" parent="aircraft_carrier_crash_1"]
-z_index = 111
+z_index = 80
 position = Vector2(-33, 0)
 texture = ExtResource("19_7h1cj")
 centered = false
@@ -605,7 +612,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_crash" type="Sprite2D" parent="aircraft_carrier_crash_2"]
-z_index = 111
+z_index = 80
 position = Vector2(-39, -11)
 texture = ExtResource("19_7h1cj")
 centered = false
@@ -622,7 +629,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_crash" type="Sprite2D" parent="aircraft_carrier_crash_3"]
-z_index = 111
+z_index = 80
 position = Vector2(-39, 11)
 texture = ExtResource("19_7h1cj")
 centered = false
@@ -639,7 +646,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_crash" type="Sprite2D" parent="aircraft_carrier_crash_4"]
-z_index = 111
+z_index = 80
 position = Vector2(-49, 0)
 texture = ExtResource("19_7h1cj")
 centered = false
@@ -656,7 +663,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_plane_explosion" type="Sprite2D" parent="aircraft_carrier_plane_explosion_1"]
-z_index = 112
+z_index = 90
 position = Vector2(-28, 0)
 texture = ExtResource("20_dlw54")
 centered = false
@@ -673,7 +680,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_plane_explosion" type="Sprite2D" parent="aircraft_carrier_plane_explosion_2"]
-z_index = 112
+z_index = 90
 position = Vector2(-34, -11)
 texture = ExtResource("20_dlw54")
 centered = false
@@ -690,7 +697,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_plane_explosion" type="Sprite2D" parent="aircraft_carrier_plane_explosion_3"]
-z_index = 112
+z_index = 90
 position = Vector2(-34, 11)
 texture = ExtResource("20_dlw54")
 centered = false
@@ -707,7 +714,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_plane_explosion" type="Sprite2D" parent="aircraft_carrier_plane_explosion_4"]
-z_index = 112
+z_index = 90
 position = Vector2(-44, 0)
 texture = ExtResource("20_dlw54")
 centered = false
@@ -724,7 +731,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_splash" type="Sprite2D" parent="aircraft_carrier_splash_1"]
-z_index = 103
+z_index = 30
 position = Vector2(-30, 0)
 texture = ExtResource("21_06bir")
 centered = false
@@ -741,7 +748,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_splash" type="Sprite2D" parent="aircraft_carrier_splash_2"]
-z_index = 103
+z_index = 30
 position = Vector2(-36, -11)
 texture = ExtResource("21_06bir")
 centered = false
@@ -758,7 +765,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_splash" type="Sprite2D" parent="aircraft_carrier_splash_3"]
-z_index = 103
+z_index = 30
 position = Vector2(-36, 11)
 texture = ExtResource("21_06bir")
 centered = false
@@ -775,7 +782,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_splash" type="Sprite2D" parent="aircraft_carrier_splash_4"]
-z_index = 103
+z_index = 30
 position = Vector2(-46, 0)
 texture = ExtResource("21_06bir")
 centered = false
@@ -792,7 +799,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_torpedo" type="Sprite2D" parent="aircraft_carrier_torpedo_1"]
-z_index = 104
+z_index = 40
 position = Vector2(-13, 0)
 texture = ExtResource("22_v188i")
 centered = false
@@ -809,7 +816,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_torpedo" type="Sprite2D" parent="aircraft_carrier_torpedo_2"]
-z_index = 104
+z_index = 40
 position = Vector2(-13, -11)
 texture = ExtResource("22_v188i")
 centered = false
@@ -826,7 +833,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_torpedo" type="Sprite2D" parent="aircraft_carrier_torpedo_3"]
-z_index = 104
+z_index = 40
 position = Vector2(-13, 11)
 texture = ExtResource("22_v188i")
 centered = false
@@ -843,7 +850,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_torpedo" type="Sprite2D" parent="aircraft_carrier_torpedo_4"]
-z_index = 104
+z_index = 40
 position = Vector2(-29, 0)
 texture = ExtResource("22_v188i")
 centered = false
@@ -860,7 +867,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_torpedo" type="Sprite2D" parent="aircraft_carrier_torpedo_5"]
-z_index = 104
+z_index = 40
 position = Vector2(-29, -11)
 texture = ExtResource("22_v188i")
 centered = false
@@ -877,7 +884,7 @@ metadata/anim_loop = true
 metadata/anim_autoplay = true
 
 [node name="aircraft_carrier_torpedo" type="Sprite2D" parent="aircraft_carrier_torpedo_6"]
-z_index = 104
+z_index = 40
 position = Vector2(-29, 11)
 texture = ExtResource("22_v188i")
 centered = false

@@ -12,6 +12,13 @@ offset_bottom = 32.0
 script = ExtResource("1_c1ps3")
 metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="hold_bonus_lit" type="Control" parent="."]
 anchors_preset = 0
 offset_right = 128.0
@@ -20,7 +27,7 @@ script = ExtResource("2_61m46")
 metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="hold_bonus_lit"]
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = -3.0
@@ -42,7 +49,7 @@ metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="hold_bonus_not_lit"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = -3.0
@@ -64,7 +71,7 @@ metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="hold_bonus_selected"]
 self_modulate = Color(0, 1, 0, 1)
-z_index = 160
+z_index = 60
 layout_mode = 0
 offset_left = -64.0
 offset_top = -3.0
@@ -85,7 +92,7 @@ script = ExtResource("2_61m46")
 metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="hold_dmg_lit"]
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = -16.0
@@ -109,7 +116,7 @@ metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="hold_dmg_not_lit"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = -16.0
@@ -133,7 +140,7 @@ metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="hold_dmg_selected"]
 self_modulate = Color(0, 1, 0, 1)
-z_index = 160
+z_index = 60
 layout_mode = 0
 offset_left = -64.0
 offset_top = -16.0
@@ -156,7 +163,7 @@ script = ExtResource("2_61m46")
 metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="hold_jet_lit"]
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = 4.0
@@ -178,7 +185,7 @@ metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="hold_jet_not_lit"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = 4.0
@@ -200,7 +207,7 @@ metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="hold_jet_selected"]
 self_modulate = Color(0, 1, 0, 1)
-z_index = 160
+z_index = 60
 layout_mode = 0
 offset_left = -64.0
 offset_top = 4.0
@@ -221,7 +228,7 @@ script = ExtResource("2_61m46")
 metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="max_dmg_lit"]
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = -30.0
@@ -245,7 +252,7 @@ metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="max_dmg_not_lit"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = -30.0
@@ -269,7 +276,7 @@ metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="max_dmg_selected"]
 self_modulate = Color(0, 1, 0, 1)
-z_index = 160
+z_index = 60
 layout_mode = 0
 offset_left = -64.0
 offset_top = -30.0
@@ -292,7 +299,7 @@ script = ExtResource("2_61m46")
 metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="max_jet_lit"]
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = -36.0
@@ -316,7 +323,7 @@ metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="max_jet_not_lit"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = -36.0
@@ -340,7 +347,7 @@ metadata/mpf_source = "modes/capture_award/config/capture_award.yaml"
 
 [node name="Label" type="Label" parent="max_jet_selected"]
 self_modulate = Color(0, 1, 0, 1)
-z_index = 160
+z_index = 60
 layout_mode = 0
 offset_left = -64.0
 offset_top = -36.0

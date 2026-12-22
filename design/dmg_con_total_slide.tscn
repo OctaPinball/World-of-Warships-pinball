@@ -18,6 +18,13 @@ offset_bottom = 32.0
 script = ExtResource("1_vt8p6")
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="end_mode_10_completed" type="Control" parent="."]
 anchors_preset = 0
 offset_right = 128.0
@@ -26,7 +33,7 @@ script = ExtResource("2_hiiti")
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
 
 [node name="Label" type="Label" parent="end_mode_10_completed"]
-z_index = 105
+z_index = 40
 layout_mode = 0
 offset_left = -48.0
 offset_top = -2.0
@@ -40,7 +47,7 @@ metadata/mpf_ink_shift = -2.0
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_completed #1"
 
 [node name="Label_2" type="Label" parent="end_mode_10_completed"]
-z_index = 105
+z_index = 40
 layout_mode = 0
 offset_left = -48.0
 offset_top = 9.0
@@ -54,7 +61,7 @@ metadata/mpf_ink_shift = -2.0
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_completed #2"
 
 [node name="dmg_con_party_icon" type="Sprite2D" parent="end_mode_10_completed"]
-z_index = 150
+z_index = 60
 position = Vector2(2, 2)
 texture = ExtResource("4_a2jnv")
 centered = false
@@ -62,7 +69,7 @@ metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_c
 
 [node name="Label_3" type="Label" parent="end_mode_10_completed"]
 self_modulate = Color(0, 1, 0, 1)
-z_index = 105
+z_index = 40
 layout_mode = 0
 offset_left = -47.0
 offset_top = 20.0
@@ -81,11 +88,11 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("2_hiiti")
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="mode_10_completed" type="Sprite2D" parent="end_mode_10_completed_transition"]
-z_index = 200
+z_index = 70
 texture = ExtResource("5_u58vr")
 centered = false
 hframes = 27
@@ -99,7 +106,7 @@ script = ExtResource("2_hiiti")
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
 
 [node name="mode_10_desc_still" type="Sprite2D" parent="end_mode_10_description"]
-z_index = 200
+z_index = 70
 texture = ExtResource("6_mo6wr")
 centered = false
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_description #1"
@@ -110,11 +117,11 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("2_hiiti")
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="mode_10_desc_rev" type="Sprite2D" parent="end_mode_10_description_transition"]
-z_index = 200
+z_index = 70
 texture = ExtResource("7_sxcid")
 centered = false
 hframes = 45
@@ -128,14 +135,14 @@ script = ExtResource("2_hiiti")
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
 
 [node name="dmg_con_party_icon" type="Sprite2D" parent="end_mode_10_progress"]
-z_index = 150
+z_index = 60
 position = Vector2(2, 2)
 texture = ExtResource("4_a2jnv")
 centered = false
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_progress #1"
 
 [node name="Label" type="Label" parent="end_mode_10_progress"]
-z_index = 105
+z_index = 40
 layout_mode = 0
 offset_left = -48.0
 offset_top = -2.0
@@ -149,7 +156,7 @@ metadata/mpf_ink_shift = -2.0
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_progress #2"
 
 [node name="Label_2" type="Label" parent="end_mode_10_progress"]
-z_index = 105
+z_index = 40
 layout_mode = 0
 offset_left = -48.0
 offset_top = 9.0
@@ -164,7 +171,7 @@ metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_p
 
 [node name="Label_3" type="Label" parent="end_mode_10_progress"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 105
+z_index = 40
 layout_mode = 0
 offset_left = -48.0
 offset_top = 20.0
@@ -183,11 +190,11 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("2_hiiti")
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="mode_10_progress" type="Sprite2D" parent="end_mode_10_progress_transition"]
-z_index = 200
+z_index = 70
 texture = ExtResource("8_nldol")
 centered = false
 hframes = 27
@@ -201,7 +208,7 @@ script = ExtResource("2_hiiti")
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
 
 [node name="dmg_con_party_icon" type="Sprite2D" parent="end_mode_10_total"]
-z_index = 150
+z_index = 60
 position = Vector2(98, 2)
 texture = ExtResource("4_a2jnv")
 centered = false
@@ -209,7 +216,7 @@ metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_t
 
 [node name="Label" type="Label" parent="end_mode_10_total"]
 self_modulate = Color(0, 1, 0, 1)
-z_index = 115
+z_index = 50
 layout_mode = 0
 offset_left = -80.0
 offset_top = -1.0
@@ -223,7 +230,7 @@ metadata/mpf_ink_shift = -2.0
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_total #2"
 
 [node name="Label_2" type="Label" parent="end_mode_10_total"]
-z_index = 115
+z_index = 50
 layout_mode = 0
 offset_left = -80.0
 offset_top = 10.0
@@ -247,7 +254,7 @@ script = ExtResource("2_hiiti")
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml"
 
 [node name="dmg_con_party_icon" type="Sprite2D" parent="end_mode_10_total_progress"]
-z_index = 150
+z_index = 60
 position = Vector2(98, 2)
 texture = ExtResource("4_a2jnv")
 centered = false
@@ -255,7 +262,7 @@ metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_t
 
 [node name="Label" type="Label" parent="end_mode_10_total_progress"]
 self_modulate = Color(0, 1, 0, 1)
-z_index = 115
+z_index = 50
 layout_mode = 0
 offset_left = -80.0
 offset_top = -1.0
@@ -269,7 +276,7 @@ metadata/mpf_ink_shift = -2.0
 metadata/mpf_source = "config/support/config_support_dmg_con.yaml: end_mode_10_total_progress #2"
 
 [node name="Label_2" type="Label" parent="end_mode_10_total_progress"]
-z_index = 115
+z_index = 50
 layout_mode = 0
 offset_left = -80.0
 offset_top = 10.0

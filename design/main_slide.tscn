@@ -13,8 +13,15 @@ offset_bottom = 32.0
 script = ExtResource("1_aseru")
 metadata/mpf_source = "modes/main_play/config/main_play.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="Label" type="Label" parent="."]
-z_index = 120
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = -30.0

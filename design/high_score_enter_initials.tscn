@@ -14,6 +14,13 @@ offset_bottom = 32.0
 script = ExtResource("1_srgjf")
 metadata/mpf_source = "modes/high_score/config/high_score.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="Label" type="Label" parent="."]
 self_modulate = Color(1, 1, 0, 1)
 layout_mode = 0

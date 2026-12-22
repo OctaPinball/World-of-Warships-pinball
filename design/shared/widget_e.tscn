@@ -12,7 +12,7 @@ script = ExtResource("1_nhi44")
 metadata/mpf_source = "modes/capture/config/capture.yaml"
 
 [node name="E" type="Sprite2D" parent="."]
-z_index = 140
+z_index = 60
 texture = ExtResource("2_xypdi")
 centered = false
 metadata/mpf_source = "modes/capture/config/capture.yaml: widget_e #1"

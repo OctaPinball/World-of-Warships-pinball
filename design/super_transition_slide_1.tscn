@@ -11,9 +11,16 @@ offset_bottom = 32.0
 script = ExtResource("1_s2kya")
 metadata/mpf_source = "config/support/config_support_hc.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="Label" type="Label" parent="."]
 self_modulate = Color(0, 1, 0, 1)
-z_index = 120
+z_index = 60
 layout_mode = 0
 offset_left = -64.0
 offset_top = -22.0
@@ -30,7 +37,7 @@ metadata/mpf_source = "config/support/config_support_hc.yaml: super_transition_s
 
 [node name="Label_2" type="Label" parent="."]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 120
+z_index = 60
 layout_mode = 0
 offset_left = -64.0
 offset_top = -8.0
@@ -46,7 +53,7 @@ metadata/mpf_ink_shift = 1.0
 metadata/mpf_source = "config/support/config_support_hc.yaml: super_transition_slide_1 #2"
 
 [node name="ColorRect" type="ColorRect" parent="."]
-z_index = 115
+z_index = 50
 layout_mode = 0
 offset_left = 1.0
 offset_top = 1.0
@@ -57,7 +64,7 @@ color = Color(0, 0, 0, 1)
 metadata/mpf_source = "config/support/config_support_hc.yaml: super_transition_slide_1 #3"
 
 [node name="ColorRect_2" type="ColorRect" parent="."]
-z_index = 110
+z_index = 40
 layout_mode = 0
 offset_right = 128.0
 offset_bottom = 32.0

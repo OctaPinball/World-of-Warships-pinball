@@ -25,17 +25,24 @@ offset_bottom = 32.0
 script = ExtResource("1_34gtj")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="gun_1_animation" type="Control" parent="."]
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="hc_super_gun_1" type="Sprite2D" parent="gun_1_animation"]
-z_index = 110
+z_index = 30
 position = Vector2(74, 21)
 texture = ExtResource("3_x8607")
 centered = false
@@ -50,7 +57,7 @@ script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="gun_face" type="Sprite2D" parent="gun_1_face"]
-z_index = 105
+z_index = 20
 position = Vector2(74, 21)
 texture = ExtResource("4_sgmti")
 centered = false
@@ -64,7 +71,7 @@ script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="gun_side_1" type="Sprite2D" parent="gun_1_side"]
-z_index = 110
+z_index = 30
 position = Vector2(74, 21)
 texture = ExtResource("5_kf1u5")
 centered = false
@@ -76,11 +83,11 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="hc_super_gun_1_2" type="Sprite2D" parent="gun_2_animation"]
-z_index = 110
+z_index = 30
 position = Vector2(83, 23)
 texture = ExtResource("6_eup3p")
 centered = false
@@ -95,7 +102,7 @@ script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="gun_face" type="Sprite2D" parent="gun_2_face"]
-z_index = 105
+z_index = 20
 position = Vector2(83, 23)
 texture = ExtResource("4_sgmti")
 centered = false
@@ -109,7 +116,7 @@ script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="gun_side_1" type="Sprite2D" parent="gun_2_side"]
-z_index = 110
+z_index = 30
 position = Vector2(83, 23)
 texture = ExtResource("5_kf1u5")
 centered = false
@@ -121,11 +128,11 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="hc_super_gun_2" type="Sprite2D" parent="gun_3_animation"]
-z_index = 110
+z_index = 30
 position = Vector2(28, 21)
 texture = ExtResource("7_3kv2f")
 centered = false
@@ -140,7 +147,7 @@ script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="gun_face" type="Sprite2D" parent="gun_3_face"]
-z_index = 105
+z_index = 20
 position = Vector2(35, 21)
 texture = ExtResource("4_sgmti")
 centered = false
@@ -154,7 +161,7 @@ script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="gun_side_2" type="Sprite2D" parent="gun_3_side"]
-z_index = 110
+z_index = 30
 position = Vector2(28, 21)
 texture = ExtResource("8_jy7mo")
 centered = false
@@ -168,14 +175,14 @@ script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="hc_super_background" type="Sprite2D" parent="hc_super_background_base"]
-z_index = 300
+z_index = 60
 position = Vector2(0, 3)
 texture = ExtResource("9_2oadd")
 centered = false
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: hc_super_background_base #1"
 
 [node name="Label" type="Label" parent="hc_super_background_base"]
-z_index = 320
+z_index = 70
 layout_mode = 0
 offset_top = -3.0
 offset_right = 256.0
@@ -191,7 +198,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: 
 
 [node name="Label_2" type="Label" parent="hc_super_background_base"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = 1.0
 offset_top = 5.0
@@ -214,7 +221,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="Label" type="Label" parent="mb1_aiming"]
 self_modulate = Color(1, 1, 0, 1)
-z_index = 320
+z_index = 70
 layout_mode = 0
 offset_left = -17.0
 offset_top = -3.0
@@ -236,7 +243,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="Label" type="Label" parent="mb1_locked"]
 self_modulate = Color(0, 1, 0, 1)
-z_index = 320
+z_index = 70
 layout_mode = 0
 offset_left = -17.0
 offset_top = -3.0
@@ -258,7 +265,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="Label" type="Label" parent="mb1_offline"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 320
+z_index = 70
 layout_mode = 0
 offset_left = -17.0
 offset_top = -3.0
@@ -280,7 +287,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="Label" type="Label" parent="mb2_aiming"]
 self_modulate = Color(1, 1, 0, 1)
-z_index = 320
+z_index = 70
 layout_mode = 0
 offset_left = -17.0
 offset_top = 3.0
@@ -302,7 +309,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="Label" type="Label" parent="mb2_locked"]
 self_modulate = Color(0, 1, 0, 1)
-z_index = 320
+z_index = 70
 layout_mode = 0
 offset_left = -17.0
 offset_top = 3.0
@@ -324,7 +331,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="Label" type="Label" parent="mb2_offline"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 320
+z_index = 70
 layout_mode = 0
 offset_left = -17.0
 offset_top = 3.0
@@ -346,7 +353,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="Label" type="Label" parent="mb3_aiming"]
 self_modulate = Color(1, 1, 0, 1)
-z_index = 320
+z_index = 70
 layout_mode = 0
 offset_left = -17.0
 offset_top = 9.0
@@ -368,7 +375,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="Label" type="Label" parent="mb3_locked"]
 self_modulate = Color(0, 1, 0, 1)
-z_index = 320
+z_index = 70
 layout_mode = 0
 offset_left = -17.0
 offset_top = 9.0
@@ -390,7 +397,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 
 [node name="Label" type="Label" parent="mb3_offline"]
 self_modulate = Color(1, 0, 0, 1)
-z_index = 320
+z_index = 70
 layout_mode = 0
 offset_left = -17.0
 offset_top = 9.0
@@ -413,7 +420,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 [node name="Label" type="Label" parent="super_jackpot_1"]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0, 1, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -64.0
 offset_top = -22.0
@@ -431,7 +438,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: 
 [node name="Label_2" type="Label" parent="super_jackpot_1"]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0, 1, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -64.0
 offset_top = -8.0
@@ -456,7 +463,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 [node name="Label" type="Label" parent="super_jackpot_2"]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0, 1, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -64.0
 offset_top = -2.0
@@ -472,7 +479,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: 
 [node name="Label_2" type="Label" parent="super_jackpot_2"]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0, 1, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -64.0
 offset_top = -15.0
@@ -490,7 +497,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: 
 [node name="Label_3" type="Label" parent="super_jackpot_2"]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0, 1, 0, 1)
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = -29.0
@@ -515,7 +522,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
 [node name="Label" type="Label" parent="super_jackpot_3"]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0, 1, 0, 1)
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = -2.0
@@ -531,7 +538,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: 
 [node name="Label_2" type="Label" parent="super_jackpot_3"]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0, 1, 0, 1)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -64.0
 offset_top = -15.0
@@ -549,7 +556,7 @@ metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: 
 [node name="Label_3" type="Label" parent="super_jackpot_3"]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0, 1, 0, 1)
-z_index = 150
+z_index = 50
 layout_mode = 0
 offset_left = -64.0
 offset_top = -29.0
@@ -570,11 +577,11 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="super_1_muzzle" type="Sprite2D" parent="super_muzzle_1"]
-z_index = 400
+z_index = 80
 texture = ExtResource("14_0spfd")
 centered = false
 hframes = 21
@@ -586,11 +593,11 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="super_2_muzzle" type="Sprite2D" parent="super_muzzle_2"]
-z_index = 400
+z_index = 80
 texture = ExtResource("15_kaisr")
 centered = false
 hframes = 21
@@ -602,11 +609,11 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("2_8x3dh")
 metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
-metadata/anim_loop = true
+metadata/anim_loop = false
 metadata/anim_autoplay = true
 
 [node name="super_3_muzzle" type="Sprite2D" parent="super_muzzle_3"]
-z_index = 400
+z_index = 80
 texture = ExtResource("16_s5to2")
 centered = false
 hframes = 21
@@ -622,7 +629,7 @@ metadata/mpf_expire = "0.9s"
 
 [node name="Label" type="Label" parent="super_timer_add_widget"]
 modulate = Color(1, 1, 1, 0)
-z_index = 120
+z_index = 40
 layout_mode = 0
 offset_left = -106.0
 offset_top = -16.0

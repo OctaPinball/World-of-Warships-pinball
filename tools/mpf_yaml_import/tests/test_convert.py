@@ -125,5 +125,22 @@ class HandMigratedTests(unittest.TestCase):
         self.assertEqual(checked, 18 - len(self.KNOWN_DIFFERENT))
 
 
+class LoopsTests(unittest.TestCase):
+    """mpf-mc >= 0.50: loops -1 (also the default) = forever, 0 and 1 = once (2026-12-22)."""
+
+    def test_loops(self):
+        from mpf_yaml.convert import Converter
+        from mpf_yaml.images import ImageIndex
+        from mpf_yaml.report import Report
+        converter = Converter(ImageIndex(settings.PROJECT_ROOT), set(), Report())
+        # hc_super_gun_1: the HC super gun that turns in once (yaml: loops: 0)
+        base = {"type": "image", "image": "hc_super_gun_1", "x": 0, "y": 0}
+        for loops, expected in ((None, True), (-1, True), (0, False), (1, False)):
+            element = dict(base) if loops is None else dict(base, loops=loops)
+            with self.subTest(loops=loops):
+                node = converter.convert(element, "test")
+                self.assertEqual(node["frame_anim"]["loop"], expected)
+
+
 if __name__ == "__main__":
     unittest.main()

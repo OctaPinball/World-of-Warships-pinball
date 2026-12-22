@@ -66,60 +66,80 @@ widget_player:
       action: play
     skill_shot_select_widget_2:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_3:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_4:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_5:
       action: remove
+      slide: prelaunch_slide
   skillshot_2_selected:
     skill_shot_select_widget_2:
       slide: prelaunch_slide
       action: play
     skill_shot_select_widget_1:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_3:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_4:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_5:
       action: remove
+      slide: prelaunch_slide
   skillshot_3_selected:
     skill_shot_select_widget_3:
       slide: prelaunch_slide
       action: play
     skill_shot_select_widget_1:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_2:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_4:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_5:
       action: remove
+      slide: prelaunch_slide
   skillshot_4_selected:
     skill_shot_select_widget_4:
       slide: prelaunch_slide
       action: play
     skill_shot_select_widget_1:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_2:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_3:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_5:
       action: remove
+      slide: prelaunch_slide
   skillshot_5_selected:
     skill_shot_select_widget_5:
       slide: prelaunch_slide
       action: play
     skill_shot_select_widget_1:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_2:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_3:
       action: remove
+      slide: prelaunch_slide
     skill_shot_select_widget_4:
       action: remove
+      slide: prelaunch_slide
 
   slide_prelaunch_slide_active{current_player.number == 1}:
     skillshot_up_selected_player_1_widget:
