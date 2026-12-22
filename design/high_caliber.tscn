@@ -194,7 +194,7 @@ script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
 
 [node name="Sprite2D" type="Sprite2D" parent="sec_shell_12"]
-position = Vector2(90, 8)
+position = Vector2(91, 8)
 texture = ExtResource("11_qle7i")
 centered = false
 hframes = 10
