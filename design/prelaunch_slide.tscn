@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_f41tl"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_hj662"]
@@ -10,6 +10,27 @@
 [ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="8_ijg4x"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="9_rfq23"]
 [ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="10_74btq"]
+
+[sub_resource type="Animation" id="anim_9aa7d29c89"]
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5),
+"transitions": PackedFloat32Array(5, 0.2, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_e6589b0d66"]
+_data = {
+&"created": SubResource("anim_9aa7d29c89")
+}
 
 [node name="prelaunch_slide" type="Control"]
 layout_mode = 3
@@ -336,11 +357,12 @@ min_digits = 2
 metadata/mpf_ink_shift = -3.0
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml: skillshot_up_player_4_widget #1"
 
-[node name="skillshot_up_selected_player_1_widget" type="Control" parent="."]
+[node name="skillshot_up_selected_player_1_widget" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("2_hj662")
+animation_player = NodePath("MPFAnimations")
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml"
 
 [node name="Label" type="Label" parent="skillshot_up_selected_player_1_widget"]
@@ -359,6 +381,13 @@ comma_separate = true
 min_digits = 2
 metadata/mpf_ink_shift = -2.0
 metadata/mpf_source = "modes/skill_shot/config/skill_shot.yaml: skillshot_up_selected_player_1_widget #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="skillshot_up_selected_player_1_widget"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_e6589b0d66")
+}
+metadata/mpf_animations = true
 
 [node name="skillshot_up_selected_player_2_widget" type="Control" parent="."]
 anchors_preset = 0

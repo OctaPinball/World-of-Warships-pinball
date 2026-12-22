@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_km5yl"]
 [ext_resource type="Texture2D" path="res://images/consumable_bomb_background.png" id="2_rb5ep"]
@@ -7,6 +7,119 @@
 [ext_resource type="Texture2D" path="res://images/consumable_bomb_container.png" id="5_wstxd"]
 [ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="6_75nbn"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="7_cooye"]
+
+[sub_resource type="Animation" id="anim_6c708edb2f"]
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("consumable_bomb_container:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [4.0, -11.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_99cbcb8975"]
+_data = {
+&"created": SubResource("anim_6c708edb2f")
+}
+
+[sub_resource type="Animation" id="anim_42effb3041"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("consumable_bomb_mover:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [7.0, 111.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("consumable_bomb_container:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [5.0, 109.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_fb65870d72"]
+_data = {
+&"created": SubResource("anim_42effb3041")
+}
+
+[sub_resource type="Animation" id="anim_8bba9fd8a5"]
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("consumable_bomb_container:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-11.0, 2.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_7d53df6ce5"]
+_data = {
+&"created": SubResource("anim_8bba9fd8a5")
+}
+
+[sub_resource type="Animation" id="anim_1921445088"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_9e1d19c5f8"]
+_data = {
+&"created": SubResource("anim_1921445088")
+}
+
+[sub_resource type="Animation" id="anim_5a7ce45e3a"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_ca742aaa44"]
+_data = {
+&"created": SubResource("anim_5a7ce45e3a")
+}
 
 [node name="bomb_advance_slide" type="Control"]
 layout_mode = 3
@@ -29,11 +142,12 @@ texture = ExtResource("2_rb5ep")
 centered = false
 metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_advance_slide #1"
 
-[node name="bomb_1_advance_widget" type="Control" parent="."]
+[node name="bomb_1_advance_widget" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("3_ftuv5")
+animation_player = NodePath("MPFAnimations")
 metadata/mpf_source = "modes/main_play/config/main_play.yaml"
 
 [node name="consumable_bomb_mover" type="Sprite2D" parent="bomb_1_advance_widget"]
@@ -50,11 +164,19 @@ texture = ExtResource("5_wstxd")
 centered = false
 metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_1_advance_widget #2"
 
-[node name="bomb_2_advance_widget" type="Control" parent="."]
+[node name="MPFAnimations" type="AnimationPlayer" parent="bomb_1_advance_widget"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_99cbcb8975")
+}
+metadata/mpf_animations = true
+
+[node name="bomb_2_advance_widget" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("3_ftuv5")
+animation_player = NodePath("MPFAnimations")
 metadata/mpf_source = "modes/main_play/config/main_play.yaml"
 
 [node name="consumable_bomb_mover" type="Sprite2D" parent="bomb_2_advance_widget"]
@@ -71,11 +193,19 @@ texture = ExtResource("5_wstxd")
 centered = false
 metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_2_advance_widget #2"
 
-[node name="bomb_3_advance_widget" type="Control" parent="."]
+[node name="MPFAnimations" type="AnimationPlayer" parent="bomb_2_advance_widget"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_fb65870d72")
+}
+metadata/mpf_animations = true
+
+[node name="bomb_3_advance_widget" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("3_ftuv5")
+animation_player = NodePath("MPFAnimations")
 metadata/mpf_source = "modes/main_play/config/main_play.yaml"
 
 [node name="consumable_bomb_mover" type="Sprite2D" parent="bomb_3_advance_widget"]
@@ -92,11 +222,19 @@ texture = ExtResource("5_wstxd")
 centered = false
 metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_3_advance_widget #2"
 
-[node name="bomb_advance_widget" type="Control" parent="."]
+[node name="MPFAnimations" type="AnimationPlayer" parent="bomb_3_advance_widget"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_7d53df6ce5")
+}
+metadata/mpf_animations = true
+
+[node name="bomb_advance_widget" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("3_ftuv5")
+animation_player = NodePath("MPFAnimations")
 metadata/mpf_source = "modes/main_play/config/main_play.yaml"
 
 [node name="Label" type="Label" parent="bomb_advance_widget"]
@@ -137,11 +275,19 @@ template_string = "TOTAL BOMBS: %s"
 metadata/mpf_ink_shift = 3.0
 metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_advance_widget #2"
 
-[node name="bomb_complete_widget" type="Control" parent="."]
+[node name="MPFAnimations" type="AnimationPlayer" parent="bomb_advance_widget"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_9e1d19c5f8")
+}
+metadata/mpf_animations = true
+
+[node name="bomb_complete_widget" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("3_ftuv5")
+animation_player = NodePath("MPFAnimations")
 metadata/mpf_source = "modes/main_play/config/main_play.yaml"
 
 [node name="Label" type="Label" parent="bomb_complete_widget"]
@@ -178,3 +324,10 @@ variable_name = "bomb_number"
 template_string = "TOTAL BOMBS: %s"
 metadata/mpf_ink_shift = 3.0
 metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_complete_widget #2"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="bomb_complete_widget"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_ca742aaa44")
+}
+metadata/mpf_animations = true

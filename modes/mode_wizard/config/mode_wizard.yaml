@@ -284,46 +284,50 @@ widget_player:
     wizard_value_widget_10:
       slide: wizard_mode_slide
       expire: 0.9s
-  player_m1_shot_need{value == 0}:
+  # Last shot (2026-12-22): the bar's value binding (scripts/mpf_player_value_binding.gd)
+  # needs 0.3 s to shrink to the bottom, so the square is not removed at once: `play` on
+  # a widget that is already shown only sets an expire timer on it (GMC process_action).
+  # `change < 0`: only a real countdown to 0, not the initial 0 at game start.
+  player_m1_shot_need{value == 0 and change < 0}:
     m1_square:
       slide: wizard_mode_slide
-      action: remove
-  player_m2_shot_need{value == 0}:
+      expire: 0.4s
+  player_m2_shot_need{value == 0 and change < 0}:
     m2_square:
       slide: wizard_mode_slide
-      action: remove
-  player_m3_shot_need{value == 0}:
+      expire: 0.4s
+  player_m3_shot_need{value == 0 and change < 0}:
     m3_square:
       slide: wizard_mode_slide
-      action: remove
-  player_m4_shot_need{value == 0}:
+      expire: 0.4s
+  player_m4_shot_need{value == 0 and change < 0}:
     m4_square:
       slide: wizard_mode_slide
-      action: remove
-  player_m5_shot_need{value == 0}:
+      expire: 0.4s
+  player_m5_shot_need{value == 0 and change < 0}:
     m5_square:
       slide: wizard_mode_slide
-      action: remove
-  player_m6_shot_need{value == 0}:
+      expire: 0.4s
+  player_m6_shot_need{value == 0 and change < 0}:
     m6_square:
       slide: wizard_mode_slide
-      action: remove
-  player_m7_shot_need{value == 0}:
+      expire: 0.4s
+  player_m7_shot_need{value == 0 and change < 0}:
     m7_square:
       slide: wizard_mode_slide
-      action: remove
-  player_m8_shot_need{value == 0}:
+      expire: 0.4s
+  player_m8_shot_need{value == 0 and change < 0}:
     m8_square:
       slide: wizard_mode_slide
-      action: remove
-  player_m9_shot_need{value == 0}:
+      expire: 0.4s
+  player_m9_shot_need{value == 0 and change < 0}:
     m9_square:
       slide: wizard_mode_slide
-      action: remove
-  player_m10_shot_need{value == 0}:
+      expire: 0.4s
+  player_m10_shot_need{value == 0 and change < 0}:
     m10_square:
       slide: wizard_mode_slide
-      action: remove
+      expire: 0.4s
 
 random_event_player:
   update_wizard_value{current_player.wizard_mode_initation_completed == 1}:

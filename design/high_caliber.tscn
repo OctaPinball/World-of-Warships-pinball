@@ -368,6 +368,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+metadata/anim_fps = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="fire_start_1"]
 position = Vector2(6, 10)
@@ -382,6 +383,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+metadata/anim_fps = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="fire_start_2"]
 position = Vector2(27, 0)
@@ -396,6 +398,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+metadata/anim_fps = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="fire_start_3"]
 position = Vector2(49, -1)
@@ -410,6 +413,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+metadata/anim_fps = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="fire_start_4"]
 position = Vector2(67, -1)
@@ -424,6 +428,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+metadata/anim_fps = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="fire_start_5"]
 position = Vector2(89, 0)
@@ -438,6 +443,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_ehg3t")
 metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+metadata/anim_fps = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="fire_start_6"]
 position = Vector2(111, 10)
@@ -868,6 +874,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
+metadata/anim_fps = 5.0
 
 [node name="fire" type="Sprite2D" parent="fire_1"]
 z_index = 70
@@ -885,6 +892,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
+metadata/anim_fps = 5.0
 
 [node name="fire" type="Sprite2D" parent="fire_2"]
 z_index = 75
@@ -902,6 +910,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
+metadata/anim_fps = 5.0
 
 [node name="fire" type="Sprite2D" parent="fire_3"]
 z_index = 75
@@ -919,6 +928,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
+metadata/anim_fps = 5.0
 
 [node name="fire_2" type="Sprite2D" parent="fire_4"]
 z_index = 75
@@ -936,6 +946,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
+metadata/anim_fps = 5.0
 
 [node name="fire_2" type="Sprite2D" parent="fire_5"]
 z_index = 75
@@ -953,6 +964,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
+metadata/anim_fps = 5.0
 
 [node name="fire_2" type="Sprite2D" parent="fire_6"]
 z_index = 70
@@ -1054,6 +1066,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
+metadata/anim_fps = 4.0
 
 [node name="kulso_izzo" type="Sprite2D" parent="hajotest_izzo_1"]
 z_index = 60
@@ -1071,6 +1084,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
+metadata/anim_fps = 4.0
 
 [node name="kozep_izzo" type="Sprite2D" parent="hajotest_izzo_2"]
 z_index = 60
@@ -1088,6 +1102,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
+metadata/anim_fps = 4.0
 
 [node name="belso_izzo" type="Sprite2D" parent="hajotest_izzo_3"]
 z_index = 60
@@ -1105,6 +1120,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
+metadata/anim_fps = 4.0
 
 [node name="belso_izzo_2" type="Sprite2D" parent="hajotest_izzo_4"]
 z_index = 60
@@ -1122,6 +1138,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
+metadata/anim_fps = 4.0
 
 [node name="kozep_izzo_2" type="Sprite2D" parent="hajotest_izzo_5"]
 z_index = 60
@@ -1139,6 +1156,7 @@ script = ExtResource("2_ehg3t")
 metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
+metadata/anim_fps = 4.0
 
 [node name="kulso_izzo_2" type="Sprite2D" parent="hajotest_izzo_6"]
 z_index = 60

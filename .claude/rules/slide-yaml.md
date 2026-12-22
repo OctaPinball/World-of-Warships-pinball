@@ -29,5 +29,10 @@ Background and the reasons: `docs/gmc-slide-stacking.md`. A flicker to diagnose:
   `E:\MPF\wows\venv\mpf\Scripts\python.exe tools/check_player_names.py` (needs the generated
   folders; exit code 1 and a list if anything is missing). Fix the yaml or the design scene,
   never the `_generated` output.
+- **Removing a widget whose value bar or animation should finish first** (e.g. a bar that
+  shrinks to 0 when its variable hits 0): don't `remove` it in that same event; `play` it with
+  `expire: <animation time + a little>` instead — `play` on a widget that is already shown only
+  sets an expire timer (GMC `process_action`). Example: `player_m1_shot_need{value == 0 and
+  change < 0}` in `modes/mode_wizard/config/mode_wizard.yaml`.
 - After such a change, `tools/find_slide_flicker.py` on the next MPF log should report no
   `FLASH` / `BLIP` for the slides involved.

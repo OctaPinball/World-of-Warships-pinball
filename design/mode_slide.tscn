@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=34 format=3]
 
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_bwvbk"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_os6tp"]
@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" path="res://images/main_icon.png" id="27_atlal"]
 [ext_resource type="LabelSettings" path="res://fonts/imported/big_16.tres" id="28_k6s4f"]
 [ext_resource type="Texture2D" path="res://images/radar_icon.png" id="29_3a1a5"]
+[ext_resource type="Script" path="res://scripts/mpf_player_value_binding.gd" id="29_os6tp"]
 [ext_resource type="Texture2D" path="res://images/repair_party_icon.png" id="30_jybdi"]
 [ext_resource type="Texture2D" path="res://images/smokde_icon.png" id="31_e4nhg"]
 [ext_resource type="Texture2D" path="res://images/torpedo_icon.png" id="32_rp6p0"]
@@ -780,6 +781,13 @@ mouse_filter = 2
 color = Color(0, 1, 0.5019608, 1)
 metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: mode_time_widget #4"
 
+[node name="ValueBinding_size_y" type="Node" parent="mode_time_widget/ColorRect_3"]
+editor_description = "From modes/mode_manager/config/mode_manager.yaml: mode_time_widget #4 (import_mpf_animations.gd)."
+script = ExtResource("29_os6tp")
+variable_name = "countdown_bar_progress"
+keep_end = "bottom"
+metadata/mpf_animations = true
+
 [node name="ColorRect_4" type="ColorRect" parent="mode_time_widget"]
 modulate = Color(1, 1, 1, 0.8)
 z_index = 60
@@ -790,6 +798,15 @@ offset_right = 31.0
 mouse_filter = 2
 color = Color(0, 1, 0.5019608, 1)
 metadata/mpf_source = "modes/mode_manager/config/mode_manager.yaml: mode_time_widget #5"
+
+[node name="ValueBinding_position_y" type="Node" parent="mode_time_widget/ColorRect_4"]
+editor_description = "From modes/mode_manager/config/mode_manager.yaml: mode_time_widget #5 (import_mpf_animations.gd)."
+script = ExtResource("29_os6tp")
+variable_name = "countdown_bar_progress"
+property = "position:y"
+factor = -1.0
+offset = 31.0
+metadata/mpf_animations = true
 
 [node name="radar_widget" type="Control" parent="."]
 anchors_preset = 0

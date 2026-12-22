@@ -220,5 +220,10 @@ Found by pattern or in the logs, **not fixed and not analysed further** yet:
   `high_caliber`, so `score_single` is active for 0 ms. Not visible, and nothing listens to
   `slide_score_single_active`, so it is left as is; fixing it would mean playing `high_caliber`
   before the super mode stops. Revisit if something starts listening to that event.
+- **`mode_slide` FLASH (~27 ms) at a mode end** (log 2026-12-22 18:06, lines 2134–2137;
+  accepted, game timing): mode 2's AA-fire timer ended (`timer_aa_fire_expire_timer_complete`
+  removes `mode_2_shot_made_slide`, mode_2.yaml) 21 ms before the mode timer ended
+  (`mode_completed` → `mode_end_completed_slide`). Two independent timers; it only happens when a
+  shot made slide expires in the mode's last moment. Like the capture example in section 6.
 - `slide_container_ball_text_removed` has two unordered handlers (container and
   port_hole_manager); MPF warns that their order is random.

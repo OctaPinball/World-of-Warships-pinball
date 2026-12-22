@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_srgjf"]
 [ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="2_x65qk"]
@@ -6,12 +6,34 @@
 [ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="4_iluu5"]
 [ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="5_jl1ow"]
 
-[node name="high_score_enter_initials" type="Control"]
+[sub_resource type="Animation" id="anim_f6a1fcfa55"]
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_4:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_a523f62322"]
+_data = {
+&"active": SubResource("anim_f6a1fcfa55")
+}
+
+[node name="high_score_enter_initials" type="Control" node_paths=PackedStringArray("animation_player")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("1_srgjf")
+animation_player = NodePath("MPFAnimations")
 metadata/mpf_source = "modes/high_score/config/high_score.yaml"
 
 [node name="background" type="ColorRect" parent="."]
@@ -87,3 +109,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/mpf_ink_shift = 1.0
 metadata/mpf_source = "modes/high_score/config/high_score.yaml: high_score_enter_initials #5"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="."]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_a523f62322")
+}
+metadata/mpf_animations = true

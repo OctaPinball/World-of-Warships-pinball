@@ -393,6 +393,73 @@ widget_player:
       action: remove
       slide: hc_super_slide
 
+  # Migrated mpf-mc animation (phase 2): starts the widget's 'fade_out_super_screen' animation.
+  fade_out_super_screen:
+    gun_1_face:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    gun_1_side:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    gun_2_face:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    gun_2_side:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    gun_3_face:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    gun_3_side:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    hc_super_background_base:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    mb1_aiming:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    mb1_locked:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    mb1_offline:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    mb2_aiming:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    mb2_locked:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    mb2_offline:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    mb3_aiming:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    mb3_locked:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+    mb3_offline:
+      action: animation
+      animation: fade_out_super_screen
+      slide: hc_super_slide
+
 
 #~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
 #~ widgets:

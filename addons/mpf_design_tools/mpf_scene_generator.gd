@@ -72,6 +72,9 @@ extends RefCounted
 ##     anim_hide_at_end (bool, default true): a NON-looping animation hides the widget's
 ##       contents when it ends (set false to stay on the last frame)
 ##     no_anim (bool) on the widget skips it; on a single Sprite2D skips that sprite.
+##   A widget whose only AnimationPlayer is the "MPFAnimations" one written by
+##   import_mpf_animations.gd (metadata mpf_animations) still gets its frame animation, in
+##   a second player named "FrameAnimation" that is not the widget's `animation_player`.
 ##
 ## Z BANDS (decision 2026-12-22)
 ##   GMC keeps every slide of the stack on screen and Godot's z_index is global, so a
@@ -128,6 +131,10 @@ var warnings: PackedStringArray = []
 var _generated_animations := 0
 
 var _name_regex := RegEx.create_from_string("^[a-z0-9_]+$")
+
+## Metadata on the AnimationPlayer that import_mpf_animations.gd writes (migrated mpf-mc
+## animations). Keep in sync with that file.
+const MPF_ANIMATIONS_META := &"mpf_animations"
 
 
 ## The GMC widget name of a widget node. A name that is already valid (a-z, 0-9, _) is
@@ -565,9 +572,17 @@ func _add_frame_animation(widget: Control, layout: Control, widget_name: String,
 	if bool(widget.get_meta(&"no_anim", false)):
 		return false
 	# Hand-made animations win: touch nothing if the widget already has a player.
+	# Exception: the player written by the animation importer (import_mpf_animations.gd,
+	# metadata MPF_ANIMATIONS_META) holds the migrated mpf-mc property animations
+	# (created / event animations). The frame animation then gets its own autoplaying
+	# player next to it, because one AnimationPlayer plays only one animation at a time.
+	var has_mpf_animations := false
 	for node in _descendants(widget):
 		if node is AnimationMixer:  # base class of AnimationPlayer and AnimationTree
-			return false
+			if node.get_meta(MPF_ANIMATIONS_META, false):
+				has_mpf_animations = true
+			else:
+				return false
 
 	var sprites: Array[Sprite2D] = []
 	for node in _descendants(widget):
@@ -615,14 +630,18 @@ func _add_frame_animation(widget: Control, layout: Control, widget_name: String,
 	var library := AnimationLibrary.new()
 	library.add_animation(animation_name, animation)
 	var player := AnimationPlayer.new()
-	player.name = "AnimationPlayer"
+	player.name = "FrameAnimation" if has_mpf_animations else "AnimationPlayer"
 	layout.add_child(player)
 	player.add_animation_library("", library)
 	if bool(widget.get_meta(&"anim_autoplay", true)):
 		# Godot starts this by itself when the widget appears on the slide.
 		player.autoplay = animation_name
-	# GMC uses this for widget_player 'action: animation'.
-	widget.set("animation_player", player)
+	elif has_mpf_animations:
+		_warn("%s: anim_autoplay is false, but the widget's 'Animation Player' is the MPF animations player, so nothing can start the frame animation." % source)
+	# GMC uses this for widget_player 'action: animation' (and created/active/removed).
+	# With migrated MPF animations that property already points to their player.
+	if not has_mpf_animations:
+		widget.set("animation_player", player)
 	return true
 
 

@@ -20,3 +20,7 @@ The full rules are in CLAUDE.md ("The design → generated pipeline", Convention
   (the old `hc_score` Label was such a case).
 - The generator must finish with 0 errors. Its z-band warnings mean an effective z outside
   0..99 (see the Z bands convention).
+- `MPFAnimations` players and `ValueBinding_*` nodes (metadata `mpf_animations`) are rebuilt by
+  `import_mpf_animations.gd` on every run; edits to them are lost. Change the yaml or
+  `tools/mpf_yaml_import/mpf_yaml/animations.py` and re-run the three phase-2 steps (CLAUDE.md),
+  or remove the metadata to take a player over by hand.

@@ -217,6 +217,8 @@ class Exporter:
                 self.report.warn("frame animation settings differ inside a widget",
                                  "%s: %s (the first is used)" % (w, anims))
             result["meta"] = {"anim_loop": anims[0]["loop"], "anim_autoplay": anims[0]["autoplay"]}
+            if anims[0]["fps"] != settings.FRAME_FPS:
+                result["meta"]["anim_fps"] = anims[0]["fps"]   # read by the generator
 
         expires = {str(e.get("expire")) for e in definition.elements if isinstance(e, dict) and "expire" in e}
         if expires:

@@ -55,7 +55,9 @@ FALLBACK_STYLE = "medium"
 
 # --- Animation ----------------------------------------------------------------
 
-# Frame animations always run at 10 FPS. The yaml fps is only checked.
+# Frame animations run at 10 FPS, unless the yaml element gives another fps: then that one
+# (decision 2026-12-22, replacing "always 10": the shows are timed for the yaml fps).
+# The widget gets metadata anim_fps (tools/mpf_yaml_import/apply_yaml_fps.py for existing scenes).
 FRAME_FPS = 10
 
 # --- Variables ----------------------------------------------------------------
@@ -105,3 +107,64 @@ IGNORED_ELEMENT_KEYS = {"round_anchor_x", "round_anchor_y"}
 
 # Section entries that are MPF directives, not slides or widgets.
 DIRECTIVE_KEYS = {"_overwrite"}
+
+
+# --- Phase 2: animations (decisions 2026-12-22) ---------------------------------
+
+ANIM_JSON_FILE = "animations_import.json"
+ANIM_REPORT_FILE = "animations_report.txt"
+
+# A step without `duration:`. The mpf-mc default is not known (mpf-mc is not installed and
+# the user does not remember it); the user asked for a short, pleasant transition.
+# Only the value-bar steps (player_* / advance_*_progress) lack a duration.
+DEFAULT_STEP_DURATION = 0.3
+
+# mpf-mc (Kivy) easing -> Godot key transition, decision: Godot's own curve, one key per
+# step (not baked keys). Godot's ease(x, c): c > 1 eases in (x^c), 0 < c < 1 eases out
+# (1 - (1-x)^(1/c)), c < 0 eases in AND out with power -c.
+# Expo has no power equivalent; 5 matches it at the midpoint (2^-5 = 0.5^5).
+EASING_TRANSITIONS = {
+    "linear": 1.0,
+    "in_quad": 2.0, "out_quad": 0.5, "in_out_quad": -2.0,
+    "in_cubic": 3.0, "out_cubic": 1 / 3, "in_out_cubic": -3.0,
+    "in_quart": 4.0, "out_quart": 0.25, "in_out_quart": -4.0,
+    "in_quint": 5.0, "out_quint": 0.2, "in_out_quint": -5.0,
+    "in_expo": 5.0, "out_expo": 0.2, "in_out_expo": -5.0,
+}
+
+# Sizes at which each style's pixel font draws whole pixels (measured 2026-12-22 by rendering
+# with smoothing on: no half-lit pixel). Minecraftia (medium) at 8 has 7 px tall digits,
+# smallest_pixel-7 (small) at 10 only 5 px, Quadrit (big) at 10 10 px.
+# An animated font size below a style's smallest native size is raised to it: the
+# super_timer / wizard value pop ended at font_size 7, which Minecraftia draws distorted
+# (decision 2026-12-22: end at 8, the size optimised for 7 px tall characters).
+NATIVE_FONT_SIZES = {"medium": (8, 16), "big": (10, 20), "small": (10, 20)}
+
+# Animation triggers that are mpf-mc "magic" events -> GMC core animation names
+# (MPFSceneBase.CoreAnimation). Any other trigger is an MPF event: the animation is named
+# after it and a widget_player `action: animation` entry starts it.
+CORE_ANIMATION_TRIGGERS = {
+    "add_to_slide": "created",   # widget added to a slide / slide created
+    "show_slide": "active",      # slide becomes the top slide
+}
+
+# Value bars (decision: a reusable binding node, scripts/mpf_player_value_binding.gd).
+# `player_<var>` triggers follow that player variable directly. These events instead move a
+# bar by a relative amount each time they are posted; each one is posted by
+# `player_<var>{value >= 0}` (modes/mode_wizard/config/mode_wizard.yaml, event_player), and
+# the variable starts at the given value (variable_player on mode_mode_wizard_started).
+# So the bar is a function of the variable. Decision 2026-12-22: the bar empties COMPLETELY
+# between the start value and 0 — it travels `travel` pixels, travel / start per unit. The
+# yaml's fixed -4 per hit only fits a start of 4 (16 px bars); m10 starts at 1, and -4 only
+# took a quarter of its bar before the square disappeared.
+PROGRESS_EVENTS = {   # event -> (player variable, start value, travel in pixels)
+    "advance_m1_progress": ("m1_shot_need", 4, 16),
+    "advance_m3_progress": ("m3_shot_need", 4, 16),
+    "advance_m4_progress": ("m4_shot_need", 4, 16),
+    "advance_m5_progress": ("m5_shot_need", 4, 16),
+    "advance_m6_progress": ("m6_shot_need", 4, 16),
+    "advance_m7_progress": ("m7_shot_need", 4, 16),
+    "advance_m8_progress": ("m8_shot_need", 4, 16),
+    "advance_m9_progress": ("m9_shot_need", 4, 16),
+    "advance_m10_progress": ("m10_shot_need", 1, 16),
+}

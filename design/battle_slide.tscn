@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_y0n21"]
 [ext_resource type="Texture2D" path="res://images/battle_destroyer.png" id="2_p6wgx"]
 [ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="3_upyky"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_gilgf"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="5_jwlwc"]
+[ext_resource type="Script" path="res://scripts/mpf_player_value_binding.gd" id="5_p6wgx"]
 
 [node name="battle_slide" type="Control"]
 layout_mode = 3
@@ -105,6 +106,15 @@ mouse_filter = 2
 color = Color(1, 0, 0, 1)
 metadata/mpf_source = "modes/battle/config/battle.yaml: battle_slide #7"
 
+[node name="ValueBinding_size_x" type="Node" parent="ColorRect_4"]
+editor_description = "From modes/battle/config/battle.yaml: battle_slide #7 (import_mpf_animations.gd)."
+script = ExtResource("5_p6wgx")
+variable_name = "ship_hp_animation"
+property = "size:x"
+transition = 2
+easing = 1
+metadata/mpf_animations = true
+
 [node name="ColorRect_5" type="ColorRect" parent="."]
 z_index = 60
 layout_mode = 0
@@ -114,6 +124,15 @@ offset_right = 76.0
 offset_bottom = 7.0
 mouse_filter = 2
 metadata/mpf_source = "modes/battle/config/battle.yaml: battle_slide #8"
+
+[node name="ValueBinding_size_x" type="Node" parent="ColorRect_5"]
+editor_description = "From modes/battle/config/battle.yaml: battle_slide #8 (import_mpf_animations.gd)."
+script = ExtResource("5_p6wgx")
+variable_name = "ship_hp_animation"
+property = "size:x"
+transition = 2
+easing = 0
+metadata/mpf_animations = true
 
 [node name="citadel_loaded_widget" type="Control" parent="."]
 anchors_preset = 0

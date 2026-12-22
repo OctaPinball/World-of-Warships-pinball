@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_fxk61"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_wm55s"]
@@ -16,6 +16,60 @@
 [ext_resource type="PackedScene" path="res://design/shared/widget_d.tscn" id="14_yi3oj"]
 [ext_resource type="PackedScene" path="res://design/shared/widget_e.tscn" id="15_vwou3"]
 [ext_resource type="PackedScene" path="res://design/shared/widget_flag.tscn" id="16_4f6pb"]
+
+[sub_resource type="Animation" id="anim_89ac642e9e"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_5e14141697"]
+_data = {
+&"created": SubResource("anim_89ac642e9e")
+}
+
+[sub_resource type="Animation" id="anim_2df0b44ecd"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label_3:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_19b0b815cf"]
+_data = {
+&"created": SubResource("anim_2df0b44ecd")
+}
 
 [node name="capturing_slide_6" type="Control"]
 layout_mode = 3
@@ -57,11 +111,12 @@ variable_name = "capture_timer_number"
 metadata/mpf_ink_shift = 2.0
 metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: capture_counter_widget #1"
 
-[node name="capturing_6_widget_1" type="Control" parent="."]
+[node name="capturing_6_widget_1" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("2_wm55s")
+animation_player = NodePath("MPFAnimations")
 metadata/mpf_source = "modes/capture/config/capture.yaml"
 metadata/anim_loop = true
 metadata/anim_autoplay = true
@@ -107,11 +162,19 @@ texture = ExtResource("8_1dvtg")
 centered = false
 metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_1 #4"
 
-[node name="capturing_6_widget_2" type="Control" parent="."]
+[node name="MPFAnimations" type="AnimationPlayer" parent="capturing_6_widget_1"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_5e14141697")
+}
+metadata/mpf_animations = true
+
+[node name="capturing_6_widget_2" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("2_wm55s")
+animation_player = NodePath("MPFAnimations")
 metadata/mpf_source = "modes/capture/config/capture.yaml"
 
 [node name="capturing_6_still" type="Sprite2D" parent="capturing_6_widget_2"]
@@ -163,6 +226,13 @@ horizontal_alignment = 1
 vertical_alignment = 2
 metadata/mpf_ink_shift = 3.0
 metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_2 #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="capturing_6_widget_2"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_19b0b815cf")
+}
+metadata/mpf_animations = true
 
 [node name="widget_a" parent="." instance=ExtResource("11_w33sf")]
 layout_mode = 0

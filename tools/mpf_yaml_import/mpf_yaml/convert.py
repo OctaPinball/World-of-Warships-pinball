@@ -269,9 +269,11 @@ class Converter:
         })
         if info.hframes > 1:
             self.report.count("animated images")
+            # Decision 2026-12-22 (replacing "always 10 FPS"): a yaml fps other than 10 is
+            # used; the shows are timed for it (e.g. the mode end transitions at 20 / 33).
             fps = element.get("fps")
-            if fps is not None and int(fps) != settings.FRAME_FPS:
-                self.report.note("fps is not 10 (10 is used)", "%s: fps %s" % (where, fps))
+            if fps is not None and float(fps) != settings.FRAME_FPS:
+                self.report.note("fps is not 10 (the yaml's fps is used)", "%s: fps %s" % (where, fps))
             # mpf-mc >= 0.50 (mc/widgets/image.md): loops -1 = forever, and -1 is the
             # default, so a missing loops loops forever. loops: 0 and loops: 1 both play
             # ONCE (decision 2026-12-22, replacing the earlier "0 = forever"; the machine
@@ -286,6 +288,7 @@ class Converter:
             node["frame_anim"] = {
                 "loop": loops in (None, -1),
                 "autoplay": bool(element.get("auto_play", True)),
+                "fps": float(fps) if fps is not None else float(settings.FRAME_FPS),
             }
         elif any(k in element for k in ("fps", "loops", "auto_play")):
             self.report.note("animation keys on a static image", "%s: %s" % (where, name))

@@ -26,3 +26,11 @@ Run the scene generator without the editor (same as File > Run on
 ```powershell
 & "E:\MPF\wows\godot\Godot_v4.5-stable_win64.exe" --headless --path . -s tools\mpf_yaml_import\godot_cli\run_generator.gd
 ```
+
+Import the mpf-mc animations (phase 2) without the editor (same as File > Run on
+`addons/mpf_design_tools/import_mpf_animations.gd`). Run `export_mpf_animations.py` first;
+afterwards run the generator:
+
+```powershell
+& "E:\MPF\wows\godot\Godot_v4.5-stable_win64.exe" --headless --path . -s tools\mpf_yaml_import\godot_cli\run_import_animations.gd
+```

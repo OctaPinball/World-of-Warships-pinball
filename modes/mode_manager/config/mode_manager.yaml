@@ -1169,39 +1169,43 @@ widget_player:
     frozen_widget:
       slide: mode_slide
       action: play
-  start_mode_1:
+  # The mode's icon + info widget goes on mode_slide once that slide is shown (2026-12-22).
+  # On start_mode_N it was dropped: mode_slide is only played ~2.4 s later
+  # (mode_slide_can_start, after the mode start show), and GMC cannot add a widget to
+  # a slide that is not on the display. Re-showing an existing widget does nothing.
+  slide_mode_slide_active{mode.mode_1.active}:
     repair_party_widget:
       slide: mode_slide
       action: play
-  start_mode_2:
+  slide_mode_slide_active{mode.mode_2.active}:
     def_aa_widget:
       slide: mode_slide
       action: play
-  start_mode_3:
+  slide_mode_slide_active{mode.mode_3.active}:
     fighter_widget:
       slide: mode_slide
       action: play
-  start_mode_4:
+  slide_mode_slide_active{mode.mode_4.active}:
     smoke_widget:
       slide: mode_slide
       action: play
-  start_mode_5:
+  slide_mode_slide_active{mode.mode_5.active}:
     engine_widget:
       slide: mode_slide
       action: play
-  start_mode_6:
+  slide_mode_slide_active{mode.mode_6.active}:
     hydro_widget:
       slide: mode_slide
       action: play
-  start_mode_7:
+  slide_mode_slide_active{mode.mode_7.active}:
     torpedo_widget:
       slide: mode_slide
       action: play
-  start_mode_8:
+  slide_mode_slide_active{mode.mode_8.active}:
     radar_widget:
       slide: mode_slide
       action: play
-  start_mode_9:
+  slide_mode_slide_active{mode.mode_9.active}:
     main_widget:
       slide: mode_slide
       action: play

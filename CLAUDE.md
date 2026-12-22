@@ -60,6 +60,29 @@ yaml → `out/design_import.json` + `out/report.txt`, all yaml decisions live in
 JSON → `design/`). Font variants go to `fonts/imported/` — referenced by design scenes, so
 versioned, not generated.
 
+**The animation migration (phase 2)** is three steps, all safe to re-run:
+`tools/mpf_yaml_import/export_mpf_animations.py` (yaml `animations:` blocks, also from the
+commented-out `#~` blocks → `out/animations_import.json` + `out/animations_report.txt`; rules in
+`mpf_yaml/animations.py`), then `addons/mpf_design_tools/import_mpf_animations.gd` (File → Run, or
+`godot_cli/run_import_animations.gd`; JSON → design scenes), then
+`tools/mpf_yaml_import/add_animation_players.py --apply` (widget_player entries for event-started
+animations). What it builds:
+- an `AnimationPlayer` named `MPFAnimations` (metadata `mpf_animations`) on each animated slide /
+  widget, set as its `animation_player`: `created` ← `add_to_slide`, `active` ← `show_slide`,
+  any other trigger → an animation named after the event, started by
+  `widget_player: <event>: <widget>: {action: animation, animation: <event>, slide: ...}`.
+  The importer rebuilds only what it made (by that metadata); don't hand-edit these players —
+  change the yaml or the rules and re-run, or delete the metadata to take one over by hand.
+- `scripts/mpf_player_value_binding.gd` nodes (`ValueBinding_*`) for value bars: a property
+  follows a player variable (`value * factor + offset`, short Tween of ONE value, applied in
+  whole pixels — tweening size and position separately made a bar's fixed edge flicker).
+- An animated font size gives that Label its own LabelSettings copy.
+- The generator still adds the frame animation to such a widget, in a second autoplaying player
+  named `FrameAnimation` (one AnimationPlayer plays one animation at a time).
+Decisions: easing = Godot's key transition curve (approximate, one key per step); a step without
+`duration` takes 0.3 s (mpf-mc's default is unknown); a progress bar (`settings.PROGRESS_EVENTS`)
+empties completely between its start value and 0, whatever the yaml's fixed step was.
+
 ## GMC pitfalls
 
 **GMC looks scenes up by file basename only.** `media.gd` walks `res://slides`, `res://widgets`,
@@ -96,6 +119,14 @@ none of those work.
 GMC classes are not `@tool`, so this cannot be used to check whether they loaded. Use
 `script.get_instance_base_type() != &""` and `script.get_global_name()` instead.
 
+**Never animate with an `AnimatedTexture`.** It runs on its own clock from the moment the resource
+is loaded, not when the slide / widget appears, and all instances of a scene share it (GMC caches
+the PackedScene): a `one_shot` one played once and then showed frozen on later uses. Use a
+spritesheet `Sprite2D` (hframes) stepped by an autoplaying `AnimationPlayer` — every instance
+starts at frame 0. All 16 hand-made slides in `slides/` were rebuilt that way
+(`tools/mpf_yaml_import/godot_cli/rebuild_hand_made_slides.gd`, which also restored the
+original text image after the 1.5 s animation).
+
 **`PackedScene.pack(root)`** only saves nodes whose `owner` is the root. After reparenting a node
 you must set its owner again.
 
@@ -112,11 +143,21 @@ instances; a plain `instantiate()` flattens them.
   "Unknown widget name".
 - Spritesheets are horizontal strips. The frame count is derivable:
   `hframes = width of <name>_spritesheet.png / width of <name>.gif`, `vframes = 1`.
-- **Frame animations always run at 10 FPS**, no exceptions. The generator creates one
+- **Frame animations run at 10 FPS, unless the yaml image element gave another `fps`** — then
+  that rate, as widget metadata `anim_fps` (decision 2026-12-22, replacing "always 10": the shows
+  were timed for it, e.g. the mode end transitions at 20 / 33 FPS were cut off halfway at 10;
+  `tools/mpf_yaml_import/apply_yaml_fps.py` set it on the existing scenes). The generator creates one
   automatically for any widget that contains a multi-frame `Sprite2D` but has no `AnimationPlayer`
   of its own. Override via metadata on the widget node: `anim_fps`, `anim_name`, `anim_loop`,
   `anim_autoplay`, `anim_hide_at_end`, `no_anim` (the last also works on an individual `Sprite2D`).
 - The generator never touches a hand-authored `AnimationPlayer`.
+- **DMD text is never smoothed** (decision 2026-12-22): the pixel fonts in use (Minecraftia,
+  Quadrit, pixelmix, smallest_pixel-7) are imported with antialiasing, hinting and subpixel
+  positioning off (`fonts/*.ttf.import`), so every font size, also mid-animation, is whole lit
+  pixels. A new font gets the same import settings. Native sizes (whole-pixel glyphs, measured):
+  Minecraftia / pixelmix 8 and 16 (7 / 14 px digits), Quadrit 10 and 20 (10 / 20 px),
+  smallest_pixel-7 10 and 20 (5 / 10 px); other sizes are crisp but distorted. Animated font
+  sizes below a style's smallest native size are raised to it (`settings.NATIVE_FONT_SIZES`).
 - Style → font mapping, replacing the lost mpf-mc `widget_styles`:
   `big` = `fonts/font_10_b.tres`, `medium` = `fonts/font_8_m.tres`, `small` = `fonts/font_5px.tres`.
 - In the yaml (mpf-mc ≥ 0.50, the machine ran 0.54), `loops: -1` — also the default when
@@ -124,7 +165,11 @@ instances; a plain `instantiate()` flattens them.
   (decision 2026-12-22, replacing the earlier "0 = forever").
 - A **non-looping** generated frame animation hides the widget's contents when it ends
   (e.g. the HC super gun turns in, then the static gun widget below it shows). Metadata
-  `anim_hide_at_end = false` on the widget keeps it on its last frame instead.
+  `anim_hide_at_end = false` on the widget keeps it on its last frame instead (that is mpf-mc's
+  behaviour). Set on the 30 mode end transitions (`end_mode_*_transition`, 2026-12-22): a show
+  adds the next picture only after the animation ends (e.g. 36 frames at 33 FPS = 1.09 s, next
+  picture at 1.6 s), and hiding uncovered the previous picture in between. Use it wherever a
+  one-shot animation hands over to something that a show adds later.
 - **Z bands:** each slide owns 100 z values (the slide root's z is set at runtime by
   `scripts/slide_z_bands.gd`; the design root stays 0). Inside a design scene the **effective**
   z of every element (own + parents') must be **0..99**, the generator warns otherwise. Level
@@ -132,7 +177,9 @@ instances; a plain `instantiate()` flattens them.
   100 never (`tools/mpf_yaml_import/normalize_z.py`). Details: `docs/gmc-slide-stacking.md` §2.
 - **Slide backgrounds:** every slide migrated from yaml has a black full-screen `ColorRect`
   named `background` as its first child (z 0). Delete it where a slide should be see-through.
-  Details: `docs/gmc-slide-stacking.md` §3.
+  The hand-made slides in `slides/` (mode_N_start, container_*, mode_1_shot_made_1,
+  mode_3_shot_made) have one too (2026-12-22): their GIFs are transparent, the score showed
+  through. Details: `docs/gmc-slide-stacking.md` §3.
 
 ## Working style
 

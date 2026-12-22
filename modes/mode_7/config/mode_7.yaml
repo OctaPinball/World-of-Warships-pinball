@@ -108,6 +108,50 @@ show_player:
       loops: 0
       priority: 400
 
+widget_player:
+  # Migrated mpf-mc animation (phase 2): starts the widget's 'm7_torpedo_1_active' animation.
+  m7_torpedo_1_active:
+    m7_torpedo_1:
+      action: animation
+      animation: m7_torpedo_1_active
+      slide: mode_7_shot_made
+
+  # Migrated mpf-mc animation (phase 2): starts the widget's 'm7_torpedo_1_instant' animation.
+  m7_torpedo_1_instant:
+    m7_torpedo_1:
+      action: animation
+      animation: m7_torpedo_1_instant
+      slide: mode_7_shot_made
+
+  # Migrated mpf-mc animation (phase 2): starts the widget's 'm7_torpedo_2_active' animation.
+  m7_torpedo_2_active:
+    m7_torpedo_2:
+      action: animation
+      animation: m7_torpedo_2_active
+      slide: mode_7_shot_made
+
+  # Migrated mpf-mc animation (phase 2): starts the widget's 'm7_torpedo_2_instant' animation.
+  m7_torpedo_2_instant:
+    m7_torpedo_2:
+      action: animation
+      animation: m7_torpedo_2_instant
+      slide: mode_7_shot_made
+
+  # Migrated mpf-mc animation (phase 2): starts the widget's 'm7_torpedo_3_active' animation.
+  m7_torpedo_3_active:
+    m7_torpedo_3:
+      action: animation
+      animation: m7_torpedo_3_active
+      slide: mode_7_shot_made
+
+  # Migrated mpf-mc animation (phase 2): starts the widget's 'm7_torpedo_3_instant' animation.
+  m7_torpedo_3_instant:
+    m7_torpedo_3:
+      action: animation
+      animation: m7_torpedo_3_instant
+      slide: mode_7_shot_made
+
+
 #~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
 #~ slides:
 #~     mode_7_shot_made_slide_1:
