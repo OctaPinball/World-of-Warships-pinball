@@ -1,15 +1,13 @@
 # Python environment for running the machine (MPF 0.80 + the MPF Monitor) and the project's
 # tools (tools/vpin, tools/mpf_yaml_import, tools/*.py).
 #
-# Python 3.14 (the venv was made with CPython 3.14.6, 64-bit, on Windows 11).
-# Every version is pinned (taken from the working venv E:\MPF\wows\venv\mpf on 2026-12-23), so a
-# new venv gets exactly what the machine was migrated and tested with. Set it up with
-# tools/setup_venv.ps1, or by hand:
-#     py -3.14 -m venv <venv folder>
-#     <venv folder>\Scripts\python.exe -m pip install -r requirements.txt
+# Python 3.14 (64-bit). Every version is pinned (from the venv the machine was migrated and
+# tested with, 2026-12-23), so a new environment gets exactly the same packages:
+#     python -m venv <venv folder>          (with a Python 3.14 interpreter)
+#     <venv folder>/Scripts/python -m pip install -r requirements.txt   (bin/python on Linux/macOS)
 #
 # GMC (the Godot side) is not a Python package: it is the addon in addons/mpf-gmc, run by
-# Godot 4.5 (E:\MPF\wows\godot\Godot_v4.5-stable_win64.exe).
+# Godot 4.5.
 
 # --- installed directly ---------------------------------------------------------------------
 mpf==0.80.0             # Mission Pinball Framework (game logic, BCP to GMC)

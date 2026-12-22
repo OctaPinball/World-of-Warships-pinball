@@ -13,7 +13,7 @@ anything migration-related**: https://claude.ai/artifact/DNu7HDVrFQTmcT9124SzcZ
 | --- | --- |
 | Godot 4.5 | `E:\MPF\wows\godot\Godot_v4.5-stable_win64.exe` (4.3 and 4.7.2 are also present — **4.5 is the one in use**) |
 | MPF 0.80 venv | `E:\MPF\wows\venv\mpf`, python at `E:\MPF\wows\venv\mpf\Scripts\python.exe` |
-| Python packages | `requirements.txt` (every version pinned, Python 3.14); a new venv: `tools/setup_venv.ps1 -Venv <path>`. After adding or upgrading a package in the venv, update the pins (`pip freeze`). |
+| Python packages | `requirements.txt` (every version pinned, Python 3.14; a new venv: `python -m venv <dir>`, then `pip install -r requirements.txt`). Keep it machine-independent. After adding or upgrading a package in the venv, update the pins (`pip freeze`). |
 | mpf-mc | **NOT installed.** Old MC semantics (widget defaults, `widget_styles`) cannot be verified from source. If such a question comes up, ask the user — do not guess. |
 
 The venv has **no `pyyaml`**. Read the config yaml with MPF's own loader, and note it must be
