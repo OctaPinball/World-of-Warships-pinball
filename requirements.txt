@@ -1,0 +1,36 @@
+# Python environment for running the machine (MPF 0.80 + the MPF Monitor) and the project's
+# tools (tools/vpin, tools/mpf_yaml_import, tools/*.py).
+#
+# Python 3.14 (the venv was made with CPython 3.14.6, 64-bit, on Windows 11).
+# Every version is pinned (taken from the working venv E:\MPF\wows\venv\mpf on 2026-12-23), so a
+# new venv gets exactly what the machine was migrated and tested with. Set it up with
+# tools/setup_venv.ps1, or by hand:
+#     py -3.14 -m venv <venv folder>
+#     <venv folder>\Scripts\python.exe -m pip install -r requirements.txt
+#
+# GMC (the Godot side) is not a Python package: it is the addon in addons/mpf-gmc, run by
+# Godot 4.5 (E:\MPF\wows\godot\Godot_v4.5-stable_win64.exe).
+
+# --- installed directly ---------------------------------------------------------------------
+mpf==0.80.0             # Mission Pinball Framework (game logic, BCP to GMC)
+mpf-monitor==0.57.2     # `mpf monitor`, the virtual playfield / switch window
+pyusb==1.3.1            # USB access for the PIN2DMD display (config_hardware.yaml: rgb_dmd: pin2dmd)
+
+# --- pulled in by the packages above (pinned so the set stays the same) ---------------------
+asciimatics==1.15.0     # mpf text UI
+packaging==23.2         # mpf
+pillow==12.3.0          # mpf, mpf-monitor, asciimatics; also tools/vpin (frame sheets)
+prompt-toolkit==3.0.43  # mpf
+psutil==5.9.8           # mpf
+pyfiglet==1.0.4         # asciimatics
+PyQt6==6.11.0           # mpf-monitor
+PyQt6-Qt6==6.11.2       # PyQt6
+PyQt6_sip==13.12.0      # PyQt6
+pyserial==3.5           # mpf (serial hardware platforms)
+pyserial-asyncio==0.6   # mpf
+pywin32==312 ; sys_platform == "win32"   # asciimatics on Windows
+ruamel.yaml==0.18.6     # mpf (yaml loader; tools read the config through it)
+setuptools==72.2.0      # mpf
+sortedcontainers==2.4.0 # mpf
+terminaltables==3.1.10  # mpf
+wcwidth==0.8.3          # prompt-toolkit
