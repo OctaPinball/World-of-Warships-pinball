@@ -238,210 +238,216 @@ event_player:
   check_reload_status{current_player.torpedo_ready == 0}: add_torpedo_unready
   check_reload_status{current_player.torpedo_ready == 1}: add_torpedo_ready
 
-slides:
-    ship_hp_slide:
-      - type: text
-        text: (ship_hp)
-        number_grouping: true
-        min_digits: 2
-        font_size: 30
-        color: red
-      - type: text
-        text: PLAYER (number)
-        y: 0
-        x: 0
-        font_size: 8
-        anchor_x: left
-        anchor_y: bottom
-        color: blue
-      - type: text
-        text: BALL (ball)
-        y: 0
-        x: right-10
-        anchor_x: right
-        anchor_y: bottom
-        font_size: 8
-        color: green
-    battle_slide:
-      - type: image
-        image: battle_destroyer
-        round_anchor_x: left
-        round_anchor_y: top
-        anchor_x: left
-        anchor_y: bottom
-        y: bottom
-        x: left
-      - type: text
-        text: (score)
-        anchor_y: top
-        anchor_x: right
-        round_anchor_x: right
-        round_anchor_y: top
-        x: right
-        y: top-13
-        style: small
-        number_grouping: true
-        min_digits: 2
-      - type: text
-        text: (ship_hp)%
-        anchor_y: top
-        anchor_x: middle
-        round_anchor_x: right
-        round_anchor_y: top
-        x: 39
-        y: top-2
-        z: 300
-        style: small
-        number_grouping: true
-      - type: rectangle
-        x: 2
-        y: top-2
-        z: 105
-        anchor_y: top
-        anchor_x: left
-        width: 76
-        height: 7
-        opacity: 1
-        color: black
-      - type: rectangle
-        x: 1
-        y: top-1
-        z: 110
-        anchor_y: top
-        anchor_x: left
-        width: 76
-        height: 7
-        opacity: 0.5
-        color: white
-      - type: rectangle
-        x: 2
-        y: top-2
-        z: 120
-        anchor_y: top
-        anchor_x: left
-        width: 74
-        height: 5
-        opacity: 1
-        color: black
-      - type: rectangle
-        x: 2
-        y: top-2
-        z: 130
-        anchor_y: top
-        anchor_x: left
-        width: 74
-        height: 5
-        opacity: 1
-        color: red
-        animations:
-            player_ship_hp_animation:
-                - property: width
-                  relative: false
-                  value: (value)
-                  easing: out_quint
-      - type: rectangle
-        x: 2
-        y: top-2
-        z: 125
-        anchor_y: top
-        anchor_x: left
-        width: 74
-        height: 5
-        opacity: 1
-        color: white
-        animations:
-            player_ship_hp_animation:
-                - property: width
-                  relative: false
-                  value: (value)
-                  easing: in_quint
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ slides:
+#~     ship_hp_slide:
+#~       - type: text
+#~         text: (ship_hp)
+#~         number_grouping: true
+#~         min_digits: 2
+#~         font_size: 30
+#~         color: red
+#~       - type: text
+#~         text: PLAYER (number)
+#~         y: 0
+#~         x: 0
+#~         font_size: 8
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         color: blue
+#~       - type: text
+#~         text: BALL (ball)
+#~         y: 0
+#~         x: right-10
+#~         anchor_x: right
+#~         anchor_y: bottom
+#~         font_size: 8
+#~         color: green
+#~     battle_slide:
+#~       - type: image
+#~         image: battle_destroyer
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         y: bottom
+#~         x: left
+#~       - type: text
+#~         text: (score)
+#~         anchor_y: top
+#~         anchor_x: right
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         x: right
+#~         y: top-13
+#~         style: small
+#~         number_grouping: true
+#~         min_digits: 2
+#~       - type: text
+#~         text: (ship_hp)%
+#~         anchor_y: top
+#~         anchor_x: middle
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         x: 39
+#~         y: top-2
+#~         z: 300
+#~         style: small
+#~         number_grouping: true
+#~       - type: rectangle
+#~         x: 2
+#~         y: top-2
+#~         z: 105
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 76
+#~         height: 7
+#~         opacity: 1
+#~         color: black
+#~       - type: rectangle
+#~         x: 1
+#~         y: top-1
+#~         z: 110
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 76
+#~         height: 7
+#~         opacity: 0.5
+#~         color: white
+#~       - type: rectangle
+#~         x: 2
+#~         y: top-2
+#~         z: 120
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 74
+#~         height: 5
+#~         opacity: 1
+#~         color: black
+#~       - type: rectangle
+#~         x: 2
+#~         y: top-2
+#~         z: 130
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 74
+#~         height: 5
+#~         opacity: 1
+#~         color: red
+#~         animations:
+#~             player_ship_hp_animation:
+#~                 - property: width
+#~                   relative: false
+#~                   value: (value)
+#~                   easing: out_quint
+#~       - type: rectangle
+#~         x: 2
+#~         y: top-2
+#~         z: 125
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 74
+#~         height: 5
+#~         opacity: 1
+#~         color: white
+#~         animations:
+#~             player_ship_hp_animation:
+#~                 - property: width
+#~                   relative: false
+#~                   value: (value)
+#~                   easing: in_quint
 
 widget_player:
   add_citadel_unready:
     citadel_unloaded_widget:
-      action: add
+      action: play
       slide: battle_slide
+      expire: 0.5s
   add_torpedo_unready:
     torpedo_unloaded_widget:
-      action: add
+      action: play
       slide: battle_slide
+      expire: 0.5s
   add_citadel_ready:
     citadel_loaded_widget:
-      action: add
+      action: play
       slide: battle_slide
+      expire: 0.5s
   add_torpedo_ready:
     torpedo_loaded_widget:
-      action: add
+      action: play
       slide: battle_slide
+      expire: 0.5s
 
-widgets:
-  load_status_widget_1:
-      - type: text
-        text: "CITADEL"
-        anchor_y: top
-        anchor_x: middle
-        round_anchor_x: right
-        round_anchor_y: top
-        x: 103
-        y: top-1
-        style: small
-        expire: 0.5s
-      - type: text
-        text: "TORPEDO"
-        anchor_y: top
-        anchor_x: middle
-        round_anchor_x: right
-        round_anchor_y: top
-        x: 103
-        y: top-7
-        style: small
-        expire: 0.5s
-  citadel_unloaded_widget:
-      - type: text
-        text: "(citadel_remaining) MORE"
-        anchor_y: top
-        anchor_x: middle
-        round_anchor_x: right
-        round_anchor_y: top
-        x: 103
-        y: top-1
-        style: small
-        expire: 0.5s
-  torpedo_unloaded_widget:
-      - type: text
-        text: "(torpedo_remaining) MORE"
-        anchor_y: top
-        anchor_x: middle
-        round_anchor_x: right
-        round_anchor_y: top
-        x: 103
-        y: top-7
-        style: small
-        expire: 0.5s
-  citadel_loaded_widget:
-      - type: text
-        text: "READY"
-        anchor_y: top
-        anchor_x: middle
-        round_anchor_x: right
-        round_anchor_y: top
-        x: 103
-        y: top-1
-        style: small
-        expire: 0.5s
-        color: 00FF00
-  torpedo_loaded_widget:
-      - type: text
-        text: "READY"
-        anchor_y: top
-        anchor_x: middle
-        round_anchor_x: right
-        round_anchor_y: top
-        x: 103
-        y: top-7
-        style: small
-        expire: 0.5s
-        color: 00FF00
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ widgets:
+#~   load_status_widget_1:
+#~       - type: text
+#~         text: "CITADEL"
+#~         anchor_y: top
+#~         anchor_x: middle
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         x: 103
+#~         y: top-1
+#~         style: small
+#~         expire: 0.5s
+#~       - type: text
+#~         text: "TORPEDO"
+#~         anchor_y: top
+#~         anchor_x: middle
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         x: 103
+#~         y: top-7
+#~         style: small
+#~         expire: 0.5s
+#~   citadel_unloaded_widget:
+#~       - type: text
+#~         text: "(citadel_remaining) MORE"
+#~         anchor_y: top
+#~         anchor_x: middle
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         x: 103
+#~         y: top-1
+#~         style: small
+#~         expire: 0.5s
+#~   torpedo_unloaded_widget:
+#~       - type: text
+#~         text: "(torpedo_remaining) MORE"
+#~         anchor_y: top
+#~         anchor_x: middle
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         x: 103
+#~         y: top-7
+#~         style: small
+#~         expire: 0.5s
+#~   citadel_loaded_widget:
+#~       - type: text
+#~         text: "READY"
+#~         anchor_y: top
+#~         anchor_x: middle
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         x: 103
+#~         y: top-1
+#~         style: small
+#~         expire: 0.5s
+#~         color: 00FF00
+#~   torpedo_loaded_widget:
+#~       - type: text
+#~         text: "READY"
+#~         anchor_y: top
+#~         anchor_x: middle
+#~         round_anchor_x: right
+#~         round_anchor_y: top
+#~         x: 103
+#~         y: top-7
+#~         style: small
+#~         expire: 0.5s
+#~         color: 00FF00
 
 slide_player:
   mode_battle_started: battle_slide

@@ -1,0 +1,181 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_km5yl"]
+[ext_resource type="Texture2D" path="res://images/consumable_bomb_background.png" id="2_rb5ep"]
+[ext_resource type="Script" path="res://scripts/bomb_cargo.gd" id="3_cargo"]
+[ext_resource type="Texture2D" path="res://images/consumable_bomb_mover.png" id="4_6uwyg"]
+[ext_resource type="Texture2D" path="res://images/consumable_bomb_container.png" id="5_wstxd"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="6_75nbn"]
+
+[sub_resource type="Animation" id="anim_step_1"]
+resource_name = "step_1"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("consumable_bomb_container:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [4.0, -11.0]
+}
+
+[sub_resource type="Animation" id="anim_step_2"]
+resource_name = "step_2"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("consumable_bomb_mover:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [7.0, 111.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("consumable_bomb_container:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [5.0, 109.0]
+}
+
+[sub_resource type="Animation" id="anim_step_3"]
+resource_name = "step_3"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("consumable_bomb_container:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-11.0, 2.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_cargo"]
+_data = {
+&"step_1": SubResource("anim_step_1"),
+&"step_2": SubResource("anim_step_2"),
+&"step_3": SubResource("anim_step_3")
+}
+
+[sub_resource type="Animation" id="anim_blink"]
+resource_name = "blink"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("progress:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_blink"]
+_data = {
+&"blink": SubResource("anim_blink")
+}
+
+[node name="bomb_advance_slide" type="Control"]
+editor_description = "Bomb award (main_play.yaml): the crane carries the cargo from the port onto the ship in three steps, one per pen target hit, queued by bomb_cargo_widget (scripts/bomb_cargo.gd). Rebuilt by hand 2026-12-22: the old version (three step widgets + MPF counters and queues) never showed, its widgets came before the slide."
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_km5yl")
+metadata/mpf_source = "modes/main_play/config/main_play.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="consumable_bomb_background" type="Sprite2D" parent="."]
+z_index = 40
+texture = ExtResource("2_rb5ep")
+centered = false
+metadata/mpf_source = "modes/main_play/config/main_play.yaml: bomb_advance_slide #1"
+
+[node name="bomb_cargo_widget" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+editor_description = "Queues the three cargo steps (scripts/bomb_cargo.gd). Poses and step animations: consumable_bomb_mover x and consumable_bomb_container position, the values of the old mpf-mc widgets bomb_1/2/3_advance_widget."
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("3_cargo")
+animation_player = NodePath("CargoAnimations")
+metadata/layout_aware = true
+
+[node name="consumable_bomb_mover" type="Sprite2D" parent="bomb_cargo_widget"]
+z_index = 60
+position = Vector2(7, 0)
+texture = ExtResource("4_6uwyg")
+centered = false
+
+[node name="consumable_bomb_container" type="Sprite2D" parent="bomb_cargo_widget"]
+z_index = 50
+position = Vector2(5, 4)
+texture = ExtResource("5_wstxd")
+centered = false
+
+[node name="progress" type="Label" parent="bomb_cargo_widget"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -64.0
+offset_top = 15.0
+offset_right = 192.0
+offset_bottom = 79.0
+grow_horizontal = 2
+text = "3 MORE FOR BOMB"
+label_settings = ExtResource("6_75nbn")
+horizontal_alignment = 1
+
+[node name="total" type="Label" parent="bomb_cargo_widget"]
+self_modulate = Color(0.45490196, 0.003921569, 0.8745098, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -64.0
+offset_top = -32.0
+offset_right = 192.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "TOTAL BOMBS: 0"
+label_settings = ExtResource("6_75nbn")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="CargoAnimations" type="AnimationPlayer" parent="bomb_cargo_widget"]
+editor_description = "Hand-made (not from the importer): step_1 lift, step_2 carry over the ship, step_3 lower. Played one after the other by scripts/bomb_cargo.gd."
+libraries = {
+&"": SubResource("lib_cargo")
+}
+
+[node name="Blink" type="AnimationPlayer" parent="bomb_cargo_widget"]
+editor_description = "Hand-made: the progress text blinks, as the old mpf-mc text did."
+libraries = {
+&"": SubResource("lib_blink")
+}
+autoplay = "blink"

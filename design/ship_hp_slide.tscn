@@ -1,0 +1,77 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_l1id2"]
+[ext_resource type="LabelSettings" path="res://fonts/imported/medium_30.tres" id="2_hywke"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3_vr3ex"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="4_uca1f"]
+
+[node name="ship_hp_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_l1id2")
+metadata/mpf_source = "modes/battle/config/battle.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="."]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_left = -64.0
+offset_top = -10.0
+offset_right = 192.0
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(ship_hp)"
+label_settings = ExtResource("2_hywke")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_vr3ex")
+variable_name = "ship_hp"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = 6.0
+metadata/mpf_source = "modes/battle/config/battle.yaml: ship_hp_slide #1"
+
+[node name="Label_2" type="Label" parent="."]
+self_modulate = Color(0, 0, 1, 1)
+layout_mode = 0
+offset_top = -27.0
+offset_right = 256.0
+offset_bottom = 37.0
+grow_vertical = 0
+text = "PLAYER (number)"
+label_settings = ExtResource("4_uca1f")
+vertical_alignment = 2
+script = ExtResource("3_vr3ex")
+variable_type = 1
+variable_name = "number"
+template_string = "PLAYER %s"
+metadata/mpf_ink_shift = 5.0
+metadata/mpf_source = "modes/battle/config/battle.yaml: ship_hp_slide #2"
+
+[node name="Label_3" type="Label" parent="."]
+self_modulate = Color(0, 0.5019608, 0, 1)
+layout_mode = 0
+offset_left = -138.0
+offset_top = -27.0
+offset_right = 118.0
+offset_bottom = 37.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "BALL (ball)"
+label_settings = ExtResource("4_uca1f")
+horizontal_alignment = 2
+vertical_alignment = 2
+script = ExtResource("3_vr3ex")
+variable_name = "ball"
+template_string = "BALL %s"
+metadata/mpf_ink_shift = 5.0
+metadata/mpf_source = "modes/battle/config/battle.yaml: ship_hp_slide #3"

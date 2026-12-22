@@ -1,4 +1,9 @@
 #show_version=6
+# mode_4 (smoke generator) shot made, i.e. the ball in the main hole during mode_4. Temporary
+# text slide (2026-12-22, design/mode_4_shot_made.tscn): the mode name and its value, until the
+# final art. The show's length is how long the ball waits in the main hole: when it stops,
+# mode_4.yaml posts mode_4_shot_made_end, which ends phase 1 of the main hole queue.
 - time: 0
-#TODO
+  slides:
+    mode_4_shot_made
 - time: "+3.1"

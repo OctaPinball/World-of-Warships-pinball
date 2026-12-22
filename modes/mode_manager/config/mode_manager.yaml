@@ -288,889 +288,927 @@ variable_player:
       action: set 
       int: 0
 
-widgets:
-  frozen_widget:
-    - type: image
-      image: frozen
-      x: left
-      y: top
-      anchor_x: left
-      anchor_y: top
-      z: 200
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_0:
-    - type: image
-      image: frozen_0
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_1:
-    - type: image
-      image: frozen_1
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_2:
-    - type: image
-      image: frozen_2
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_3:
-    - type: image
-      image: frozen_3
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_4:
-    - type: image
-      image: frozen_4
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_5:
-    - type: image
-      image: frozen_5
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_6:
-    - type: image
-      image: frozen_6
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_7:
-    - type: image
-      image: frozen_7
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_8:
-    - type: image
-      image: frozen_8
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_9:
-    - type: image
-      image: frozen_9
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_10:
-    - type: image
-      image: frozen_10
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_11:
-    - type: image
-      image: frozen_11
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_12:
-    - type: image
-      image: frozen_12
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_13:
-    - type: image
-      image: frozen_13
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_14:
-    - type: image
-      image: frozen_14
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  frozen_widget_15:
-    - type: image
-      image: frozen_15
-      x: left+17
-      y: top-15
-      anchor_x: left
-      anchor_y: top
-      z: 220
-      round_anchor_x: left
-      round_anchor_y: top
-  mode_time_widget:
-    - type: text
-      text: (countdown_bar_progress)
-      style: big
-      font_size: 16
-      color: red
-      x: 18
-      y: 16
-      z: 120
-      min_digits: 2
-      anchor_y: middle
-      anchor_x: middle
-      round_anchor_x: left
-      round_anchor_y: top
-    - type: rectangle
-      x: 1
-      y: 1
-      z: 90
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      opacity: 1
-      color: black
-    - type: rectangle
-      x: 0
-      y: 0
-      z: 80
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-      opacity: 1
-      color: 00FF80
-    - type: rectangle
-      x: 1
-      y: 1
-      z: 110
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      opacity: 0.3
-      color: 00FF80
-      animations:
-            player_countdown_bar_progress:
-                - property: height
-                  relative: false
-                  value: (value)
-    - type: rectangle
-      x: 1
-      y: 32
-      z: 115
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 1
-      opacity: 0.8
-      color: 00FF80
-      animations:
-            player_countdown_bar_progress:
-                - property: y
-                  relative: false
-                  value: (value)
-  repair_party_widget:
-      - type: image
-        image: repair_party_icon
-        x: 16
-        y: middle
-        z: 100
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: REPAIR PARTY
-        x: 80
-        anchor_y: top
-        y: top-1
-        round_anchor_x: left
-        round_anchor_y: top
-        style: medium
-      - type: text
-        text: VALUE = (m1value)
-        number_grouping: true
-        x: 80
-        round_anchor_x: left
-        round_anchor_y: top
-        anchor_y: top
-        y: top-9
-        style: small
-      - type: text
-        text: SHOOT DMG TARGETS
-        x: 80
-        round_anchor_x: left
-        round_anchor_y: top
-        anchor_y: top
-        y: top-15
-        style: small
-      - type: text
-        text: "(m1shotremaining) MORE"
-        x: 65
-        round_anchor_x: left
-        round_anchor_y: top
-        anchor_x: left
-        anchor_y: top
-        y: top-21
-        style: small
-      - type: text
-        text: (score)
-        x: 80
-        round_anchor_x: left
-        round_anchor_y: top
-        anchor_y: top
-        y: top-27
-        style: small
-        min_digits: 2
-        number_grouping: true
-  def_aa_widget:
-      - type: image
-        image: def_aa_icon
-        x: 16
-        y: middle
-        z: 100
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: DEFENSIVE AA
-        x: 80
-        anchor_y: top
-        y: top-1
-        round_anchor_x: left
-        round_anchor_y: top
-        style: medium
-      - type: text
-        text: VALUE = (m2value)
-        number_grouping: true
-        x: 80
-        round_anchor_x: left
-        round_anchor_y: top
-        anchor_y: top
-        y: top-9
-        style: small
-      - type: text
-        text: SHOOT JET BUMPERS
-        x: 80
-        round_anchor_x: left
-        round_anchor_y: top
-        anchor_y: top
-        y: top-15
-        style: small
-      - type: text
-        text: "(m2shotremaining) MORE"
-        x: 65
-        round_anchor_x: left
-        round_anchor_y: top
-        anchor_x: left
-        anchor_y: top
-        y: top-21
-        style: small
-      - type: text
-        text: (score)
-        x: 80
-        round_anchor_x: left
-        round_anchor_y: top
-        anchor_y: top
-        y: top-27
-        style: small
-        min_digits: 2
-        number_grouping: true
-  engine_widget:
-      - type: image
-        image: engine_icon
-        x: 16
-        y: middle
-        z: 100
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: ENGINE BOOST
-        x: 80
-        anchor_y: top
-        y: top-1
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: VALUE = (m5value)
-        number_grouping: true
-        x: 38
-        anchor_y: top
-        anchor_x: left
-        y: top-9
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SHOOT ORBITS
-        x: 80
-        anchor_y: top
-        y: top-15
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: "(m5shotremaining) MORE"
-        x: 65
-        anchor_x: left
-        anchor_y: top
-        y: top-21
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (score)
-        x: 80
-        anchor_y: top
-        y: top-27
-        style: small
-        min_digits: 2
-        number_grouping: true
-        round_anchor_x: left
-        round_anchor_y: top
-  fighter_widget:
-      - type: image
-        image: fighter_icon
-        x: 16
-        y: middle
-        z: 100
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: FIGHTER
-        x: 80
-        anchor_y: top
-        y: top-1
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: VALUE = (m3value)
-        number_grouping: true
-        x: 80
-        anchor_y: top
-        y: top-9
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SHOOT PEN. TARGETS
-        x: 80
-        anchor_y: top
-        y: top-15
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: "(m3shotremaining) MORE"
-        x: 65
-        anchor_x: left
-        anchor_y: top
-        y: top-21
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (score)
-        x: 80
-        anchor_y: top
-        y: top-27
-        style: small
-        min_digits: 2
-        number_grouping: true
-        round_anchor_x: left
-        round_anchor_y: top
-  hydro_widget:
-      - type: image
-        image: hydro_icon
-        x: 16
-        y: middle
-        z: 100
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: HYDROAC. SEARCH
-        x: 80
-        anchor_y: top
-        y: top-1
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: VALUE = (m6value)
-        number_grouping: true
-        x: 38
-        anchor_y: top
-        anchor_x: left
-        y: top-9
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SHOOT STANDUPS
-        x: 80
-        anchor_y: top
-        y: top-15
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: "(m6shotremaining) MORE"
-        x: 65
-        anchor_x: left
-        anchor_y: top
-        y: top-21
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (score)
-        x: 80
-        anchor_y: top
-        y: top-27
-        style: small
-        min_digits: 2
-        number_grouping: true
-        round_anchor_x: left
-        round_anchor_y: top
-  main_widget:
-      - type: image
-        image: main_icon
-        x: 16
-        y: middle
-        z: 100
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: MAIN. B. R. BOOST.
-        x: 80
-        anchor_y: top
-        y: top-1
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: VALUE = (m9value)
-        number_grouping: true
-        x: 80
-        anchor_y: top
-        y: top-9
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SHOOT CITADEL
-        x: 80
-        anchor_y: top
-        y: top-15
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: "(m9shotremaining) MORE"
-        x: 65
-        anchor_x: left
-        anchor_y: top
-        y: top-21
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (score)
-        x: 80
-        anchor_y: top
-        y: top-27
-        style: small
-        min_digits: 2
-        number_grouping: true
-        round_anchor_x: left
-        round_anchor_y: top
-  radar_widget:
-      - type: image
-        image: radar_icon
-        x: 16
-        y: middle
-        z: 100
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SURV. RADAR
-        x: 80
-        anchor_y: top
-        y: top-1
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: VALUE = (m8value)
-        number_grouping: true
-        x: 38
-        anchor_y: top
-        anchor_x: left
-        y: top-9
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SHOOT RAMPS
-        x: 80
-        anchor_y: top
-        y: top-15
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: "(m8shotremaining) MORE"
-        x: 65
-        anchor_x: left
-        anchor_y: top
-        y: top-21
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (score)
-        x: 80
-        anchor_y: top
-        y: top-27
-        style: small
-        min_digits: 2
-        number_grouping: true
-        round_anchor_x: left
-        round_anchor_y: top
-  smoke_widget:
-      - type: image
-        image: smokde_icon
-        x: 16
-        y: middle
-        z: 100
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SMOKE GENERATOR
-        x: 80
-        anchor_y: top
-        y: top-1
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: VALUE = (m4value)
-        number_grouping: true
-        x: 38
-        anchor_y: top
-        anchor_x: left
-        y: top-9
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SHOOT UNDERGROUND
-        x: 80
-        anchor_y: top
-        y: top-15
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: "(m4shotremaining) MORE"
-        x: 65
-        anchor_x: left
-        anchor_y: top
-        y: top-21
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (score)
-        x: 80
-        anchor_y: top
-        y: top-27
-        style: small
-        min_digits: 2
-        number_grouping: true
-        round_anchor_x: left
-        round_anchor_y: top
-  torpedo_widget:
-      - type: image
-        image: torpedo_icon
-        x: 16
-        y: middle
-        z: 100
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TORP. R. BOOSTER
-        x: 80
-        anchor_y: top
-        y: top-1
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: VALUE = (m7value)
-        number_grouping: true
-        x: 80
-        anchor_y: top
-        y: top-9
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SHOOT TORPEDO
-        x: 80
-        anchor_y: top
-        y: top-15
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: "(m7shotremaining) MORE"
-        x: 65
-        anchor_x: left
-        anchor_y: top
-        y: top-21
-        style: small
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (score)
-        x: 80
-        anchor_y: top
-        y: top-27
-        style: small
-        min_digits: 2
-        number_grouping: true
-        round_anchor_x: left
-        round_anchor_y: top
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ widgets:
+#~   frozen_widget:
+#~     - type: image
+#~       image: frozen
+#~       x: left
+#~       y: top
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 200
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_0:
+#~     - type: image
+#~       image: frozen_0
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_1:
+#~     - type: image
+#~       image: frozen_1
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_2:
+#~     - type: image
+#~       image: frozen_2
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_3:
+#~     - type: image
+#~       image: frozen_3
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_4:
+#~     - type: image
+#~       image: frozen_4
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_5:
+#~     - type: image
+#~       image: frozen_5
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_6:
+#~     - type: image
+#~       image: frozen_6
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_7:
+#~     - type: image
+#~       image: frozen_7
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_8:
+#~     - type: image
+#~       image: frozen_8
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_9:
+#~     - type: image
+#~       image: frozen_9
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_10:
+#~     - type: image
+#~       image: frozen_10
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_11:
+#~     - type: image
+#~       image: frozen_11
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_12:
+#~     - type: image
+#~       image: frozen_12
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_13:
+#~     - type: image
+#~       image: frozen_13
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_14:
+#~     - type: image
+#~       image: frozen_14
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   frozen_widget_15:
+#~     - type: image
+#~       image: frozen_15
+#~       x: left+17
+#~       y: top-15
+#~       anchor_x: left
+#~       anchor_y: top
+#~       z: 220
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   mode_time_widget:
+#~     - type: text
+#~       text: (countdown_bar_progress)
+#~       style: big
+#~       font_size: 16
+#~       color: red
+#~       x: 18
+#~       y: 16
+#~       z: 120
+#~       min_digits: 2
+#~       anchor_y: middle
+#~       anchor_x: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~     - type: rectangle
+#~       x: 1
+#~       y: 1
+#~       z: 90
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       opacity: 1
+#~       color: black
+#~     - type: rectangle
+#~       x: 0
+#~       y: 0
+#~       z: 80
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~       opacity: 1
+#~       color: 00FF80
+#~     - type: rectangle
+#~       x: 1
+#~       y: 1
+#~       z: 110
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       opacity: 0.3
+#~       color: 00FF80
+#~       animations:
+#~             player_countdown_bar_progress:
+#~                 - property: height
+#~                   relative: false
+#~                   value: (value)
+#~     - type: rectangle
+#~       x: 1
+#~       y: 32
+#~       z: 115
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 1
+#~       opacity: 0.8
+#~       color: 00FF80
+#~       animations:
+#~             player_countdown_bar_progress:
+#~                 - property: y
+#~                   relative: false
+#~                   value: (value)
+#~   repair_party_widget:
+#~       - type: image
+#~         image: repair_party_icon
+#~         x: 16
+#~         y: middle
+#~         z: 100
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: REPAIR PARTY
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-1
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         style: medium
+#~       - type: text
+#~         text: VALUE = (m1value)
+#~         number_grouping: true
+#~         x: 80
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         anchor_y: top
+#~         y: top-9
+#~         style: small
+#~       - type: text
+#~         text: SHOOT DMG TARGETS
+#~         x: 80
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         anchor_y: top
+#~         y: top-15
+#~         style: small
+#~       - type: text
+#~         text: "(m1shotremaining) MORE"
+#~         x: 65
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         anchor_x: left
+#~         anchor_y: top
+#~         y: top-21
+#~         style: small
+#~       - type: text
+#~         text: (score)
+#~         x: 80
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         anchor_y: top
+#~         y: top-27
+#~         style: small
+#~         min_digits: 2
+#~         number_grouping: true
+#~   def_aa_widget:
+#~       - type: image
+#~         image: def_aa_icon
+#~         x: 16
+#~         y: middle
+#~         z: 100
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: DEFENSIVE AA
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-1
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         style: medium
+#~       - type: text
+#~         text: VALUE = (m2value)
+#~         number_grouping: true
+#~         x: 80
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         anchor_y: top
+#~         y: top-9
+#~         style: small
+#~       - type: text
+#~         text: SHOOT JET BUMPERS
+#~         x: 80
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         anchor_y: top
+#~         y: top-15
+#~         style: small
+#~       - type: text
+#~         text: "(m2shotremaining) MORE"
+#~         x: 65
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         anchor_x: left
+#~         anchor_y: top
+#~         y: top-21
+#~         style: small
+#~       - type: text
+#~         text: (score)
+#~         x: 80
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         anchor_y: top
+#~         y: top-27
+#~         style: small
+#~         min_digits: 2
+#~         number_grouping: true
+#~   engine_widget:
+#~       - type: image
+#~         image: engine_icon
+#~         x: 16
+#~         y: middle
+#~         z: 100
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: ENGINE BOOST
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-1
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: VALUE = (m5value)
+#~         number_grouping: true
+#~         x: 38
+#~         anchor_y: top
+#~         anchor_x: left
+#~         y: top-9
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SHOOT ORBITS
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-15
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: "(m5shotremaining) MORE"
+#~         x: 65
+#~         anchor_x: left
+#~         anchor_y: top
+#~         y: top-21
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (score)
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-27
+#~         style: small
+#~         min_digits: 2
+#~         number_grouping: true
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~   fighter_widget:
+#~       - type: image
+#~         image: fighter_icon
+#~         x: 16
+#~         y: middle
+#~         z: 100
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: FIGHTER
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-1
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: VALUE = (m3value)
+#~         number_grouping: true
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-9
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SHOOT PEN. TARGETS
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-15
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: "(m3shotremaining) MORE"
+#~         x: 65
+#~         anchor_x: left
+#~         anchor_y: top
+#~         y: top-21
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (score)
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-27
+#~         style: small
+#~         min_digits: 2
+#~         number_grouping: true
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~   hydro_widget:
+#~       - type: image
+#~         image: hydro_icon
+#~         x: 16
+#~         y: middle
+#~         z: 100
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: HYDROAC. SEARCH
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-1
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: VALUE = (m6value)
+#~         number_grouping: true
+#~         x: 38
+#~         anchor_y: top
+#~         anchor_x: left
+#~         y: top-9
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SHOOT STANDUPS
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-15
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: "(m6shotremaining) MORE"
+#~         x: 65
+#~         anchor_x: left
+#~         anchor_y: top
+#~         y: top-21
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (score)
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-27
+#~         style: small
+#~         min_digits: 2
+#~         number_grouping: true
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~   main_widget:
+#~       - type: image
+#~         image: main_icon
+#~         x: 16
+#~         y: middle
+#~         z: 100
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: MAIN. B. R. BOOST.
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-1
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: VALUE = (m9value)
+#~         number_grouping: true
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-9
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SHOOT CITADEL
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-15
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: "(m9shotremaining) MORE"
+#~         x: 65
+#~         anchor_x: left
+#~         anchor_y: top
+#~         y: top-21
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (score)
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-27
+#~         style: small
+#~         min_digits: 2
+#~         number_grouping: true
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~   radar_widget:
+#~       - type: image
+#~         image: radar_icon
+#~         x: 16
+#~         y: middle
+#~         z: 100
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SURV. RADAR
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-1
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: VALUE = (m8value)
+#~         number_grouping: true
+#~         x: 38
+#~         anchor_y: top
+#~         anchor_x: left
+#~         y: top-9
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SHOOT RAMPS
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-15
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: "(m8shotremaining) MORE"
+#~         x: 65
+#~         anchor_x: left
+#~         anchor_y: top
+#~         y: top-21
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (score)
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-27
+#~         style: small
+#~         min_digits: 2
+#~         number_grouping: true
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~   smoke_widget:
+#~       - type: image
+#~         image: smokde_icon
+#~         x: 16
+#~         y: middle
+#~         z: 100
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SMOKE GENERATOR
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-1
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: VALUE = (m4value)
+#~         number_grouping: true
+#~         x: 38
+#~         anchor_y: top
+#~         anchor_x: left
+#~         y: top-9
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SHOOT UNDERGROUND
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-15
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: "(m4shotremaining) MORE"
+#~         x: 65
+#~         anchor_x: left
+#~         anchor_y: top
+#~         y: top-21
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (score)
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-27
+#~         style: small
+#~         min_digits: 2
+#~         number_grouping: true
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~   torpedo_widget:
+#~       - type: image
+#~         image: torpedo_icon
+#~         x: 16
+#~         y: middle
+#~         z: 100
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TORP. R. BOOSTER
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-1
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: VALUE = (m7value)
+#~         number_grouping: true
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-9
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SHOOT TORPEDO
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-15
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: "(m7shotremaining) MORE"
+#~         x: 65
+#~         anchor_x: left
+#~         anchor_y: top
+#~         y: top-21
+#~         style: small
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (score)
+#~         x: 80
+#~         anchor_y: top
+#~         y: top-27
+#~         style: small
+#~         min_digits: 2
+#~         number_grouping: true
+#~         round_anchor_x: left
+#~         round_anchor_y: top
 
 widget_player:
   timer_mode_freeze_complete:
     frozen_widget:
       action: remove
+      slide: mode_slide
     frozen_widget_0:
       action: remove
+      slide: mode_slide
     frozen_widget_1:
       action: remove
+      slide: mode_slide
     frozen_widget_2:
       action: remove
+      slide: mode_slide
     frozen_widget_3:
       action: remove
+      slide: mode_slide
     frozen_widget_4:
       action: remove
+      slide: mode_slide
     frozen_widget_5:
       action: remove
+      slide: mode_slide
     frozen_widget_6:
       action: remove
+      slide: mode_slide
     frozen_widget_7:
       action: remove
+      slide: mode_slide
     frozen_widget_8:
       action: remove
+      slide: mode_slide
     frozen_widget_9:
       action: remove
+      slide: mode_slide
     frozen_widget_10:
       action: remove
+      slide: mode_slide
     frozen_widget_11:
       action: remove
+      slide: mode_slide
     frozen_widget_12:
       action: remove
+      slide: mode_slide
     frozen_widget_13:
       action: remove
+      slide: mode_slide
     frozen_widget_14:
       action: remove
+      slide: mode_slide
     frozen_widget_15:
       action: remove
+      slide: mode_slide
   player_mode_timer_mode_freeze_tick{value != 16}:
     frozen_widget:
       slide: mode_slide
-      action: add
+      action: play
     frozen_widget_0:
       action: remove
+      slide: mode_slide
     frozen_widget_1:
       action: remove
+      slide: mode_slide
     frozen_widget_2:
       action: remove
+      slide: mode_slide
     frozen_widget_3:
       action: remove
+      slide: mode_slide
     frozen_widget_4:
       action: remove
+      slide: mode_slide
     frozen_widget_5:
       action: remove
+      slide: mode_slide
     frozen_widget_6:
       action: remove
+      slide: mode_slide
     frozen_widget_7:
       action: remove
+      slide: mode_slide
     frozen_widget_8:
       action: remove
+      slide: mode_slide
     frozen_widget_9:
       action: remove
+      slide: mode_slide
     frozen_widget_10:
       action: remove
+      slide: mode_slide
     frozen_widget_11:
       action: remove
+      slide: mode_slide
     frozen_widget_12:
       action: remove
+      slide: mode_slide
     frozen_widget_13:
       action: remove
+      slide: mode_slide
     frozen_widget_14:
       action: remove
+      slide: mode_slide
     frozen_widget_15:
       action: remove
+      slide: mode_slide
   player_mode_timer_mode_freeze_tick{value == 1}:
     frozen_widget_0:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 2}:
     frozen_widget_1:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 3}:
     frozen_widget_2:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 4}:
     frozen_widget_3:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 5}:
     frozen_widget_4:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 6}:
     frozen_widget_5:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 7}:
     frozen_widget_6:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 8}:
     frozen_widget_7:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 9}:
     frozen_widget_8:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 10}:
     frozen_widget_9:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 11}:
     frozen_widget_10:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 12}:
     frozen_widget_11:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 13}:
     frozen_widget_12:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 14}:
     frozen_widget_13:
       slide: mode_slide
-      action: add
+      action: play
   player_mode_timer_mode_freeze_tick{value == 15}:
     frozen_widget_14:
       slide: mode_slide
-      action: add
+      action: play
   more_time:
     frozen_widget_15:
       slide: mode_slide
-      action: add
+      action: play
     frozen_widget:
       slide: mode_slide
-      action: add
-  start_mode_1:
+      action: play
+  # The mode's icon + info widget goes on mode_slide once that slide is shown (2026-12-22).
+  # On start_mode_N it was dropped: mode_slide is only played ~2.4 s later
+  # (mode_slide_can_start, after the mode start show), and GMC cannot add a widget to
+  # a slide that is not on the display. Re-showing an existing widget does nothing.
+  slide_mode_slide_active{mode.mode_1.active}:
     repair_party_widget:
       slide: mode_slide
-      action: add
-  start_mode_2:
+      action: play
+  slide_mode_slide_active{mode.mode_2.active}:
     def_aa_widget:
       slide: mode_slide
-      action: add
-  start_mode_3:
+      action: play
+  slide_mode_slide_active{mode.mode_3.active}:
     fighter_widget:
       slide: mode_slide
-      action: add
-  start_mode_4:
+      action: play
+  slide_mode_slide_active{mode.mode_4.active}:
     smoke_widget:
       slide: mode_slide
-      action: add
-  start_mode_5:
+      action: play
+  slide_mode_slide_active{mode.mode_5.active}:
     engine_widget:
       slide: mode_slide
-      action: add
-  start_mode_6:
+      action: play
+  slide_mode_slide_active{mode.mode_6.active}:
     hydro_widget:
       slide: mode_slide
-      action: add
-  start_mode_7:
+      action: play
+  slide_mode_slide_active{mode.mode_7.active}:
     torpedo_widget:
       slide: mode_slide
-      action: add
-  start_mode_8:
+      action: play
+  slide_mode_slide_active{mode.mode_8.active}:
     radar_widget:
       slide: mode_slide
-      action: add
-  start_mode_9:
+      action: play
+  slide_mode_slide_active{mode.mode_9.active}:
     main_widget:
       slide: mode_slide
-      action: add
+      action: play
   end_mode_1:
     repair_party_widget:
       slide: mode_slide
@@ -1210,12 +1248,13 @@ widget_player:
   slide_mode_slide_active:
     mode_time_widget:
       slide: mode_slide
-      action: add
+      action: play
 
   
 
-slides:
-  mode_slide: []
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ slides:
+#~   mode_slide: []
 
 
  

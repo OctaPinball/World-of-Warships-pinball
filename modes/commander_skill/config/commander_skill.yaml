@@ -254,77 +254,13 @@ variable_player:
     current_commander: 1
 
 slide_player:
+  # The award slides t_N_M_slide are played by the show sh_commander_award (show_player below,
+  # 2026-12-22, found with tools/vpin). Before, each played here with expire: 1.5s, and its
+  # _removed event stops the mode (exit_commader_skill); commander_skill_slide below it then
+  # showed for ~25 ms until the mode's clear came. The show removes both slides in one step.
   mode_commander_skill_started:
     commander_skill_slide:
       action: play
-  award_t_1_1:
-    t_1_1_slide:
-      action: play
-      expire: 1.5s
-  award_t_1_2:
-    t_1_2_slide:
-      action: play
-      expire: 1.5s
-  award_t_1_3:
-    t_1_3_slide:
-      action: play
-      expire: 1.5s
-  award_t_1_4:
-    t_1_4_slide:
-      action: play
-      expire: 1.5s
-
-  award_t_2_1:
-    t_2_1_slide:
-      action: play
-      expire: 1.5s
-  award_t_2_2:
-    t_2_2_slide:
-      action: play
-      expire: 1.5s
-  award_t_2_3:
-    t_2_3_slide:
-      action: play
-      expire: 1.5s
-  award_t_2_4:
-    t_2_4_slide:
-      action: play
-      expire: 1.5s
-
-  award_t_3_1:
-    t_3_1_slide:
-      action: play
-      expire: 1.5s
-  award_t_3_2:
-    t_3_2_slide:
-      action: play
-      expire: 1.5s
-  award_t_3_3:
-    t_3_3_slide:
-      action: play
-      expire: 1.5s
-  award_t_3_4:
-    t_3_4_slide:
-      action: play
-      expire: 1.5s
-
-  award_t_4_1:
-    t_4_1_slide:
-      action: play
-      expire: 1.5s
-  award_t_4_2:
-    t_4_2_slide:
-      action: play
-      expire: 1.5s
-  award_t_4_3:
-    t_4_3_slide:
-      action: play
-      expire: 1.5s
-  award_t_4_4:
-    t_4_4_slide:
-      action: play
-      expire: 1.5s
-
 
 
 
@@ -332,1652 +268,1767 @@ slide_player:
 widget_player:
   activate_t_1_ag:
     t_1_skills:
-      action: add
+      action: play
       slide: commander_skill_slide
   activate_t_2_ag:
     t_2_skills:
-      action: add
+      action: play
       slide: commander_skill_slide
   activate_t_3_ag:
     t_3_skills:
-      action: add
+      action: play
       slide: commander_skill_slide
   activate_t_4_ag:
     t_4_skills:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_1_widgets:
     t_1_1_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_2_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_3_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_4_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_o_widget:
       action: remove
+      slide: commander_skill_slide
   check_t_2_widgets:
     t_2_1_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_2_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_3_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_4_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_o_widget:
       action: remove
+      slide: commander_skill_slide
   check_t_3_widgets:
     t_3_1_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_2_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_3_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_4_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_o_widget:
       action: remove
+      slide: commander_skill_slide
   check_t_4_widgets:
     t_4_1_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_2_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_3_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_4_widget:
       action: remove
+      slide: commander_skill_slide
     t_1_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_2_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_3_o_widget:
       action: remove
+      slide: commander_skill_slide
     t_4_o_widget:
       action: remove
+      slide: commander_skill_slide
 
   check_t_1_widgets{device.achievements.t_1_1_a.state == "completed" and current_player.current_skill_level == 0}:
     t_1_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_1_widgets{device.achievements.t_1_2_a.state == "completed" and current_player.current_skill_level == 0}:
     t_2_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_1_widgets{device.achievements.t_1_3_a.state == "completed" and current_player.current_skill_level == 0}:
     t_3_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_1_widgets{device.achievements.t_1_4_a.state == "completed" and current_player.current_skill_level == 0}:
     t_4_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
 
   check_t_2_widgets{device.achievements.t_2_1_a.state == "completed" and current_player.current_skill_level == 1}:
     t_1_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_2_widgets{device.achievements.t_2_2_a.state == "completed" and current_player.current_skill_level == 1}:
     t_2_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_2_widgets{device.achievements.t_2_3_a.state == "completed" and current_player.current_skill_level == 1}:
     t_3_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_2_widgets{device.achievements.t_2_4_a.state == "completed" and current_player.current_skill_level == 1}:
     t_4_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
 
   check_t_3_widgets{device.achievements.t_3_1_a.state == "completed" and current_player.current_skill_level == 2}:
     t_1_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_3_widgets{device.achievements.t_3_2_a.state == "completed" and current_player.current_skill_level == 2}:
     t_2_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_3_widgets{device.achievements.t_3_3_a.state == "completed" and current_player.current_skill_level == 2}:
     t_3_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_3_widgets{device.achievements.t_3_4_a.state == "completed" and current_player.current_skill_level == 2}:
     t_4_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
 
   check_t_4_widgets{device.achievements.t_4_1_a.state == "completed" and current_player.current_skill_level == 3}:
     t_1_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_4_widgets{device.achievements.t_4_2_a.state == "completed" and current_player.current_skill_level == 3}:
     t_2_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_4_widgets{device.achievements.t_4_3_a.state == "completed" and current_player.current_skill_level == 3}:
     t_3_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   check_t_4_widgets{device.achievements.t_4_4_a.state == "completed" and current_player.current_skill_level == 3}:
     t_4_o_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
 
 
   highlight_t_1_1:
     t_1_1_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   highlight_t_1_2:
     t_1_2_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   highlight_t_1_3:
     t_1_3_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   highlight_t_1_4:
     t_1_4_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
 
   highlight_t_2_1:
     t_2_1_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   highlight_t_2_2:
     t_2_2_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   highlight_t_2_3:
     t_2_3_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   highlight_t_2_4:
     t_2_4_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
 
   highlight_t_3_1:
     t_3_1_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   highlight_t_3_2:
     t_3_2_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   highlight_t_3_3:
     t_3_3_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   highlight_t_3_4:
     t_3_4_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
 
   highlight_t_4_1:
     t_4_1_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   highlight_t_4_2:
     t_4_2_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   highlight_t_4_3:
     t_4_3_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
   highlight_t_4_4:
     t_4_4_widget:
-      action: add
+      action: play
       slide: commander_skill_slide
 
 
-slides:
-  commander_skill_slide: []
-  t_1_1_slide:
-    - type: image
-      image: cm_1_1
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: WARRIOR
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: FFFF00
-    - type: text
-      text: LESS TO LIGHT
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: BATTLE
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_1_2_slide:
-    - type: image
-      image: cm_1_2
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: TOTTALY ARMED
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: 00FF00
-    - type: text
-      text: BETTER DMG
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: BASE
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_1_3_slide:
-    - type: image
-      image: cm_1_3
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: SURVIVOR
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: 00BFFF
-    - type: text
-      text: INCREASED
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: BALL SAVE TIME
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_1_4_slide:
-    - type: image
-      image: cm_1_4
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: BOMB EXPERT
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: FF0000
-    - type: text
-      text: LESS TO
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: LIGHT BOMB
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_2_1_slide:
-    - type: image
-      image: cm_2_1
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: SWIFT FISHES
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: FFFF00
-    - type: text
-      text: LESS TO LIGHT
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: TORPEDO
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_2_2_slide:
-    - type: image
-      image: cm_2_2
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: DAMAGE DEALER
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: 00FF00
-    - type: text
-      text: BETTER DMG
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: INCREASE
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_2_3_slide:
-    - type: image
-      image: cm_2_3
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: SUPPLIER
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: 00BFFF
-    - type: text
-      text: BONUS X WHEN
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: LIGHT CONTAINER
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_2_4_slide:
-    - type: image
-      image: cm_2_4
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: ANNIHILATOR
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: FF0000
-    - type: text
-      text: LESS TO
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: LIGHT DETONATION
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_3_1_slide:
-    - type: image
-      image: cm_3_1
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: GUNNER
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: FFFF00
-    - type: text
-      text: LESS TO LIGHT
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: CITADEL
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_3_2_slide:
-    - type: image
-      image: cm_3_2
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: AMMO EXPERT
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: 00FF00
-    - type: text
-      text: HOLD 1/2
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: DMG VALUE
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_3_3_slide:
-    - type: image
-      image: cm_3_3
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: SUPERINTENDENT
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: 00BFFF
-    - type: text
-      text: FREZEE TIME WHEN
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: MODE START
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_3_4_slide:
-    - type: image
-      image: cm_3_4
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: VIGILANCE
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: FF0000
-    - type: text
-      text: CONTAINERS ALWAYS
-      x: 80
-      y: bottom+11
-      z: 110
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: DROP BOMB
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_4_1_slide:
-    - type: image
-      image: cm_4_1
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: PYROTECHNICIAN 
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: FFFF00
-    - type: text
-      text: START ALL
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: FIRE
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_4_2_slide:
-    - type: image
-      image: cm_4_2
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: AMMO SPECIALIST
-      x: 80
-      y: top-2
-      z: 110
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: 00FF00
-    - type: text
-      text: HOLD 1/2
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: DMG VALUE
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_4_3_slide:
-    - type: image
-      image: cm_4_3
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: BOMB SPECIALIST
-      x: 80
-      y: top-2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: 00BFFF
-    - type: text
-      text: ADD-A-BALL
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: WITH BOMB
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-  t_4_4_slide:
-    - type: image
-      image: cm_4_4
-      round_anchor_x: left
-      round_anchor_y: top
-      x: 16
-      y: 16
-    - type: text
-      text: ADRENALINE RUSH
-      x: 80
-      y: top-2
-      z: 110
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: top
-      style: big
-      color: FF0000
-    - type: text
-      text: LESS
-      x: 80
-      y: bottom+11
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
-    - type: text
-      text: BOMB COST
-      x: 80
-      y: bottom+2
-      round_anchor_x: left
-      round_anchor_y: top
-      anchor_y: bottom
-      style: medium
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ slides:
+#~   commander_skill_slide: []
+#~   t_1_1_slide:
+#~     - type: image
+#~       image: cm_1_1
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: WARRIOR
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: FFFF00
+#~     - type: text
+#~       text: LESS TO LIGHT
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: BATTLE
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_1_2_slide:
+#~     - type: image
+#~       image: cm_1_2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: TOTTALY ARMED
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: 00FF00
+#~     - type: text
+#~       text: BETTER DMG
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: BASE
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_1_3_slide:
+#~     - type: image
+#~       image: cm_1_3
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: SURVIVOR
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: 00BFFF
+#~     - type: text
+#~       text: INCREASED
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: BALL SAVE TIME
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_1_4_slide:
+#~     - type: image
+#~       image: cm_1_4
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: BOMB EXPERT
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: FF0000
+#~     - type: text
+#~       text: LESS TO
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: LIGHT BOMB
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_2_1_slide:
+#~     - type: image
+#~       image: cm_2_1
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: SWIFT FISHES
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: FFFF00
+#~     - type: text
+#~       text: LESS TO LIGHT
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: TORPEDO
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_2_2_slide:
+#~     - type: image
+#~       image: cm_2_2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: DAMAGE DEALER
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: 00FF00
+#~     - type: text
+#~       text: BETTER DMG
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: INCREASE
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_2_3_slide:
+#~     - type: image
+#~       image: cm_2_3
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: SUPPLIER
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: 00BFFF
+#~     - type: text
+#~       text: BONUS X WHEN
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: LIGHT CONTAINER
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_2_4_slide:
+#~     - type: image
+#~       image: cm_2_4
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: ANNIHILATOR
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: FF0000
+#~     - type: text
+#~       text: LESS TO
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: LIGHT DETONATION
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_3_1_slide:
+#~     - type: image
+#~       image: cm_3_1
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: GUNNER
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: FFFF00
+#~     - type: text
+#~       text: LESS TO LIGHT
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: CITADEL
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_3_2_slide:
+#~     - type: image
+#~       image: cm_3_2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: AMMO EXPERT
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: 00FF00
+#~     - type: text
+#~       text: HOLD 1/2
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: DMG VALUE
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_3_3_slide:
+#~     - type: image
+#~       image: cm_3_3
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: SUPERINTENDENT
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: 00BFFF
+#~     - type: text
+#~       text: FREZEE TIME WHEN
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: MODE START
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_3_4_slide:
+#~     - type: image
+#~       image: cm_3_4
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: VIGILANCE
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: FF0000
+#~     - type: text
+#~       text: CONTAINERS ALWAYS
+#~       x: 80
+#~       y: bottom+11
+#~       z: 110
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: DROP BOMB
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_4_1_slide:
+#~     - type: image
+#~       image: cm_4_1
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: PYROTECHNICIAN 
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: FFFF00
+#~     - type: text
+#~       text: START ALL
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: FIRE
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_4_2_slide:
+#~     - type: image
+#~       image: cm_4_2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: AMMO SPECIALIST
+#~       x: 80
+#~       y: top-2
+#~       z: 110
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: 00FF00
+#~     - type: text
+#~       text: HOLD 1/2
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: DMG VALUE
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_4_3_slide:
+#~     - type: image
+#~       image: cm_4_3
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: BOMB SPECIALIST
+#~       x: 80
+#~       y: top-2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: 00BFFF
+#~     - type: text
+#~       text: ADD-A-BALL
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: WITH BOMB
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~   t_4_4_slide:
+#~     - type: image
+#~       image: cm_4_4
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       x: 16
+#~       y: 16
+#~     - type: text
+#~       text: ADRENALINE RUSH
+#~       x: 80
+#~       y: top-2
+#~       z: 110
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: top
+#~       style: big
+#~       color: FF0000
+#~     - type: text
+#~       text: LESS
+#~       x: 80
+#~       y: bottom+11
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
+#~     - type: text
+#~       text: BOMB COST
+#~       x: 80
+#~       y: bottom+2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       anchor_y: bottom
+#~       style: medium
 
 
-widgets:
-  t_1_o_widget:
-    - type: image
-      image: obtained
-      x: 0
-      y: 0
-      z: 160
-      anchor_y: bottom
-      anchor_x: left
-  t_2_o_widget:
-    - type: image
-      image: obtained
-      x: 32
-      y: 0
-      z: 160
-      anchor_y: bottom
-      anchor_x: left
-  t_3_o_widget:
-    - type: image
-      image: obtained
-      x: 64
-      y: 0
-      z: 160
-      anchor_y: bottom
-      anchor_x: left
-  t_4_o_widget:
-    - type: image
-      image: obtained
-      x: 96
-      y: 0
-      z: 160
-      anchor_y: bottom
-      anchor_x: left
-  t_1_skills:
-    - type: image
-      image: commander_skill_1
-      round_anchor_x: left
-      round_anchor_y: top
-  t_2_skills:
-    - type: image
-      image: commander_skill_2
-      round_anchor_x: left
-      round_anchor_y: top
-  t_3_skills:
-    - type: image
-      image: commander_skill_3
-      round_anchor_x: left
-      round_anchor_y: top
-  t_4_skills:
-    - type: image
-      image: commander_skill_4
-      round_anchor_x: left
-      round_anchor_y: top
-  t_1_1_widget:
-    - type: rectangle
-      x: 0
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 1
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: LESS
-      x: 16
-      y: top-2
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: TO
-      x: 16
-      y: top-10
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: LIGHT
-      x: 16
-      y: bottom+11
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: BATTLE
-      x: 16
-      y: bottom+3
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_1_2_widget:
-    - type: rectangle
-      x: 32
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 33
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: BETTER
-      x: 48
-      y: top-5
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: DMG
-      x: 48
-      y: 16
-      z: 150
-      anchor_y: middle
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: BASE
-      x: 48
-      y: bottom+5
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_1_3_widget:
-    - type: rectangle
-      x: 64
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 65
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: INC.
-      x: 80
-      y: top-2
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: BALL
-      x: 80
-      y: top-10
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: SAVE
-      x: 80
-      y: bottom+11
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: TIME
-      x: 80
-      y: bottom+3
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_1_4_widget:
-    - type: rectangle
-      x: 96
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 97
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: LESS
-      x: 112
-      y: top-2
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: TO
-      x: 112
-      y: top-10
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: LIGHT
-      x: 112
-      y: bottom+11
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: BOMB
-      x: 112
-      y: bottom+3
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_2_1_widget:
-    - type: rectangle
-      x: 0
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 1
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: LESS
-      x: 16
-      y: top-2
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: TO
-      x: 16
-      y: top-10
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: LIGHT
-      x: 16
-      y: bottom+11
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: TORP.
-      x: 16
-      y: bottom+3
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_2_2_widget:
-    - type: rectangle
-      x: 32
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 33
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: BETTER
-      x: 48
-      y: top-5
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: DMG
-      x: 48
-      y: 16
-      z: 150
-      anchor_y: middle
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: INC.
-      x: 48
-      y: bottom+5
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_2_3_widget:
-    - type: rectangle
-      x: 64
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 65
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: BONUS
-      x: 80
-      y: top-1
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: X
-      x: 80
-      y: top-7
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: WHEN
-      x: 80
-      y: 17
-      z: 150
-      anchor_y: middle
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: LIGHT
-      x: 80
-      y: bottom+9
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: CONT.
-      x: 80
-      y: bottom+3
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_2_4_widget:
-    - type: rectangle
-      x: 96
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 97
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: LESS
-      x: 112
-      y: top-2
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: TO
-      x: 112
-      y: top-10
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: LIGHT
-      x: 112
-      y: bottom+11
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: DETON.
-      x: 112
-      y: bottom+3
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_3_1_widget:
-    - type: rectangle
-      x: 0
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 1
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: LESS
-      x: 16
-      y: top-2
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: TO
-      x: 16
-      y: top-10
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: LIGHT
-      x: 16
-      y: bottom+11
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: CITAD.
-      x: 16
-      y: bottom+3
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_3_2_widget:
-    - type: rectangle
-      x: 32
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 33
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: HOLD
-      x: 48
-      y: top-2
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: 1/2
-      x: 48
-      y: top-10
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: DMG
-      x: 48
-      y: bottom+11
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: VALUE
-      x: 48
-      y: bottom+3
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_3_3_widget:
-    - type: rectangle
-      x: 64
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 65
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: FREZEE
-      x: 81
-      y: top-1
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: TIME
-      x: 80
-      y: top-7
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: WHEN
-      x: 80
-      y: 17
-      z: 150
-      anchor_y: middle
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: START
-      x: 80
-      y: bottom+9
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: MODE
-      x: 80
-      y: bottom+3
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_3_4_widget:
-    - type: rectangle
-      x: 96
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 97
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: CONT.
-      x: 112
-      y: top-2
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: ALWAYS
-      x: 112
-      y: top-10
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: DROPS
-      x: 112
-      y: bottom+11
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: BOMB
-      x: 112
-      y: bottom+3
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_4_1_widget:
-    - type: rectangle
-      x: 0
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 1
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: START
-      x: 16
-      y: top-5
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: ALL
-      x: 16
-      y: 16
-      z: 150
-      anchor_y: middle
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: FIRE
-      x: 16
-      y: bottom+5
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_4_2_widget:
-    - type: rectangle
-      x: 32
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 33
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: HOLD
-      x: 48
-      y: top-2
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: 1/2
-      x: 48
-      y: top-10
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: DMG
-      x: 48
-      y: bottom+11
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: VALUE
-      x: 48
-      y: bottom+3
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_4_3_widget:
-    - type: rectangle
-      x: 64
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 65
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: ADD
-      x: 81
-      y: top-1
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: A
-      x: 80
-      y: top-7
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: BALL
-      x: 80
-      y: 17
-      z: 150
-      anchor_y: middle
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: WITH
-      x: 80
-      y: bottom+9
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: BOMB
-      x: 80
-      y: bottom+3
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-  t_4_4_widget:
-    - type: rectangle
-      x: 96
-      y: 0
-      z: 120
-      anchor_y: bottom
-      anchor_x: left
-      width: 32
-      height: 32
-    - type: rectangle
-      x: 97
-      y: 1
-      z: 130
-      anchor_y: bottom
-      anchor_x: left
-      width: 30
-      height: 30
-      color: black
-    - type: text
-      text: LESS
-      x: 112
-      y: top-5
-      z: 150
-      anchor_y: top
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: BOMB
-      x: 112
-      y: middle
-      z: 150
-      anchor_y: middle
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
-    - type: text
-      text: COST
-      x: 112
-      y: bottom+5
-      z: 150
-      anchor_y: bottom
-      round_anchor_x: left
-      round_anchor_y: top
-      style: small
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ widgets:
+#~   t_1_o_widget:
+#~     - type: image
+#~       image: obtained
+#~       x: 0
+#~       y: 0
+#~       z: 160
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~   t_2_o_widget:
+#~     - type: image
+#~       image: obtained
+#~       x: 32
+#~       y: 0
+#~       z: 160
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~   t_3_o_widget:
+#~     - type: image
+#~       image: obtained
+#~       x: 64
+#~       y: 0
+#~       z: 160
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~   t_4_o_widget:
+#~     - type: image
+#~       image: obtained
+#~       x: 96
+#~       y: 0
+#~       z: 160
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~   t_1_skills:
+#~     - type: image
+#~       image: commander_skill_1
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   t_2_skills:
+#~     - type: image
+#~       image: commander_skill_2
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   t_3_skills:
+#~     - type: image
+#~       image: commander_skill_3
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   t_4_skills:
+#~     - type: image
+#~       image: commander_skill_4
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~   t_1_1_widget:
+#~     - type: rectangle
+#~       x: 0
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 1
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: LESS
+#~       x: 16
+#~       y: top-2
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: TO
+#~       x: 16
+#~       y: top-10
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: LIGHT
+#~       x: 16
+#~       y: bottom+11
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: BATTLE
+#~       x: 16
+#~       y: bottom+3
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_1_2_widget:
+#~     - type: rectangle
+#~       x: 32
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 33
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: BETTER
+#~       x: 48
+#~       y: top-5
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: DMG
+#~       x: 48
+#~       y: 16
+#~       z: 150
+#~       anchor_y: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: BASE
+#~       x: 48
+#~       y: bottom+5
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_1_3_widget:
+#~     - type: rectangle
+#~       x: 64
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 65
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: INC.
+#~       x: 80
+#~       y: top-2
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: BALL
+#~       x: 80
+#~       y: top-10
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: SAVE
+#~       x: 80
+#~       y: bottom+11
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: TIME
+#~       x: 80
+#~       y: bottom+3
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_1_4_widget:
+#~     - type: rectangle
+#~       x: 96
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 97
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: LESS
+#~       x: 112
+#~       y: top-2
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: TO
+#~       x: 112
+#~       y: top-10
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: LIGHT
+#~       x: 112
+#~       y: bottom+11
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: BOMB
+#~       x: 112
+#~       y: bottom+3
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_2_1_widget:
+#~     - type: rectangle
+#~       x: 0
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 1
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: LESS
+#~       x: 16
+#~       y: top-2
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: TO
+#~       x: 16
+#~       y: top-10
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: LIGHT
+#~       x: 16
+#~       y: bottom+11
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: TORP.
+#~       x: 16
+#~       y: bottom+3
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_2_2_widget:
+#~     - type: rectangle
+#~       x: 32
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 33
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: BETTER
+#~       x: 48
+#~       y: top-5
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: DMG
+#~       x: 48
+#~       y: 16
+#~       z: 150
+#~       anchor_y: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: INC.
+#~       x: 48
+#~       y: bottom+5
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_2_3_widget:
+#~     - type: rectangle
+#~       x: 64
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 65
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: BONUS
+#~       x: 80
+#~       y: top-1
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: X
+#~       x: 80
+#~       y: top-7
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: WHEN
+#~       x: 80
+#~       y: 17
+#~       z: 150
+#~       anchor_y: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: LIGHT
+#~       x: 80
+#~       y: bottom+9
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: CONT.
+#~       x: 80
+#~       y: bottom+3
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_2_4_widget:
+#~     - type: rectangle
+#~       x: 96
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 97
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: LESS
+#~       x: 112
+#~       y: top-2
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: TO
+#~       x: 112
+#~       y: top-10
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: LIGHT
+#~       x: 112
+#~       y: bottom+11
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: DETON.
+#~       x: 112
+#~       y: bottom+3
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_3_1_widget:
+#~     - type: rectangle
+#~       x: 0
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 1
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: LESS
+#~       x: 16
+#~       y: top-2
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: TO
+#~       x: 16
+#~       y: top-10
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: LIGHT
+#~       x: 16
+#~       y: bottom+11
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: CITAD.
+#~       x: 16
+#~       y: bottom+3
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_3_2_widget:
+#~     - type: rectangle
+#~       x: 32
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 33
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: HOLD
+#~       x: 48
+#~       y: top-2
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: 1/2
+#~       x: 48
+#~       y: top-10
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: DMG
+#~       x: 48
+#~       y: bottom+11
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: VALUE
+#~       x: 48
+#~       y: bottom+3
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_3_3_widget:
+#~     - type: rectangle
+#~       x: 64
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 65
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: FREZEE
+#~       x: 81
+#~       y: top-1
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: TIME
+#~       x: 80
+#~       y: top-7
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: WHEN
+#~       x: 80
+#~       y: 17
+#~       z: 150
+#~       anchor_y: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: START
+#~       x: 80
+#~       y: bottom+9
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: MODE
+#~       x: 80
+#~       y: bottom+3
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_3_4_widget:
+#~     - type: rectangle
+#~       x: 96
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 97
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: CONT.
+#~       x: 112
+#~       y: top-2
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: ALWAYS
+#~       x: 112
+#~       y: top-10
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: DROPS
+#~       x: 112
+#~       y: bottom+11
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: BOMB
+#~       x: 112
+#~       y: bottom+3
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_4_1_widget:
+#~     - type: rectangle
+#~       x: 0
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 1
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: START
+#~       x: 16
+#~       y: top-5
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: ALL
+#~       x: 16
+#~       y: 16
+#~       z: 150
+#~       anchor_y: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: FIRE
+#~       x: 16
+#~       y: bottom+5
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_4_2_widget:
+#~     - type: rectangle
+#~       x: 32
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 33
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: HOLD
+#~       x: 48
+#~       y: top-2
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: 1/2
+#~       x: 48
+#~       y: top-10
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: DMG
+#~       x: 48
+#~       y: bottom+11
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: VALUE
+#~       x: 48
+#~       y: bottom+3
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_4_3_widget:
+#~     - type: rectangle
+#~       x: 64
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 65
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: ADD
+#~       x: 81
+#~       y: top-1
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: A
+#~       x: 80
+#~       y: top-7
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: BALL
+#~       x: 80
+#~       y: 17
+#~       z: 150
+#~       anchor_y: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: WITH
+#~       x: 80
+#~       y: bottom+9
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: BOMB
+#~       x: 80
+#~       y: bottom+3
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~   t_4_4_widget:
+#~     - type: rectangle
+#~       x: 96
+#~       y: 0
+#~       z: 120
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 32
+#~       height: 32
+#~     - type: rectangle
+#~       x: 97
+#~       y: 1
+#~       z: 130
+#~       anchor_y: bottom
+#~       anchor_x: left
+#~       width: 30
+#~       height: 30
+#~       color: black
+#~     - type: text
+#~       text: LESS
+#~       x: 112
+#~       y: top-5
+#~       z: 150
+#~       anchor_y: top
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: BOMB
+#~       x: 112
+#~       y: middle
+#~       z: 150
+#~       anchor_y: middle
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
+#~     - type: text
+#~       text: COST
+#~       x: 112
+#~       y: bottom+5
+#~       z: 150
+#~       anchor_y: bottom
+#~       round_anchor_x: left
+#~       round_anchor_y: top
+#~       style: small
 
+show_player:
+  award_t_1_1:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_1_1_slide
+  award_t_1_2:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_1_2_slide
+  award_t_1_3:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_1_3_slide
+  award_t_1_4:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_1_4_slide
+  award_t_2_1:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_2_1_slide
+  award_t_2_2:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_2_2_slide
+  award_t_2_3:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_2_3_slide
+  award_t_2_4:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_2_4_slide
+  award_t_3_1:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_3_1_slide
+  award_t_3_2:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_3_2_slide
+  award_t_3_3:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_3_3_slide
+  award_t_3_4:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_3_4_slide
+  award_t_4_1:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_4_1_slide
+  award_t_4_2:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_4_2_slide
+  award_t_4_3:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_4_3_slide
+  award_t_4_4:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_4_4_slide

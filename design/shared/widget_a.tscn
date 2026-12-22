@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="1_f2lro"]
+[ext_resource type="Texture2D" path="res://images/A.png" id="2_i20d3"]
+
+[node name="widget_a" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_f2lro")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+
+[node name="A" type="Sprite2D" parent="."]
+z_index = 60
+texture = ExtResource("2_i20d3")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: widget_a #1"

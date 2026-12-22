@@ -1,0 +1,1508 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_byi3i"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_ddq7y"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="3_cdqyx"]
+[ext_resource type="Texture2D" path="res://images/obtained.png" id="4_m5hqv"]
+[ext_resource type="Texture2D" path="res://images/commander_skill_1.png" id="5_y6kyv"]
+[ext_resource type="Texture2D" path="res://images/commander_skill_2.png" id="6_ooytn"]
+[ext_resource type="Texture2D" path="res://images/commander_skill_3.png" id="7_7aepy"]
+[ext_resource type="Texture2D" path="res://images/commander_skill_4.png" id="8_pu4ew"]
+
+[node name="commander_skill_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_byi3i")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="t_1_1_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_1_1_widget"]
+z_index = 40
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_1_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_1_1_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_1_widget #2"
+
+[node name="Label" type="Label" parent="t_1_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = -1.0
+offset_right = 144.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "LESS"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_1_widget #3"
+
+[node name="Label_2" type="Label" parent="t_1_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = 7.0
+offset_right = 144.0
+offset_bottom = 71.0
+grow_horizontal = 2
+text = "TO"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_1_widget #4"
+
+[node name="Label_3" type="Label" parent="t_1_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = -40.0
+offset_right = 144.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "LIGHT"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_1_widget #5"
+
+[node name="Label_4" type="Label" parent="t_1_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = -32.0
+offset_right = 144.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "BATTLE"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_1_widget #6"
+
+[node name="t_1_2_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_1_2_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 32.0
+offset_right = 64.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_2_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_1_2_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 33.0
+offset_top = 1.0
+offset_right = 63.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_2_widget #2"
+
+[node name="Label" type="Label" parent="t_1_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "BETTER"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_2_widget #3"
+
+[node name="Label_2" type="Label" parent="t_1_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = -16.0
+offset_right = 176.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "DMG"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 0.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_2_widget #4"
+
+[node name="Label_3" type="Label" parent="t_1_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = -34.0
+offset_right = 176.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "BASE"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_2_widget #5"
+
+[node name="t_1_3_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_1_3_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 64.0
+offset_right = 96.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_3_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_1_3_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 65.0
+offset_top = 1.0
+offset_right = 95.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_3_widget #2"
+
+[node name="Label" type="Label" parent="t_1_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -1.0
+offset_right = 208.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "INC."
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_3_widget #3"
+
+[node name="Label_2" type="Label" parent="t_1_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = 7.0
+offset_right = 208.0
+offset_bottom = 71.0
+grow_horizontal = 2
+text = "BALL"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_3_widget #4"
+
+[node name="Label_3" type="Label" parent="t_1_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -40.0
+offset_right = 208.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "SAVE"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_3_widget #5"
+
+[node name="Label_4" type="Label" parent="t_1_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -32.0
+offset_right = 208.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "TIME"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_3_widget #6"
+
+[node name="t_1_4_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_1_4_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 96.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_4_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_1_4_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 97.0
+offset_top = 1.0
+offset_right = 127.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_4_widget #2"
+
+[node name="Label" type="Label" parent="t_1_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = -1.0
+offset_right = 240.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "LESS"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_4_widget #3"
+
+[node name="Label_2" type="Label" parent="t_1_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = 7.0
+offset_right = 240.0
+offset_bottom = 71.0
+grow_horizontal = 2
+text = "TO"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_4_widget #4"
+
+[node name="Label_3" type="Label" parent="t_1_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = -40.0
+offset_right = 240.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "LIGHT"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_4_widget #5"
+
+[node name="Label_4" type="Label" parent="t_1_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 240.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "BOMB"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_4_widget #6"
+
+[node name="t_1_o_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="obtained" type="Sprite2D" parent="t_1_o_widget"]
+z_index = 70
+texture = ExtResource("4_m5hqv")
+centered = false
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_o_widget #1"
+
+[node name="t_1_skills" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="commander_skill_1" type="Sprite2D" parent="t_1_skills"]
+texture = ExtResource("5_y6kyv")
+centered = false
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_1_skills #1"
+
+[node name="t_2_1_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_2_1_widget"]
+z_index = 40
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_1_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_2_1_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_1_widget #2"
+
+[node name="Label" type="Label" parent="t_2_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = -1.0
+offset_right = 144.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "LESS"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_1_widget #3"
+
+[node name="Label_2" type="Label" parent="t_2_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = 7.0
+offset_right = 144.0
+offset_bottom = 71.0
+grow_horizontal = 2
+text = "TO"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_1_widget #4"
+
+[node name="Label_3" type="Label" parent="t_2_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = -40.0
+offset_right = 144.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "LIGHT"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_1_widget #5"
+
+[node name="Label_4" type="Label" parent="t_2_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = -32.0
+offset_right = 144.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "TORP."
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_1_widget #6"
+
+[node name="t_2_2_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_2_2_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 32.0
+offset_right = 64.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_2_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_2_2_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 33.0
+offset_top = 1.0
+offset_right = 63.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_2_widget #2"
+
+[node name="Label" type="Label" parent="t_2_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "BETTER"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_2_widget #3"
+
+[node name="Label_2" type="Label" parent="t_2_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = -16.0
+offset_right = 176.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "DMG"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 0.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_2_widget #4"
+
+[node name="Label_3" type="Label" parent="t_2_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = -34.0
+offset_right = 176.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "INC."
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_2_widget #5"
+
+[node name="t_2_3_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_2_3_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 64.0
+offset_right = 96.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_3_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_2_3_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 65.0
+offset_top = 1.0
+offset_right = 95.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_3_widget #2"
+
+[node name="Label" type="Label" parent="t_2_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -2.0
+offset_right = 208.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "BONUS"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_3_widget #3"
+
+[node name="Label_2" type="Label" parent="t_2_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = 4.0
+offset_right = 208.0
+offset_bottom = 68.0
+grow_horizontal = 2
+text = "X"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_3_widget #4"
+
+[node name="Label_3" type="Label" parent="t_2_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -17.0
+offset_right = 208.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "WHEN"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 0.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_3_widget #5"
+
+[node name="Label_4" type="Label" parent="t_2_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -38.0
+offset_right = 208.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "LIGHT"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_3_widget #6"
+
+[node name="Label_5" type="Label" parent="t_2_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -32.0
+offset_right = 208.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "CONT."
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_3_widget #7"
+
+[node name="t_2_4_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_2_4_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 96.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_4_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_2_4_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 97.0
+offset_top = 1.0
+offset_right = 127.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_4_widget #2"
+
+[node name="Label" type="Label" parent="t_2_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = -1.0
+offset_right = 240.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "LESS"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_4_widget #3"
+
+[node name="Label_2" type="Label" parent="t_2_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = 7.0
+offset_right = 240.0
+offset_bottom = 71.0
+grow_horizontal = 2
+text = "TO"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_4_widget #4"
+
+[node name="Label_3" type="Label" parent="t_2_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = -40.0
+offset_right = 240.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "LIGHT"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_4_widget #5"
+
+[node name="Label_4" type="Label" parent="t_2_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 240.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "DETON."
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_4_widget #6"
+
+[node name="t_2_o_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="obtained" type="Sprite2D" parent="t_2_o_widget"]
+z_index = 70
+position = Vector2(32, 0)
+texture = ExtResource("4_m5hqv")
+centered = false
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_o_widget #1"
+
+[node name="t_2_skills" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="commander_skill_2" type="Sprite2D" parent="t_2_skills"]
+texture = ExtResource("6_ooytn")
+centered = false
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_2_skills #1"
+
+[node name="t_3_1_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_3_1_widget"]
+z_index = 40
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_1_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_3_1_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_1_widget #2"
+
+[node name="Label" type="Label" parent="t_3_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = -1.0
+offset_right = 144.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "LESS"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_1_widget #3"
+
+[node name="Label_2" type="Label" parent="t_3_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = 7.0
+offset_right = 144.0
+offset_bottom = 71.0
+grow_horizontal = 2
+text = "TO"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_1_widget #4"
+
+[node name="Label_3" type="Label" parent="t_3_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = -40.0
+offset_right = 144.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "LIGHT"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_1_widget #5"
+
+[node name="Label_4" type="Label" parent="t_3_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = -32.0
+offset_right = 144.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "CITAD."
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_1_widget #6"
+
+[node name="t_3_2_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_3_2_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 32.0
+offset_right = 64.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_2_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_3_2_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 33.0
+offset_top = 1.0
+offset_right = 63.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_2_widget #2"
+
+[node name="Label" type="Label" parent="t_3_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "HOLD"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_2_widget #3"
+
+[node name="Label_2" type="Label" parent="t_3_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = 7.0
+offset_right = 176.0
+offset_bottom = 71.0
+grow_horizontal = 2
+text = "1/2"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_2_widget #4"
+
+[node name="Label_3" type="Label" parent="t_3_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = -40.0
+offset_right = 176.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "DMG"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_2_widget #5"
+
+[node name="Label_4" type="Label" parent="t_3_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = -32.0
+offset_right = 176.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "VALUE"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_2_widget #6"
+
+[node name="t_3_3_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_3_3_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 64.0
+offset_right = 96.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_3_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_3_3_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 65.0
+offset_top = 1.0
+offset_right = 95.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_3_widget #2"
+
+[node name="Label" type="Label" parent="t_3_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -47.0
+offset_top = -2.0
+offset_right = 209.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "FREZEE"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_3_widget #3"
+
+[node name="Label_2" type="Label" parent="t_3_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = 4.0
+offset_right = 208.0
+offset_bottom = 68.0
+grow_horizontal = 2
+text = "TIME"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_3_widget #4"
+
+[node name="Label_3" type="Label" parent="t_3_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -17.0
+offset_right = 208.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "WHEN"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 0.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_3_widget #5"
+
+[node name="Label_4" type="Label" parent="t_3_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -38.0
+offset_right = 208.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "START"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_3_widget #6"
+
+[node name="Label_5" type="Label" parent="t_3_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -32.0
+offset_right = 208.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "MODE"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_3_widget #7"
+
+[node name="t_3_4_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_3_4_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 96.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_4_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_3_4_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 97.0
+offset_top = 1.0
+offset_right = 127.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_4_widget #2"
+
+[node name="Label" type="Label" parent="t_3_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = -1.0
+offset_right = 240.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "CONT."
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_4_widget #3"
+
+[node name="Label_2" type="Label" parent="t_3_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = 7.0
+offset_right = 240.0
+offset_bottom = 71.0
+grow_horizontal = 2
+text = "ALWAYS"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_4_widget #4"
+
+[node name="Label_3" type="Label" parent="t_3_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = -40.0
+offset_right = 240.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "DROPS"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_4_widget #5"
+
+[node name="Label_4" type="Label" parent="t_3_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 240.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "BOMB"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_4_widget #6"
+
+[node name="t_3_o_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="obtained" type="Sprite2D" parent="t_3_o_widget"]
+z_index = 70
+position = Vector2(64, 0)
+texture = ExtResource("4_m5hqv")
+centered = false
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_o_widget #1"
+
+[node name="t_3_skills" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="commander_skill_3" type="Sprite2D" parent="t_3_skills"]
+texture = ExtResource("7_7aepy")
+centered = false
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_skills #1"
+
+[node name="t_4_1_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_4_1_widget"]
+z_index = 40
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_1_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_4_1_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_1_widget #2"
+
+[node name="Label" type="Label" parent="t_4_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = 2.0
+offset_right = 144.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "START"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_1_widget #3"
+
+[node name="Label_2" type="Label" parent="t_4_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = -16.0
+offset_right = 144.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ALL"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 0.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_1_widget #4"
+
+[node name="Label_3" type="Label" parent="t_4_1_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -112.0
+offset_top = -34.0
+offset_right = 144.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "FIRE"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_1_widget #5"
+
+[node name="t_4_2_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_4_2_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 32.0
+offset_right = 64.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_2_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_4_2_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 33.0
+offset_top = 1.0
+offset_right = 63.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_2_widget #2"
+
+[node name="Label" type="Label" parent="t_4_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "HOLD"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_2_widget #3"
+
+[node name="Label_2" type="Label" parent="t_4_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = 7.0
+offset_right = 176.0
+offset_bottom = 71.0
+grow_horizontal = 2
+text = "1/2"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_2_widget #4"
+
+[node name="Label_3" type="Label" parent="t_4_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = -40.0
+offset_right = 176.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "DMG"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_2_widget #5"
+
+[node name="Label_4" type="Label" parent="t_4_2_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -80.0
+offset_top = -32.0
+offset_right = 176.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "VALUE"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_2_widget #6"
+
+[node name="t_4_3_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_4_3_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 64.0
+offset_right = 96.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_3_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_4_3_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 65.0
+offset_top = 1.0
+offset_right = 95.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_3_widget #2"
+
+[node name="Label" type="Label" parent="t_4_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -47.0
+offset_top = -2.0
+offset_right = 209.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "ADD"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_3_widget #3"
+
+[node name="Label_2" type="Label" parent="t_4_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = 4.0
+offset_right = 208.0
+offset_bottom = 68.0
+grow_horizontal = 2
+text = "A"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_3_widget #4"
+
+[node name="Label_3" type="Label" parent="t_4_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -17.0
+offset_right = 208.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "BALL"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 0.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_3_widget #5"
+
+[node name="Label_4" type="Label" parent="t_4_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -38.0
+offset_right = 208.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "WITH"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_3_widget #6"
+
+[node name="Label_5" type="Label" parent="t_4_3_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -48.0
+offset_top = -32.0
+offset_right = 208.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "BOMB"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_3_widget #7"
+
+[node name="t_4_4_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="ColorRect" type="ColorRect" parent="t_4_4_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 96.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_4_widget #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="t_4_4_widget"]
+z_index = 50
+layout_mode = 0
+offset_left = 97.0
+offset_top = 1.0
+offset_right = 127.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_4_widget #2"
+
+[node name="Label" type="Label" parent="t_4_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = 2.0
+offset_right = 240.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "LESS"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_4_widget #3"
+
+[node name="Label_2" type="Label" parent="t_4_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 240.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "BOMB"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 0.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_4_widget #4"
+
+[node name="Label_3" type="Label" parent="t_4_4_widget"]
+z_index = 60
+layout_mode = 0
+offset_left = -16.0
+offset_top = -34.0
+offset_right = 240.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "COST"
+label_settings = ExtResource("3_cdqyx")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_4_widget #5"
+
+[node name="t_4_o_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="obtained" type="Sprite2D" parent="t_4_o_widget"]
+z_index = 70
+position = Vector2(96, 0)
+texture = ExtResource("4_m5hqv")
+centered = false
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_o_widget #1"
+
+[node name="t_4_skills" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ddq7y")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="commander_skill_4" type="Sprite2D" parent="t_4_skills"]
+texture = ExtResource("8_pu4ew")
+centered = false
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_4_skills #1"

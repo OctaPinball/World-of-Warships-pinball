@@ -1,0 +1,72 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_s34ul"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="2_hjy4x"]
+
+[node name="battle_lit_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_s34ul")
+metadata/mpf_source = "modes/battle_manager/config/battle_manager.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = 50
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 127.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/battle_manager/config/battle_manager.yaml: battle_lit_slide #1"
+
+[node name="ColorRect_2" type="ColorRect" parent="."]
+z_index = 40
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+metadata/mpf_source = "modes/battle_manager/config/battle_manager.yaml: battle_lit_slide #2"
+
+[node name="Label" type="Label" parent="."]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 60
+layout_mode = 0
+offset_left = -64.0
+offset_top = -22.0
+offset_right = 192.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "BATTLE"
+label_settings = ExtResource("2_hjy4x")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/battle_manager/config/battle_manager.yaml: battle_lit_slide #3"
+
+[node name="Label_2" type="Label" parent="."]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 60
+layout_mode = 0
+offset_left = -64.0
+offset_top = -8.0
+offset_right = 192.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "READY"
+label_settings = ExtResource("2_hjy4x")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/battle_manager/config/battle_manager.yaml: battle_lit_slide #4"

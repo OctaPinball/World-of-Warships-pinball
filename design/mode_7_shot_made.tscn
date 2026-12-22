@@ -1,0 +1,338 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_ci3pr"]
+[ext_resource type="Texture2D" path="res://images/cons_7_background.png" id="2_ryo1m"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="3_mko87"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_7twtr"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="5_vxngp"]
+[ext_resource type="Texture2D" path="res://images/cons_7_foreground.png" id="6_p0226"]
+[ext_resource type="Texture2D" path="res://images/cons_7_torp.png" id="7_1ri7l"]
+
+[sub_resource type="Animation" id="anim_5ece74514c"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cons_7_torp:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-5, 1),
+"update": 0,
+"values": [13.0, 65.0]
+}
+
+[sub_resource type="Animation" id="anim_4d13ba4cdf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cons_7_torp:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [13.0, 65.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_87f9dbe636"]
+_data = {
+&"m7_torpedo_1_active": SubResource("anim_5ece74514c"),
+&"m7_torpedo_1_instant": SubResource("anim_4d13ba4cdf")
+}
+
+[sub_resource type="Animation" id="anim_6f132175a8"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cons_7_torp:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-5, 1),
+"update": 0,
+"values": [13.0, 65.0]
+}
+
+[sub_resource type="Animation" id="anim_b5cbf18e3b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cons_7_torp:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [13.0, 65.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_6a1650a841"]
+_data = {
+&"m7_torpedo_2_active": SubResource("anim_6f132175a8"),
+&"m7_torpedo_2_instant": SubResource("anim_b5cbf18e3b")
+}
+
+[sub_resource type="Animation" id="anim_1db310ed6d"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cons_7_torp:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-5, 1),
+"update": 0,
+"values": [13.0, 65.0]
+}
+
+[sub_resource type="Animation" id="anim_9bf3b10aec"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cons_7_torp:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [13.0, 65.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_57c489fb1b"]
+_data = {
+&"m7_torpedo_3_active": SubResource("anim_1db310ed6d"),
+&"m7_torpedo_3_instant": SubResource("anim_9bf3b10aec")
+}
+
+[sub_resource type="Animation" id="anim_4e02662301"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_89229da9e0"]
+_data = {
+&"created": SubResource("anim_4e02662301")
+}
+
+[sub_resource type="Animation" id="anim_m7_text_reveal"]
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("text_background:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label_2:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m7_text_reveal"]
+_data = {
+&"text_reveal": SubResource("anim_m7_text_reveal")
+}
+
+[node name="mode_7_shot_made" type="Control" node_paths=PackedStringArray("animation_player")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_ci3pr")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="cons_7_background" type="Sprite2D" parent="."]
+texture = ExtResource("2_ryo1m")
+centered = false
+metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: mode_7_shot_made_slide_1 #1"
+
+[node name="text_background" type="ColorRect" parent="."]
+visible = false
+z_index = 70
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="."]
+visible = false
+self_modulate = Color(0, 1, 1, 1)
+z_index = 80
+layout_mode = 0
+offset_left = -64.0
+offset_right = 192.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "TORPEDO LOADED"
+label_settings = ExtResource("3_mko87")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: mode_7_shot_made_slide_2 #1"
+
+[node name="Label_2" type="Label" parent="."]
+visible = false
+z_index = 80
+layout_mode = 0
+offset_left = -64.0
+offset_top = -30.0
+offset_right = 192.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "(m7value)"
+label_settings = ExtResource("3_mko87")
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("4_7twtr")
+variable_name = "m7value"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = 4.0
+metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: mode_7_shot_made_slide_2 #2"
+
+[node name="m7_foreground" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_vxngp")
+metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
+
+[node name="cons_7_foreground" type="Sprite2D" parent="m7_foreground"]
+z_index = 60
+texture = ExtResource("6_p0226")
+centered = false
+metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: m7_foreground #1"
+
+[node name="m7_torpedo_1" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_vxngp")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
+
+[node name="cons_7_torp" type="Sprite2D" parent="m7_torpedo_1"]
+z_index = 50
+position = Vector2(13, 22)
+texture = ExtResource("7_1ri7l")
+centered = false
+metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: m7_torpedo_1 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="m7_torpedo_1"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_87f9dbe636")
+}
+metadata/mpf_animations = true
+
+[node name="m7_torpedo_2" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_vxngp")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
+
+[node name="cons_7_torp" type="Sprite2D" parent="m7_torpedo_2"]
+z_index = 50
+position = Vector2(13, 12)
+texture = ExtResource("7_1ri7l")
+centered = false
+metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: m7_torpedo_2 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="m7_torpedo_2"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_6a1650a841")
+}
+metadata/mpf_animations = true
+
+[node name="m7_torpedo_3" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_vxngp")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
+
+[node name="cons_7_torp" type="Sprite2D" parent="m7_torpedo_3"]
+z_index = 50
+position = Vector2(13, 2)
+texture = ExtResource("7_1ri7l")
+centered = false
+metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: m7_torpedo_3 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="m7_torpedo_3"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_57c489fb1b")
+}
+metadata/mpf_animations = true
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="."]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_89229da9e0")
+}
+metadata/mpf_animations = true
+
+[node name="TextReveal" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2026-12-22): the torpedo launch shows first, then the TORPEDO LOADED page on black (the 2021 show played slide_2 1 s after slide_1). Not rebuilt by the importer."
+libraries = {
+&"": SubResource("lib_m7_text_reveal")
+}
+autoplay = "text_reveal"

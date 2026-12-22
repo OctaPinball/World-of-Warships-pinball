@@ -5,126 +5,132 @@ slide_player:
     hc_multiball_total_slide:
       priority: 600
       expire: 1.5s
+  # Hand-over without a gap (2026-12-22): slide_2 is started by sh_jackpot_to_super at
+  # +2 s. If slide_1 expired on its own at 2 s, GMC's timer would beat the event coming
+  # over BCP and hc_super_slide would flash in between. So slide_1 gets a longer safety
+  # expire and is removed in the SAME event that plays slide_2: play first, then remove
+  # (one BCP message, one frame, no slide becomes active in between).
+  # high_caliber is removed the same way with slide_1's play: removed one message earlier,
+  # hc_super_slide became active for an instant and started the gun_*_side widgets.
+  # No `transition:` (2026-12-22): GMC has no slide transitions, and a fade built as a
+  # `created` opacity animation greyed the whole screen halfway (both pictures at half
+  # brightness); the user prefers the hard cut.
   activate_super_transition_slide_1:
     super_transition_slide_1:
       priority: 600
-      expire: 2s
-      transition:
-        type: fade
-        duration: 0.3s
+      expire: 2.5s
+    high_caliber:
+      action: remove
   activate_super_transition_slide_2:
     super_transition_slide_2:
       priority: 610
       expire: 2s
-      transition:
-        type: fade
-        duration: 0.3s
-  activate_jackpot_to_super:
-    high_caliber_slide:
+    super_transition_slide_1:
       action: remove
 
-slides:
-  hc_multiball_total_slide:
-      - type: text
-        text: HIGH CALIBER TOTAL
-        anchor_y: top
-        x: middle
-        y: top-3
-        z: 200
-        style: big
-        round_anchor_y: top
-        round_anchor_x: left
-      - type: text
-        text: (hctotal)
-        anchor_y: bottom
-        x: middle
-        y: bottom+4
-        z: 200
-        style: big
-        round_anchor_y: top
-        round_anchor_x: left
-        min_digits: 2
-        number_grouping: true
-  super_transition_slide_1:
-      - type: text
-        text: "LOCK BALLS FOR"
-        x: 64
-        y: top-9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
-        opacity: 1
-      - type: text
-        text: "SUPER JACKPOT"
-        x: 64
-        y: bottom+9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FF0000
-        opacity: 1
-      - type: rectangle
-        x: 1
-        y: top-1
-        z: 115
-        anchor_y: top
-        anchor_x: left
-        width: 126
-        height: 30
-        opacity: 1
-        color: black
-      - type: rectangle
-        x: 0
-        y: top
-        z: 110
-        anchor_y: top
-        anchor_x: left
-        width: 128
-        height: 32
-        color: white
-  super_transition_slide_2:
-      - type: text
-        text: "SHOOT ARROWS TO"
-        x: 64
-        y: top-9
-        z: 130
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
-        opacity: 1
-      - type: text
-        text: "EXTEND TIMER"
-        x: 64
-        y: bottom+9
-        z: 130
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FF0000
-        opacity: 1
-      - type: rectangle
-        x: 1
-        y: top-1
-        z: 115
-        anchor_y: top
-        anchor_x: left
-        width: 126
-        height: 30
-        opacity: 1
-        color: black
-      - type: rectangle
-        x: 0
-        y: top
-        z: 110
-        anchor_y: top
-        anchor_x: left
-        width: 128
-        height: 32
-        color: white
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ slides:
+#~   hc_multiball_total_slide:
+#~       - type: text
+#~         text: HIGH CALIBER TOTAL
+#~         anchor_y: top
+#~         x: middle
+#~         y: top-3
+#~         z: 200
+#~         style: big
+#~         round_anchor_y: top
+#~         round_anchor_x: left
+#~       - type: text
+#~         text: (hctotal)
+#~         anchor_y: bottom
+#~         x: middle
+#~         y: bottom+4
+#~         z: 200
+#~         style: big
+#~         round_anchor_y: top
+#~         round_anchor_x: left
+#~         min_digits: 2
+#~         number_grouping: true
+#~   super_transition_slide_1:
+#~       - type: text
+#~         text: "LOCK BALLS FOR"
+#~         x: 64
+#~         y: top-9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
+#~         opacity: 1
+#~       - type: text
+#~         text: "SUPER JACKPOT"
+#~         x: 64
+#~         y: bottom+9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FF0000
+#~         opacity: 1
+#~       - type: rectangle
+#~         x: 1
+#~         y: top-1
+#~         z: 115
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 126
+#~         height: 30
+#~         opacity: 1
+#~         color: black
+#~       - type: rectangle
+#~         x: 0
+#~         y: top
+#~         z: 110
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 128
+#~         height: 32
+#~         color: white
+#~   super_transition_slide_2:
+#~       - type: text
+#~         text: "SHOOT ARROWS TO"
+#~         x: 64
+#~         y: top-9
+#~         z: 130
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
+#~         opacity: 1
+#~       - type: text
+#~         text: "EXTEND TIMER"
+#~         x: 64
+#~         y: bottom+9
+#~         z: 130
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FF0000
+#~         opacity: 1
+#~       - type: rectangle
+#~         x: 1
+#~         y: top-1
+#~         z: 115
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 126
+#~         height: 30
+#~         opacity: 1
+#~         color: black
+#~       - type: rectangle
+#~         x: 0
+#~         y: top
+#~         z: 110
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 128
+#~         height: 32
+#~         color: white
 
 show_player:
   activate_jackpot_to_super:

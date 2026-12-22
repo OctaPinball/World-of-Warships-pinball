@@ -1,0 +1,578 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_laeif"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="2_l2c67"]
+[ext_resource type="Texture2D" path="res://images/dmg_con_party_icon.png" id="3_7h6dt"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_2pho5"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="5_o1s85"]
+[ext_resource type="LabelSettings" path="res://fonts/imported/big_16.tres" id="6_d302r"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="7_rs13e"]
+[ext_resource type="Texture2D" path="res://images/module_fire.png" id="8_fen15"]
+[ext_resource type="Script" path="res://scripts/mpf_player_value_binding.gd" id="8_l2c67"]
+[ext_resource type="Texture2D" path="res://images/flood.png" id="9_nvrbb"]
+[ext_resource type="Texture2D" path="res://images/module_engine.png" id="10_xn5p2"]
+[ext_resource type="Texture2D" path="res://images/module_main_battery.png" id="11_jwrf2"]
+[ext_resource type="Texture2D" path="res://images/module_steering_gear.png" id="12_gm4su"]
+[ext_resource type="Texture2D" path="res://images/module_torpedo.png" id="13_hgww6"]
+
+[sub_resource type="Animation" id="anim_43c219d901"]
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect_3:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 31.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect_3:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [30.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect_4:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-1.0, 31.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_16e72307f9"]
+_data = {
+&"created": SubResource("anim_43c219d901")
+}
+
+[sub_resource type="Animation" id="anim_9217fee869"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.5, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label_2:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.5, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_77dbbc670c"]
+_data = {
+&"created": SubResource("anim_9217fee869")
+}
+
+[node name="dmg_con_party_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_laeif")
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -3.0
+offset_right = 208.0
+offset_bottom = 61.0
+grow_horizontal = 2
+text = "DAMAGE.CONTROL.PARTY"
+label_settings = ExtResource("2_l2c67")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_slide #1"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = 60
+layout_mode = 0
+offset_left = 64.0
+offset_right = 67.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_slide #2"
+
+[node name="ColorRect_2" type="ColorRect" parent="."]
+z_index = 60
+layout_mode = 0
+offset_left = 99.0
+offset_right = 102.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_slide #3"
+
+[node name="dmg_con_party_icon" type="Sprite2D" parent="."]
+z_index = 50
+position = Vector2(2, 2)
+texture = ExtResource("3_7h6dt")
+centered = false
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_slide #4"
+
+[node name="Label_2" type="Label" parent="."]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 0
+offset_left = -48.0
+offset_top = -30.0
+offset_right = 208.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "(score)"
+label_settings = ExtResource("2_l2c67")
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("4_2pho5")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_slide #5"
+
+[node name="dmg_con_clear_widget" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_o1s85")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
+
+[node name="Label" type="Label" parent="dmg_con_clear_widget"]
+self_modulate = Color(0, 1, 0.7490196, 1)
+z_index = 80
+layout_mode = 0
+offset_left = -110.0
+offset_top = -14.0
+offset_right = 146.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(dmg_con_jackpot_timer_value)"
+label_settings = ExtResource("6_d302r")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_2pho5")
+variable_name = "dmg_con_jackpot_timer_value"
+comma_separate = true
+metadata/mpf_ink_shift = 2.0
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_clear_widget #1"
+
+[node name="ColorRect" type="ColorRect" parent="dmg_con_clear_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_clear_widget #2"
+
+[node name="ColorRect_2" type="ColorRect" parent="dmg_con_clear_widget"]
+z_index = 30
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_clear_widget #3"
+
+[node name="ColorRect_3" type="ColorRect" parent="dmg_con_clear_widget"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 60
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 1, 0.7490196, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_clear_widget #4"
+
+[node name="ColorRect_4" type="ColorRect" parent="dmg_con_clear_widget"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 70
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 31.0
+mouse_filter = 2
+color = Color(0, 1, 0.7490196, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_clear_widget #5"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="dmg_con_clear_widget"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_16e72307f9")
+}
+metadata/mpf_animations = true
+
+[node name="dmg_con_jackpot_value_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_o1s85")
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
+
+[node name="Label" type="Label" parent="dmg_con_jackpot_value_widget"]
+self_modulate = Color(1, 0.5019608, 0, 1)
+layout_mode = 0
+offset_left = -48.0
+offset_top = -36.0
+offset_right = 208.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "JACKPOT = (dmg_con_jackpot_display_value)M"
+label_settings = ExtResource("2_l2c67")
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("4_2pho5")
+variable_name = "dmg_con_jackpot_display_value"
+comma_separate = true
+template_string = "JACKPOT = %sM"
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_jackpot_value_widget #1"
+
+[node name="dmg_con_jackpot_widget" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_o1s85")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
+
+[node name="Label" type="Label" parent="dmg_con_jackpot_widget"]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_left = -48.0
+offset_top = 6.0
+offset_right = 208.0
+offset_bottom = 70.0
+grow_horizontal = 2
+text = "(dmg_con_multiplier)X JACKPOT"
+label_settings = ExtResource("7_rs13e")
+horizontal_alignment = 1
+script = ExtResource("4_2pho5")
+variable_name = "dmg_con_multiplier"
+template_string = "%sX JACKPOT"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_jackpot_widget #1"
+
+[node name="Label_2" type="Label" parent="dmg_con_jackpot_widget"]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_left = -48.0
+offset_top = 16.0
+offset_right = 208.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "(dmg_con_jackpot_total_value)"
+label_settings = ExtResource("7_rs13e")
+horizontal_alignment = 1
+script = ExtResource("4_2pho5")
+variable_name = "dmg_con_jackpot_total_value"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_jackpot_widget #2"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="dmg_con_jackpot_widget"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_77dbbc670c")
+}
+metadata/mpf_animations = true
+
+[node name="dmg_con_party_countdown" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_o1s85")
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
+
+[node name="Label" type="Label" parent="dmg_con_party_countdown"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 80
+layout_mode = 0
+offset_left = -110.0
+offset_top = -14.0
+offset_right = 146.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(countdown_bar_progress)"
+label_settings = ExtResource("6_d302r")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_2pho5")
+variable_name = "countdown_bar_progress"
+min_digits = 2
+metadata/mpf_ink_shift = 2.0
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_countdown #1"
+
+[node name="ColorRect" type="ColorRect" parent="dmg_con_party_countdown"]
+z_index = 40
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_countdown #2"
+
+[node name="ColorRect_2" type="ColorRect" parent="dmg_con_party_countdown"]
+z_index = 30
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_countdown #3"
+
+[node name="ColorRect_3" type="ColorRect" parent="dmg_con_party_countdown"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 60
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_countdown #4"
+
+[node name="ValueBinding_size_y" type="Node" parent="dmg_con_party_countdown/ColorRect_3"]
+editor_description = "From modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_countdown #4 (import_mpf_animations.gd)."
+script = ExtResource("8_l2c67")
+variable_name = "countdown_bar_progress"
+keep_end = "bottom"
+metadata/mpf_animations = true
+
+[node name="ColorRect_4" type="ColorRect" parent="dmg_con_party_countdown"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 70
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 31.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_countdown #5"
+
+[node name="ValueBinding_position_y" type="Node" parent="dmg_con_party_countdown/ColorRect_4"]
+editor_description = "From modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_party_countdown #5 (import_mpf_animations.gd)."
+script = ExtResource("8_l2c67")
+variable_name = "countdown_bar_progress"
+property = "position:y"
+factor = -1.0
+offset = 31.0
+metadata/mpf_animations = true
+
+[node name="dmg_con_timer_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_o1s85")
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
+
+[node name="Label" type="Label" parent="dmg_con_timer_widget"]
+self_modulate = Color(0.98039216, 0.8, 0.18039216, 1)
+z_index = 80
+layout_mode = 0
+offset_left = -110.0
+offset_top = -14.0
+offset_right = 146.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(dmg_con_timer_value)"
+label_settings = ExtResource("6_d302r")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_2pho5")
+variable_name = "dmg_con_timer_value"
+comma_separate = true
+metadata/mpf_ink_shift = 2.0
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_timer_widget #1"
+
+[node name="ColorRect" type="ColorRect" parent="dmg_con_timer_widget"]
+z_index = 40
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_timer_widget #2"
+
+[node name="ColorRect_2" type="ColorRect" parent="dmg_con_timer_widget"]
+z_index = 30
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.98039216, 0.8, 0.18039216, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_timer_widget #3"
+
+[node name="ColorRect_3" type="ColorRect" parent="dmg_con_timer_widget"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 60
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.98039216, 0.8, 0.18039216, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_timer_widget #4"
+
+[node name="ValueBinding_size_y" type="Node" parent="dmg_con_timer_widget/ColorRect_3"]
+editor_description = "From modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_timer_widget #4 (import_mpf_animations.gd)."
+script = ExtResource("8_l2c67")
+variable_name = "dmg_con_timer_display"
+keep_end = "bottom"
+metadata/mpf_animations = true
+
+[node name="ColorRect_4" type="ColorRect" parent="dmg_con_timer_widget"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 70
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 31.0
+mouse_filter = 2
+color = Color(0.98039216, 0.8, 0.18039216, 1)
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_timer_widget #5"
+
+[node name="ValueBinding_position_y" type="Node" parent="dmg_con_timer_widget/ColorRect_4"]
+editor_description = "From modes/dmg_con_party/config/dmg_con_party.yaml: dmg_con_timer_widget #5 (import_mpf_animations.gd)."
+script = ExtResource("8_l2c67")
+variable_name = "dmg_con_timer_display"
+property = "position:y"
+factor = -1.0
+offset = 31.0
+metadata/mpf_animations = true
+
+[node name="fire" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_o1s85")
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
+
+[node name="module_fire" type="Sprite2D" parent="fire"]
+z_index = 60
+position = Vector2(96, 7)
+texture = ExtResource("8_fen15")
+centered = false
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: fire #1"
+
+[node name="flood" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_o1s85")
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
+
+[node name="flood" type="Sprite2D" parent="flood"]
+z_index = 60
+position = Vector2(32, 7)
+texture = ExtResource("9_nvrbb")
+centered = false
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: flood #1"
+
+[node name="module_engine" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_o1s85")
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
+
+[node name="module_engine" type="Sprite2D" parent="module_engine"]
+z_index = 60
+position = Vector2(112, 7)
+texture = ExtResource("10_xn5p2")
+centered = false
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: module_engine #1"
+
+[node name="module_main_battery" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_o1s85")
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
+
+[node name="module_main_battery" type="Sprite2D" parent="module_main_battery"]
+z_index = 60
+position = Vector2(80, 7)
+texture = ExtResource("11_jwrf2")
+centered = false
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: module_main_battery #1"
+
+[node name="module_steering_gear" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_o1s85")
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
+
+[node name="module_steering_gear" type="Sprite2D" parent="module_steering_gear"]
+z_index = 60
+position = Vector2(48, 7)
+texture = ExtResource("12_gm4su")
+centered = false
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: module_steering_gear #1"
+
+[node name="module_torpedo" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_o1s85")
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml"
+
+[node name="module_torpedo" type="Sprite2D" parent="module_torpedo"]
+z_index = 60
+position = Vector2(64, 7)
+texture = ExtResource("13_hgww6")
+centered = false
+metadata/mpf_source = "modes/dmg_con_party/config/dmg_con_party.yaml: module_torpedo #1"

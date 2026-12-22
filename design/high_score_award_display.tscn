@@ -1,0 +1,104 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_bjm1r"]
+[ext_resource type="LabelSettings" path="res://fonts/imported/medium_13_bold.tres" id="2_0jfm4"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3_qqx8k"]
+[ext_resource type="LabelSettings" path="res://fonts/imported/medium_15_bold.tres" id="4_uqrfy"]
+
+[sub_resource type="Animation" id="anim_d5744889c7"]
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_a61d6f7a72"]
+_data = {
+&"active": SubResource("anim_d5744889c7")
+}
+
+[node name="high_score_award_display" type="Control" node_paths=PackedStringArray("animation_player")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_bjm1r")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/high_score/config/high_score.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="."]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 0
+offset_left = 2.0
+offset_top = -24.0
+offset_right = 258.0
+offset_bottom = 40.0
+grow_vertical = 0
+text = "(player_name)"
+label_settings = ExtResource("2_0jfm4")
+vertical_alignment = 2
+script = ExtResource("3_qqx8k")
+variable_name = "player_name"
+metadata/mpf_ink_shift = 8.0
+metadata/mpf_source = "modes/high_score/config/high_score.yaml: high_score_award_display #1"
+
+[node name="Label_2" type="Label" parent="."]
+self_modulate = Color(0, 0, 1, 1)
+layout_mode = 0
+offset_left = -64.0
+offset_top = -3.0
+offset_right = 192.0
+offset_bottom = 61.0
+grow_horizontal = 2
+text = "(award)"
+label_settings = ExtResource("4_uqrfy")
+horizontal_alignment = 1
+script = ExtResource("3_qqx8k")
+variable_type = 1
+variable_name = "award"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/high_score/config/high_score.yaml: high_score_award_display #2"
+
+[node name="Label_3" type="Label" parent="."]
+self_modulate = Color(0.2509804, 0.2509804, 1, 1)
+layout_mode = 0
+offset_left = -130.0
+offset_top = -24.0
+offset_right = 126.0
+offset_bottom = 40.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "(value)"
+label_settings = ExtResource("2_0jfm4")
+horizontal_alignment = 2
+vertical_alignment = 2
+script = ExtResource("3_qqx8k")
+variable_type = 1
+variable_name = "value"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = 8.0
+metadata/mpf_source = "modes/high_score/config/high_score.yaml: high_score_award_display #3"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="."]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_a61d6f7a72")
+}
+metadata/mpf_animations = true

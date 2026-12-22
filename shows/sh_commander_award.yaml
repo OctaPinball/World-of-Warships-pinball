@@ -1,0 +1,18 @@
+#show_version=6
+# Commander skill award (2026-12-22): the award slide (token award_slide, e.g. t_2_3_slide)
+# for 1.5 s, then it AND the selection slide commander_skill_slide go in ONE step, so nothing
+# of the mode is left to show before the mode stops (the award slide's _removed event posts
+# exit_commader_skill, commander_skill.yaml). The award slide's expire is only a safety net.
+- time: 0
+  slides:
+    (award_slide):
+      action: play
+      expire: 3s
+- time: "+1.5"
+  slides:
+    (award_slide):
+      action: remove
+    commander_skill_slide:
+      action: remove
+# Keeps the show alive past the removal step (a stopping show clears the slides it played).
+- time: "+0.5"

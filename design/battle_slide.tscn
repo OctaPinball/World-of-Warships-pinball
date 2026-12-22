@@ -1,0 +1,261 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_y0n21"]
+[ext_resource type="Texture2D" path="res://images/battle_destroyer.png" id="2_p6wgx"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="3_upyky"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_gilgf"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="5_jwlwc"]
+[ext_resource type="Script" path="res://scripts/mpf_player_value_binding.gd" id="5_p6wgx"]
+
+[node name="battle_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_y0n21")
+metadata/mpf_source = "modes/battle/config/battle.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="battle_destroyer" type="Sprite2D" parent="."]
+texture = ExtResource("2_p6wgx")
+centered = false
+metadata/mpf_source = "modes/battle/config/battle.yaml: battle_slide #1"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -128.0
+offset_top = 10.0
+offset_right = 128.0
+offset_bottom = 74.0
+grow_horizontal = 0
+text = "(score)"
+label_settings = ExtResource("3_upyky")
+horizontal_alignment = 2
+script = ExtResource("4_gilgf")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/battle/config/battle.yaml: battle_slide #2"
+
+[node name="Label_2" type="Label" parent="."]
+z_index = 80
+layout_mode = 0
+offset_left = -89.0
+offset_top = -1.0
+offset_right = 167.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "(ship_hp)%"
+label_settings = ExtResource("3_upyky")
+horizontal_alignment = 1
+script = ExtResource("4_gilgf")
+variable_name = "ship_hp"
+comma_separate = true
+template_string = "%s%%"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/battle/config/battle.yaml: battle_slide #3"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = 30
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 78.0
+offset_bottom = 9.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/battle/config/battle.yaml: battle_slide #4"
+
+[node name="ColorRect_2" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0.5)
+z_index = 40
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 77.0
+offset_bottom = 8.0
+mouse_filter = 2
+metadata/mpf_source = "modes/battle/config/battle.yaml: battle_slide #5"
+
+[node name="ColorRect_3" type="ColorRect" parent="."]
+z_index = 50
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 76.0
+offset_bottom = 7.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/battle/config/battle.yaml: battle_slide #6"
+
+[node name="ColorRect_4" type="ColorRect" parent="."]
+z_index = 70
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 76.0
+offset_bottom = 7.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+metadata/mpf_source = "modes/battle/config/battle.yaml: battle_slide #7"
+
+[node name="ValueBinding_size_x" type="Node" parent="ColorRect_4"]
+editor_description = "From modes/battle/config/battle.yaml: battle_slide #7 (import_mpf_animations.gd)."
+script = ExtResource("5_p6wgx")
+variable_name = "ship_hp_animation"
+property = "size:x"
+transition = 2
+easing = 1
+metadata/mpf_animations = true
+
+[node name="ColorRect_5" type="ColorRect" parent="."]
+z_index = 60
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 76.0
+offset_bottom = 7.0
+mouse_filter = 2
+metadata/mpf_source = "modes/battle/config/battle.yaml: battle_slide #8"
+
+[node name="ValueBinding_size_x" type="Node" parent="ColorRect_5"]
+editor_description = "From modes/battle/config/battle.yaml: battle_slide #8 (import_mpf_animations.gd)."
+script = ExtResource("5_p6wgx")
+variable_name = "ship_hp_animation"
+property = "size:x"
+transition = 2
+easing = 0
+metadata/mpf_animations = true
+
+[node name="citadel_loaded_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_jwlwc")
+metadata/mpf_source = "modes/battle/config/battle.yaml"
+metadata/mpf_expire = "0.5s"
+
+[node name="Label" type="Label" parent="citadel_loaded_widget"]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 0
+offset_left = -25.0
+offset_top = -2.0
+offset_right = 231.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "READY"
+label_settings = ExtResource("3_upyky")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/battle/config/battle.yaml: citadel_loaded_widget #1"
+
+[node name="citadel_unloaded_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_jwlwc")
+metadata/mpf_source = "modes/battle/config/battle.yaml"
+metadata/mpf_expire = "0.5s"
+
+[node name="Label" type="Label" parent="citadel_unloaded_widget"]
+layout_mode = 0
+offset_left = -25.0
+offset_top = -2.0
+offset_right = 231.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "(citadel_remaining) MORE"
+label_settings = ExtResource("3_upyky")
+horizontal_alignment = 1
+script = ExtResource("4_gilgf")
+variable_name = "citadel_remaining"
+template_string = "%s MORE"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/battle/config/battle.yaml: citadel_unloaded_widget #1"
+
+[node name="load_status_widget_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_jwlwc")
+metadata/mpf_source = "modes/battle/config/battle.yaml"
+metadata/mpf_expire = "0.5s"
+
+[node name="Label" type="Label" parent="load_status_widget_1"]
+layout_mode = 0
+offset_left = -25.0
+offset_top = -2.0
+offset_right = 231.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "CITADEL"
+label_settings = ExtResource("3_upyky")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/battle/config/battle.yaml: load_status_widget_1 #1"
+
+[node name="Label_2" type="Label" parent="load_status_widget_1"]
+layout_mode = 0
+offset_left = -25.0
+offset_top = 4.0
+offset_right = 231.0
+offset_bottom = 68.0
+grow_horizontal = 2
+text = "TORPEDO"
+label_settings = ExtResource("3_upyky")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/battle/config/battle.yaml: load_status_widget_1 #2"
+
+[node name="torpedo_loaded_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_jwlwc")
+metadata/mpf_source = "modes/battle/config/battle.yaml"
+metadata/mpf_expire = "0.5s"
+
+[node name="Label" type="Label" parent="torpedo_loaded_widget"]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 0
+offset_left = -25.0
+offset_top = 4.0
+offset_right = 231.0
+offset_bottom = 68.0
+grow_horizontal = 2
+text = "READY"
+label_settings = ExtResource("3_upyky")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/battle/config/battle.yaml: torpedo_loaded_widget #1"
+
+[node name="torpedo_unloaded_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_jwlwc")
+metadata/mpf_source = "modes/battle/config/battle.yaml"
+metadata/mpf_expire = "0.5s"
+
+[node name="Label" type="Label" parent="torpedo_unloaded_widget"]
+layout_mode = 0
+offset_left = -25.0
+offset_top = 4.0
+offset_right = 231.0
+offset_bottom = 68.0
+grow_horizontal = 2
+text = "(torpedo_remaining) MORE"
+label_settings = ExtResource("3_upyky")
+horizontal_alignment = 1
+script = ExtResource("4_gilgf")
+variable_name = "torpedo_remaining"
+template_string = "%s MORE"
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/battle/config/battle.yaml: torpedo_unloaded_widget #1"

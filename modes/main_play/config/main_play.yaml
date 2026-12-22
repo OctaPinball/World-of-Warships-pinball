@@ -22,24 +22,6 @@ counters:
     start_enabled: true
     events_when_complete: advance_bomb
     disable_on_complete: false
-  bomb_animation_counter:
-    count_events: start_advance_bomb_animation
-    starting_count: 3
-    direction: down
-    count_complete_value: 0
-    start_enabled: true
-    events_when_complete: bomb_animation_counter_completed
-    disable_on_complete: false
-    control_events:
-      - event: set_bomb_animation_counter_3
-        action: jump
-        value: 3
-      - event: set_bomb_animation_counter_2
-        action: jump
-        value: 2
-      - event: set_bomb_animation_counter_1
-        action: jump
-        value: 1
 
 
 variable_player:
@@ -50,9 +32,6 @@ variable_player:
         int: current_player.BonusX
     advance_bomb:
       bomb_number: 1
-      bomb_animation_no_more:
-        action: set
-        int: 1
     sw_dmg_target{current_player.DMGValue != 200000000}:
         DMGValue:
           action: add
@@ -62,66 +41,32 @@ variable_player:
         action: add
         int: 500000
     logicblock_bonusX_counter_updated:
-      bonusX_progress_number:
+      bonusx_progress_number:
         action: set
         int: device.counters.bonusX_counter.value
     logicblock_bomb_counter_updated:
       bomb_progress_number:
         action: set
         int: device.counters.bomb_counter.value
-    logicblock_bomb_counter_hit{current_player.bomb_animation_no_more == 0}:
-      bomb_animation_queue: 1
-    end_advance_bomb_animation:
-      bomb_animation_queue: -1
-      bomb_animation_in_progress:
-        action: set
-        int: 0
-    start_advance_bomb_animation:
-      bomb_animation_in_progress:
-        action: set
-        int: 1
-    bomb_animation_counter_completed:
-      bomb_animation_completed:
-        action: set
-        int: 1
-      bomb_animation_queue:
-        action: set
-        int: 1
-    end_advance_bomb_animation_slide{current_player.bomb_animation_queue == 0}:
-      bomb_animation_completed:
-        action: set
-        int: 0
-      bomb_animation_no_more:
-        action: set
-        int: 0
 
 event_player:
-  logicblock_bomb_counter_hit: advance_bomb_animation
-  end_advance_bomb_animation_slide{device.counters.bomb_counter.value == 3 and current_player.bomb_animation_queue == 0}: set_bomb_animation_counter_3
-  end_advance_bomb_animation_slide{device.counters.bomb_counter.value == 2 and current_player.bomb_animation_queue == 0}: set_bomb_animation_counter_2
-  end_advance_bomb_animation_slide{device.counters.bomb_counter.value == 1 and current_player.bomb_animation_queue == 0}: set_bomb_animation_counter_1
+  # Bomb award picture (2026-12-22): each pen target hit sends its step (1 lift, 2 carry over the
+  # ship, 3 lower onto the ship = bomb awarded) to bomb_cargo_widget, which queues and plays the
+  # steps in order (scripts/bomb_cargo.gd). Posted from the hit, so it runs after this event's
+  # slide and widget plays (the widget exists when its method is called).
+  logicblock_bomb_counter_hit{hits == 1}: bomb_cargo_step_1
+  logicblock_bomb_counter_hit{hits == 2}: bomb_cargo_step_2
+  logicblock_bomb_counter_hit{hits == 3}: bomb_cargo_step_3
 
-
-
-queue_relay_player:
-  advance_bomb_animation_progress:
-    post: start_advance_bomb_animation
-    wait_for: end_advance_bomb_animation
-
-
-queue_event_player:
-  advance_bomb_animation{current_player.bomb_animation_queue > 0 and current_player.bomb_animation_in_progress == 0 and current_player.bomb_animation_completed == 0}:
-    queue_event: advance_bomb_animation_progress
-    events_when_finished: advance_bomb_animation
 
 
 slide_player:
   logicblock_bonusX_counter_hit{device.counters.bonusX_counter.value != 3}:
-    bonusX_progress:
+    bonusx_progress:
       action: play
       expire: 1s
   advance_bonusX:
-    bonusX_advanced:
+    bonusx_advanced:
       action: play
       expire: 1s
   sw_dmg_target{current_player.DMGValue != 200000000}:
@@ -140,515 +85,499 @@ slide_player:
     jet_value_maxed_slide:
       action: play
       expire: 1s
-  logicblock_bomb_animation_counter_hit:
+  # Bomb award: the slide comes with every hit (a play on the slide already shown only renews
+  # its expire, a safety net) and goes when bomb_cargo_widget has played its queue and posts
+  # bomb_cargo_done (scripts/bomb_cargo.gd). Before (until 2026-12-22) the slide was played by
+  # an animation counter AFTER its widgets, so they were dropped and the picture never showed.
+  logicblock_bomb_counter_hit:
     bomb_advance_slide:
       action: play
-  end_advance_bomb_animation_slide{current_player.bomb_animation_queue == 0}:
+      expire: 8s
+  bomb_cargo_done:
     bomb_advance_slide:
       action: remove
 
 widget_player:
-  logicblock_bomb_counter_hit{current_player.bomb_animation_no_more == 0}:
-    bomb_complete_widget:
-      action: remove
-    bomb_advance_widget:
-      action: remove
-  logicblock_bomb_counter_hit{device.counters.bomb_counter.value == 3 and current_player.bomb_animation_no_more == 0}:
-    bomb_complete_widget:
-      action: add
+  logicblock_bomb_counter_hit:
+    bomb_cargo_widget:
       slide: bomb_advance_slide
-  logicblock_bomb_counter_hit{device.counters.bomb_counter.value != 3 and current_player.bomb_animation_no_more == 0}:
-    bomb_advance_widget:
-      action: add
+  bomb_cargo_step_1:
+    bomb_cargo_widget:
+      action: method
+      method: add_step
       slide: bomb_advance_slide
-  start_advance_bomb_animation:
-    bomb_1_advance_widget:
-      action: remove
-    bomb_2_advance_widget:
-      action: remove
-    bomb_3_advance_widget:
-      action: remove
-  start_advance_bomb_animation_1:
-    bomb_1_advance_widget:
+      tokens:
+        step: "1"
+  bomb_cargo_step_2:
+    bomb_cargo_widget:
+      action: method
+      method: add_step
       slide: bomb_advance_slide
-      action: add
-  start_advance_bomb_animation_2:
-    bomb_2_advance_widget:
+      tokens:
+        step: "2"
+  bomb_cargo_step_3:
+    bomb_cargo_widget:
+      action: method
+      method: add_step
       slide: bomb_advance_slide
-      action: add
-  start_advance_bomb_animation_3:
-    bomb_3_advance_widget:
-      slide: bomb_advance_slide
-      action: add
+      tokens:
+        step: "3"
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ widgets:
+#~   bomb_1_advance_widget:
+#~       - type: image
+#~         image: consumable_bomb_mover
+#~         anchor_y: top
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         y: top
+#~         x: 12
+#~         z: 110
+#~       - type: image
+#~         image: consumable_bomb_container
+#~         anchor_y: bottom
+#~         anchor_x: middle
+#~         y: bottom+2
+#~         x: 12
+#~         z: 105
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: y
+#~               value: 17
+#~               duration: 0.5s
+#~   bomb_2_advance_widget:
+#~       - type: image
+#~         image: consumable_bomb_mover
+#~         anchor_y: top
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         y: top
+#~         x: 12
+#~         z: 110
+#~         animations:
+#~           add_to_slide:
+#~             - property: x
+#~               value: 115.5
+#~               duration: 1s
+#~               easing: in_out_quad
+#~       - type: image
+#~         image: consumable_bomb_container
+#~         anchor_y: bottom
+#~         anchor_x: middle
+#~         y: 17
+#~         x: 12
+#~         z: 105
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: x
+#~               value: 115.5
+#~               duration: 1s
+#~               easing: in_out_quad
+#~   bomb_3_advance_widget:
+#~       - type: image
+#~         image: consumable_bomb_mover
+#~         anchor_y: top
+#~         anchor_x: middle
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         y: top
+#~         x: 116
+#~         z: 110
+#~       - type: image
+#~         image: consumable_bomb_container
+#~         anchor_y: bottom
+#~         anchor_x: middle
+#~         y: 17
+#~         x: 116
+#~         z: 105
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: y
+#~               value: 4
+#~               duration: 0.5s
 
-show_player:
-  player_bomb_animation_queue{current_player.bomb_animation_queue == 0}:
-    sh_bomb_advance_animation_end:
-      loops: 0
-  start_advance_bomb_animation{device.counters.bomb_animation_counter.value == 3}:
-    sh_bomb_advance_animation_1:
-      loops: 0
-  start_advance_bomb_animation{device.counters.bomb_animation_counter.value == 2}:
-    sh_bomb_advance_animation_2:
-      loops: 0
-  start_advance_bomb_animation{device.counters.bomb_animation_counter.value == 1}:
-    sh_bomb_advance_animation_3:
-      loops: 0
+#~   bomb_advance_widget:
+#~       - type: text
+#~         text: (bomb_progress_number) MORE FOR BOMB
+#~         x: middle
+#~         y: 14
+#~         anchor_y: top
+#~         z: 120
+#~         style: small
+#~         #font_size: 15
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FFFF
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~       - type: text
+#~         text: "TOTAL BOMBS: (bomb_number)"
+#~         x: middle
+#~         y: 3
+#~         anchor_y: bottom
+#~         z: 120
+#~         style: small
+#~         #font_size: 15
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 7401DF
+#~   bomb_complete_widget:
+#~       - type: text
+#~         text: BOMB AWARDED
+#~         x: middle
+#~         y: 14
+#~         anchor_y: top
+#~         z: 120
+#~         style: small
+#~         #font_size: 15
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FFFF
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~       - type: text
+#~         text: "TOTAL BOMBS: (bomb_number)"
+#~         x: middle
+#~         y: 3
+#~         anchor_y: bottom
+#~         z: 120
+#~         style: small
+#~         #font_size: 15
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 7401DF
 
-widgets:
-  bomb_1_advance_widget:
-      - type: image
-        image: consumable_bomb_mover
-        anchor_y: top
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        y: top
-        x: 12
-        z: 110
-      - type: image
-        image: consumable_bomb_container
-        anchor_y: bottom
-        anchor_x: middle
-        y: bottom+2
-        x: 12
-        z: 105
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: y
-              value: 17
-              duration: 0.5s
-  bomb_2_advance_widget:
-      - type: image
-        image: consumable_bomb_mover
-        anchor_y: top
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        y: top
-        x: 12
-        z: 110
-        animations:
-          add_to_slide:
-            - property: x
-              value: 115.5
-              duration: 1s
-              easing: in_out_quad
-      - type: image
-        image: consumable_bomb_container
-        anchor_y: bottom
-        anchor_x: middle
-        y: 17
-        x: 12
-        z: 105
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: x
-              value: 115.5
-              duration: 1s
-              easing: in_out_quad
-  bomb_3_advance_widget:
-      - type: image
-        image: consumable_bomb_mover
-        anchor_y: top
-        anchor_x: middle
-        round_anchor_x: left
-        round_anchor_y: top
-        y: top
-        x: 116
-        z: 110
-      - type: image
-        image: consumable_bomb_container
-        anchor_y: bottom
-        anchor_x: middle
-        y: 17
-        x: 116
-        z: 105
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: y
-              value: 4
-              duration: 0.5s
-
-  bomb_advance_widget:
-      - type: text
-        text: (bomb_progress_number) MORE FOR BOMB
-        x: middle
-        y: 14
-        anchor_y: top
-        z: 120
-        style: small
-        #font_size: 15
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FFFF
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-      - type: text
-        text: "TOTAL BOMBS: (bomb_number)"
-        x: middle
-        y: 3
-        anchor_y: bottom
-        z: 120
-        style: small
-        #font_size: 15
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 7401DF
-  bomb_complete_widget:
-      - type: text
-        text: BOMB AWARDED
-        x: middle
-        y: 14
-        anchor_y: top
-        z: 120
-        style: small
-        #font_size: 15
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FFFF
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-      - type: text
-        text: "TOTAL BOMBS: (bomb_number)"
-        x: middle
-        y: 3
-        anchor_y: bottom
-        z: 120
-        style: small
-        #font_size: 15
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 7401DF
-
-slides:
-    bonusX_progress:
-      - type: rectangle
-        x: 1
-        y: top-1
-        z: 115
-        anchor_y: top
-        anchor_x: left
-        width: 126
-        height: 30
-        opacity: 1
-        color: black
-      - type: rectangle
-        x: 0
-        y: top
-        z: 110
-        anchor_y: top
-        anchor_x: left
-        width: 128
-        height: 32
-        color: white
-      - type: text
-        text: (bonusX_progress_number) MORE
-        x: 64
-        y: top-9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FF0000
-      - type: text
-        text: "TO ADVANCE BONUS X"
-        x: 64
-        y: bottom+9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FFFF00
-    bonusX_advanced:
-      - type: rectangle
-        x: 1
-        y: top-1
-        z: 115
-        anchor_y: top
-        anchor_x: left
-        width: 126
-        height: 30
-        opacity: 1
-        color: black
-      - type: rectangle
-        x: 0
-        y: top
-        z: 110
-        anchor_y: top
-        anchor_x: left
-        width: 128
-        height: 32
-        color: white
-      - type: text
-        text: BONUS (bonusX_show_number)X
-        x: middle
-        y: middle
-        z: 120
-        style: big
-        font_size: 15
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FFFF
-        animations:
-          show_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-    dmg_value_maxed_slide:
-      - type: rectangle
-        x: 1
-        y: top-1
-        z: 115
-        anchor_y: top
-        anchor_x: left
-        width: 126
-        height: 30
-        opacity: 1
-        color: black
-      - type: rectangle
-        x: 0
-        y: top
-        z: 110
-        anchor_y: top
-        anchor_x: left
-        width: 128
-        height: 32
-        color: white
-      - type: text
-        text: DAMAGE VALUE
-        x: 64
-        y: top-5
-        z: 120
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FF0000
-      - type: text
-        text: MAXED
-        x: 64
-        y: top-13
-        z: 120
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
-      - type: text
-        text: VALUE = (DMGValue)
-        x: 64
-        y: bottom+9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        number_grouping: true
-        color: 00FFFF
-    dmg_value_increase_slide:
-      - type: rectangle
-        x: 1
-        y: top-1
-        z: 115
-        anchor_y: top
-        anchor_x: left
-        width: 126
-        height: 30
-        opacity: 1
-        color: black
-      - type: rectangle
-        x: 0
-        y: top
-        z: 110
-        anchor_y: top
-        anchor_x: left
-        width: 128
-        height: 32
-        color: white
-      - type: text
-        text: DAMAGE VALUE
-        x: 64
-        y: top-5
-        z: 120
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FF0000
-      - type: text
-        text: INCREASED
-        x: 64
-        y: top-13
-        z: 120
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FF0000
-      - type: text
-        text: VALUE = (DMGValue)
-        x: 64
-        y: bottom+9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        number_grouping: true
-        color: 00FFFF
-    jet_value_maxed_slide:
-      - type: rectangle
-        x: 1
-        y: top-1
-        z: 115
-        anchor_y: top
-        anchor_x: left
-        width: 126
-        height: 30
-        opacity: 1
-        color: black
-      - type: rectangle
-        x: 0
-        y: top
-        z: 110
-        anchor_y: top
-        anchor_x: left
-        width: 128
-        height: 32
-        color: white
-      - type: text
-        text: JET VALUE
-        x: 64
-        y: top-5
-        z: 120
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FF8000
-      - type: text
-        text: MAXED
-        x: 64
-        y: top-13
-        z: 120
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-        color: 00FF00
-      - type: text
-        text: VALUE = (JetValue)
-        x: 64
-        y: bottom+9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        number_grouping: true
-        color: 00FFFF
-    jet_value_increase_slide:
-      - type: rectangle
-        x: 1
-        y: top-1
-        z: 115
-        anchor_y: top
-        anchor_x: left
-        width: 126
-        height: 30
-        opacity: 1
-        color: black
-      - type: rectangle
-        x: 0
-        y: top
-        z: 110
-        anchor_y: top
-        anchor_x: left
-        width: 128
-        height: 32
-        color: white
-      - type: text
-        text: JET VALUE
-        x: 64
-        y: top-5
-        z: 120
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FF8000
-      - type: text
-        text: INCREASED
-        x: 64
-        y: top-13
-        z: 120
-        style: medium
-        round_anchor_x: left
-        round_anchor_y: top
-        color: FF8000
-      - type: text
-        text: VALUE = (JetValue)
-        x: 64
-        y: bottom+9
-        z: 120
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-        number_grouping: true
-        color: 00FFFF
-    main_slide:
-      - type: text
-        text: (score)
-        anchor_x: center
-        anchor_y: bottom
-        x: 64
-        y: 1
-        #font_size: 5
-        min_digits: 2
-        z: 120
-        style: small
-        number_grouping: true
-      - type: text
-        text: PLAYER (number)
-        y: 0
-        x: 0
-        font_size: 8
-        anchor_x: left
-        anchor_y: bottom
-        color: blue
-      - type: text
-        text: BALL (ball)
-        y: 0
-        x: right-10
-        anchor_x: right
-        anchor_y: bottom
-        font_size: 8
-        color: green
-    bomb_advance_slide:
-      - type: image
-        image: consumable_bomb_background
-        z: 100
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ slides:
+#~     bonusx_progress:
+#~       - type: rectangle
+#~         x: 1
+#~         y: top-1
+#~         z: 115
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 126
+#~         height: 30
+#~         opacity: 1
+#~         color: black
+#~       - type: rectangle
+#~         x: 0
+#~         y: top
+#~         z: 110
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 128
+#~         height: 32
+#~         color: white
+#~       - type: text
+#~         text: (bonusx_progress_number) MORE
+#~         x: 64
+#~         y: top-9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FF0000
+#~       - type: text
+#~         text: "TO ADVANCE BONUS X"
+#~         x: 64
+#~         y: bottom+9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FFFF00
+#~     bonusx_advanced:
+#~       - type: rectangle
+#~         x: 1
+#~         y: top-1
+#~         z: 115
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 126
+#~         height: 30
+#~         opacity: 1
+#~         color: black
+#~       - type: rectangle
+#~         x: 0
+#~         y: top
+#~         z: 110
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 128
+#~         height: 32
+#~         color: white
+#~       - type: text
+#~         text: BONUS (bonusX_show_number)X
+#~         x: middle
+#~         y: middle
+#~         z: 120
+#~         style: big
+#~         font_size: 15
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FFFF
+#~         animations:
+#~           show_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~     dmg_value_maxed_slide:
+#~       - type: rectangle
+#~         x: 1
+#~         y: top-1
+#~         z: 115
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 126
+#~         height: 30
+#~         opacity: 1
+#~         color: black
+#~       - type: rectangle
+#~         x: 0
+#~         y: top
+#~         z: 110
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 128
+#~         height: 32
+#~         color: white
+#~       - type: text
+#~         text: DAMAGE VALUE
+#~         x: 64
+#~         y: top-5
+#~         z: 120
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FF0000
+#~       - type: text
+#~         text: MAXED
+#~         x: 64
+#~         y: top-13
+#~         z: 120
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
+#~       - type: text
+#~         text: VALUE = (DMGValue)
+#~         x: 64
+#~         y: bottom+9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         number_grouping: true
+#~         color: 00FFFF
+#~     dmg_value_increase_slide:
+#~       - type: rectangle
+#~         x: 1
+#~         y: top-1
+#~         z: 115
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 126
+#~         height: 30
+#~         opacity: 1
+#~         color: black
+#~       - type: rectangle
+#~         x: 0
+#~         y: top
+#~         z: 110
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 128
+#~         height: 32
+#~         color: white
+#~       - type: text
+#~         text: DAMAGE VALUE
+#~         x: 64
+#~         y: top-5
+#~         z: 120
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FF0000
+#~       - type: text
+#~         text: INCREASED
+#~         x: 64
+#~         y: top-13
+#~         z: 120
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FF0000
+#~       - type: text
+#~         text: VALUE = (DMGValue)
+#~         x: 64
+#~         y: bottom+9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         number_grouping: true
+#~         color: 00FFFF
+#~     jet_value_maxed_slide:
+#~       - type: rectangle
+#~         x: 1
+#~         y: top-1
+#~         z: 115
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 126
+#~         height: 30
+#~         opacity: 1
+#~         color: black
+#~       - type: rectangle
+#~         x: 0
+#~         y: top
+#~         z: 110
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 128
+#~         height: 32
+#~         color: white
+#~       - type: text
+#~         text: JET VALUE
+#~         x: 64
+#~         y: top-5
+#~         z: 120
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FF8000
+#~       - type: text
+#~         text: MAXED
+#~         x: 64
+#~         y: top-13
+#~         z: 120
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: 00FF00
+#~       - type: text
+#~         text: VALUE = (JetValue)
+#~         x: 64
+#~         y: bottom+9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         number_grouping: true
+#~         color: 00FFFF
+#~     jet_value_increase_slide:
+#~       - type: rectangle
+#~         x: 1
+#~         y: top-1
+#~         z: 115
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 126
+#~         height: 30
+#~         opacity: 1
+#~         color: black
+#~       - type: rectangle
+#~         x: 0
+#~         y: top
+#~         z: 110
+#~         anchor_y: top
+#~         anchor_x: left
+#~         width: 128
+#~         height: 32
+#~         color: white
+#~       - type: text
+#~         text: JET VALUE
+#~         x: 64
+#~         y: top-5
+#~         z: 120
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FF8000
+#~       - type: text
+#~         text: INCREASED
+#~         x: 64
+#~         y: top-13
+#~         z: 120
+#~         style: medium
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         color: FF8000
+#~       - type: text
+#~         text: VALUE = (JetValue)
+#~         x: 64
+#~         y: bottom+9
+#~         z: 120
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         number_grouping: true
+#~         color: 00FFFF
+#~     main_slide:
+#~       - type: text
+#~         text: (score)
+#~         anchor_x: center
+#~         anchor_y: bottom
+#~         x: 64
+#~         y: 1
+#~         #font_size: 5
+#~         min_digits: 2
+#~         z: 120
+#~         style: small
+#~         number_grouping: true
+#~       - type: text
+#~         text: PLAYER (number)
+#~         y: 0
+#~         x: 0
+#~         font_size: 8
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         color: blue
+#~       - type: text
+#~         text: BALL (ball)
+#~         y: 0
+#~         x: right-10
+#~         anchor_x: right
+#~         anchor_y: bottom
+#~         font_size: 8
+#~         color: green
+#~     bomb_advance_slide:
+#~       - type: image
+#~         image: consumable_bomb_background
+#~         z: 100

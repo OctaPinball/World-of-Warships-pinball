@@ -32,8 +32,9 @@ show_player:
     sh_mode_9_progress:
       loops: 0
 
-slides:
-  mode_end_completed_slide: []
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ slides:
+#~   mode_end_completed_slide: []
 
 slide_player:
   end_mode:
@@ -46,2078 +47,2079 @@ slide_player:
     mode_end_completed_slide:
       action: remove
 
-widgets:
-  end_mode_1_progress_transition:
-      - type: image
-        image: mode_1_progress
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_1_completed_transition:
-      - type: image
-        image: mode_1_completed
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_1_description_transition:
-      - type: image
-        image: mode_1_desc_rev
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 33
-  end_mode_1_description:
-      - type: image
-        image: mode_1_desc_still
-        x: 0
-        y: 0
-        z: 200
-        anchor_x: left
-        anchor_y: bottom
-  end_mode_1_total:
-      - type: image
-        image: repair_party_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: +(bomb_number_adv) CONSUMEABLE
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_1_total_progress:
-      - type: image
-        image: repair_party_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modeshotremaining) REMAINING
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_1_progress:
-      - type: image
-        image: repair_party_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: REPAIR PARTY
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-4
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: IN PROGRESS
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-18
-        style: big
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_1_completed:
-      - type: text
-        text: REPAIR PARTY
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-4
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: image
-        image: repair_party_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: COMPLETED
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-18
-        style: big
-        color: 00FF00
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ widgets:
+#~   end_mode_1_progress_transition:
+#~       - type: image
+#~         image: mode_1_progress
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_1_completed_transition:
+#~       - type: image
+#~         image: mode_1_completed
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_1_description_transition:
+#~       - type: image
+#~         image: mode_1_desc_rev
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 33
+#~   end_mode_1_description:
+#~       - type: image
+#~         image: mode_1_desc_still
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~   end_mode_1_total:
+#~       - type: image
+#~         image: repair_party_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: +(bomb_number_adv) CONSUMEABLE
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_1_total_progress:
+#~       - type: image
+#~         image: repair_party_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modeshotremaining) REMAINING
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_1_progress:
+#~       - type: image
+#~         image: repair_party_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: REPAIR PARTY
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-4
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: IN PROGRESS
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-18
+#~         style: big
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_1_completed:
+#~       - type: text
+#~         text: REPAIR PARTY
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-4
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: image
+#~         image: repair_party_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: COMPLETED
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-18
+#~         style: big
+#~         color: 00FF00
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
 
-  end_mode_2_progress_transition:
-      - type: image
-        image: mode_2_progress
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_2_completed_transition:
-      - type: image
-        image: mode_2_completed
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_2_description_transition:
-      - type: image
-        image: mode_2_desc_rev
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 33
-  end_mode_2_description:
-      - type: image
-        image: mode_2_desc_still
-        x: 0
-        y: 0
-        z: 200
-        anchor_x: left
-        anchor_y: bottom
-  end_mode_2_total:
-      - type: image
-        image: def_aa_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: +(bomb_number_adv) CONSUMEABLE
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_2_total_progress:
-      - type: image
-        image: def_aa_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modeshotremaining) REMAINING
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_2_progress:
-      - type: image
-        image: def_aa_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: DEFENSIVE AA
-        x: 82
-        z: 105
-        anchor_y: top
-        y: top-4
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: IN PROGRESS
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-18
-        style: big
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_2_completed:
-      - type: text
-        text: DEFENSIVE AA
-        x: 82
-        z: 105
-        anchor_y: top
-        y: top-4
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: image
-        image: def_aa_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: COMPLETED
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-18
-        style: big
-        color: 00FF00
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
+#~   end_mode_2_progress_transition:
+#~       - type: image
+#~         image: mode_2_progress
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_2_completed_transition:
+#~       - type: image
+#~         image: mode_2_completed
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_2_description_transition:
+#~       - type: image
+#~         image: mode_2_desc_rev
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 33
+#~   end_mode_2_description:
+#~       - type: image
+#~         image: mode_2_desc_still
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~   end_mode_2_total:
+#~       - type: image
+#~         image: def_aa_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: +(bomb_number_adv) CONSUMEABLE
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_2_total_progress:
+#~       - type: image
+#~         image: def_aa_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modeshotremaining) REMAINING
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_2_progress:
+#~       - type: image
+#~         image: def_aa_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: DEFENSIVE AA
+#~         x: 82
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-4
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: IN PROGRESS
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-18
+#~         style: big
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_2_completed:
+#~       - type: text
+#~         text: DEFENSIVE AA
+#~         x: 82
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-4
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: image
+#~         image: def_aa_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: COMPLETED
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-18
+#~         style: big
+#~         color: 00FF00
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
 
-  end_mode_3_progress_transition:
-      - type: image
-        image: mode_3_progress
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_3_completed_transition:
-      - type: image
-        image: mode_3_completed
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_3_description_transition:
-      - type: image
-        image: mode_3_desc_rev
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 33
-  end_mode_3_description:
-      - type: image
-        image: mode_3_desc_still
-        x: 0
-        y: 0
-        z: 200
-        anchor_x: left
-        anchor_y: bottom
-  end_mode_3_total:
-      - type: image
-        image: fighter_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: +(bomb_number_adv) CONSUMEABLE
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_3_total_progress:
-      - type: image
-        image: fighter_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modeshotremaining) REMAINING
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_3_progress:
-      - type: image
-        image: fighter_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: FIGHTER
-        x: 82
-        z: 105
-        anchor_y: top
-        y: top-4
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: IN PROGRESS
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-18
-        style: big
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_3_completed:
-      - type: text
-        text: FIGHTER
-        x: 82
-        z: 105
-        anchor_y: top
-        y: top-4
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: image
-        image: fighter_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: COMPLETED
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-18
-        style: big
-        color: 00FF00
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
+#~   end_mode_3_progress_transition:
+#~       - type: image
+#~         image: mode_3_progress
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_3_completed_transition:
+#~       - type: image
+#~         image: mode_3_completed
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_3_description_transition:
+#~       - type: image
+#~         image: mode_3_desc_rev
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 33
+#~   end_mode_3_description:
+#~       - type: image
+#~         image: mode_3_desc_still
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~   end_mode_3_total:
+#~       - type: image
+#~         image: fighter_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: +(bomb_number_adv) CONSUMEABLE
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_3_total_progress:
+#~       - type: image
+#~         image: fighter_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modeshotremaining) REMAINING
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_3_progress:
+#~       - type: image
+#~         image: fighter_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: FIGHTER
+#~         x: 82
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-4
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: IN PROGRESS
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-18
+#~         style: big
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_3_completed:
+#~       - type: text
+#~         text: FIGHTER
+#~         x: 82
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-4
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: image
+#~         image: fighter_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: COMPLETED
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-18
+#~         style: big
+#~         color: 00FF00
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
 
-  end_mode_4_progress_transition:
-      - type: image
-        image: mode_4_progress
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_4_completed_transition:
-      - type: image
-        image: mode_4_completed
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_4_description_transition:
-      - type: image
-        image: mode_4_desc_rev
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 33
-  end_mode_4_description:
-      - type: image
-        image: mode_4_desc_still
-        x: 0
-        y: 0
-        z: 200
-        anchor_x: left
-        anchor_y: bottom
-  end_mode_4_total:
-      - type: image
-        image: smokde_icon
-        x: 111
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: +(bomb_number_adv) CONSUMEABLE
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_4_total_progress:
-      - type: image
-        image: smokde_icon
-        x: 111
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modeshotremaining) REMAINING
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_4_progress:
-      - type: image
-        image: smokde_icon
-        x: 15
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SMOKE
-        x: 82
-        z: 105
-        anchor_y: top
-        y: top
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: GENERATOR
-        x: 82
-        z: 105
-        anchor_y: top
-        y: top-11
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: IN PROGRESS
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-22
-        style: big
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_4_completed:
-      - type: text
-        text: SMOKE
-        x: 82
-        anchor_y: top
-        y: top
-        z: 105
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: GENERATOR
-        x: 82
-        z: 105
-        anchor_y: top
-        y: top-11
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: image
-        image: smokde_icon
-        x: 15
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: COMPLETED
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-22
-        style: big
-        color: 00FF00
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
+#~   end_mode_4_progress_transition:
+#~       - type: image
+#~         image: mode_4_progress
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_4_completed_transition:
+#~       - type: image
+#~         image: mode_4_completed
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_4_description_transition:
+#~       - type: image
+#~         image: mode_4_desc_rev
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 33
+#~   end_mode_4_description:
+#~       - type: image
+#~         image: mode_4_desc_still
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~   end_mode_4_total:
+#~       - type: image
+#~         image: smokde_icon
+#~         x: 111
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: +(bomb_number_adv) CONSUMEABLE
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_4_total_progress:
+#~       - type: image
+#~         image: smokde_icon
+#~         x: 111
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modeshotremaining) REMAINING
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_4_progress:
+#~       - type: image
+#~         image: smokde_icon
+#~         x: 15
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SMOKE
+#~         x: 82
+#~         z: 105
+#~         anchor_y: top
+#~         y: top
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: GENERATOR
+#~         x: 82
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-11
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: IN PROGRESS
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-22
+#~         style: big
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_4_completed:
+#~       - type: text
+#~         text: SMOKE
+#~         x: 82
+#~         anchor_y: top
+#~         y: top
+#~         z: 105
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: GENERATOR
+#~         x: 82
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-11
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: image
+#~         image: smokde_icon
+#~         x: 15
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: COMPLETED
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-22
+#~         style: big
+#~         color: 00FF00
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
 
-  end_mode_5_progress_transition:
-      - type: image
-        image: mode_5_progress
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_5_completed_transition:
-      - type: image
-        image: mode_5_completed
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_5_description_transition:
-      - type: image
-        image: mode_5_desc_rev
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 33
-  end_mode_5_description:
-      - type: image
-        image: mode_5_desc_still
-        x: 0
-        y: 0
-        z: 200
-        anchor_x: left
-        anchor_y: bottom
-  end_mode_5_total:
-      - type: image
-        image: engine_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: +(bomb_number_adv) CONSUMEABLE
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_5_total_progress:
-      - type: image
-        image: engine_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modeshotremaining) REMAINING
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_5_progress:
-      - type: image
-        image: engine_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: ENGINE BOOST
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-4
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: IN PROGRESS
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-18
-        style: big
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_5_completed:
-      - type: text
-        text: ENGINE BOOST
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-4
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: image
-        image: engine_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: COMPLETED
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-18
-        style: big
-        color: 00FF00
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
+#~   end_mode_5_progress_transition:
+#~       - type: image
+#~         image: mode_5_progress
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_5_completed_transition:
+#~       - type: image
+#~         image: mode_5_completed
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_5_description_transition:
+#~       - type: image
+#~         image: mode_5_desc_rev
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 33
+#~   end_mode_5_description:
+#~       - type: image
+#~         image: mode_5_desc_still
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~   end_mode_5_total:
+#~       - type: image
+#~         image: engine_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: +(bomb_number_adv) CONSUMEABLE
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_5_total_progress:
+#~       - type: image
+#~         image: engine_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modeshotremaining) REMAINING
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_5_progress:
+#~       - type: image
+#~         image: engine_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: ENGINE BOOST
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-4
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: IN PROGRESS
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-18
+#~         style: big
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_5_completed:
+#~       - type: text
+#~         text: ENGINE BOOST
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-4
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: image
+#~         image: engine_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: COMPLETED
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-18
+#~         style: big
+#~         color: 00FF00
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
 
-  end_mode_6_progress_transition:
-      - type: image
-        image: mode_6_progress
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_6_completed_transition:
-      - type: image
-        image: mode_6_completed
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_6_description_transition:
-      - type: image
-        image: mode_6_desc_rev
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 33
-  end_mode_6_description:
-      - type: image
-        image: mode_6_desc_still
-        x: 0
-        y: 0
-        z: 200
-        anchor_x: left
-        anchor_y: bottom
-  end_mode_6_total:
-      - type: image
-        image: hydro_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: +(bomb_number_adv) CONSUMEABLE
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_6_total_progress:
-      - type: image
-        image: hydro_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modeshotremaining) REMAINING
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_6_progress:
-      - type: image
-        image: hydro_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: HYDROACOUSTIC
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SEARCH
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-11
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: IN PROGRESS
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-22
-        style: big
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_6_completed:
-      - type: text
-        text: HYDROACOUSTIC
-        x: 81
-        anchor_y: top
-        y: top
-        z: 105
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SEARCH
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-11
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: image
-        image: hydro_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: COMPLETED
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-22
-        style: big
-        color: 00FF00
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
+#~   end_mode_6_progress_transition:
+#~       - type: image
+#~         image: mode_6_progress
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_6_completed_transition:
+#~       - type: image
+#~         image: mode_6_completed
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_6_description_transition:
+#~       - type: image
+#~         image: mode_6_desc_rev
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 33
+#~   end_mode_6_description:
+#~       - type: image
+#~         image: mode_6_desc_still
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~   end_mode_6_total:
+#~       - type: image
+#~         image: hydro_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: +(bomb_number_adv) CONSUMEABLE
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_6_total_progress:
+#~       - type: image
+#~         image: hydro_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modeshotremaining) REMAINING
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_6_progress:
+#~       - type: image
+#~         image: hydro_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: HYDROACOUSTIC
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SEARCH
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-11
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: IN PROGRESS
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-22
+#~         style: big
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_6_completed:
+#~       - type: text
+#~         text: HYDROACOUSTIC
+#~         x: 81
+#~         anchor_y: top
+#~         y: top
+#~         z: 105
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SEARCH
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-11
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: image
+#~         image: hydro_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: COMPLETED
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-22
+#~         style: big
+#~         color: 00FF00
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
 
-  end_mode_7_progress_transition:
-      - type: image
-        image: mode_7_progress
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_7_completed_transition:
-      - type: image
-        image: mode_7_completed
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_7_description_transition:
-      - type: image
-        image: mode_7_desc_rev
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 33
-  end_mode_7_description:
-      - type: image
-        image: mode_7_desc_still
-        x: 0
-        y: 0
-        z: 200
-        anchor_x: left
-        anchor_y: bottom
-  end_mode_7_total:
-      - type: image
-        image: torpedo_icon
-        x: 112
-        y: middle-1
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: +(bomb_number_adv) CONSUMEABLE
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_7_total_progress:
-      - type: image
-        image: torpedo_icon
-        x: 112
-        y: middle-1
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modeshotremaining) REMAINING
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_7_progress:
-      - type: image
-        image: torpedo_icon
-        x: 16
-        y: middle-1
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TORPEDO RELOAD
-        x: 80
-        z: 105
-        anchor_y: top
-        y: top
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: BOOSTER
-        x: 82
-        z: 105
-        anchor_y: top
-        y: top-11
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: IN PROGRESS
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-22
-        style: big
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_7_completed:
-      - type: text
-        text: TORPEDO RELOAD
-        x: 80
-        anchor_y: top
-        y: top
-        z: 105
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: BOOSTER
-        x: 82
-        z: 105
-        anchor_y: top
-        y: top-11
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: image
-        image: torpedo_icon
-        x: 16
-        y: middle-1
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: COMPLETED
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-22
-        style: big
-        color: 00FF00
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
+#~   end_mode_7_progress_transition:
+#~       - type: image
+#~         image: mode_7_progress
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_7_completed_transition:
+#~       - type: image
+#~         image: mode_7_completed
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_7_description_transition:
+#~       - type: image
+#~         image: mode_7_desc_rev
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 33
+#~   end_mode_7_description:
+#~       - type: image
+#~         image: mode_7_desc_still
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~   end_mode_7_total:
+#~       - type: image
+#~         image: torpedo_icon
+#~         x: 112
+#~         y: middle-1
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: +(bomb_number_adv) CONSUMEABLE
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_7_total_progress:
+#~       - type: image
+#~         image: torpedo_icon
+#~         x: 112
+#~         y: middle-1
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modeshotremaining) REMAINING
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_7_progress:
+#~       - type: image
+#~         image: torpedo_icon
+#~         x: 16
+#~         y: middle-1
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TORPEDO RELOAD
+#~         x: 80
+#~         z: 105
+#~         anchor_y: top
+#~         y: top
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: BOOSTER
+#~         x: 82
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-11
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: IN PROGRESS
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-22
+#~         style: big
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_7_completed:
+#~       - type: text
+#~         text: TORPEDO RELOAD
+#~         x: 80
+#~         anchor_y: top
+#~         y: top
+#~         z: 105
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: BOOSTER
+#~         x: 82
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-11
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: image
+#~         image: torpedo_icon
+#~         x: 16
+#~         y: middle-1
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: COMPLETED
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-22
+#~         style: big
+#~         color: 00FF00
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
 
-  end_mode_8_progress_transition:
-      - type: image
-        image: mode_8_progress
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_8_completed_transition:
-      - type: image
-        image: mode_8_completed
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_8_description_transition:
-      - type: image
-        image: mode_8_desc_rev
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 33
-  end_mode_8_description:
-      - type: image
-        image: mode_8_desc_still
-        x: 0
-        y: 0
-        z: 200
-        anchor_x: left
-        anchor_y: bottom
-  end_mode_8_total:
-      - type: image
-        image: radar_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: +(bomb_number_adv) CONSUMEABLE
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_8_total_progress:
-      - type: image
-        image: radar_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modeshotremaining) REMAINING
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_8_progress:
-      - type: image
-        image: radar_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: SURVEILLENCE
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: RADAR
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-11
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: IN PROGRESS
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-22
-        style: big
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_8_completed:
-      - type: text
-        text: SURVEILLENCE
-        x: 81
-        anchor_y: top
-        y: top
-        z: 105
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: RADAR
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-11
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: image
-        image: radar_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: COMPLETED
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-22
-        style: big
-        color: 00FF00
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
+#~   end_mode_8_progress_transition:
+#~       - type: image
+#~         image: mode_8_progress
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_8_completed_transition:
+#~       - type: image
+#~         image: mode_8_completed
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_8_description_transition:
+#~       - type: image
+#~         image: mode_8_desc_rev
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 33
+#~   end_mode_8_description:
+#~       - type: image
+#~         image: mode_8_desc_still
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~   end_mode_8_total:
+#~       - type: image
+#~         image: radar_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: +(bomb_number_adv) CONSUMEABLE
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_8_total_progress:
+#~       - type: image
+#~         image: radar_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modeshotremaining) REMAINING
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_8_progress:
+#~       - type: image
+#~         image: radar_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: SURVEILLENCE
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: RADAR
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-11
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: IN PROGRESS
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-22
+#~         style: big
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_8_completed:
+#~       - type: text
+#~         text: SURVEILLENCE
+#~         x: 81
+#~         anchor_y: top
+#~         y: top
+#~         z: 105
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: RADAR
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-11
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: image
+#~         image: radar_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: COMPLETED
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-22
+#~         style: big
+#~         color: 00FF00
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
 
-  end_mode_9_progress_transition:
-      - type: image
-        image: mode_9_progress
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_9_completed_transition:
-      - type: image
-        image: mode_9_completed
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 20
-  end_mode_9_description_transition:
-      - type: image
-        image: mode_9_desc_rev
-        x: 0
-        y: 0
-        z: 200
-        loops: 0
-        anchor_x: left
-        anchor_y: bottom
-        fps: 33
-  end_mode_9_description:
-      - type: image
-        image: mode_9_desc_still
-        x: 0
-        y: 0
-        z: 200
-        anchor_x: left
-        anchor_y: bottom
-  end_mode_9_total:
-      - type: image
-        image: main_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: +(bomb_number_adv) CONSUMEABLE
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_9_total_progress:
-      - type: image
-        image: main_icon
-        x: 112
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: TOTAL
-        x: 48
-        anchor_y: top
-        number_grouping: true
-        y: top-1
-        z: 115
-        color: 00FF00
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modetotal)
-        x: 48
-        z: 115
-        anchor_y: top
-        number_grouping: true
-        y: top-12
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: (modeshotremaining) REMAINING
-        x: 48
-        z: 115
-        anchor_y: top
-        y: top-25
-        style: medium
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_9_progress:
-      - type: image
-        image: main_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: MAIN BATTERY
-        x: 82
-        z: 105
-        anchor_y: top
-        y: top
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: RELOAD BOOSTER
-        x: 80
-        z: 105
-        anchor_y: top
-        y: top-11
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: IN PROGRESS
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-22
-        style: big
-        color: FF0000
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
-  end_mode_9_completed:
-      - type: text
-        text: MAIN BATTERY
-        x: 82
-        anchor_y: top
-        y: top
-        z: 105
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: RELOAD BOOSTER
-        x: 80
-        z: 105
-        anchor_y: top
-        y: top-11
-        style: big
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: image
-        image: main_icon
-        x: 16
-        y: middle
-        z: 150
-        round_anchor_x: left
-        round_anchor_y: top
-      - type: text
-        text: COMPLETED
-        x: 81
-        z: 105
-        anchor_y: top
-        y: top-22
-        style: big
-        color: 00FF00
-        round_anchor_x: left
-        round_anchor_y: top
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
+#~   end_mode_9_progress_transition:
+#~       - type: image
+#~         image: mode_9_progress
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_9_completed_transition:
+#~       - type: image
+#~         image: mode_9_completed
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 20
+#~   end_mode_9_description_transition:
+#~       - type: image
+#~         image: mode_9_desc_rev
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         loops: 0
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~         fps: 33
+#~   end_mode_9_description:
+#~       - type: image
+#~         image: mode_9_desc_still
+#~         x: 0
+#~         y: 0
+#~         z: 200
+#~         anchor_x: left
+#~         anchor_y: bottom
+#~   end_mode_9_total:
+#~       - type: image
+#~         image: main_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: +(bomb_number_adv) CONSUMEABLE
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_9_total_progress:
+#~       - type: image
+#~         image: main_icon
+#~         x: 112
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: TOTAL
+#~         x: 48
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-1
+#~         z: 115
+#~         color: 00FF00
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modetotal)
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         number_grouping: true
+#~         y: top-12
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: (modeshotremaining) REMAINING
+#~         x: 48
+#~         z: 115
+#~         anchor_y: top
+#~         y: top-25
+#~         style: medium
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_9_progress:
+#~       - type: image
+#~         image: main_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: MAIN BATTERY
+#~         x: 82
+#~         z: 105
+#~         anchor_y: top
+#~         y: top
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: RELOAD BOOSTER
+#~         x: 80
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-11
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: IN PROGRESS
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-22
+#~         style: big
+#~         color: FF0000
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
+#~   end_mode_9_completed:
+#~       - type: text
+#~         text: MAIN BATTERY
+#~         x: 82
+#~         anchor_y: top
+#~         y: top
+#~         z: 105
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: RELOAD BOOSTER
+#~         x: 80
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-11
+#~         style: big
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: image
+#~         image: main_icon
+#~         x: 16
+#~         y: middle
+#~         z: 150
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~       - type: text
+#~         text: COMPLETED
+#~         x: 81
+#~         z: 105
+#~         anchor_y: top
+#~         y: top-22
+#~         style: big
+#~         color: 00FF00
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true
 
 
 widget_player:
   mode_1_end_completed_slide_add:
     end_mode_1_completed:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_1_end_completed_slide_transition_add:
     end_mode_1_completed_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_1_end_completed_slide_remove:
     end_mode_1_completed:
       slide: mode_end_completed_slide
@@ -2125,7 +2127,7 @@ widget_player:
   mode_1_end_total_slide_add:
     end_mode_1_total:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_1_end_completed_slide_transition_remove:
     end_mode_1_completed_transition:
       slide: mode_end_completed_slide
@@ -2133,11 +2135,11 @@ widget_player:
   mode_1_end_desc_slide_transition_add:
     end_mode_1_description_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_1_end_desc_slide_add:
     end_mode_1_description:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_1_end_desc_slide_transition_remove:
     end_mode_1_description_transition:
       slide: mode_end_completed_slide
@@ -2153,11 +2155,11 @@ widget_player:
   mode_1_end_progress_slide_add:
     end_mode_1_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_1_end_progress_slide_transition_add:
     end_mode_1_progress_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_1_end_progress_slide_remove:
     end_mode_1_progress:
       slide: mode_end_completed_slide
@@ -2169,7 +2171,7 @@ widget_player:
   mode_1_end_total_progress_slide_add:
     end_mode_1_total_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_1_end_total_progress_slide_remove:
     end_mode_1_total_progress:
       slide: mode_end_completed_slide
@@ -2178,11 +2180,11 @@ widget_player:
   mode_2_end_completed_slide_add:
     end_mode_2_completed:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_2_end_completed_slide_transition_add:
     end_mode_2_completed_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_2_end_completed_slide_remove:
     end_mode_2_completed:
       slide: mode_end_completed_slide
@@ -2190,7 +2192,7 @@ widget_player:
   mode_2_end_total_slide_add:
     end_mode_2_total:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_2_end_completed_slide_transition_remove:
     end_mode_2_completed_transition:
       slide: mode_end_completed_slide
@@ -2198,11 +2200,11 @@ widget_player:
   mode_2_end_desc_slide_transition_add:
     end_mode_2_description_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_2_end_desc_slide_add:
     end_mode_2_description:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_2_end_desc_slide_transition_remove:
     end_mode_2_description_transition:
       slide: mode_end_completed_slide
@@ -2218,11 +2220,11 @@ widget_player:
   mode_2_end_progress_slide_add:
     end_mode_2_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_2_end_progress_slide_transition_add:
     end_mode_2_progress_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_2_end_progress_slide_remove:
     end_mode_2_progress:
       slide: mode_end_completed_slide
@@ -2234,7 +2236,7 @@ widget_player:
   mode_2_end_total_progress_slide_add:
     end_mode_2_total_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_2_end_total_progress_slide_remove:
     end_mode_2_total_progress:
       slide: mode_end_completed_slide
@@ -2243,11 +2245,11 @@ widget_player:
   mode_3_end_completed_slide_add:
     end_mode_3_completed:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_3_end_completed_slide_transition_add:
     end_mode_3_completed_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_3_end_completed_slide_remove:
     end_mode_3_completed:
       slide: mode_end_completed_slide
@@ -2255,7 +2257,7 @@ widget_player:
   mode_3_end_total_slide_add:
     end_mode_3_total:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_3_end_completed_slide_transition_remove:
     end_mode_3_completed_transition:
       slide: mode_end_completed_slide
@@ -2263,11 +2265,11 @@ widget_player:
   mode_3_end_desc_slide_transition_add:
     end_mode_3_description_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_3_end_desc_slide_add:
     end_mode_3_description:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_3_end_desc_slide_transition_remove:
     end_mode_3_description_transition:
       slide: mode_end_completed_slide
@@ -2283,11 +2285,11 @@ widget_player:
   mode_3_end_progress_slide_add:
     end_mode_3_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_3_end_progress_slide_transition_add:
     end_mode_3_progress_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_3_end_progress_slide_remove:
     end_mode_3_progress:
       slide: mode_end_completed_slide
@@ -2299,7 +2301,7 @@ widget_player:
   mode_3_end_total_progress_slide_add:
     end_mode_3_total_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_3_end_total_progress_slide_remove:
     end_mode_3_total_progress:
       slide: mode_end_completed_slide
@@ -2308,11 +2310,11 @@ widget_player:
   mode_4_end_completed_slide_add:
     end_mode_4_completed:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_4_end_completed_slide_transition_add:
     end_mode_4_completed_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_4_end_completed_slide_remove:
     end_mode_4_completed:
       slide: mode_end_completed_slide
@@ -2320,7 +2322,7 @@ widget_player:
   mode_4_end_total_slide_add:
     end_mode_4_total:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_4_end_completed_slide_transition_remove:
     end_mode_4_completed_transition:
       slide: mode_end_completed_slide
@@ -2328,11 +2330,11 @@ widget_player:
   mode_4_end_desc_slide_transition_add:
     end_mode_4_description_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_4_end_desc_slide_add:
     end_mode_4_description:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_4_end_desc_slide_transition_remove:
     end_mode_4_description_transition:
       slide: mode_end_completed_slide
@@ -2348,11 +2350,11 @@ widget_player:
   mode_4_end_progress_slide_add:
     end_mode_4_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_4_end_progress_slide_transition_add:
     end_mode_4_progress_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_4_end_progress_slide_remove:
     end_mode_4_progress:
       slide: mode_end_completed_slide
@@ -2364,7 +2366,7 @@ widget_player:
   mode_4_end_total_progress_slide_add:
     end_mode_4_total_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_4_end_total_progress_slide_remove:
     end_mode_4_total_progress:
       slide: mode_end_completed_slide
@@ -2373,11 +2375,11 @@ widget_player:
   mode_5_end_completed_slide_add:
     end_mode_5_completed:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_5_end_completed_slide_transition_add:
     end_mode_5_completed_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_5_end_completed_slide_remove:
     end_mode_5_completed:
       slide: mode_end_completed_slide
@@ -2385,7 +2387,7 @@ widget_player:
   mode_5_end_total_slide_add:
     end_mode_5_total:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_5_end_completed_slide_transition_remove:
     end_mode_5_completed_transition:
       slide: mode_end_completed_slide
@@ -2393,11 +2395,11 @@ widget_player:
   mode_5_end_desc_slide_transition_add:
     end_mode_5_description_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_5_end_desc_slide_add:
     end_mode_5_description:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_5_end_desc_slide_transition_remove:
     end_mode_5_description_transition:
       slide: mode_end_completed_slide
@@ -2413,11 +2415,11 @@ widget_player:
   mode_5_end_progress_slide_add:
     end_mode_5_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_5_end_progress_slide_transition_add:
     end_mode_5_progress_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_5_end_progress_slide_remove:
     end_mode_5_progress:
       slide: mode_end_completed_slide
@@ -2429,7 +2431,7 @@ widget_player:
   mode_5_end_total_progress_slide_add:
     end_mode_5_total_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_5_end_total_progress_slide_remove:
     end_mode_5_total_progress:
       slide: mode_end_completed_slide
@@ -2438,11 +2440,11 @@ widget_player:
   mode_6_end_completed_slide_add:
     end_mode_6_completed:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_6_end_completed_slide_transition_add:
     end_mode_6_completed_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_6_end_completed_slide_remove:
     end_mode_6_completed:
       slide: mode_end_completed_slide
@@ -2450,7 +2452,7 @@ widget_player:
   mode_6_end_total_slide_add:
     end_mode_6_total:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_6_end_completed_slide_transition_remove:
     end_mode_6_completed_transition:
       slide: mode_end_completed_slide
@@ -2458,11 +2460,11 @@ widget_player:
   mode_6_end_desc_slide_transition_add:
     end_mode_6_description_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_6_end_desc_slide_add:
     end_mode_6_description:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_6_end_desc_slide_transition_remove:
     end_mode_6_description_transition:
       slide: mode_end_completed_slide
@@ -2478,11 +2480,11 @@ widget_player:
   mode_6_end_progress_slide_add:
     end_mode_6_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_6_end_progress_slide_transition_add:
     end_mode_6_progress_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_6_end_progress_slide_remove:
     end_mode_6_progress:
       slide: mode_end_completed_slide
@@ -2494,7 +2496,7 @@ widget_player:
   mode_6_end_total_progress_slide_add:
     end_mode_6_total_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_6_end_total_progress_slide_remove:
     end_mode_6_total_progress:
       slide: mode_end_completed_slide
@@ -2503,11 +2505,11 @@ widget_player:
   mode_7_end_completed_slide_add:
     end_mode_7_completed:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_7_end_completed_slide_transition_add:
     end_mode_7_completed_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_7_end_completed_slide_remove:
     end_mode_7_completed:
       slide: mode_end_completed_slide
@@ -2515,7 +2517,7 @@ widget_player:
   mode_7_end_total_slide_add:
     end_mode_7_total:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_7_end_completed_slide_transition_remove:
     end_mode_7_completed_transition:
       slide: mode_end_completed_slide
@@ -2523,11 +2525,11 @@ widget_player:
   mode_7_end_desc_slide_transition_add:
     end_mode_7_description_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_7_end_desc_slide_add:
     end_mode_7_description:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_7_end_desc_slide_transition_remove:
     end_mode_7_description_transition:
       slide: mode_end_completed_slide
@@ -2543,11 +2545,11 @@ widget_player:
   mode_7_end_progress_slide_add:
     end_mode_7_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_7_end_progress_slide_transition_add:
     end_mode_7_progress_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_7_end_progress_slide_remove:
     end_mode_7_progress:
       slide: mode_end_completed_slide
@@ -2559,7 +2561,7 @@ widget_player:
   mode_7_end_total_progress_slide_add:
     end_mode_7_total_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_7_end_total_progress_slide_remove:
     end_mode_7_total_progress:
       slide: mode_end_completed_slide
@@ -2569,11 +2571,11 @@ widget_player:
   mode_8_end_completed_slide_add:
     end_mode_8_completed:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_8_end_completed_slide_transition_add:
     end_mode_8_completed_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_8_end_completed_slide_remove:
     end_mode_8_completed:
       slide: mode_end_completed_slide
@@ -2581,7 +2583,7 @@ widget_player:
   mode_8_end_total_slide_add:
     end_mode_8_total:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_8_end_completed_slide_transition_remove:
     end_mode_8_completed_transition:
       slide: mode_end_completed_slide
@@ -2589,11 +2591,11 @@ widget_player:
   mode_8_end_desc_slide_transition_add:
     end_mode_8_description_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_8_end_desc_slide_add:
     end_mode_8_description:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_8_end_desc_slide_transition_remove:
     end_mode_8_description_transition:
       slide: mode_end_completed_slide
@@ -2609,11 +2611,11 @@ widget_player:
   mode_8_end_progress_slide_add:
     end_mode_8_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_8_end_progress_slide_transition_add:
     end_mode_8_progress_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_8_end_progress_slide_remove:
     end_mode_8_progress:
       slide: mode_end_completed_slide
@@ -2625,7 +2627,7 @@ widget_player:
   mode_8_end_total_progress_slide_add:
     end_mode_8_total_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_8_end_total_progress_slide_remove:
     end_mode_8_total_progress:
       slide: mode_end_completed_slide
@@ -2634,11 +2636,11 @@ widget_player:
   mode_9_end_completed_slide_add:
     end_mode_9_completed:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_9_end_completed_slide_transition_add:
     end_mode_9_completed_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_9_end_completed_slide_remove:
     end_mode_9_completed:
       slide: mode_end_completed_slide
@@ -2646,7 +2648,7 @@ widget_player:
   mode_9_end_total_slide_add:
     end_mode_9_total:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_9_end_completed_slide_transition_remove:
     end_mode_9_completed_transition:
       slide: mode_end_completed_slide
@@ -2654,11 +2656,11 @@ widget_player:
   mode_9_end_desc_slide_transition_add:
     end_mode_9_description_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_9_end_desc_slide_add:
     end_mode_9_description:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_9_end_desc_slide_transition_remove:
     end_mode_9_description_transition:
       slide: mode_end_completed_slide
@@ -2674,11 +2676,11 @@ widget_player:
   mode_9_end_progress_slide_add:
     end_mode_9_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_9_end_progress_slide_transition_add:
     end_mode_9_progress_transition:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_9_end_progress_slide_remove:
     end_mode_9_progress:
       slide: mode_end_completed_slide
@@ -2690,7 +2692,7 @@ widget_player:
   mode_9_end_total_progress_slide_add:
     end_mode_9_total_progress:
       slide: mode_end_completed_slide
-      action: add
+      action: play
   mode_9_end_total_progress_slide_remove:
     end_mode_9_total_progress:
       slide: mode_end_completed_slide

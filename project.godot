@@ -12,20 +12,21 @@ config_version=5
 
 config/name="wows-godot"
 run/main_scene="res://slides/dmd_window.tscn"
-config/features=PackedStringArray("4.3", "GL Compatibility")
+config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 MPF="*res://addons/mpf-gmc/mpf_gmc.gd"
+DmdCapture="*res://scripts/dmd_capture.gd"
 
 [display]
 
 window/size/viewport_width=256
-window/size/viewport_height=64
+window/size/viewport_height=32
 window/size/initial_position_type=0
 window/size/initial_position=Vector2i(3102, 30)
-window/stretch/aspect="ignore"
+window/size/resizable=false
 window/stretch/scale_mode="integer"
 
 [editor_plugins]

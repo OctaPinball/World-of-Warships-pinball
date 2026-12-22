@@ -78,6 +78,9 @@ event_player:
   slide_container_ball_text_removed: container_slide_end
 
 show_player:
+  more_time:
+    sh_container_time:
+      loops: 0
   container_lanes_lit_complete:
     flash:
       loops: 4
@@ -107,20 +110,16 @@ show_player:
     sh_container_jet:
       loops: 0
 
-slide_player:
-  more_time:
-    container_time:
-      priority: 200
-      expire: 1.3s
-  slide_container_time_removed:
-    container_time_text:
-      priority: 200
-      expire: 1s
+# more_time (2026-12-22, found with tools/vpin): container_time (1.3 s) then container_time_text
+# (1 s) is played by the show sh_container_time. Before, container_time expired in GMC and its
+# slide_container_time_removed played the text: the score below showed for ~25 ms between
+# (an MPF round trip). The show hands over in one step: play the text, then remove the picture.
 
-slides:
-    container_time:
-      - type: image
-        image: container_time
-    container_time_text:
-      - type: image
-        image: container_time_text
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ slides:
+#~     container_time:
+#~       - type: image
+#~         image: container_time
+#~     container_time_text:
+#~       - type: image
+#~         image: container_time_text

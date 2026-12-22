@@ -1,0 +1,1628 @@
+[gd_scene load_steps=39 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_vkj5f"]
+[ext_resource type="Texture2D" path="res://images/cons_wizard_background.png" id="2_0ichm"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="3_xturu"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_umdsn"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="5_2frvn"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="6_7ku7y"]
+[ext_resource type="Script" path="res://scripts/mpf_player_value_binding.gd" id="7_xturu"]
+[ext_resource type="FontFile" path="res://fonts/Minecraftia.ttf" id="8_umdsn"]
+
+[sub_resource type="LabelSettings" id="font_c5f7a4cf14"]
+line_spacing = 1.0
+font = ExtResource("8_umdsn")
+font_size = 8
+
+[sub_resource type="Animation" id="anim_763c79a509"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [8.0, 12.0, 12.0, 8.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(3, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-16.0, -20.0, -20.0, -28.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_af22b46458"]
+_data = {
+&"created": SubResource("anim_763c79a509")
+}
+
+[sub_resource type="LabelSettings" id="font_1d7343d7f8"]
+line_spacing = 1.0
+font = ExtResource("8_umdsn")
+font_size = 8
+
+[sub_resource type="Animation" id="anim_357f3f073e"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [8.0, 12.0, 12.0, 8.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(3, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-16.0, -20.0, -20.0, -28.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_eca3db6928"]
+_data = {
+&"created": SubResource("anim_357f3f073e")
+}
+
+[sub_resource type="LabelSettings" id="font_82bd838204"]
+line_spacing = 1.0
+font = ExtResource("8_umdsn")
+font_size = 8
+
+[sub_resource type="Animation" id="anim_f2593b67fa"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [8.0, 12.0, 12.0, 8.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(3, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-11.0, -15.0, -15.0, -23.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_888a8afd21"]
+_data = {
+&"created": SubResource("anim_f2593b67fa")
+}
+
+[sub_resource type="LabelSettings" id="font_33463f9d5c"]
+line_spacing = 1.0
+font = ExtResource("8_umdsn")
+font_size = 8
+
+[sub_resource type="Animation" id="anim_fd65f57497"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [8.0, 12.0, 12.0, 8.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(3, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-21.0, -25.0, -25.0, -33.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_50be940720"]
+_data = {
+&"created": SubResource("anim_fd65f57497")
+}
+
+[sub_resource type="LabelSettings" id="font_40c50fdaf6"]
+line_spacing = 1.0
+font = ExtResource("8_umdsn")
+font_size = 8
+
+[sub_resource type="Animation" id="anim_24a4dadaec"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [8.0, 12.0, 12.0, 8.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(3, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-8.0, -12.0, -12.0, -20.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_e55f92cebf"]
+_data = {
+&"created": SubResource("anim_24a4dadaec")
+}
+
+[sub_resource type="LabelSettings" id="font_dfe4d8833c"]
+line_spacing = 1.0
+font = ExtResource("8_umdsn")
+font_size = 8
+
+[sub_resource type="Animation" id="anim_1ff479e929"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [8.0, 12.0, 12.0, 8.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(3, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-7.0, -11.0, -11.0, -19.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_1cfa76a959"]
+_data = {
+&"created": SubResource("anim_1ff479e929")
+}
+
+[sub_resource type="LabelSettings" id="font_845e6f2361"]
+line_spacing = 1.0
+font = ExtResource("8_umdsn")
+font_size = 8
+
+[sub_resource type="Animation" id="anim_b4ae4ff770"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [8.0, 12.0, 12.0, 8.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(3, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-23.0, -27.0, -27.0, -35.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_5f5516d716"]
+_data = {
+&"created": SubResource("anim_b4ae4ff770")
+}
+
+[sub_resource type="LabelSettings" id="font_e4a9b866c6"]
+line_spacing = 1.0
+font = ExtResource("8_umdsn")
+font_size = 8
+
+[sub_resource type="Animation" id="anim_64860e3237"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [8.0, 12.0, 12.0, 8.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(3, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-13.0, -17.0, -17.0, -25.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_ff12e3b176"]
+_data = {
+&"created": SubResource("anim_64860e3237")
+}
+
+[sub_resource type="LabelSettings" id="font_c46025164b"]
+line_spacing = 1.0
+font = ExtResource("8_umdsn")
+font_size = 8
+
+[sub_resource type="Animation" id="anim_55bdb3a89d"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [8.0, 12.0, 12.0, 8.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(3, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-3.0, -7.0, -7.0, -15.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_1a03696351"]
+_data = {
+&"created": SubResource("anim_55bdb3a89d")
+}
+
+[sub_resource type="LabelSettings" id="font_a41f6a8334"]
+line_spacing = 1.0
+font = ExtResource("8_umdsn")
+font_size = 8
+
+[sub_resource type="Animation" id="anim_b3a5ea6469"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [8.0, 12.0, 12.0, 8.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(3, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-21.0, -25.0, -25.0, -33.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_6afdb48d99"]
+_data = {
+&"created": SubResource("anim_b3a5ea6469")
+}
+
+[node name="wizard_mode_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_vkj5f")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="cons_wizard_background" type="Sprite2D" parent="."]
+texture = ExtResource("2_0ichm")
+centered = false
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_mode_slide #1"
+
+[node name="Label" type="Label" parent="."]
+self_modulate = Color(1, 0.5019608, 0, 1)
+z_index = 80
+layout_mode = 0
+offset_left = -64.0
+offset_top = 15.0
+offset_right = 192.0
+offset_bottom = 79.0
+grow_horizontal = 2
+text = "CONSUMABLE MBALL"
+label_settings = ExtResource("3_xturu")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_mode_slide #2"
+
+[node name="Label_2" type="Label" parent="."]
+z_index = 80
+layout_mode = 0
+offset_left = -64.0
+offset_top = 22.0
+offset_right = 192.0
+offset_bottom = 86.0
+grow_horizontal = 2
+text = "(score)"
+label_settings = ExtResource("3_xturu")
+horizontal_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_mode_slide #3"
+
+[node name="m10_square" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+
+[node name="Label" type="Label" parent="m10_square"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -120.0
+offset_top = -23.0
+offset_right = 136.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(m10_shot_need)"
+label_settings = ExtResource("6_7ku7y")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "m10_shot_need"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m10_square #1"
+
+[node name="ColorRect" type="ColorRect" parent="m10_square"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 20
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m10_square #2"
+
+[node name="ValueBinding_size_y" type="Node" parent="m10_square/ColorRect"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m10_square #2 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m10_shot_need"
+factor = 16.0
+keep_end = "bottom"
+metadata/mpf_animations = true
+
+[node name="ColorRect_2" type="ColorRect" parent="m10_square"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 30
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m10_square #3"
+
+[node name="ValueBinding_position_y" type="Node" parent="m10_square/ColorRect_2"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m10_square #3 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m10_shot_need"
+property = "position:y"
+factor = -16.0
+offset = 16.0
+metadata/mpf_animations = true
+
+[node name="ColorRect_3" type="ColorRect" parent="m10_square"]
+z_index = 40
+layout_mode = 0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 17.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m10_square #4"
+
+[node name="m1_square" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+
+[node name="Label" type="Label" parent="m1_square"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -104.0
+offset_top = -23.0
+offset_right = 152.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(m1_shot_need)"
+label_settings = ExtResource("6_7ku7y")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "m1_shot_need"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m1_square #1"
+
+[node name="ColorRect" type="ColorRect" parent="m1_square"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 20
+layout_mode = 0
+offset_left = 16.0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m1_square #2"
+
+[node name="ValueBinding_size_y" type="Node" parent="m1_square/ColorRect"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m1_square #2 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m1_shot_need"
+factor = 4.0
+keep_end = "bottom"
+metadata/mpf_animations = true
+
+[node name="ColorRect_2" type="ColorRect" parent="m1_square"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 30
+layout_mode = 0
+offset_left = 16.0
+offset_right = 32.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m1_square #3"
+
+[node name="ValueBinding_position_y" type="Node" parent="m1_square/ColorRect_2"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m1_square #3 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m1_shot_need"
+property = "position:y"
+factor = -4.0
+offset = 16.0
+metadata/mpf_animations = true
+
+[node name="ColorRect_3" type="ColorRect" parent="m1_square"]
+z_index = 40
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 32.0
+offset_bottom = 17.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m1_square #4"
+
+[node name="m2_square" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+
+[node name="Label" type="Label" parent="m2_square"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -88.0
+offset_top = -23.0
+offset_right = 168.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(m2_shot_need)"
+label_settings = ExtResource("6_7ku7y")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "m2_shot_need"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m2_square #1"
+
+[node name="ColorRect" type="ColorRect" parent="m2_square"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 20
+layout_mode = 0
+offset_left = 32.0
+offset_right = 48.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m2_square #2"
+
+[node name="ValueBinding_size_y" type="Node" parent="m2_square/ColorRect"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m2_square #2 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m2_countdown_progress_2"
+keep_end = "bottom"
+metadata/mpf_animations = true
+
+[node name="ColorRect_2" type="ColorRect" parent="m2_square"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 30
+layout_mode = 0
+offset_left = 32.0
+offset_right = 48.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m2_square #3"
+
+[node name="ValueBinding_position_y" type="Node" parent="m2_square/ColorRect_2"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m2_square #3 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m2_countdown_progress_1"
+property = "position:y"
+factor = -1.0
+offset = 31.0
+metadata/mpf_animations = true
+
+[node name="m3_square" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+
+[node name="Label" type="Label" parent="m3_square"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -72.0
+offset_top = -23.0
+offset_right = 184.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(m3_shot_need)"
+label_settings = ExtResource("6_7ku7y")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "m3_shot_need"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m3_square #1"
+
+[node name="ColorRect" type="ColorRect" parent="m3_square"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 20
+layout_mode = 0
+offset_left = 48.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m3_square #2"
+
+[node name="ValueBinding_size_y" type="Node" parent="m3_square/ColorRect"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m3_square #2 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m3_shot_need"
+factor = 4.0
+keep_end = "bottom"
+metadata/mpf_animations = true
+
+[node name="ColorRect_2" type="ColorRect" parent="m3_square"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 30
+layout_mode = 0
+offset_left = 48.0
+offset_right = 64.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m3_square #3"
+
+[node name="ValueBinding_position_y" type="Node" parent="m3_square/ColorRect_2"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m3_square #3 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m3_shot_need"
+property = "position:y"
+factor = -4.0
+offset = 16.0
+metadata/mpf_animations = true
+
+[node name="ColorRect_3" type="ColorRect" parent="m3_square"]
+z_index = 40
+layout_mode = 0
+offset_left = 48.0
+offset_top = 16.0
+offset_right = 64.0
+offset_bottom = 17.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m3_square #4"
+
+[node name="m4_square" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+
+[node name="Label" type="Label" parent="m4_square"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -56.0
+offset_top = -23.0
+offset_right = 200.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(m4_shot_need)"
+label_settings = ExtResource("6_7ku7y")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "m4_shot_need"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m4_square #1"
+
+[node name="ColorRect" type="ColorRect" parent="m4_square"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 20
+layout_mode = 0
+offset_left = 64.0
+offset_right = 80.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m4_square #2"
+
+[node name="ValueBinding_size_y" type="Node" parent="m4_square/ColorRect"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m4_square #2 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m4_shot_need"
+factor = 4.0
+keep_end = "bottom"
+metadata/mpf_animations = true
+
+[node name="ColorRect_2" type="ColorRect" parent="m4_square"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 30
+layout_mode = 0
+offset_left = 64.0
+offset_right = 80.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m4_square #3"
+
+[node name="ValueBinding_position_y" type="Node" parent="m4_square/ColorRect_2"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m4_square #3 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m4_shot_need"
+property = "position:y"
+factor = -4.0
+offset = 16.0
+metadata/mpf_animations = true
+
+[node name="ColorRect_3" type="ColorRect" parent="m4_square"]
+z_index = 40
+layout_mode = 0
+offset_left = 64.0
+offset_top = 16.0
+offset_right = 80.0
+offset_bottom = 17.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m4_square #4"
+
+[node name="m5_square" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+
+[node name="Label" type="Label" parent="m5_square"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -40.0
+offset_top = -23.0
+offset_right = 216.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(m5_shot_need)"
+label_settings = ExtResource("6_7ku7y")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "m5_shot_need"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m5_square #1"
+
+[node name="ColorRect" type="ColorRect" parent="m5_square"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 20
+layout_mode = 0
+offset_left = 80.0
+offset_right = 96.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m5_square #2"
+
+[node name="ValueBinding_size_y" type="Node" parent="m5_square/ColorRect"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m5_square #2 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m5_shot_need"
+factor = 4.0
+keep_end = "bottom"
+metadata/mpf_animations = true
+
+[node name="ColorRect_2" type="ColorRect" parent="m5_square"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 30
+layout_mode = 0
+offset_left = 80.0
+offset_right = 96.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m5_square #3"
+
+[node name="ValueBinding_position_y" type="Node" parent="m5_square/ColorRect_2"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m5_square #3 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m5_shot_need"
+property = "position:y"
+factor = -4.0
+offset = 16.0
+metadata/mpf_animations = true
+
+[node name="ColorRect_3" type="ColorRect" parent="m5_square"]
+z_index = 40
+layout_mode = 0
+offset_left = 80.0
+offset_top = 16.0
+offset_right = 96.0
+offset_bottom = 17.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m5_square #4"
+
+[node name="m6_square" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+
+[node name="Label" type="Label" parent="m6_square"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -24.0
+offset_top = -23.0
+offset_right = 232.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(m6_shot_need)"
+label_settings = ExtResource("6_7ku7y")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "m6_shot_need"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m6_square #1"
+
+[node name="ColorRect" type="ColorRect" parent="m6_square"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 20
+layout_mode = 0
+offset_left = 96.0
+offset_right = 112.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m6_square #2"
+
+[node name="ValueBinding_size_y" type="Node" parent="m6_square/ColorRect"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m6_square #2 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m6_shot_need"
+factor = 4.0
+keep_end = "bottom"
+metadata/mpf_animations = true
+
+[node name="ColorRect_2" type="ColorRect" parent="m6_square"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 30
+layout_mode = 0
+offset_left = 96.0
+offset_right = 112.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m6_square #3"
+
+[node name="ValueBinding_position_y" type="Node" parent="m6_square/ColorRect_2"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m6_square #3 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m6_shot_need"
+property = "position:y"
+factor = -4.0
+offset = 16.0
+metadata/mpf_animations = true
+
+[node name="ColorRect_3" type="ColorRect" parent="m6_square"]
+z_index = 40
+layout_mode = 0
+offset_left = 96.0
+offset_top = 16.0
+offset_right = 112.0
+offset_bottom = 17.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m6_square #4"
+
+[node name="m7_square" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+
+[node name="Label" type="Label" parent="m7_square"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -8.0
+offset_top = -23.0
+offset_right = 248.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(m7_shot_need)"
+label_settings = ExtResource("6_7ku7y")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "m7_shot_need"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m7_square #1"
+
+[node name="ColorRect" type="ColorRect" parent="m7_square"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 20
+layout_mode = 0
+offset_left = 112.0
+offset_right = 128.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m7_square #2"
+
+[node name="ValueBinding_size_y" type="Node" parent="m7_square/ColorRect"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m7_square #2 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m7_shot_need"
+factor = 4.0
+keep_end = "bottom"
+metadata/mpf_animations = true
+
+[node name="ColorRect_2" type="ColorRect" parent="m7_square"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 30
+layout_mode = 0
+offset_left = 112.0
+offset_right = 128.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m7_square #3"
+
+[node name="ValueBinding_position_y" type="Node" parent="m7_square/ColorRect_2"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m7_square #3 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m7_shot_need"
+property = "position:y"
+factor = -4.0
+offset = 16.0
+metadata/mpf_animations = true
+
+[node name="ColorRect_3" type="ColorRect" parent="m7_square"]
+z_index = 40
+layout_mode = 0
+offset_left = 112.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 17.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m7_square #4"
+
+[node name="m8_square" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+
+[node name="Label" type="Label" parent="m8_square"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -8.0
+offset_top = -7.0
+offset_right = 248.0
+offset_bottom = 57.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(m8_shot_need)"
+label_settings = ExtResource("6_7ku7y")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "m8_shot_need"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m8_square #1"
+
+[node name="ColorRect" type="ColorRect" parent="m8_square"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 50
+layout_mode = 0
+offset_left = 112.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m8_square #2"
+
+[node name="ValueBinding_size_y" type="Node" parent="m8_square/ColorRect"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m8_square #2 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m8_shot_need"
+factor = 4.0
+keep_end = "bottom"
+metadata/mpf_animations = true
+
+[node name="ColorRect_2" type="ColorRect" parent="m8_square"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 60
+layout_mode = 0
+offset_left = 112.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 17.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m8_square #3"
+
+[node name="ValueBinding_position_y" type="Node" parent="m8_square/ColorRect_2"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m8_square #3 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m8_shot_need"
+property = "position:y"
+factor = -4.0
+offset = 32.0
+metadata/mpf_animations = true
+
+[node name="m9_square" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+
+[node name="Label" type="Label" parent="m9_square"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -120.0
+offset_top = -7.0
+offset_right = 136.0
+offset_bottom = 57.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(m9_shot_need)"
+label_settings = ExtResource("6_7ku7y")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "m9_shot_need"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m9_square #1"
+
+[node name="ColorRect" type="ColorRect" parent="m9_square"]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 50
+layout_mode = 0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m9_square #2"
+
+[node name="ValueBinding_size_y" type="Node" parent="m9_square/ColorRect"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m9_square #2 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m9_shot_need"
+factor = 4.0
+keep_end = "bottom"
+metadata/mpf_animations = true
+
+[node name="ColorRect_2" type="ColorRect" parent="m9_square"]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 60
+layout_mode = 0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 17.0
+mouse_filter = 2
+color = Color(0, 1, 0.5019608, 1)
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: m9_square #3"
+
+[node name="ValueBinding_position_y" type="Node" parent="m9_square/ColorRect_2"]
+editor_description = "From modes/mode_wizard/config/mode_wizard.yaml: m9_square #3 (import_mpf_animations.gd)."
+script = ExtResource("7_xturu")
+variable_name = "m9_shot_need"
+property = "position:y"
+factor = -4.0
+offset = 32.0
+metadata/mpf_animations = true
+
+[node name="wizard_value_widget_1" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+metadata/mpf_expire = "0.9s"
+
+[node name="Label" type="Label" parent="wizard_value_widget_1"]
+modulate = Color(1, 1, 1, 0)
+z_index = 90
+layout_mode = 0
+offset_left = -106.0
+offset_top = -16.0
+offset_right = 150.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(wizard_mode_value)M"
+label_settings = SubResource("font_c5f7a4cf14")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "wizard_mode_value"
+template_string = "%sM"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_value_widget_1 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="wizard_value_widget_1"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_af22b46458")
+}
+metadata/mpf_animations = true
+
+[node name="wizard_value_widget_10" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+metadata/mpf_expire = "0.9s"
+
+[node name="Label" type="Label" parent="wizard_value_widget_10"]
+modulate = Color(1, 1, 1, 0)
+z_index = 90
+layout_mode = 0
+offset_left = -116.0
+offset_top = -16.0
+offset_right = 140.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(wizard_mode_value)M"
+label_settings = SubResource("font_1d7343d7f8")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "wizard_mode_value"
+template_string = "%sM"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_value_widget_10 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="wizard_value_widget_10"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_eca3db6928")
+}
+metadata/mpf_animations = true
+
+[node name="wizard_value_widget_2" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+metadata/mpf_expire = "0.9s"
+
+[node name="Label" type="Label" parent="wizard_value_widget_2"]
+modulate = Color(1, 1, 1, 0)
+z_index = 90
+layout_mode = 0
+offset_left = -42.0
+offset_top = -11.0
+offset_right = 214.0
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(wizard_mode_value)M"
+label_settings = SubResource("font_82bd838204")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "wizard_mode_value"
+template_string = "%sM"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_value_widget_2 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="wizard_value_widget_2"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_888a8afd21")
+}
+metadata/mpf_animations = true
+
+[node name="wizard_value_widget_3" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+metadata/mpf_expire = "0.9s"
+
+[node name="Label" type="Label" parent="wizard_value_widget_3"]
+modulate = Color(1, 1, 1, 0)
+z_index = 90
+layout_mode = 0
+offset_left = -81.0
+offset_top = -21.0
+offset_right = 175.0
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(wizard_mode_value)M"
+label_settings = SubResource("font_33463f9d5c")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "wizard_mode_value"
+template_string = "%sM"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_value_widget_3 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="wizard_value_widget_3"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_50be940720")
+}
+metadata/mpf_animations = true
+
+[node name="wizard_value_widget_4" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+metadata/mpf_expire = "0.9s"
+
+[node name="Label" type="Label" parent="wizard_value_widget_4"]
+modulate = Color(1, 1, 1, 0)
+z_index = 90
+layout_mode = 0
+offset_left = -28.0
+offset_top = -8.0
+offset_right = 228.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(wizard_mode_value)M"
+label_settings = SubResource("font_40c50fdaf6")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "wizard_mode_value"
+template_string = "%sM"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_value_widget_4 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="wizard_value_widget_4"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_e55f92cebf")
+}
+metadata/mpf_animations = true
+
+[node name="wizard_value_widget_5" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+metadata/mpf_expire = "0.9s"
+
+[node name="Label" type="Label" parent="wizard_value_widget_5"]
+modulate = Color(1, 1, 1, 0)
+z_index = 90
+layout_mode = 0
+offset_left = -49.0
+offset_top = -7.0
+offset_right = 207.0
+offset_bottom = 57.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(wizard_mode_value)M"
+label_settings = SubResource("font_dfe4d8833c")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "wizard_mode_value"
+template_string = "%sM"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_value_widget_5 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="wizard_value_widget_5"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_1cfa76a959")
+}
+metadata/mpf_animations = true
+
+[node name="wizard_value_widget_6" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+metadata/mpf_expire = "0.9s"
+
+[node name="Label" type="Label" parent="wizard_value_widget_6"]
+modulate = Color(1, 1, 1, 0)
+z_index = 90
+layout_mode = 0
+offset_left = -16.0
+offset_top = -23.0
+offset_right = 240.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(wizard_mode_value)M"
+label_settings = SubResource("font_845e6f2361")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "wizard_mode_value"
+template_string = "%sM"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_value_widget_6 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="wizard_value_widget_6"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_5f5516d716")
+}
+metadata/mpf_animations = true
+
+[node name="wizard_value_widget_7" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+metadata/mpf_expire = "0.9s"
+
+[node name="Label" type="Label" parent="wizard_value_widget_7"]
+modulate = Color(1, 1, 1, 0)
+z_index = 90
+layout_mode = 0
+offset_left = -59.0
+offset_top = -13.0
+offset_right = 197.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(wizard_mode_value)M"
+label_settings = SubResource("font_e4a9b866c6")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "wizard_mode_value"
+template_string = "%sM"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_value_widget_7 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="wizard_value_widget_7"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_ff12e3b176")
+}
+metadata/mpf_animations = true
+
+[node name="wizard_value_widget_8" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+metadata/mpf_expire = "0.9s"
+
+[node name="Label" type="Label" parent="wizard_value_widget_8"]
+modulate = Color(1, 1, 1, 0)
+z_index = 90
+layout_mode = 0
+offset_left = -8.0
+offset_top = -3.0
+offset_right = 248.0
+offset_bottom = 61.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(wizard_mode_value)M"
+label_settings = SubResource("font_c46025164b")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "wizard_mode_value"
+template_string = "%sM"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_value_widget_8 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="wizard_value_widget_8"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_1a03696351")
+}
+metadata/mpf_animations = true
+
+[node name="wizard_value_widget_9" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("5_2frvn")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml"
+metadata/mpf_expire = "0.9s"
+
+[node name="Label" type="Label" parent="wizard_value_widget_9"]
+modulate = Color(1, 1, 1, 0)
+z_index = 90
+layout_mode = 0
+offset_left = -70.0
+offset_top = -21.0
+offset_right = 186.0
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(wizard_mode_value)M"
+label_settings = SubResource("font_a41f6a8334")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_umdsn")
+variable_name = "wizard_mode_value"
+template_string = "%sM"
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/mode_wizard/config/mode_wizard.yaml: wizard_value_widget_9 #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="wizard_value_widget_9"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_6afdb48d99")
+}
+metadata/mpf_animations = true

@@ -1,0 +1,253 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_fxk61"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_wm55s"]
+[ext_resource type="LabelSettings" path="res://fonts/imported/big_14.tres" id="3_00afd"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_3vw1a"]
+[ext_resource type="Texture2D" path="res://images/capture_6_spritesheet.png" id="5_2uan6"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="6_ncgdl"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="7_ven3g"]
+[ext_resource type="Texture2D" path="res://images/capture_bracket.png" id="8_1dvtg"]
+[ext_resource type="Texture2D" path="res://images/capturing_6_still.png" id="9_avphx"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="10_i2fek"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_a.tscn" id="11_w33sf"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_b.tscn" id="12_oo2bc"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_c.tscn" id="13_u72v4"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_d.tscn" id="14_yi3oj"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_e.tscn" id="15_vwou3"]
+[ext_resource type="PackedScene" path="res://design/shared/widget_flag.tscn" id="16_4f6pb"]
+
+[sub_resource type="Animation" id="anim_89ac642e9e"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_5e14141697"]
+_data = {
+&"created": SubResource("anim_89ac642e9e")
+}
+
+[sub_resource type="Animation" id="anim_2df0b44ecd"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label_3:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_19b0b815cf"]
+_data = {
+&"created": SubResource("anim_2df0b44ecd")
+}
+
+[node name="capturing_slide_6" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_fxk61")
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="capture_counter_widget" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_wm55s")
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml"
+
+[node name="Label" type="Label" parent="capture_counter_widget"]
+z_index = 70
+layout_mode = 0
+offset_left = -111.0
+offset_top = -14.0
+offset_right = 145.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(capture_timer_number)"
+label_settings = ExtResource("3_00afd")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_3vw1a")
+variable_name = "capture_timer_number"
+metadata/mpf_ink_shift = 2.0
+metadata/mpf_source = "modes/capture_hurryup/config/capture_hurryup.yaml: capture_counter_widget #1"
+
+[node name="capturing_6_widget_1" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_wm55s")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+
+[node name="capture_6" type="Sprite2D" parent="capturing_6_widget_1"]
+z_index = 40
+texture = ExtResource("5_2uan6")
+centered = false
+hframes = 6
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_1 #1"
+
+[node name="Label" type="Label" parent="capturing_6_widget_1"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "CAPTURING AREA"
+label_settings = ExtResource("6_ncgdl")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_1 #2"
+
+[node name="Label_2" type="Label" parent="capturing_6_widget_1"]
+z_index = 50
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "CAPTURE KEY AREA"
+label_settings = ExtResource("7_ven3g")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_1 #3"
+
+[node name="capture_bracket" type="Sprite2D" parent="capturing_6_widget_1"]
+z_index = 60
+texture = ExtResource("8_1dvtg")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_1 #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="capturing_6_widget_1"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_5e14141697")
+}
+metadata/mpf_animations = true
+
+[node name="capturing_6_widget_2" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_wm55s")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/capture/config/capture.yaml"
+
+[node name="capturing_6_still" type="Sprite2D" parent="capturing_6_widget_2"]
+texture = ExtResource("9_avphx")
+centered = false
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_2 #1"
+
+[node name="Label" type="Label" parent="capturing_6_widget_2"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "CAPTURING AREA"
+label_settings = ExtResource("6_ncgdl")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_2 #2"
+
+[node name="Label_2" type="Label" parent="capturing_6_widget_2"]
+z_index = 50
+layout_mode = 0
+offset_left = -48.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "CAPTURE KEY AREA"
+label_settings = ExtResource("7_ven3g")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_2 #3"
+
+[node name="Label_3" type="Label" parent="capturing_6_widget_2"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -48.0
+offset_top = -31.0
+offset_right = 208.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "SHOOT FLASHING SHOTS"
+label_settings = ExtResource("10_i2fek")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 3.0
+metadata/mpf_source = "modes/capture/config/capture.yaml: capturing_6_widget_2 #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="capturing_6_widget_2"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_19b0b815cf")
+}
+metadata/mpf_animations = true
+
+[node name="widget_a" parent="." instance=ExtResource("11_w33sf")]
+layout_mode = 0
+
+[node name="widget_b" parent="." instance=ExtResource("12_oo2bc")]
+layout_mode = 0
+
+[node name="widget_c" parent="." instance=ExtResource("13_u72v4")]
+layout_mode = 0
+
+[node name="widget_d" parent="." instance=ExtResource("14_yi3oj")]
+layout_mode = 0
+
+[node name="widget_e" parent="." instance=ExtResource("15_vwou3")]
+layout_mode = 0
+
+[node name="widget_flag" parent="." instance=ExtResource("16_4f6pb")]
+layout_mode = 0

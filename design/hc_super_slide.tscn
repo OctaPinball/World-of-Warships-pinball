@@ -1,0 +1,1417 @@
+[gd_scene load_steps=65 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_34gtj"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_8x3dh"]
+[ext_resource type="Texture2D" path="res://images/hc_super_gun_1_spritesheet.png" id="3_x8607"]
+[ext_resource type="Texture2D" path="res://images/gun_face.png" id="4_sgmti"]
+[ext_resource type="Texture2D" path="res://images/gun_side_1.png" id="5_kf1u5"]
+[ext_resource type="Texture2D" path="res://images/hc_super_gun_1_2_spritesheet.png" id="6_eup3p"]
+[ext_resource type="Texture2D" path="res://images/hc_super_gun_2_spritesheet.png" id="7_3kv2f"]
+[ext_resource type="Texture2D" path="res://images/gun_side_2.png" id="8_jy7mo"]
+[ext_resource type="Texture2D" path="res://images/hc_super_background.png" id="9_2oadd"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="10_raqd3"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="11_n024v"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="12_t2n7m"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="13_unuw2"]
+[ext_resource type="Texture2D" path="res://images/super_1_muzzle_spritesheet.png" id="14_0spfd"]
+[ext_resource type="Texture2D" path="res://images/super_2_muzzle_spritesheet.png" id="15_kaisr"]
+[ext_resource type="Texture2D" path="res://images/super_3_muzzle_spritesheet.png" id="16_s5to2"]
+[ext_resource type="FontFile" path="res://fonts/Minecraftia.ttf" id="17_8x3dh"]
+
+[sub_resource type="Animation" id="anim_9b7e887cab"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("gun_face:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_3dde819585"]
+_data = {
+&"fade_out_super_screen": SubResource("anim_9b7e887cab")
+}
+
+[sub_resource type="Animation" id="anim_7720141408"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("gun_side_1:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_5804a29922"]
+_data = {
+&"fade_out_super_screen": SubResource("anim_7720141408")
+}
+
+[sub_resource type="Animation" id="anim_dfdf54d487"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("gun_face:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_b7ac00bb34"]
+_data = {
+&"fade_out_super_screen": SubResource("anim_dfdf54d487")
+}
+
+[sub_resource type="Animation" id="anim_7bb462d2bc"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("gun_side_1:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_ef3e993f45"]
+_data = {
+&"fade_out_super_screen": SubResource("anim_7bb462d2bc")
+}
+
+[sub_resource type="Animation" id="anim_05ee6f7b41"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("gun_face:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_b7a8b4e43b"]
+_data = {
+&"fade_out_super_screen": SubResource("anim_05ee6f7b41")
+}
+
+[sub_resource type="Animation" id="anim_366df17495"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("gun_side_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_9e54c21ce3"]
+_data = {
+&"fade_out_super_screen": SubResource("anim_366df17495")
+}
+
+[sub_resource type="Animation" id="anim_82af8081f1"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hc_super_background:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label_2:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_21a5e07c07"]
+_data = {
+&"fade_out_super_screen": SubResource("anim_82af8081f1")
+}
+
+[sub_resource type="Animation" id="anim_8c989503ba"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="anim_f47c69744e"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_de922b0cc7"]
+_data = {
+&"created": SubResource("anim_8c989503ba"),
+&"fade_out_super_screen": SubResource("anim_f47c69744e")
+}
+
+[sub_resource type="Animation" id="anim_f72ca8b026"]
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.5, 1.0]
+}
+
+[sub_resource type="Animation" id="anim_a47c8d3f96"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_b206851485"]
+_data = {
+&"created": SubResource("anim_f72ca8b026"),
+&"fade_out_super_screen": SubResource("anim_a47c8d3f96")
+}
+
+[sub_resource type="Animation" id="anim_d6b37deef4"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_f91644325f"]
+_data = {
+&"fade_out_super_screen": SubResource("anim_d6b37deef4")
+}
+
+[sub_resource type="Animation" id="anim_27135d6076"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="anim_c4a56ebe57"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_e72247e7bd"]
+_data = {
+&"created": SubResource("anim_27135d6076"),
+&"fade_out_super_screen": SubResource("anim_c4a56ebe57")
+}
+
+[sub_resource type="Animation" id="anim_2425c677cd"]
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.5, 1.0]
+}
+
+[sub_resource type="Animation" id="anim_7ad49d9f7b"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_0534969971"]
+_data = {
+&"created": SubResource("anim_2425c677cd"),
+&"fade_out_super_screen": SubResource("anim_7ad49d9f7b")
+}
+
+[sub_resource type="Animation" id="anim_2b1bc5e689"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_38383f5ec9"]
+_data = {
+&"fade_out_super_screen": SubResource("anim_2b1bc5e689")
+}
+
+[sub_resource type="Animation" id="anim_312d451bdc"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="anim_855b5fd10a"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_2fb7df3c25"]
+_data = {
+&"created": SubResource("anim_312d451bdc"),
+&"fade_out_super_screen": SubResource("anim_855b5fd10a")
+}
+
+[sub_resource type="Animation" id="anim_1b4956a1b8"]
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.5, 1.0]
+}
+
+[sub_resource type="Animation" id="anim_bd31cdc425"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_0a013a5364"]
+_data = {
+&"created": SubResource("anim_1b4956a1b8"),
+&"fade_out_super_screen": SubResource("anim_bd31cdc425")
+}
+
+[sub_resource type="Animation" id="anim_f555bff9aa"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_b5707e4ee7"]
+_data = {
+&"fade_out_super_screen": SubResource("anim_f555bff9aa")
+}
+
+[sub_resource type="Animation" id="anim_8499e7fd16"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label_2:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_6fd942be00"]
+_data = {
+&"created": SubResource("anim_8499e7fd16")
+}
+
+[sub_resource type="Animation" id="anim_ab090bbede"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label_2:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label_3:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_3c12571011"]
+_data = {
+&"created": SubResource("anim_ab090bbede")
+}
+
+[sub_resource type="Animation" id="anim_b2931751e9"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label_2:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label_3:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_ee599826c0"]
+_data = {
+&"created": SubResource("anim_b2931751e9")
+}
+
+[sub_resource type="LabelSettings" id="font_7e58ad4f64"]
+line_spacing = 1.0
+font = ExtResource("17_8x3dh")
+font_size = 8
+
+[sub_resource type="Animation" id="anim_809265687d"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:label_settings:font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [8.0, 12.0, 12.0, 8.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(3, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-16.0, -20.0, -20.0, -28.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_e4b825f67d"]
+_data = {
+&"created": SubResource("anim_809265687d")
+}
+
+[node name="hc_super_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_34gtj")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="gun_1_animation" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="hc_super_gun_1" type="Sprite2D" parent="gun_1_animation"]
+z_index = 30
+position = Vector2(74, 21)
+texture = ExtResource("3_x8607")
+centered = false
+hframes = 5
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: gun_1_animation #1"
+
+[node name="gun_1_face" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="gun_face" type="Sprite2D" parent="gun_1_face"]
+z_index = 20
+position = Vector2(74, 21)
+texture = ExtResource("4_sgmti")
+centered = false
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: gun_1_face #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="gun_1_face"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_3dde819585")
+}
+metadata/mpf_animations = true
+
+[node name="gun_1_side" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="gun_side_1" type="Sprite2D" parent="gun_1_side"]
+z_index = 30
+position = Vector2(74, 21)
+texture = ExtResource("5_kf1u5")
+centered = false
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: gun_1_side #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="gun_1_side"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_5804a29922")
+}
+metadata/mpf_animations = true
+
+[node name="gun_2_animation" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="hc_super_gun_1_2" type="Sprite2D" parent="gun_2_animation"]
+z_index = 30
+position = Vector2(83, 23)
+texture = ExtResource("6_eup3p")
+centered = false
+hframes = 5
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: gun_2_animation #1"
+
+[node name="gun_2_face" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="gun_face" type="Sprite2D" parent="gun_2_face"]
+z_index = 20
+position = Vector2(83, 23)
+texture = ExtResource("4_sgmti")
+centered = false
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: gun_2_face #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="gun_2_face"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_b7ac00bb34")
+}
+metadata/mpf_animations = true
+
+[node name="gun_2_side" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="gun_side_1" type="Sprite2D" parent="gun_2_side"]
+z_index = 30
+position = Vector2(83, 23)
+texture = ExtResource("5_kf1u5")
+centered = false
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: gun_2_side #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="gun_2_side"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_ef3e993f45")
+}
+metadata/mpf_animations = true
+
+[node name="gun_3_animation" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="hc_super_gun_2" type="Sprite2D" parent="gun_3_animation"]
+z_index = 30
+position = Vector2(28, 21)
+texture = ExtResource("7_3kv2f")
+centered = false
+hframes = 5
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: gun_3_animation #1"
+
+[node name="gun_3_face" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="gun_face" type="Sprite2D" parent="gun_3_face"]
+z_index = 20
+position = Vector2(35, 21)
+texture = ExtResource("4_sgmti")
+centered = false
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: gun_3_face #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="gun_3_face"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_b7a8b4e43b")
+}
+metadata/mpf_animations = true
+
+[node name="gun_3_side" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="gun_side_2" type="Sprite2D" parent="gun_3_side"]
+z_index = 30
+position = Vector2(28, 21)
+texture = ExtResource("8_jy7mo")
+centered = false
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: gun_3_side #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="gun_3_side"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_9e54c21ce3")
+}
+metadata/mpf_animations = true
+
+[node name="hc_super_background_base" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="hc_super_background" type="Sprite2D" parent="hc_super_background_base"]
+z_index = 60
+position = Vector2(0, 3)
+texture = ExtResource("9_2oadd")
+centered = false
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: hc_super_background_base #1"
+
+[node name="Label" type="Label" parent="hc_super_background_base"]
+z_index = 70
+layout_mode = 0
+offset_top = -3.0
+offset_right = 256.0
+offset_bottom = 61.0
+text = "(score)"
+label_settings = ExtResource("10_raqd3")
+script = ExtResource("11_n024v")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: hc_super_background_base #2"
+
+[node name="Label_2" type="Label" parent="hc_super_background_base"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = 1.0
+offset_top = 5.0
+offset_right = 257.0
+offset_bottom = 69.0
+text = "(super_time)"
+label_settings = ExtResource("12_t2n7m")
+script = ExtResource("11_n024v")
+variable_name = "super_time"
+min_digits = 2
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: hc_super_background_base #3"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="hc_super_background_base"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_21a5e07c07")
+}
+metadata/mpf_animations = true
+
+[node name="mb1_aiming" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="Label" type="Label" parent="mb1_aiming"]
+self_modulate = Color(1, 1, 0, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -17.0
+offset_top = -3.0
+offset_right = 239.0
+offset_bottom = 61.0
+grow_horizontal = 2
+text = "AIMING"
+label_settings = ExtResource("10_raqd3")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: mb1_aiming #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="mb1_aiming"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_de922b0cc7")
+}
+metadata/mpf_animations = true
+
+[node name="mb1_locked" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="Label" type="Label" parent="mb1_locked"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -17.0
+offset_top = -3.0
+offset_right = 239.0
+offset_bottom = 61.0
+grow_horizontal = 2
+text = "LOCKED"
+label_settings = ExtResource("10_raqd3")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: mb1_locked #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="mb1_locked"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_b206851485")
+}
+metadata/mpf_animations = true
+
+[node name="mb1_offline" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="Label" type="Label" parent="mb1_offline"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -17.0
+offset_top = -3.0
+offset_right = 239.0
+offset_bottom = 61.0
+grow_horizontal = 2
+text = "OFFLINE"
+label_settings = ExtResource("10_raqd3")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: mb1_offline #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="mb1_offline"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_f91644325f")
+}
+metadata/mpf_animations = true
+
+[node name="mb2_aiming" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="Label" type="Label" parent="mb2_aiming"]
+self_modulate = Color(1, 1, 0, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -17.0
+offset_top = 3.0
+offset_right = 239.0
+offset_bottom = 67.0
+grow_horizontal = 2
+text = "AIMING"
+label_settings = ExtResource("10_raqd3")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: mb2_aiming #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="mb2_aiming"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_e72247e7bd")
+}
+metadata/mpf_animations = true
+
+[node name="mb2_locked" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="Label" type="Label" parent="mb2_locked"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -17.0
+offset_top = 3.0
+offset_right = 239.0
+offset_bottom = 67.0
+grow_horizontal = 2
+text = "LOCKED"
+label_settings = ExtResource("10_raqd3")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: mb2_locked #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="mb2_locked"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_0534969971")
+}
+metadata/mpf_animations = true
+
+[node name="mb2_offline" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="Label" type="Label" parent="mb2_offline"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -17.0
+offset_top = 3.0
+offset_right = 239.0
+offset_bottom = 67.0
+grow_horizontal = 2
+text = "OFFLINE"
+label_settings = ExtResource("10_raqd3")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: mb2_offline #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="mb2_offline"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_38383f5ec9")
+}
+metadata/mpf_animations = true
+
+[node name="mb3_aiming" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="Label" type="Label" parent="mb3_aiming"]
+self_modulate = Color(1, 1, 0, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -17.0
+offset_top = 9.0
+offset_right = 239.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "AIMING"
+label_settings = ExtResource("10_raqd3")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: mb3_aiming #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="mb3_aiming"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_2fb7df3c25")
+}
+metadata/mpf_animations = true
+
+[node name="mb3_locked" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="Label" type="Label" parent="mb3_locked"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -17.0
+offset_top = 9.0
+offset_right = 239.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "LOCKED"
+label_settings = ExtResource("10_raqd3")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: mb3_locked #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="mb3_locked"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_0a013a5364")
+}
+metadata/mpf_animations = true
+
+[node name="mb3_offline" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="Label" type="Label" parent="mb3_offline"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 70
+layout_mode = 0
+offset_left = -17.0
+offset_top = 9.0
+offset_right = 239.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "OFFLINE"
+label_settings = ExtResource("10_raqd3")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -3.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: mb3_offline #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="mb3_offline"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_b5707e4ee7")
+}
+metadata/mpf_animations = true
+
+[node name="super_jackpot_1" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="Label" type="Label" parent="super_jackpot_1"]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -64.0
+offset_top = -22.0
+offset_right = 192.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SUPER JACKPOT"
+label_settings = ExtResource("13_unuw2")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: super_jackpot_1 #1"
+
+[node name="Label_2" type="Label" parent="super_jackpot_1"]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -64.0
+offset_top = -8.0
+offset_right = 192.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "100M"
+label_settings = ExtResource("13_unuw2")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: super_jackpot_1 #2"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="super_jackpot_1"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_6fd942be00")
+}
+metadata/mpf_animations = true
+
+[node name="super_jackpot_2" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="Label" type="Label" parent="super_jackpot_2"]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -64.0
+offset_top = -2.0
+offset_right = 192.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "DOUBLE"
+label_settings = ExtResource("13_unuw2")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: super_jackpot_2 #1"
+
+[node name="Label_2" type="Label" parent="super_jackpot_2"]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -64.0
+offset_top = -15.0
+offset_right = 192.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SUPER JACKPOT"
+label_settings = ExtResource("13_unuw2")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: super_jackpot_2 #2"
+
+[node name="Label_3" type="Label" parent="super_jackpot_2"]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -64.0
+offset_top = -29.0
+offset_right = 192.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "200M"
+label_settings = ExtResource("13_unuw2")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 4.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: super_jackpot_2 #3"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="super_jackpot_2"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_3c12571011")
+}
+metadata/mpf_animations = true
+
+[node name="super_jackpot_3" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+
+[node name="Label" type="Label" parent="super_jackpot_3"]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -64.0
+offset_top = -2.0
+offset_right = 192.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "TRIPLE"
+label_settings = ExtResource("13_unuw2")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: super_jackpot_3 #1"
+
+[node name="Label_2" type="Label" parent="super_jackpot_3"]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -64.0
+offset_top = -15.0
+offset_right = 192.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SUPER JACKPOT"
+label_settings = ExtResource("13_unuw2")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: super_jackpot_3 #2"
+
+[node name="Label_3" type="Label" parent="super_jackpot_3"]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -64.0
+offset_top = -29.0
+offset_right = 192.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "300M"
+label_settings = ExtResource("13_unuw2")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 4.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: super_jackpot_3 #3"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="super_jackpot_3"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_ee599826c0")
+}
+metadata/mpf_animations = true
+
+[node name="super_muzzle_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="super_1_muzzle" type="Sprite2D" parent="super_muzzle_1"]
+z_index = 80
+texture = ExtResource("14_0spfd")
+centered = false
+hframes = 21
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: super_muzzle_1 #1"
+
+[node name="super_muzzle_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="super_2_muzzle" type="Sprite2D" parent="super_muzzle_2"]
+z_index = 80
+texture = ExtResource("15_kaisr")
+centered = false
+hframes = 21
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: super_muzzle_2 #1"
+
+[node name="super_muzzle_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="super_3_muzzle" type="Sprite2D" parent="super_muzzle_3"]
+z_index = 80
+texture = ExtResource("16_s5to2")
+centered = false
+hframes = 21
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: super_muzzle_3 #1"
+
+[node name="super_timer_add_widget" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_8x3dh")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml"
+metadata/mpf_expire = "0.9s"
+
+[node name="Label" type="Label" parent="super_timer_add_widget"]
+modulate = Color(1, 1, 1, 0)
+z_index = 40
+layout_mode = 0
+offset_left = -106.0
+offset_top = -16.0
+offset_right = 150.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+5"
+label_settings = SubResource("font_7e58ad4f64")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/mpf_ink_shift = 1.0
+metadata/mpf_source = "modes/hc_multiball_super/config/hc_multiball_super.yaml: super_timer_add_widget #1"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="super_timer_add_widget"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_e4b825f67d")
+}
+metadata/mpf_animations = true

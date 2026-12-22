@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3]
+
+[ext_resource type="FontFile" path="res://fonts/Quadrit.ttf" id="1_cqey5"]
+
+[resource]
+line_spacing = 1.0
+font = ExtResource("1_cqey5")
+font_size = 14

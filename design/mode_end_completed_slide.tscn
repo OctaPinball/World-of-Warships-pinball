@@ -1,0 +1,3780 @@
+[gd_scene load_steps=123 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_frjdl"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_ux5v1"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="3_tq5n8"]
+[ext_resource type="Texture2D" path="res://images/repair_party_icon.png" id="4_w6g3k"]
+[ext_resource type="Texture2D" path="res://images/mode_1_completed_spritesheet.png" id="5_n03yp"]
+[ext_resource type="Texture2D" path="res://images/mode_1_desc_still.png" id="6_2xcul"]
+[ext_resource type="Texture2D" path="res://images/mode_1_desc_rev_spritesheet.png" id="7_3j0lr"]
+[ext_resource type="Texture2D" path="res://images/mode_1_progress_spritesheet.png" id="8_o75t7"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="9_fi2yu"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="10_xy022"]
+[ext_resource type="Texture2D" path="res://images/def_aa_icon.png" id="11_o4c1h"]
+[ext_resource type="Texture2D" path="res://images/mode_2_completed_spritesheet.png" id="12_kfrrv"]
+[ext_resource type="Texture2D" path="res://images/mode_2_desc_still.png" id="13_mx6as"]
+[ext_resource type="Texture2D" path="res://images/mode_2_desc_rev_spritesheet.png" id="14_f75lg"]
+[ext_resource type="Texture2D" path="res://images/mode_2_progress_spritesheet.png" id="15_6d7w3"]
+[ext_resource type="Texture2D" path="res://images/fighter_icon.png" id="16_8us6g"]
+[ext_resource type="Texture2D" path="res://images/mode_3_completed_spritesheet.png" id="17_sxc04"]
+[ext_resource type="Texture2D" path="res://images/mode_3_desc_still.png" id="18_qb8lc"]
+[ext_resource type="Texture2D" path="res://images/mode_3_desc_rev_spritesheet.png" id="19_4qutu"]
+[ext_resource type="Texture2D" path="res://images/mode_3_progress_spritesheet.png" id="20_tsrt7"]
+[ext_resource type="Texture2D" path="res://images/smokde_icon.png" id="21_c2k8u"]
+[ext_resource type="Texture2D" path="res://images/mode_4_completed_spritesheet.png" id="22_sghhm"]
+[ext_resource type="Texture2D" path="res://images/mode_4_desc_still.png" id="23_6q0wa"]
+[ext_resource type="Texture2D" path="res://images/mode_4_desc_rev_spritesheet.png" id="24_u5xf0"]
+[ext_resource type="Texture2D" path="res://images/mode_4_progress_spritesheet.png" id="25_qxuwe"]
+[ext_resource type="Texture2D" path="res://images/engine_icon.png" id="26_no1re"]
+[ext_resource type="Texture2D" path="res://images/mode_5_completed_spritesheet.png" id="27_ajqxc"]
+[ext_resource type="Texture2D" path="res://images/mode_5_desc_still.png" id="28_2hotv"]
+[ext_resource type="Texture2D" path="res://images/mode_5_desc_rev_spritesheet.png" id="29_1xlgb"]
+[ext_resource type="Texture2D" path="res://images/mode_5_progress_spritesheet.png" id="30_q6igu"]
+[ext_resource type="Texture2D" path="res://images/hydro_icon.png" id="31_47i8i"]
+[ext_resource type="Texture2D" path="res://images/mode_6_completed_spritesheet.png" id="32_p7j2o"]
+[ext_resource type="Texture2D" path="res://images/mode_6_desc_still.png" id="33_q6kbj"]
+[ext_resource type="Texture2D" path="res://images/mode_6_desc_rev_spritesheet.png" id="34_v4f1j"]
+[ext_resource type="Texture2D" path="res://images/mode_6_progress_spritesheet.png" id="35_xjtjv"]
+[ext_resource type="Texture2D" path="res://images/torpedo_icon.png" id="36_kmh1j"]
+[ext_resource type="Texture2D" path="res://images/mode_7_completed_spritesheet.png" id="37_vqnpy"]
+[ext_resource type="Texture2D" path="res://images/mode_7_desc_still.png" id="38_kbp0y"]
+[ext_resource type="Texture2D" path="res://images/mode_7_desc_rev_spritesheet.png" id="39_o6fu5"]
+[ext_resource type="Texture2D" path="res://images/mode_7_progress_spritesheet.png" id="40_0q3n3"]
+[ext_resource type="Texture2D" path="res://images/radar_icon.png" id="41_dnrhj"]
+[ext_resource type="Texture2D" path="res://images/mode_8_completed_spritesheet.png" id="42_lfffr"]
+[ext_resource type="Texture2D" path="res://images/mode_8_desc_still.png" id="43_siseb"]
+[ext_resource type="Texture2D" path="res://images/mode_8_desc_rev_spritesheet.png" id="44_l2bny"]
+[ext_resource type="Texture2D" path="res://images/mode_8_progress_spritesheet.png" id="45_f5qlw"]
+[ext_resource type="Texture2D" path="res://images/main_icon.png" id="46_udntb"]
+[ext_resource type="Texture2D" path="res://images/mode_9_completed_spritesheet.png" id="47_mwe4e"]
+[ext_resource type="Texture2D" path="res://images/mode_9_desc_still.png" id="48_x88bt"]
+[ext_resource type="Texture2D" path="res://images/mode_9_desc_rev_spritesheet.png" id="49_sdsd0"]
+[ext_resource type="Texture2D" path="res://images/mode_9_progress_spritesheet.png" id="50_1kdxa"]
+
+[sub_resource type="Animation" id="anim_95a020a882"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_f117b83dc4"]
+_data = {
+&"created": SubResource("anim_95a020a882")
+}
+
+[sub_resource type="Animation" id="anim_0e903e7bb4"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_19da4c34e6"]
+_data = {
+&"created": SubResource("anim_0e903e7bb4")
+}
+
+[sub_resource type="Animation" id="anim_070d3cae77"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_a6dc76c0f8"]
+_data = {
+&"created": SubResource("anim_070d3cae77")
+}
+
+[sub_resource type="Animation" id="anim_8838eb0b7f"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_5a39236e8d"]
+_data = {
+&"created": SubResource("anim_8838eb0b7f")
+}
+
+[sub_resource type="Animation" id="anim_001f1bbd7e"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_7649400830"]
+_data = {
+&"created": SubResource("anim_001f1bbd7e")
+}
+
+[sub_resource type="Animation" id="anim_4e324d40fc"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_bbb5a245c4"]
+_data = {
+&"created": SubResource("anim_4e324d40fc")
+}
+
+[sub_resource type="Animation" id="anim_8391dd01b0"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_9f2d2be017"]
+_data = {
+&"created": SubResource("anim_8391dd01b0")
+}
+
+[sub_resource type="Animation" id="anim_16d1442980"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_2d1b34eac2"]
+_data = {
+&"created": SubResource("anim_16d1442980")
+}
+
+[sub_resource type="Animation" id="anim_d35e2cafca"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_0fc805611b"]
+_data = {
+&"created": SubResource("anim_d35e2cafca")
+}
+
+[sub_resource type="Animation" id="anim_48d063c69d"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_a635ff6019"]
+_data = {
+&"created": SubResource("anim_48d063c69d")
+}
+
+[sub_resource type="Animation" id="anim_2e403b2a5a"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_deb04e4047"]
+_data = {
+&"created": SubResource("anim_2e403b2a5a")
+}
+
+[sub_resource type="Animation" id="anim_c8be84a8e7"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_8cb5730788"]
+_data = {
+&"created": SubResource("anim_c8be84a8e7")
+}
+
+[sub_resource type="Animation" id="anim_bc26173dd2"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_242bfd9e5a"]
+_data = {
+&"created": SubResource("anim_bc26173dd2")
+}
+
+[sub_resource type="Animation" id="anim_f8ff8f45cd"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_a0e43e9dd3"]
+_data = {
+&"created": SubResource("anim_f8ff8f45cd")
+}
+
+[sub_resource type="Animation" id="anim_f72d51b68b"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_1d6549142e"]
+_data = {
+&"created": SubResource("anim_f72d51b68b")
+}
+
+[sub_resource type="Animation" id="anim_1cea0aa69a"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_7f6cb6574a"]
+_data = {
+&"created": SubResource("anim_1cea0aa69a")
+}
+
+[sub_resource type="Animation" id="anim_e5579c2422"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_f7167859e6"]
+_data = {
+&"created": SubResource("anim_e5579c2422")
+}
+
+[sub_resource type="Animation" id="anim_22d3462839"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_2:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_09084391e5"]
+_data = {
+&"created": SubResource("anim_22d3462839")
+}
+
+[sub_resource type="Animation" id="anim_617ce77a71"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_4dc6d10536"]
+_data = {
+&"created": SubResource("anim_617ce77a71")
+}
+
+[sub_resource type="Animation" id="anim_f127de77c6"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_49d4406314"]
+_data = {
+&"created": SubResource("anim_f127de77c6")
+}
+
+[sub_resource type="Animation" id="anim_80aa674b7d"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_24f5c7f183"]
+_data = {
+&"created": SubResource("anim_80aa674b7d")
+}
+
+[sub_resource type="Animation" id="anim_19c5e7c5c0"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_216a6f5c97"]
+_data = {
+&"created": SubResource("anim_19c5e7c5c0")
+}
+
+[sub_resource type="Animation" id="anim_36062af4a9"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_56c2927827"]
+_data = {
+&"created": SubResource("anim_36062af4a9")
+}
+
+[sub_resource type="Animation" id="anim_0a1a773e8c"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_423acca656"]
+_data = {
+&"created": SubResource("anim_0a1a773e8c")
+}
+
+[sub_resource type="Animation" id="anim_bb6ae2a84e"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_f0ce94f910"]
+_data = {
+&"created": SubResource("anim_bb6ae2a84e")
+}
+
+[sub_resource type="Animation" id="anim_a7845b2884"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_bf5ba5323f"]
+_data = {
+&"created": SubResource("anim_a7845b2884")
+}
+
+[sub_resource type="Animation" id="anim_d64e300141"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_18e781bed5"]
+_data = {
+&"created": SubResource("anim_d64e300141")
+}
+
+[sub_resource type="Animation" id="anim_63e996b03b"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_8a5be625e4"]
+_data = {
+&"created": SubResource("anim_63e996b03b")
+}
+
+[sub_resource type="Animation" id="anim_e449118d0a"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_31ef13d32c"]
+_data = {
+&"created": SubResource("anim_e449118d0a")
+}
+
+[sub_resource type="Animation" id="anim_643898c5d6"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_4711323ea8"]
+_data = {
+&"created": SubResource("anim_643898c5d6")
+}
+
+[sub_resource type="Animation" id="anim_3c080752e7"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_406b15e1fa"]
+_data = {
+&"created": SubResource("anim_3c080752e7")
+}
+
+[sub_resource type="Animation" id="anim_4eb50ddfde"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_be54b70b26"]
+_data = {
+&"created": SubResource("anim_4eb50ddfde")
+}
+
+[sub_resource type="Animation" id="anim_58f48a3c82"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_5f746d0af0"]
+_data = {
+&"created": SubResource("anim_58f48a3c82")
+}
+
+[sub_resource type="Animation" id="anim_04867ba7de"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_82307dd870"]
+_data = {
+&"created": SubResource("anim_04867ba7de")
+}
+
+[sub_resource type="Animation" id="anim_bba22f112e"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_6892e850fe"]
+_data = {
+&"created": SubResource("anim_bba22f112e")
+}
+
+[sub_resource type="Animation" id="anim_4eafe33230"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label_3:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-5, -5, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_c97c75e211"]
+_data = {
+&"created": SubResource("anim_4eafe33230")
+}
+
+[node name="mode_end_completed_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_frjdl")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="end_mode_1_completed" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="Label" type="Label" parent="end_mode_1_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 2.0
+offset_right = 209.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "REPAIR PARTY"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_completed #1"
+
+[node name="repair_party_icon" type="Sprite2D" parent="end_mode_1_completed"]
+z_index = 60
+position = Vector2(3, 2)
+texture = ExtResource("4_w6g3k")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_completed #2"
+
+[node name="Label_2" type="Label" parent="end_mode_1_completed"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 16.0
+offset_right = 209.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "COMPLETED"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_completed #3"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_1_completed"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_f117b83dc4")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_1_completed_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_1_completed" type="Sprite2D" parent="end_mode_1_completed_transition"]
+z_index = 70
+texture = ExtResource("5_n03yp")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_completed_transition #1"
+
+[node name="end_mode_1_description" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="mode_1_desc_still" type="Sprite2D" parent="end_mode_1_description"]
+z_index = 70
+texture = ExtResource("6_2xcul")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_description #1"
+
+[node name="end_mode_1_description_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 33.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_1_desc_rev" type="Sprite2D" parent="end_mode_1_description_transition"]
+z_index = 70
+texture = ExtResource("7_3j0lr")
+centered = false
+hframes = 44
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_description_transition #1"
+
+[node name="end_mode_1_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="repair_party_icon" type="Sprite2D" parent="end_mode_1_progress"]
+z_index = 60
+position = Vector2(3, 2)
+texture = ExtResource("4_w6g3k")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_1_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 2.0
+offset_right = 209.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "REPAIR PARTY"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_1_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 16.0
+offset_right = 209.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "IN PROGRESS"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_progress #3"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_1_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_19da4c34e6")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_1_progress_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_1_progress" type="Sprite2D" parent="end_mode_1_progress_transition"]
+z_index = 70
+texture = ExtResource("8_o75t7")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_progress_transition #1"
+
+[node name="end_mode_1_total" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="repair_party_icon" type="Sprite2D" parent="end_mode_1_total"]
+z_index = 60
+position = Vector2(99, 2)
+texture = ExtResource("4_w6g3k")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_total #1"
+
+[node name="Label" type="Label" parent="end_mode_1_total"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_total #2"
+
+[node name="Label_2" type="Label" parent="end_mode_1_total"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_total #3"
+
+[node name="Label_3" type="Label" parent="end_mode_1_total"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "+(bomb_number_adv) CONSUMEABLE"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "bomb_number_adv"
+template_string = "+%s CONSUMEABLE"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_total #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_1_total"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_a6dc76c0f8")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_1_total_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="repair_party_icon" type="Sprite2D" parent="end_mode_1_total_progress"]
+z_index = 60
+position = Vector2(99, 2)
+texture = ExtResource("4_w6g3k")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_total_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_1_total_progress"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_total_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_1_total_progress"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_total_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_1_total_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "(modeshotremaining) REMAINING"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modeshotremaining"
+template_string = "%s REMAINING"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_1_total_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_1_total_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_5a39236e8d")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_2_completed" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="Label" type="Label" parent="end_mode_2_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -46.0
+offset_top = 2.0
+offset_right = 210.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "DEFENSIVE AA"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_completed #1"
+
+[node name="def_aa_icon" type="Sprite2D" parent="end_mode_2_completed"]
+z_index = 60
+position = Vector2(2, 2)
+texture = ExtResource("11_o4c1h")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_completed #2"
+
+[node name="Label_2" type="Label" parent="end_mode_2_completed"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 16.0
+offset_right = 209.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "COMPLETED"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_completed #3"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_2_completed"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_7649400830")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_2_completed_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_2_completed" type="Sprite2D" parent="end_mode_2_completed_transition"]
+z_index = 70
+texture = ExtResource("12_kfrrv")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_completed_transition #1"
+
+[node name="end_mode_2_description" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="mode_2_desc_still" type="Sprite2D" parent="end_mode_2_description"]
+z_index = 70
+texture = ExtResource("13_mx6as")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_description #1"
+
+[node name="end_mode_2_description_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 33.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_2_desc_rev" type="Sprite2D" parent="end_mode_2_description_transition"]
+z_index = 70
+texture = ExtResource("14_f75lg")
+centered = false
+hframes = 36
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_description_transition #1"
+
+[node name="end_mode_2_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="def_aa_icon" type="Sprite2D" parent="end_mode_2_progress"]
+z_index = 60
+position = Vector2(2, 2)
+texture = ExtResource("11_o4c1h")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_2_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -46.0
+offset_top = 2.0
+offset_right = 210.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "DEFENSIVE AA"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_2_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 16.0
+offset_right = 209.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "IN PROGRESS"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_progress #3"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_2_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_bbb5a245c4")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_2_progress_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_2_progress" type="Sprite2D" parent="end_mode_2_progress_transition"]
+z_index = 70
+texture = ExtResource("15_6d7w3")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_progress_transition #1"
+
+[node name="end_mode_2_total" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="def_aa_icon" type="Sprite2D" parent="end_mode_2_total"]
+z_index = 60
+position = Vector2(98, 2)
+texture = ExtResource("11_o4c1h")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_total #1"
+
+[node name="Label" type="Label" parent="end_mode_2_total"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_total #2"
+
+[node name="Label_2" type="Label" parent="end_mode_2_total"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_total #3"
+
+[node name="Label_3" type="Label" parent="end_mode_2_total"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "+(bomb_number_adv) CONSUMEABLE"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "bomb_number_adv"
+template_string = "+%s CONSUMEABLE"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_total #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_2_total"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_9f2d2be017")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_2_total_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="def_aa_icon" type="Sprite2D" parent="end_mode_2_total_progress"]
+z_index = 60
+position = Vector2(98, 2)
+texture = ExtResource("11_o4c1h")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_total_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_2_total_progress"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_total_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_2_total_progress"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_total_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_2_total_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "(modeshotremaining) REMAINING"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modeshotremaining"
+template_string = "%s REMAINING"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_2_total_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_2_total_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_2d1b34eac2")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_3_completed" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="Label" type="Label" parent="end_mode_3_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -46.0
+offset_top = 2.0
+offset_right = 210.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "FIGHTER"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_completed #1"
+
+[node name="fighter_icon" type="Sprite2D" parent="end_mode_3_completed"]
+z_index = 60
+position = Vector2(2, 2)
+texture = ExtResource("16_8us6g")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_completed #2"
+
+[node name="Label_2" type="Label" parent="end_mode_3_completed"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 16.0
+offset_right = 209.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "COMPLETED"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_completed #3"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_3_completed"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_0fc805611b")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_3_completed_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_3_completed" type="Sprite2D" parent="end_mode_3_completed_transition"]
+z_index = 70
+texture = ExtResource("17_sxc04")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_completed_transition #1"
+
+[node name="end_mode_3_description" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="mode_3_desc_still" type="Sprite2D" parent="end_mode_3_description"]
+z_index = 70
+texture = ExtResource("18_qb8lc")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_description #1"
+
+[node name="end_mode_3_description_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 33.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_3_desc_rev" type="Sprite2D" parent="end_mode_3_description_transition"]
+z_index = 70
+texture = ExtResource("19_4qutu")
+centered = false
+hframes = 36
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_description_transition #1"
+
+[node name="end_mode_3_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="fighter_icon" type="Sprite2D" parent="end_mode_3_progress"]
+z_index = 60
+position = Vector2(2, 2)
+texture = ExtResource("16_8us6g")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_3_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -46.0
+offset_top = 2.0
+offset_right = 210.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "FIGHTER"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_3_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 16.0
+offset_right = 209.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "IN PROGRESS"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_progress #3"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_3_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_a635ff6019")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_3_progress_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_3_progress" type="Sprite2D" parent="end_mode_3_progress_transition"]
+z_index = 70
+texture = ExtResource("20_tsrt7")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_progress_transition #1"
+
+[node name="end_mode_3_total" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="fighter_icon" type="Sprite2D" parent="end_mode_3_total"]
+z_index = 60
+position = Vector2(98, 2)
+texture = ExtResource("16_8us6g")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_total #1"
+
+[node name="Label" type="Label" parent="end_mode_3_total"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_total #2"
+
+[node name="Label_2" type="Label" parent="end_mode_3_total"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_total #3"
+
+[node name="Label_3" type="Label" parent="end_mode_3_total"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "+(bomb_number_adv) CONSUMEABLE"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "bomb_number_adv"
+template_string = "+%s CONSUMEABLE"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_total #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_3_total"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_deb04e4047")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_3_total_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="fighter_icon" type="Sprite2D" parent="end_mode_3_total_progress"]
+z_index = 60
+position = Vector2(98, 2)
+texture = ExtResource("16_8us6g")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_total_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_3_total_progress"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_total_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_3_total_progress"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_total_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_3_total_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "(modeshotremaining) REMAINING"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modeshotremaining"
+template_string = "%s REMAINING"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_3_total_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_3_total_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_8cb5730788")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_4_completed" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="Label" type="Label" parent="end_mode_4_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -46.0
+offset_top = -2.0
+offset_right = 210.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "SMOKE"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_completed #1"
+
+[node name="Label_2" type="Label" parent="end_mode_4_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -46.0
+offset_top = 9.0
+offset_right = 210.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "GENERATOR"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_completed #2"
+
+[node name="smokde_icon" type="Sprite2D" parent="end_mode_4_completed"]
+z_index = 60
+position = Vector2(4, 5)
+texture = ExtResource("21_c2k8u")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_completed #3"
+
+[node name="Label_3" type="Label" parent="end_mode_4_completed"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 20.0
+offset_right = 209.0
+offset_bottom = 84.0
+grow_horizontal = 2
+text = "COMPLETED"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_completed #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_4_completed"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_242bfd9e5a")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_4_completed_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_4_completed" type="Sprite2D" parent="end_mode_4_completed_transition"]
+z_index = 70
+texture = ExtResource("22_sghhm")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_completed_transition #1"
+
+[node name="end_mode_4_description" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="mode_4_desc_still" type="Sprite2D" parent="end_mode_4_description"]
+z_index = 70
+texture = ExtResource("23_6q0wa")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_description #1"
+
+[node name="end_mode_4_description_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 33.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_4_desc_rev" type="Sprite2D" parent="end_mode_4_description_transition"]
+z_index = 70
+texture = ExtResource("24_u5xf0")
+centered = false
+hframes = 45
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_description_transition #1"
+
+[node name="end_mode_4_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="smokde_icon" type="Sprite2D" parent="end_mode_4_progress"]
+z_index = 60
+position = Vector2(4, 5)
+texture = ExtResource("21_c2k8u")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_4_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -46.0
+offset_top = -2.0
+offset_right = 210.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "SMOKE"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_4_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -46.0
+offset_top = 9.0
+offset_right = 210.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "GENERATOR"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_4_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 20.0
+offset_right = 209.0
+offset_bottom = 84.0
+grow_horizontal = 2
+text = "IN PROGRESS"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_4_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_a0e43e9dd3")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_4_progress_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_4_progress" type="Sprite2D" parent="end_mode_4_progress_transition"]
+z_index = 70
+texture = ExtResource("25_qxuwe")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_progress_transition #1"
+
+[node name="end_mode_4_total" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="smokde_icon" type="Sprite2D" parent="end_mode_4_total"]
+z_index = 60
+position = Vector2(100, 5)
+texture = ExtResource("21_c2k8u")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_total #1"
+
+[node name="Label" type="Label" parent="end_mode_4_total"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_total #2"
+
+[node name="Label_2" type="Label" parent="end_mode_4_total"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_total #3"
+
+[node name="Label_3" type="Label" parent="end_mode_4_total"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "+(bomb_number_adv) CONSUMEABLE"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "bomb_number_adv"
+template_string = "+%s CONSUMEABLE"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_total #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_4_total"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_1d6549142e")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_4_total_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="smokde_icon" type="Sprite2D" parent="end_mode_4_total_progress"]
+z_index = 60
+position = Vector2(100, 5)
+texture = ExtResource("21_c2k8u")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_total_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_4_total_progress"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_total_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_4_total_progress"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_total_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_4_total_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "(modeshotremaining) REMAINING"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modeshotremaining"
+template_string = "%s REMAINING"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_4_total_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_4_total_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_7f6cb6574a")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_5_completed" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="Label" type="Label" parent="end_mode_5_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 2.0
+offset_right = 209.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "ENGINE BOOST"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_completed #1"
+
+[node name="engine_icon" type="Sprite2D" parent="end_mode_5_completed"]
+z_index = 60
+position = Vector2(2, 2)
+texture = ExtResource("26_no1re")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_completed #2"
+
+[node name="Label_2" type="Label" parent="end_mode_5_completed"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 16.0
+offset_right = 209.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "COMPLETED"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_completed #3"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_5_completed"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_f7167859e6")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_5_completed_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_5_completed" type="Sprite2D" parent="end_mode_5_completed_transition"]
+z_index = 70
+texture = ExtResource("27_ajqxc")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_completed_transition #1"
+
+[node name="end_mode_5_description" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="mode_5_desc_still" type="Sprite2D" parent="end_mode_5_description"]
+z_index = 70
+texture = ExtResource("28_2hotv")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_description #1"
+
+[node name="end_mode_5_description_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 33.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_5_desc_rev" type="Sprite2D" parent="end_mode_5_description_transition"]
+z_index = 70
+texture = ExtResource("29_1xlgb")
+centered = false
+hframes = 39
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_description_transition #1"
+
+[node name="end_mode_5_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="engine_icon" type="Sprite2D" parent="end_mode_5_progress"]
+z_index = 60
+position = Vector2(2, 2)
+texture = ExtResource("26_no1re")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_5_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 2.0
+offset_right = 209.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "ENGINE BOOST"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_5_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 16.0
+offset_right = 209.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "IN PROGRESS"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_progress #3"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_5_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_09084391e5")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_5_progress_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_5_progress" type="Sprite2D" parent="end_mode_5_progress_transition"]
+z_index = 70
+texture = ExtResource("30_q6igu")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_progress_transition #1"
+
+[node name="end_mode_5_total" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="engine_icon" type="Sprite2D" parent="end_mode_5_total"]
+z_index = 60
+position = Vector2(98, 2)
+texture = ExtResource("26_no1re")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_total #1"
+
+[node name="Label" type="Label" parent="end_mode_5_total"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_total #2"
+
+[node name="Label_2" type="Label" parent="end_mode_5_total"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_total #3"
+
+[node name="Label_3" type="Label" parent="end_mode_5_total"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "+(bomb_number_adv) CONSUMEABLE"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "bomb_number_adv"
+template_string = "+%s CONSUMEABLE"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_total #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_5_total"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_4dc6d10536")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_5_total_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="engine_icon" type="Sprite2D" parent="end_mode_5_total_progress"]
+z_index = 60
+position = Vector2(98, 2)
+texture = ExtResource("26_no1re")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_total_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_5_total_progress"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_total_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_5_total_progress"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_total_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_5_total_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "(modeshotremaining) REMAINING"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modeshotremaining"
+template_string = "%s REMAINING"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_5_total_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_5_total_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_49d4406314")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_6_completed" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="Label" type="Label" parent="end_mode_6_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = -2.0
+offset_right = 209.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "HYDROACOUSTIC"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_completed #1"
+
+[node name="Label_2" type="Label" parent="end_mode_6_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 9.0
+offset_right = 209.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "SEARCH"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_completed #2"
+
+[node name="hydro_icon" type="Sprite2D" parent="end_mode_6_completed"]
+z_index = 60
+position = Vector2(2, 2)
+texture = ExtResource("31_47i8i")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_completed #3"
+
+[node name="Label_3" type="Label" parent="end_mode_6_completed"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 20.0
+offset_right = 209.0
+offset_bottom = 84.0
+grow_horizontal = 2
+text = "COMPLETED"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_completed #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_6_completed"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_24f5c7f183")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_6_completed_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_6_completed" type="Sprite2D" parent="end_mode_6_completed_transition"]
+z_index = 70
+texture = ExtResource("32_p7j2o")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_completed_transition #1"
+
+[node name="end_mode_6_description" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="mode_6_desc_still" type="Sprite2D" parent="end_mode_6_description"]
+z_index = 70
+texture = ExtResource("33_q6kbj")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_description #1"
+
+[node name="end_mode_6_description_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 33.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_6_desc_rev" type="Sprite2D" parent="end_mode_6_description_transition"]
+z_index = 70
+texture = ExtResource("34_v4f1j")
+centered = false
+hframes = 36
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_description_transition #1"
+
+[node name="end_mode_6_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="hydro_icon" type="Sprite2D" parent="end_mode_6_progress"]
+z_index = 60
+position = Vector2(2, 2)
+texture = ExtResource("31_47i8i")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_6_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = -2.0
+offset_right = 209.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "HYDROACOUSTIC"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_6_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 9.0
+offset_right = 209.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "SEARCH"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_6_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 20.0
+offset_right = 209.0
+offset_bottom = 84.0
+grow_horizontal = 2
+text = "IN PROGRESS"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_6_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_216a6f5c97")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_6_progress_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_6_progress" type="Sprite2D" parent="end_mode_6_progress_transition"]
+z_index = 70
+texture = ExtResource("35_xjtjv")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_progress_transition #1"
+
+[node name="end_mode_6_total" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="hydro_icon" type="Sprite2D" parent="end_mode_6_total"]
+z_index = 60
+position = Vector2(98, 2)
+texture = ExtResource("31_47i8i")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_total #1"
+
+[node name="Label" type="Label" parent="end_mode_6_total"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_total #2"
+
+[node name="Label_2" type="Label" parent="end_mode_6_total"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_total #3"
+
+[node name="Label_3" type="Label" parent="end_mode_6_total"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "+(bomb_number_adv) CONSUMEABLE"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "bomb_number_adv"
+template_string = "+%s CONSUMEABLE"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_total #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_6_total"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_56c2927827")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_6_total_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="hydro_icon" type="Sprite2D" parent="end_mode_6_total_progress"]
+z_index = 60
+position = Vector2(98, 2)
+texture = ExtResource("31_47i8i")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_total_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_6_total_progress"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_total_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_6_total_progress"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_total_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_6_total_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "(modeshotremaining) REMAINING"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modeshotremaining"
+template_string = "%s REMAINING"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_6_total_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_6_total_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_423acca656")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_7_completed" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="Label" type="Label" parent="end_mode_7_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -48.0
+offset_top = -2.0
+offset_right = 208.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "TORPEDO RELOAD"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_completed #1"
+
+[node name="Label_2" type="Label" parent="end_mode_7_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -46.0
+offset_top = 9.0
+offset_right = 210.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "BOOSTER"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_completed #2"
+
+[node name="torpedo_icon" type="Sprite2D" parent="end_mode_7_completed"]
+z_index = 60
+position = Vector2(3, 4)
+texture = ExtResource("36_kmh1j")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_completed #3"
+
+[node name="Label_3" type="Label" parent="end_mode_7_completed"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 20.0
+offset_right = 209.0
+offset_bottom = 84.0
+grow_horizontal = 2
+text = "COMPLETED"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_completed #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_7_completed"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_f0ce94f910")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_7_completed_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_7_completed" type="Sprite2D" parent="end_mode_7_completed_transition"]
+z_index = 70
+texture = ExtResource("37_vqnpy")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_completed_transition #1"
+
+[node name="end_mode_7_description" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="mode_7_desc_still" type="Sprite2D" parent="end_mode_7_description"]
+z_index = 70
+texture = ExtResource("38_kbp0y")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_description #1"
+
+[node name="end_mode_7_description_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 33.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_7_desc_rev" type="Sprite2D" parent="end_mode_7_description_transition"]
+z_index = 70
+texture = ExtResource("39_o6fu5")
+centered = false
+hframes = 45
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_description_transition #1"
+
+[node name="end_mode_7_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="torpedo_icon" type="Sprite2D" parent="end_mode_7_progress"]
+z_index = 60
+position = Vector2(3, 4)
+texture = ExtResource("36_kmh1j")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_7_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -48.0
+offset_top = -2.0
+offset_right = 208.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "TORPEDO RELOAD"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_7_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -46.0
+offset_top = 9.0
+offset_right = 210.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "BOOSTER"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_7_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 20.0
+offset_right = 209.0
+offset_bottom = 84.0
+grow_horizontal = 2
+text = "IN PROGRESS"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_7_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_bf5ba5323f")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_7_progress_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_7_progress" type="Sprite2D" parent="end_mode_7_progress_transition"]
+z_index = 70
+texture = ExtResource("40_0q3n3")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_progress_transition #1"
+
+[node name="end_mode_7_total" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="torpedo_icon" type="Sprite2D" parent="end_mode_7_total"]
+z_index = 60
+position = Vector2(99, 4)
+texture = ExtResource("36_kmh1j")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_total #1"
+
+[node name="Label" type="Label" parent="end_mode_7_total"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_total #2"
+
+[node name="Label_2" type="Label" parent="end_mode_7_total"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_total #3"
+
+[node name="Label_3" type="Label" parent="end_mode_7_total"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "+(bomb_number_adv) CONSUMEABLE"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "bomb_number_adv"
+template_string = "+%s CONSUMEABLE"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_total #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_7_total"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_18e781bed5")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_7_total_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="torpedo_icon" type="Sprite2D" parent="end_mode_7_total_progress"]
+z_index = 60
+position = Vector2(99, 4)
+texture = ExtResource("36_kmh1j")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_total_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_7_total_progress"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_total_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_7_total_progress"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_total_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_7_total_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "(modeshotremaining) REMAINING"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modeshotremaining"
+template_string = "%s REMAINING"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_7_total_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_7_total_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_8a5be625e4")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_8_completed" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="Label" type="Label" parent="end_mode_8_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = -2.0
+offset_right = 209.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "SURVEILLENCE"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_completed #1"
+
+[node name="Label_2" type="Label" parent="end_mode_8_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 9.0
+offset_right = 209.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "RADAR"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_completed #2"
+
+[node name="radar_icon" type="Sprite2D" parent="end_mode_8_completed"]
+z_index = 60
+position = Vector2(2, 2)
+texture = ExtResource("41_dnrhj")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_completed #3"
+
+[node name="Label_3" type="Label" parent="end_mode_8_completed"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 20.0
+offset_right = 209.0
+offset_bottom = 84.0
+grow_horizontal = 2
+text = "COMPLETED"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_completed #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_8_completed"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_31ef13d32c")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_8_completed_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_8_completed" type="Sprite2D" parent="end_mode_8_completed_transition"]
+z_index = 70
+texture = ExtResource("42_lfffr")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_completed_transition #1"
+
+[node name="end_mode_8_description" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="mode_8_desc_still" type="Sprite2D" parent="end_mode_8_description"]
+z_index = 70
+texture = ExtResource("43_siseb")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_description #1"
+
+[node name="end_mode_8_description_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 33.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_8_desc_rev" type="Sprite2D" parent="end_mode_8_description_transition"]
+z_index = 70
+texture = ExtResource("44_l2bny")
+centered = false
+hframes = 36
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_description_transition #1"
+
+[node name="end_mode_8_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="radar_icon" type="Sprite2D" parent="end_mode_8_progress"]
+z_index = 60
+position = Vector2(2, 2)
+texture = ExtResource("41_dnrhj")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_8_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = -2.0
+offset_right = 209.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "SURVEILLENCE"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_8_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 9.0
+offset_right = 209.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "RADAR"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_8_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 20.0
+offset_right = 209.0
+offset_bottom = 84.0
+grow_horizontal = 2
+text = "IN PROGRESS"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_8_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_4711323ea8")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_8_progress_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_8_progress" type="Sprite2D" parent="end_mode_8_progress_transition"]
+z_index = 70
+texture = ExtResource("45_f5qlw")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_progress_transition #1"
+
+[node name="end_mode_8_total" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="radar_icon" type="Sprite2D" parent="end_mode_8_total"]
+z_index = 60
+position = Vector2(98, 2)
+texture = ExtResource("41_dnrhj")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_total #1"
+
+[node name="Label" type="Label" parent="end_mode_8_total"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_total #2"
+
+[node name="Label_2" type="Label" parent="end_mode_8_total"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_total #3"
+
+[node name="Label_3" type="Label" parent="end_mode_8_total"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "+(bomb_number_adv) CONSUMEABLE"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "bomb_number_adv"
+template_string = "+%s CONSUMEABLE"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_total #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_8_total"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_406b15e1fa")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_8_total_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="radar_icon" type="Sprite2D" parent="end_mode_8_total_progress"]
+z_index = 60
+position = Vector2(98, 2)
+texture = ExtResource("41_dnrhj")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_total_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_8_total_progress"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_total_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_8_total_progress"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_total_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_8_total_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "(modeshotremaining) REMAINING"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modeshotremaining"
+template_string = "%s REMAINING"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_8_total_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_8_total_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_be54b70b26")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_9_completed" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="Label" type="Label" parent="end_mode_9_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -46.0
+offset_top = -2.0
+offset_right = 210.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "MAIN BATTERY"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_completed #1"
+
+[node name="Label_2" type="Label" parent="end_mode_9_completed"]
+z_index = 40
+layout_mode = 0
+offset_left = -48.0
+offset_top = 9.0
+offset_right = 208.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "RELOAD BOOSTER"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_completed #2"
+
+[node name="main_icon" type="Sprite2D" parent="end_mode_9_completed"]
+z_index = 60
+position = Vector2(3, 3)
+texture = ExtResource("46_udntb")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_completed #3"
+
+[node name="Label_3" type="Label" parent="end_mode_9_completed"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 20.0
+offset_right = 209.0
+offset_bottom = 84.0
+grow_horizontal = 2
+text = "COMPLETED"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_completed #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_9_completed"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_5f746d0af0")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_9_completed_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_9_completed" type="Sprite2D" parent="end_mode_9_completed_transition"]
+z_index = 70
+texture = ExtResource("47_mwe4e")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_completed_transition #1"
+
+[node name="end_mode_9_description" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="mode_9_desc_still" type="Sprite2D" parent="end_mode_9_description"]
+z_index = 70
+texture = ExtResource("48_x88bt")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_description #1"
+
+[node name="end_mode_9_description_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 33.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_9_desc_rev" type="Sprite2D" parent="end_mode_9_description_transition"]
+z_index = 70
+texture = ExtResource("49_sdsd0")
+centered = false
+hframes = 45
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_description_transition #1"
+
+[node name="end_mode_9_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="main_icon" type="Sprite2D" parent="end_mode_9_progress"]
+z_index = 60
+position = Vector2(3, 3)
+texture = ExtResource("46_udntb")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_9_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -46.0
+offset_top = -2.0
+offset_right = 210.0
+offset_bottom = 62.0
+grow_horizontal = 2
+text = "MAIN BATTERY"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_9_progress"]
+z_index = 40
+layout_mode = 0
+offset_left = -48.0
+offset_top = 9.0
+offset_right = 208.0
+offset_bottom = 73.0
+grow_horizontal = 2
+text = "RELOAD BOOSTER"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_9_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 40
+layout_mode = 0
+offset_left = -47.0
+offset_top = 20.0
+offset_right = 209.0
+offset_bottom = 84.0
+grow_horizontal = 2
+text = "IN PROGRESS"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_9_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_82307dd870")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_9_progress_transition" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+metadata/anim_fps = 20.0
+metadata/anim_hide_at_end = false
+
+[node name="mode_9_progress" type="Sprite2D" parent="end_mode_9_progress_transition"]
+z_index = 70
+texture = ExtResource("50_1kdxa")
+centered = false
+hframes = 27
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_progress_transition #1"
+
+[node name="end_mode_9_total" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="main_icon" type="Sprite2D" parent="end_mode_9_total"]
+z_index = 60
+position = Vector2(99, 3)
+texture = ExtResource("46_udntb")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_total #1"
+
+[node name="Label" type="Label" parent="end_mode_9_total"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_total #2"
+
+[node name="Label_2" type="Label" parent="end_mode_9_total"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_total #3"
+
+[node name="Label_3" type="Label" parent="end_mode_9_total"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "+(bomb_number_adv) CONSUMEABLE"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "bomb_number_adv"
+template_string = "+%s CONSUMEABLE"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_total #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_9_total"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_6892e850fe")
+}
+metadata/mpf_animations = true
+
+[node name="end_mode_9_total_progress" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ux5v1")
+animation_player = NodePath("MPFAnimations")
+metadata/mpf_source = "config/support/config_support_mode_end.yaml"
+
+[node name="main_icon" type="Sprite2D" parent="end_mode_9_total_progress"]
+z_index = 60
+position = Vector2(99, 3)
+texture = ExtResource("46_udntb")
+centered = false
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_total_progress #1"
+
+[node name="Label" type="Label" parent="end_mode_9_total_progress"]
+self_modulate = Color(0, 1, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 63.0
+grow_horizontal = 2
+text = "TOTAL"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_total_progress #2"
+
+[node name="Label_2" type="Label" parent="end_mode_9_total_progress"]
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "(modetotal)"
+label_settings = ExtResource("3_tq5n8")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modetotal"
+comma_separate = true
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_total_progress #3"
+
+[node name="Label_3" type="Label" parent="end_mode_9_total_progress"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 50
+layout_mode = 0
+offset_left = -80.0
+offset_top = 23.0
+offset_right = 176.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "(modeshotremaining) REMAINING"
+label_settings = ExtResource("10_xy022")
+horizontal_alignment = 1
+script = ExtResource("9_fi2yu")
+variable_name = "modeshotremaining"
+template_string = "%s REMAINING"
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "config/support/config_support_mode_end.yaml: end_mode_9_total_progress #4"
+
+[node name="MPFAnimations" type="AnimationPlayer" parent="end_mode_9_total_progress"]
+editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+libraries = {
+&"": SubResource("lib_c97c75e211")
+}
+metadata/mpf_animations = true

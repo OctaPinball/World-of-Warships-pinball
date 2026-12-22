@@ -82,27 +82,28 @@ show_player:
       loops: 0
       priority: 400
 
-widgets:
-  mode_1_shot_made_score_widget:
-      - type: text
-        text: (m1value)
-        style: small
-        anchor_y: bottom
-        y: bottom+2
-        z: 2
-        round_anchor_x: left
-        round_anchor_y: top
-        number_grouping: true
-        min_digits: 2
-        animations:
-          add_to_slide:
-            - property: opacity
-              value: 0
-              duration: 0.1s
-              easing: in_out_expo
-            - property: opacity
-              timing: after_previous
-              value: 1
-              duration: 0.1s
-              easing: in_out_expo
-              repeat: true
+#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
+#~ widgets:
+#~   mode_1_shot_made_score_widget:
+#~       - type: text
+#~         text: (m1value)
+#~         style: small
+#~         anchor_y: bottom
+#~         y: bottom+2
+#~         z: 2
+#~         round_anchor_x: left
+#~         round_anchor_y: top
+#~         number_grouping: true
+#~         min_digits: 2
+#~         animations:
+#~           add_to_slide:
+#~             - property: opacity
+#~               value: 0
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~             - property: opacity
+#~               timing: after_previous
+#~               value: 1
+#~               duration: 0.1s
+#~               easing: in_out_expo
+#~               repeat: true

@@ -1,4 +1,6 @@
 #show_version=6
+# Sound volumes (2026-12-22) moved here from the old mpf-mc sounds: section
+# (config/primary/config_sound_music.yaml); without bus: a sound plays on sfx.
 - time: 0
   sounds:
     shoot_1:
@@ -7,4 +9,5 @@
   sounds:
     far_explosion_3:
       loops: 0
+      volume: 0.9
 

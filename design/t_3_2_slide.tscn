@@ -1,0 +1,69 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_mp3qe"]
+[ext_resource type="Texture2D" path="res://images/cm_3_2.png" id="2_gb0rl"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="3_bn60v"]
+[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="4_sw83d"]
+
+[node name="t_3_2_slide" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_mp3qe")
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="cm_3_2" type="Sprite2D" parent="."]
+texture = ExtResource("2_gb0rl")
+centered = false
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_2_slide #1"
+
+[node name="Label" type="Label" parent="."]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 0
+offset_left = -48.0
+offset_right = 208.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "AMMO EXPERT"
+label_settings = ExtResource("3_bn60v")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_2_slide #2"
+
+[node name="Label_2" type="Label" parent="."]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -38.0
+offset_right = 208.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "HOLD 1/2"
+label_settings = ExtResource("4_sw83d")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 5.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_2_slide #3"
+
+[node name="Label_3" type="Label" parent="."]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -29.0
+offset_right = 208.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "DMG VALUE"
+label_settings = ExtResource("4_sw83d")
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/mpf_ink_shift = 5.0
+metadata/mpf_source = "modes/commander_skill/config/commander_skill.yaml: t_3_2_slide #4"

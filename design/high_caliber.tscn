@@ -1,0 +1,1755 @@
+[gd_scene load_steps=72 format=3 uid="uid://cxmhjutr35ww"]
+
+[ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_fe0ex"]
+[ext_resource type="LabelSettings" uid="uid://bhlkpxr6drej3" path="res://fonts/font_8_m.tres" id="2_2dy3w"]
+[ext_resource type="Script" uid="uid://d4ky3s4bg1ouq" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="2_ehg3t"]
+[ext_resource type="Texture2D" uid="uid://c8ps5nfmvcvq4" path="res://images/hc_1.png" id="3_52yrp"]
+[ext_resource type="Script" uid="uid://bfvhmv2eirpua" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3_fqsb8"]
+[ext_resource type="Texture2D" uid="uid://c45pjrnllj11f" path="res://images/hc_2.png" id="4_7aryq"]
+[ext_resource type="Texture2D" uid="uid://coq0qjhduqq4e" path="res://images/hc_3.png" id="5_5krbj"]
+[ext_resource type="Texture2D" uid="uid://cfx3fs6g216su" path="res://images/hc_4.png" id="6_2dy3w"]
+[ext_resource type="Texture2D" uid="uid://doo35se0kgk5t" path="res://images/hc_5.png" id="7_fqsb8"]
+[ext_resource type="Texture2D" uid="uid://b3l6vdc6m77g" path="res://images/hc_6.png" id="8_7r2uw"]
+[ext_resource type="Texture2D" uid="uid://c0jdmejrajuoa" path="res://images/sec_ap_1_shell_spritesheet.png" id="11_7r2uw"]
+[ext_resource type="Texture2D" uid="uid://bpwq47rff3fke" path="res://images/sec_he_2_shell_2_spritesheet.png" id="11_qle7i"]
+[ext_resource type="Texture2D" uid="uid://ce1bxbeh5dbku" path="res://images/sec_ap_1_shell_2_spritesheet.png" id="12_7f5ty"]
+[ext_resource type="Texture2D" uid="uid://d30nmp6gmll8l" path="res://images/sec_ap_2_shell_2_spritesheet.png" id="12_g10dq"]
+[ext_resource type="Texture2D" uid="uid://daigbjjnc4f67" path="res://images/sec_he_1_shell_spritesheet.png" id="12_otsai"]
+[ext_resource type="Texture2D" uid="uid://c4ao1lhcmk8xg" path="res://images/sec_he_2_shell_spritesheet.png" id="13_a3ke7"]
+[ext_resource type="Texture2D" uid="uid://cci4h1dgd8kxd" path="res://images/sec_ap_2_shell_spritesheet.png" id="14_8mwst"]
+[ext_resource type="Texture2D" uid="uid://u7wctao1s7ka" path="res://images/fire_start_spritesheet.png" id="14_i7efy"]
+[ext_resource type="Texture2D" uid="uid://b0by4futp1t4b" path="res://images/sec_he_1_shell_2_spritesheet.png" id="15_db6mc"]
+[ext_resource type="Texture2D" uid="uid://coohbbsyu5wkc" path="res://images/fire_start_2_spritesheet.png" id="20_g10dq"]
+[ext_resource type="Texture2D" uid="uid://dfrqy614t2wmv" path="res://images/kulso_agyu_spritesheet.png" id="21_8v4cd"]
+[ext_resource type="Texture2D" uid="uid://cd78v3ae8k4m4" path="res://images/kulso_agyu_marad.png" id="22_p48wj"]
+[ext_resource type="Texture2D" uid="uid://bnh73fuylkajt" path="res://images/kozep_agyu_spritesheet.png" id="23_cfn15"]
+[ext_resource type="Texture2D" uid="uid://cwll5uieeplqp" path="res://images/kozep_agyu_marad.png" id="24_sn3xr"]
+[ext_resource type="Texture2D" uid="uid://cyo4rke1udfcq" path="res://images/belso_agyu_spritesheet.png" id="25_nb3pl"]
+[ext_resource type="Texture2D" uid="uid://c2g0k2me15t1k" path="res://images/belso_agyu_marad.png" id="26_sx6av"]
+[ext_resource type="Texture2D" uid="uid://cqnje32xnyy1t" path="res://images/belso_agyu_2_spritesheet.png" id="27_nbqv4"]
+[ext_resource type="Texture2D" uid="uid://cou2ohs23hde4" path="res://images/belso_agyu_marad_2.png" id="28_mvmgy"]
+[ext_resource type="Texture2D" uid="uid://ck4a1v2y3rof6" path="res://images/kozep_agyu_2_spritesheet.png" id="29_jwjbu"]
+[ext_resource type="Texture2D" uid="uid://1nsucwhtx6x" path="res://images/kozep_agyu_marad_2.png" id="30_671td"]
+[ext_resource type="Texture2D" uid="uid://lr58vtc5w5pu" path="res://images/kulso_agyu_2_spritesheet.png" id="31_hgg7p"]
+[ext_resource type="Texture2D" uid="uid://gv0diqpbtgb" path="res://images/kulso_agyu_marad_2.png" id="32_tn24r"]
+[ext_resource type="Texture2D" uid="uid://clfwqiifv2pg5" path="res://images/DOUBLE JACKPOT.png" id="33_2xpnt"]
+[ext_resource type="Texture2D" uid="uid://dtllupwj3bpxp" path="res://images/small_explosion_spritesheet.png" id="34_so1l5"]
+[ext_resource type="Texture2D" uid="uid://4do5468hsfs8" path="res://images/small_explosion_2_spritesheet.png" id="35_aknax"]
+[ext_resource type="Texture2D" uid="uid://d0d4d8b61b3bn" path="res://images/kulso_felepitmeny_spritesheet.png" id="36_3v405"]
+[ext_resource type="Texture2D" uid="uid://bnt0mplkp36ep" path="res://images/kozep_felepitmeny_spritesheet.png" id="37_v1rxw"]
+[ext_resource type="Texture2D" uid="uid://c67fmfrnkdf0r" path="res://images/belso_felepitmeny_spritesheet.png" id="38_jy8lp"]
+[ext_resource type="Texture2D" uid="uid://f8a5tjji1rvd" path="res://images/belso_felepitmeny_2_spritesheet.png" id="39_8dnnk"]
+[ext_resource type="Texture2D" uid="uid://b2fahyu328ayo" path="res://images/kozep_felepitmeny_2_spritesheet.png" id="40_87wsk"]
+[ext_resource type="Texture2D" uid="uid://cqqm6cwxxg2vv" path="res://images/kulso_felepitmeny_2_spritesheet.png" id="41_qda4f"]
+[ext_resource type="Texture2D" uid="uid://bri04k0pboofp" path="res://images/fire_spritesheet.png" id="42_tdrwj"]
+[ext_resource type="Texture2D" uid="uid://b2d32g00jpjbh" path="res://images/fire_2_spritesheet.png" id="43_1iphu"]
+[ext_resource type="Texture2D" uid="uid://djt3fsocochb0" path="res://images/kulso_hajotest.png" id="44_8h1yx"]
+[ext_resource type="Texture2D" uid="uid://bgwjdvlij48nf" path="res://images/kozep_hajotest.png" id="45_l11dr"]
+[ext_resource type="Texture2D" uid="uid://ckbh1n2c4uksu" path="res://images/belso_hajotest.png" id="46_8efd1"]
+[ext_resource type="Texture2D" uid="uid://xd54jscpc1w2" path="res://images/kozep_hajotest_2.png" id="47_ej74b"]
+[ext_resource type="Texture2D" uid="uid://ccbpyuu4q36uo" path="res://images/kulso_hajotest_2.png" id="48_qx1m1"]
+[ext_resource type="Texture2D" uid="uid://che4e53df0t88" path="res://images/kulso_izzo_spritesheet.png" id="49_wdsv3"]
+[ext_resource type="Texture2D" uid="uid://buaa5net8lrsv" path="res://images/kozep_izzo_spritesheet.png" id="50_jvvyg"]
+[ext_resource type="Texture2D" uid="uid://bdw0wfmhcul6p" path="res://images/belso_izzo_spritesheet.png" id="51_xqmkh"]
+[ext_resource type="Texture2D" uid="uid://bfkv3x72bbhun" path="res://images/belso_izzo_2_spritesheet.png" id="52_r38af"]
+[ext_resource type="Texture2D" uid="uid://byoa2h265i7nl" path="res://images/kozep_izzo_2_spritesheet.png" id="53_3dvue"]
+[ext_resource type="Texture2D" uid="uid://dq8s0d1rjj8o7" path="res://images/kulso_izzo_2_spritesheet.png" id="54_ynh5c"]
+[ext_resource type="Texture2D" uid="uid://bm1yqne4j8iwv" path="res://images/kulso_hatso_agyu.png" id="55_cobha"]
+[ext_resource type="Texture2D" uid="uid://bloaqc3gcfecv" path="res://images/kulso_hatso_agyu_2.png" id="56_bbuth"]
+[ext_resource type="Texture2D" uid="uid://dcdola4o7ggq6" path="res://images/JACKPOT.png" id="57_jdaw2"]
+[ext_resource type="Texture2D" uid="uid://cxxk0pes4duv0" path="res://images/kulso_muzzle_flash_spritesheet.png" id="58_opjtr"]
+[ext_resource type="Texture2D" uid="uid://dmlj0mj1xsq8u" path="res://images/kozep_muzzle_flash_spritesheet.png" id="59_wih77"]
+[ext_resource type="Texture2D" uid="uid://bsbtaurtta8ot" path="res://images/belso_muzzle_flash_spritesheet.png" id="60_cmkl6"]
+[ext_resource type="Texture2D" uid="uid://61h7qll4luh1" path="res://images/kozep_muzzle_flash_2_spritesheet.png" id="61_ttudd"]
+[ext_resource type="Texture2D" uid="uid://cf8ykmo8qmxsd" path="res://images/kulso_muzzle_flash_2_spritesheet.png" id="62_4l42x"]
+[ext_resource type="Texture2D" uid="uid://8b03wr3r0uu0" path="res://images/explosion_spritesheet.png" id="63_r2s8j"]
+[ext_resource type="Texture2D" uid="uid://bi4wkpksinov" path="res://images/explosion_2_spritesheet.png" id="64_pblou"]
+[ext_resource type="Texture2D" uid="uid://dcahfg1tjnr54" path="res://images/shell_spritesheet.png" id="65_ke3ml"]
+[ext_resource type="Texture2D" uid="uid://bju6x5dlabdmv" path="res://images/shell_2_spritesheet.png" id="66_1oekv"]
+[ext_resource type="Texture2D" uid="uid://bbaxovn7c3crb" path="res://images/shell_double_spritesheet.png" id="67_uxdrb"]
+[ext_resource type="Texture2D" uid="uid://bksktmw6tkrrp" path="res://images/shell_double_2_spritesheet.png" id="68_bd72a"]
+[ext_resource type="Texture2D" uid="uid://ch224lpjddugm" path="res://images/shell_triple_spritesheet.png" id="69_d5xvd"]
+[ext_resource type="Texture2D" uid="uid://yu85l433y55j" path="res://images/shell_triple_2_spritesheet.png" id="70_jfk7x"]
+[ext_resource type="Texture2D" uid="uid://dx14gktkviaia" path="res://images/TRIPLE JACKPOT.png" id="71_acfts"]
+
+[node name="high_caliber" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_fe0ex")
+metadata/_custom_type_script = "uid://dru3usokwlhd3"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="hc_score" type="Control" parent="."]
+z_index = 40
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Label" type="Label" parent="hc_score"]
+layout_mode = 0
+offset_top = 10.0
+offset_right = 128.0
+offset_bottom = 36.0
+text = "123,234,756,234"
+label_settings = ExtResource("2_2dy3w")
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("3_fqsb8")
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+
+[node name="hc_1" type="Control" parent="."]
+z_index = 30
+anchors_preset = 0
+offset_top = -1.0
+offset_right = 40.0
+offset_bottom = 39.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="hc_1"]
+texture = ExtResource("3_52yrp")
+centered = false
+
+[node name="hc_2" type="Control" parent="."]
+z_index = 30
+anchors_preset = 0
+offset_top = -1.0
+offset_right = 40.0
+offset_bottom = 39.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="hc_2"]
+position = Vector2(21, 0)
+texture = ExtResource("4_7aryq")
+centered = false
+
+[node name="hc_3" type="Control" parent="."]
+z_index = 30
+anchors_preset = 0
+offset_top = -1.0
+offset_right = 40.0
+offset_bottom = 39.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="hc_3"]
+position = Vector2(42, 0)
+texture = ExtResource("5_5krbj")
+centered = false
+
+[node name="hc_4" type="Control" parent="."]
+z_index = 30
+anchors_preset = 0
+offset_top = -1.0
+offset_right = 40.0
+offset_bottom = 39.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="hc_4"]
+position = Vector2(64, 0)
+texture = ExtResource("6_2dy3w")
+centered = false
+
+[node name="hc_5" type="Control" parent="."]
+z_index = 30
+anchors_preset = 0
+offset_top = -1.0
+offset_right = 40.0
+offset_bottom = 39.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="hc_5"]
+position = Vector2(86, 0)
+texture = ExtResource("7_fqsb8")
+centered = false
+
+[node name="hc_6" type="Control" parent="."]
+z_index = 30
+anchors_preset = 0
+offset_top = -1.0
+offset_right = 40.0
+offset_bottom = 39.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="hc_6"]
+position = Vector2(107, 0)
+texture = ExtResource("8_7r2uw")
+centered = false
+
+[node name="sec_shell_12" type="Control" parent="."]
+z_index = 35
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="sec_shell_12"]
+position = Vector2(91, 8)
+texture = ExtResource("11_qle7i")
+centered = false
+hframes = 10
+
+[node name="sec_shell_11" type="Control" parent="."]
+z_index = 35
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="sec_shell_11"]
+position = Vector2(80, 0)
+texture = ExtResource("12_g10dq")
+centered = false
+hframes = 10
+
+[node name="sec_shell_10" type="Control" parent="."]
+z_index = 35
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="sec_shell_10"]
+position = Vector2(115, 2)
+texture = ExtResource("12_g10dq")
+centered = false
+hframes = 10
+
+[node name="sec_shell_9" type="Control" parent="."]
+z_index = 35
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="sec_shell_9"]
+position = Vector2(105, 4)
+texture = ExtResource("11_qle7i")
+centered = false
+hframes = 10
+
+[node name="sec_shell_8" type="Control" parent="."]
+z_index = 35
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="sec_shell_8"]
+position = Vector2(38, 8)
+texture = ExtResource("13_a3ke7")
+centered = false
+hframes = 10
+
+[node name="sec_shell_7" type="Control" parent="."]
+z_index = 35
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="sec_shell_7"]
+position = Vector2(42, 0)
+texture = ExtResource("14_8mwst")
+centered = false
+hframes = 10
+
+[node name="sec_shell_6" type="Control" parent="."]
+z_index = 35
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="sec_shell_6"]
+position = Vector2(13, 4)
+texture = ExtResource("14_8mwst")
+centered = false
+hframes = 10
+
+[node name="sec_shell_5" type="Control" parent="."]
+z_index = 35
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="sec_shell_5"]
+position = Vector2(18, 0)
+texture = ExtResource("13_a3ke7")
+centered = false
+hframes = 10
+
+[node name="sec_shell_4" type="Control" parent="."]
+z_index = 35
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="sec_shell_4"]
+position = Vector2(77, 5)
+texture = ExtResource("15_db6mc")
+centered = false
+hframes = 10
+
+[node name="sec_shell_3" type="Control" parent="."]
+z_index = 35
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="sec_shell_3"]
+position = Vector2(67, 5)
+texture = ExtResource("12_7f5ty")
+centered = false
+hframes = 10
+
+[node name="sec_shell_1" type="Control" parent="."]
+z_index = 35
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="sec_shell_1"]
+position = Vector2(60, 0)
+texture = ExtResource("11_7r2uw")
+centered = false
+hframes = 10
+
+[node name="sec_shell_2" type="Control" parent="."]
+z_index = 35
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+
+[node name="Sprite2D" type="Sprite2D" parent="sec_shell_2"]
+position = Vector2(57, 5)
+texture = ExtResource("12_otsai")
+centered = false
+hframes = 10
+
+[node name="fire_start_1" type="Control" parent="."]
+z_index = 70
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+metadata/anim_fps = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="fire_start_1"]
+position = Vector2(6, 10)
+texture = ExtResource("14_i7efy")
+centered = false
+hframes = 3
+
+[node name="fire_start_2" type="Control" parent="."]
+z_index = 70
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+metadata/anim_fps = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="fire_start_2"]
+position = Vector2(27, 0)
+texture = ExtResource("14_i7efy")
+centered = false
+hframes = 3
+
+[node name="fire_start_3" type="Control" parent="."]
+z_index = 70
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+metadata/anim_fps = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="fire_start_3"]
+position = Vector2(49, -1)
+texture = ExtResource("14_i7efy")
+centered = false
+hframes = 3
+
+[node name="fire_start_4" type="Control" parent="."]
+z_index = 70
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+metadata/anim_fps = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="fire_start_4"]
+position = Vector2(67, -1)
+texture = ExtResource("20_g10dq")
+centered = false
+hframes = 3
+
+[node name="fire_start_5" type="Control" parent="."]
+z_index = 70
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+metadata/anim_fps = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="fire_start_5"]
+position = Vector2(89, 0)
+texture = ExtResource("20_g10dq")
+centered = false
+hframes = 3
+
+[node name="fire_start_6" type="Control" parent="."]
+z_index = 70
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ehg3t")
+metadata/_custom_type_script = "uid://d4ky3s4bg1ouq"
+metadata/anim_fps = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="fire_start_6"]
+position = Vector2(111, 10)
+texture = ExtResource("20_g10dq")
+centered = false
+hframes = 3
+
+[node name="agyu_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="kulso_agyu" type="Sprite2D" parent="agyu_1"]
+z_index = 65
+position = Vector2(12, 23)
+texture = ExtResource("21_8v4cd")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: agyu_1 #1"
+
+[node name="agyu_1_marad" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="kulso_agyu_marad" type="Sprite2D" parent="agyu_1_marad"]
+z_index = 65
+position = Vector2(12, 23)
+texture = ExtResource("22_p48wj")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: agyu_1_marad #1"
+
+[node name="agyu_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="kozep_agyu" type="Sprite2D" parent="agyu_2"]
+z_index = 65
+position = Vector2(28, 9)
+texture = ExtResource("23_cfn15")
+centered = false
+hframes = 9
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: agyu_2 #1"
+
+[node name="agyu_2_marad" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="kozep_agyu_marad" type="Sprite2D" parent="agyu_2_marad"]
+z_index = 65
+position = Vector2(28, 11)
+texture = ExtResource("24_sn3xr")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: agyu_2_marad #1"
+
+[node name="agyu_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="belso_agyu" type="Sprite2D" parent="agyu_3"]
+z_index = 65
+position = Vector2(51, 10)
+texture = ExtResource("25_nb3pl")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: agyu_3 #1"
+
+[node name="agyu_3_marad" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="belso_agyu_marad" type="Sprite2D" parent="agyu_3_marad"]
+z_index = 65
+position = Vector2(51, 10)
+texture = ExtResource("26_sx6av")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: agyu_3_marad #1"
+
+[node name="agyu_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="belso_agyu_2" type="Sprite2D" parent="agyu_4"]
+z_index = 65
+position = Vector2(68, 10)
+texture = ExtResource("27_nbqv4")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: agyu_4 #1"
+
+[node name="agyu_4_marad" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="belso_agyu_marad_2" type="Sprite2D" parent="agyu_4_marad"]
+z_index = 65
+position = Vector2(68, 10)
+texture = ExtResource("28_mvmgy")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: agyu_4_marad #1"
+
+[node name="agyu_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="kozep_agyu_2" type="Sprite2D" parent="agyu_5"]
+z_index = 65
+position = Vector2(86, 9)
+texture = ExtResource("29_jwjbu")
+centered = false
+hframes = 9
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: agyu_5 #1"
+
+[node name="agyu_5_marad" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="kozep_agyu_marad_2" type="Sprite2D" parent="agyu_5_marad"]
+z_index = 65
+position = Vector2(86, 11)
+texture = ExtResource("30_671td")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: agyu_5_marad #1"
+
+[node name="agyu_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="kulso_agyu_2" type="Sprite2D" parent="agyu_6"]
+z_index = 65
+position = Vector2(105, 23)
+texture = ExtResource("31_hgg7p")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: agyu_6 #1"
+
+[node name="agyu_6_marad" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="kulso_agyu_marad_2" type="Sprite2D" parent="agyu_6_marad"]
+z_index = 65
+position = Vector2(105, 23)
+texture = ExtResource("32_tn24r")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: agyu_6_marad #1"
+
+[node name="double_jackpot" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="DOUBLE JACKPOT" type="Sprite2D" parent="double_jackpot"]
+z_index = 75
+position = Vector2(24, 23)
+texture = ExtResource("33_2xpnt")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: double_jackpot #1"
+
+[node name="ColorRect" type="ColorRect" parent="double_jackpot"]
+z_index = 45
+layout_mode = 0
+offset_left = 22.0
+offset_top = 23.0
+offset_right = 106.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: double_jackpot #2"
+
+[node name="explosion_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="small_explosion" type="Sprite2D" parent="explosion_1"]
+z_index = 55
+position = Vector2(1, 12)
+texture = ExtResource("34_so1l5")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: explosion_1 #1"
+
+[node name="explosion_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="small_explosion" type="Sprite2D" parent="explosion_2"]
+z_index = 75
+position = Vector2(22, 3)
+texture = ExtResource("34_so1l5")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: explosion_2 #1"
+
+[node name="explosion_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="small_explosion" type="Sprite2D" parent="explosion_3"]
+z_index = 75
+position = Vector2(43, 2)
+texture = ExtResource("34_so1l5")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: explosion_3 #1"
+
+[node name="explosion_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="small_explosion_2" type="Sprite2D" parent="explosion_4"]
+z_index = 75
+position = Vector2(65, 2)
+texture = ExtResource("35_aknax")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: explosion_4 #1"
+
+[node name="explosion_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="small_explosion_2" type="Sprite2D" parent="explosion_5"]
+z_index = 75
+position = Vector2(86, 3)
+texture = ExtResource("35_aknax")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: explosion_5 #1"
+
+[node name="explosion_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="small_explosion_2" type="Sprite2D" parent="explosion_6"]
+z_index = 55
+position = Vector2(107, 12)
+texture = ExtResource("35_aknax")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: explosion_6 #1"
+
+[node name="felepitmeny_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="kulso_felepitmeny" type="Sprite2D" parent="felepitmeny_1"]
+z_index = 55
+position = Vector2(0, 8)
+texture = ExtResource("36_3v405")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: felepitmeny_1 #1"
+
+[node name="felepitmeny_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="kozep_felepitmeny" type="Sprite2D" parent="felepitmeny_2"]
+z_index = 55
+position = Vector2(21, -1)
+texture = ExtResource("37_v1rxw")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: felepitmeny_2 #1"
+
+[node name="felepitmeny_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="belso_felepitmeny" type="Sprite2D" parent="felepitmeny_3"]
+z_index = 55
+position = Vector2(43, -1)
+texture = ExtResource("38_jy8lp")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: felepitmeny_3 #1"
+
+[node name="felepitmeny_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="belso_felepitmeny_2" type="Sprite2D" parent="felepitmeny_4"]
+z_index = 55
+position = Vector2(65, -1)
+texture = ExtResource("39_8dnnk")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: felepitmeny_4 #1"
+
+[node name="felepitmeny_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="kozep_felepitmeny_2" type="Sprite2D" parent="felepitmeny_5"]
+z_index = 55
+position = Vector2(86, -1)
+texture = ExtResource("40_87wsk")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: felepitmeny_5 #1"
+
+[node name="felepitmeny_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="kulso_felepitmeny_2" type="Sprite2D" parent="felepitmeny_6"]
+z_index = 55
+position = Vector2(107, 8)
+texture = ExtResource("41_qda4f")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: felepitmeny_6 #1"
+
+[node name="fire_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+metadata/anim_fps = 5.0
+
+[node name="fire" type="Sprite2D" parent="fire_1"]
+z_index = 70
+position = Vector2(6, 9)
+texture = ExtResource("42_tdrwj")
+centered = false
+hframes = 4
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: fire_1 #1"
+
+[node name="fire_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+metadata/anim_fps = 5.0
+
+[node name="fire" type="Sprite2D" parent="fire_2"]
+z_index = 75
+position = Vector2(27, 0)
+texture = ExtResource("42_tdrwj")
+centered = false
+hframes = 4
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: fire_2 #1"
+
+[node name="fire_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+metadata/anim_fps = 5.0
+
+[node name="fire" type="Sprite2D" parent="fire_3"]
+z_index = 75
+position = Vector2(49, -1)
+texture = ExtResource("42_tdrwj")
+centered = false
+hframes = 4
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: fire_3 #1"
+
+[node name="fire_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+metadata/anim_fps = 5.0
+
+[node name="fire_2" type="Sprite2D" parent="fire_4"]
+z_index = 75
+position = Vector2(70, -1)
+texture = ExtResource("43_1iphu")
+centered = false
+hframes = 4
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: fire_4 #1"
+
+[node name="fire_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+metadata/anim_fps = 5.0
+
+[node name="fire_2" type="Sprite2D" parent="fire_5"]
+z_index = 75
+position = Vector2(92, 0)
+texture = ExtResource("43_1iphu")
+centered = false
+hframes = 4
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: fire_5 #1"
+
+[node name="fire_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+metadata/anim_fps = 5.0
+
+[node name="fire_2" type="Sprite2D" parent="fire_6"]
+z_index = 70
+position = Vector2(113, 9)
+texture = ExtResource("43_1iphu")
+centered = false
+hframes = 4
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: fire_6 #1"
+
+[node name="hajotest_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="kulso_hajotest" type="Sprite2D" parent="hajotest_1"]
+z_index = 45
+position = Vector2(3, 16)
+texture = ExtResource("44_8h1yx")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hajotest_1 #1"
+
+[node name="hajotest_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="kozep_hajotest" type="Sprite2D" parent="hajotest_2"]
+z_index = 45
+position = Vector2(26, 7)
+texture = ExtResource("45_l11dr")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hajotest_2 #1"
+
+[node name="hajotest_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="belso_hajotest" type="Sprite2D" parent="hajotest_3"]
+z_index = 45
+position = Vector2(48, 6)
+texture = ExtResource("46_8efd1")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hajotest_3 #1"
+
+[node name="hajotest_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="belso_hajotest" type="Sprite2D" parent="hajotest_4"]
+z_index = 45
+position = Vector2(69, 6)
+texture = ExtResource("46_8efd1")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hajotest_4 #1"
+
+[node name="hajotest_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="kozep_hajotest_2" type="Sprite2D" parent="hajotest_5"]
+z_index = 45
+position = Vector2(91, 7)
+texture = ExtResource("47_ej74b")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hajotest_5 #1"
+
+[node name="hajotest_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="kulso_hajotest_2" type="Sprite2D" parent="hajotest_6"]
+z_index = 45
+position = Vector2(110, 16)
+texture = ExtResource("48_qx1m1")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hajotest_6 #1"
+
+[node name="hajotest_izzo_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+metadata/anim_fps = 4.0
+
+[node name="kulso_izzo" type="Sprite2D" parent="hajotest_izzo_1"]
+z_index = 60
+position = Vector2(6, 18)
+texture = ExtResource("49_wdsv3")
+centered = false
+hframes = 3
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hajotest_izzo_1 #1"
+
+[node name="hajotest_izzo_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+metadata/anim_fps = 4.0
+
+[node name="kozep_izzo" type="Sprite2D" parent="hajotest_izzo_2"]
+z_index = 60
+position = Vector2(28, 9)
+texture = ExtResource("50_jvvyg")
+centered = false
+hframes = 3
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hajotest_izzo_2 #1"
+
+[node name="hajotest_izzo_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+metadata/anim_fps = 4.0
+
+[node name="belso_izzo" type="Sprite2D" parent="hajotest_izzo_3"]
+z_index = 60
+position = Vector2(50, 8)
+texture = ExtResource("51_xqmkh")
+centered = false
+hframes = 3
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hajotest_izzo_3 #1"
+
+[node name="hajotest_izzo_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+metadata/anim_fps = 4.0
+
+[node name="belso_izzo_2" type="Sprite2D" parent="hajotest_izzo_4"]
+z_index = 60
+position = Vector2(71, 8)
+texture = ExtResource("52_r38af")
+centered = false
+hframes = 3
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hajotest_izzo_4 #1"
+
+[node name="hajotest_izzo_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+metadata/anim_fps = 4.0
+
+[node name="kozep_izzo_2" type="Sprite2D" parent="hajotest_izzo_5"]
+z_index = 60
+position = Vector2(92, 9)
+texture = ExtResource("53_3dvue")
+centered = false
+hframes = 3
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hajotest_izzo_5 #1"
+
+[node name="hajotest_izzo_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = true
+metadata/anim_autoplay = true
+metadata/anim_fps = 4.0
+
+[node name="kulso_izzo_2" type="Sprite2D" parent="hajotest_izzo_6"]
+z_index = 60
+position = Vector2(111, 18)
+texture = ExtResource("54_ynh5c")
+centered = false
+hframes = 3
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hajotest_izzo_6 #1"
+
+[node name="hatso_agyu_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="kulso_hatso_agyu" type="Sprite2D" parent="hatso_agyu_1"]
+z_index = 50
+position = Vector2(5, 17)
+texture = ExtResource("55_cobha")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hatso_agyu_1 #1"
+
+[node name="hatso_agyu_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="kulso_hatso_agyu_2" type="Sprite2D" parent="hatso_agyu_6"]
+z_index = 50
+position = Vector2(117, 17)
+texture = ExtResource("56_bbuth")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: hatso_agyu_6 #1"
+
+[node name="jackpot" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="JACKPOT" type="Sprite2D" parent="jackpot"]
+z_index = 75
+position = Vector2(43, 23)
+texture = ExtResource("57_jdaw2")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: jackpot #1"
+
+[node name="ColorRect" type="ColorRect" parent="jackpot"]
+z_index = 45
+layout_mode = 0
+offset_left = 22.0
+offset_top = 23.0
+offset_right = 106.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: jackpot #2"
+
+[node name="muzzle_flash_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="kulso_muzzle_flash" type="Sprite2D" parent="muzzle_flash_1"]
+z_index = 65
+position = Vector2(14, 24)
+texture = ExtResource("58_opjtr")
+centered = false
+hframes = 8
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: muzzle_flash_1 #1"
+
+[node name="muzzle_flash_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="kozep_muzzle_flash" type="Sprite2D" parent="muzzle_flash_2"]
+z_index = 65
+position = Vector2(26, 16)
+texture = ExtResource("59_wih77")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: muzzle_flash_2 #1"
+
+[node name="muzzle_flash_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="belso_muzzle_flash" type="Sprite2D" parent="muzzle_flash_3"]
+z_index = 65
+position = Vector2(47, 15)
+texture = ExtResource("60_cmkl6")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: muzzle_flash_3 #1"
+
+[node name="muzzle_flash_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="belso_muzzle_flash" type="Sprite2D" parent="muzzle_flash_4"]
+z_index = 65
+position = Vector2(68, 15)
+texture = ExtResource("60_cmkl6")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: muzzle_flash_4 #1"
+
+[node name="muzzle_flash_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="kozep_muzzle_flash_2" type="Sprite2D" parent="muzzle_flash_5"]
+z_index = 65
+position = Vector2(79, 16)
+texture = ExtResource("61_ttudd")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: muzzle_flash_5 #1"
+
+[node name="muzzle_flash_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="kulso_muzzle_flash_2" type="Sprite2D" parent="muzzle_flash_6"]
+z_index = 65
+position = Vector2(105, 24)
+texture = ExtResource("62_4l42x")
+centered = false
+hframes = 8
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: muzzle_flash_6 #1"
+
+[node name="robbanas_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="explosion" type="Sprite2D" parent="robbanas_1"]
+z_index = 65
+position = Vector2(0, 9)
+texture = ExtResource("63_r2s8j")
+centered = false
+hframes = 12
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: robbanas_1 #1"
+
+[node name="robbanas_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="explosion" type="Sprite2D" parent="robbanas_2"]
+z_index = 65
+position = Vector2(20, -2)
+texture = ExtResource("63_r2s8j")
+centered = false
+hframes = 12
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: robbanas_2 #1"
+
+[node name="robbanas_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="explosion" type="Sprite2D" parent="robbanas_3"]
+z_index = 65
+position = Vector2(42, -3)
+texture = ExtResource("63_r2s8j")
+centered = false
+hframes = 12
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: robbanas_3 #1"
+
+[node name="robbanas_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="explosion" type="Sprite2D" parent="robbanas_4"]
+z_index = 65
+position = Vector2(63, -3)
+texture = ExtResource("63_r2s8j")
+centered = false
+hframes = 12
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: robbanas_4 #1"
+
+[node name="robbanas_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="explosion_2" type="Sprite2D" parent="robbanas_5"]
+z_index = 65
+position = Vector2(86, -2)
+texture = ExtResource("64_pblou")
+centered = false
+hframes = 12
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: robbanas_5 #1"
+
+[node name="robbanas_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="explosion" type="Sprite2D" parent="robbanas_6"]
+z_index = 65
+position = Vector2(106, 9)
+texture = ExtResource("63_r2s8j")
+centered = false
+hframes = 12
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: robbanas_6 #1"
+
+[node name="shell_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell" type="Sprite2D" parent="shell_1"]
+z_index = 75
+position = Vector2(8, 10)
+texture = ExtResource("65_ke3ml")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_1 #1"
+
+[node name="shell_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell" type="Sprite2D" parent="shell_2"]
+z_index = 75
+position = Vector2(29, 0)
+texture = ExtResource("65_ke3ml")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_2 #1"
+
+[node name="shell_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell" type="Sprite2D" parent="shell_3"]
+z_index = 75
+position = Vector2(50, 0)
+texture = ExtResource("65_ke3ml")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_3 #1"
+
+[node name="shell_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_2" type="Sprite2D" parent="shell_4"]
+z_index = 75
+position = Vector2(64, 0)
+texture = ExtResource("66_1oekv")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_4 #1"
+
+[node name="shell_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_2" type="Sprite2D" parent="shell_5"]
+z_index = 75
+position = Vector2(85, 0)
+texture = ExtResource("66_1oekv")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_5 #1"
+
+[node name="shell_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_2" type="Sprite2D" parent="shell_6"]
+z_index = 75
+position = Vector2(106, 10)
+texture = ExtResource("66_1oekv")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_6 #1"
+
+[node name="shell_double_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_double" type="Sprite2D" parent="shell_double_1"]
+z_index = 75
+position = Vector2(8, 10)
+texture = ExtResource("67_uxdrb")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_double_1 #1"
+
+[node name="shell_double_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_double" type="Sprite2D" parent="shell_double_2"]
+z_index = 75
+position = Vector2(29, 0)
+texture = ExtResource("67_uxdrb")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_double_2 #1"
+
+[node name="shell_double_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_double" type="Sprite2D" parent="shell_double_3"]
+z_index = 75
+position = Vector2(50, 0)
+texture = ExtResource("67_uxdrb")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_double_3 #1"
+
+[node name="shell_double_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_double_2" type="Sprite2D" parent="shell_double_4"]
+z_index = 75
+position = Vector2(64, 0)
+texture = ExtResource("68_bd72a")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_double_4 #1"
+
+[node name="shell_double_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_double_2" type="Sprite2D" parent="shell_double_5"]
+z_index = 75
+position = Vector2(85, 0)
+texture = ExtResource("68_bd72a")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_double_5 #1"
+
+[node name="shell_double_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_double_2" type="Sprite2D" parent="shell_double_6"]
+z_index = 75
+position = Vector2(106, 10)
+texture = ExtResource("68_bd72a")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_double_6 #1"
+
+[node name="shell_triple_1" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_triple" type="Sprite2D" parent="shell_triple_1"]
+z_index = 75
+position = Vector2(8, 10)
+texture = ExtResource("69_d5xvd")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_triple_1 #1"
+
+[node name="shell_triple_2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_triple" type="Sprite2D" parent="shell_triple_2"]
+z_index = 75
+position = Vector2(29, 0)
+texture = ExtResource("69_d5xvd")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_triple_2 #1"
+
+[node name="shell_triple_3" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_triple" type="Sprite2D" parent="shell_triple_3"]
+z_index = 75
+position = Vector2(50, 0)
+texture = ExtResource("69_d5xvd")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_triple_3 #1"
+
+[node name="shell_triple_4" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_triple_2" type="Sprite2D" parent="shell_triple_4"]
+z_index = 75
+position = Vector2(64, 0)
+texture = ExtResource("70_jfk7x")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_triple_4 #1"
+
+[node name="shell_triple_5" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_triple_2" type="Sprite2D" parent="shell_triple_5"]
+z_index = 75
+position = Vector2(85, 0)
+texture = ExtResource("70_jfk7x")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_triple_5 #1"
+
+[node name="shell_triple_6" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+metadata/anim_loop = false
+metadata/anim_autoplay = true
+
+[node name="shell_triple_2" type="Sprite2D" parent="shell_triple_6"]
+z_index = 75
+position = Vector2(106, 10)
+texture = ExtResource("70_jfk7x")
+centered = false
+hframes = 10
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: shell_triple_6 #1"
+
+[node name="triple_jackpot" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("2_ehg3t")
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml"
+
+[node name="TRIPLE JACKPOT" type="Sprite2D" parent="triple_jackpot"]
+z_index = 75
+position = Vector2(25, 23)
+texture = ExtResource("71_acfts")
+centered = false
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: triple_jackpot #1"
+
+[node name="ColorRect" type="ColorRect" parent="triple_jackpot"]
+z_index = 45
+layout_mode = 0
+offset_left = 22.0
+offset_top = 23.0
+offset_right = 106.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/mpf_source = "modes/hc_multiball/config/hc_multiball.yaml: triple_jackpot #2"
