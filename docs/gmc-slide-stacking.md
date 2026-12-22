@@ -147,6 +147,12 @@ slide_player:
       action: remove
 ```
 
+Example 1b, same file: `activate_super_transition_slide_1` plays `super_transition_slide_1`
+and then removes `high_caliber`. The remove used to sit in `activate_jackpot_to_super`, the event
+that starts the show posting `activate_super_transition_slide_1`: two messages, so
+`hc_super_slide` was active for 0 ms (a BLIP) and its `slide_hc_super_slide_active` played the
+`gun_*_side` widgets early.
+
 Example 2, `modes/capture_hurryup/config/capture_hurryup.yaml`: `remove_captured_slide` removes
 `capturing_slide_6` (covered) first and `captured_slide` (visible) second, so the mode stop that
 follows `slide_captured_slide_removed` has nothing left to uncover. `captured_slide` has
@@ -178,6 +184,16 @@ against the logs of 2026-12-22: the run before the fix shows the three ~55 ms fl
 
 Not every hit is a bug: a slide that is meant to show for a moment, or a `played` slide that a
 higher one covers in the next message on purpose, is fine.
+Examples from the log of 2026-12-22 17:08:
+
+- `score_single` `uncovered` for 235 / 168 ms between two `capturing_slide`s: the first one
+  expired (1 s) and the player hit the next capture shot a moment later. Game timing, not a bug.
+- `capturing_slide` `played` for 52 ms, then `capturing_slide_6`: a real bug. The last capture
+  hit played an empty `capturing_slide` (no show for count 0) in the same MPF handler that
+  starts capture_hurryup. Fixed by `advance_capturing{count > 0}` in
+  `modes/capture/config/capture.yaml`: a slide that a mode change replaces at once should not
+  be played at all.
+- `score_single` `BLIP` 0 ms when the HC super ends: see section 8 (accepted).
 
 ## 7. Equal priorities have no fixed order
 
@@ -199,12 +215,10 @@ Found by pattern or in the logs, **not fixed and not analysed further** yet:
   - `modes/port_hole_manager/config/port_hole_manager.yaml`:
     `slide_mode_4_shot_made_slide_2_removed`, `slide_container_ball_text_removed`.
   - `modes/battle_manager/config/battle_manager.yaml`: `slide_hc_start_end_removed`.
-- **`hc_super_slide` BLIP at the start of the super jackpot** (log 2026-12-22 02:31, lines
-  1802–1806): `high_caliber` is removed (`activate_jackpot_to_super` in
-  `config_support_hc.yaml`, from the show `sh_jackpot_to_super_prepare`) in a separate message
-  just before `super_transition_slide_1` is played (`sh_jackpot_to_super`, time 0). So
-  `hc_super_slide` becomes active for 0 ms and `slide_hc_super_slide_active` is posted; that event
-  plays the `gun_*_side` widgets in `hc_multiball_super.yaml`, so they may be played twice.
-  Likely fix: move the `high_caliber` remove after the play in `activate_super_transition_slide_1`.
+- **`score_single` BLIP when the HC super ends** (accepted): stopping hc_multiball_super
+  `clear`s `hc_super_slide` one message before hc_multiball's `mode_hc_multiball_started` plays
+  `high_caliber`, so `score_single` is active for 0 ms. Not visible, and nothing listens to
+  `slide_score_single_active`, so it is left as is; fixing it would mean playing `high_caliber`
+  before the super mode stops. Revisit if something starts listening to that event.
 - `slide_container_ball_text_removed` has two unordered handlers (container and
   port_hole_manager); MPF warns that their order is random.

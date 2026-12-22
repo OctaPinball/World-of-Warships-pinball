@@ -22,7 +22,10 @@ counters:
 #~   capturing_slide: []
 
 slide_player:
-  advance_capturing:
+  # Not on the last hit (count 0, 2026-12-22): that hit also completes the counter, which
+  # stops this mode and starts capture_hurryup (capturing_slide_6). capturing_slide has no
+  # show for count 0, so it was an empty black slide flashing ~50 ms before slide_6 arrived.
+  advance_capturing{count > 0}:
     capturing_slide:
       action: play
       expire: 1s

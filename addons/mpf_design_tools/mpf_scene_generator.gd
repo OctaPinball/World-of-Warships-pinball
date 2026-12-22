@@ -19,8 +19,9 @@ extends RefCounted
 ##   * MPFSlide root: the design FILE name becomes the GMC slide name
 ##     (res://design/game.tscn -> slide "game").
 ##     - Every MPFWidget that is a DIRECT child of that root becomes its own widget scene.
-##       Its NODE name in snake_case becomes the GMC widget name
-##       (PlayerScoreWidget -> "player_score_widget").
+##       Its NODE name becomes the GMC widget name: kept as it is if already a-z, 0-9, _
+##       ("mb1_aiming" stays "mb1_aiming"), otherwise converted to snake_case
+##       (PlayerScoreWidget -> "player_score_widget"). See _widget_name().
 ##     - Everything else stays in the slide.
 ##   * MPFWidget root (a SHARED widget, e.g. res://design/shared/widget_a.tscn): exactly
 ##     one widget scene, no slide. The design FILE name becomes the GMC widget name.
@@ -127,6 +128,19 @@ var warnings: PackedStringArray = []
 var _generated_animations := 0
 
 var _name_regex := RegEx.create_from_string("^[a-z0-9_]+$")
+
+
+## The GMC widget name of a widget node. A name that is already valid (a-z, 0-9, _) is
+## kept EXACTLY as it is; only other names (e.g. PascalCase "PlayerScoreWidget") are
+## converted with to_snake_case().
+## Why not always to_snake_case(): Godot's version also splits a letter from a following
+## digit, so "mb1_aiming" became "mb_1_aiming" and "m7_torpedo_1" "m_7_torpedo_1" -- the
+## yaml players ask for the original name, and GMC failed with "Unknown widget name".
+func _widget_name(node: Node) -> String:
+	var node_name := String(node.name)
+	if _name_regex.search(node_name):
+		return node_name
+	return node_name.to_snake_case()
 
 
 # --- Public entry point -------------------------------------------------------
@@ -275,7 +289,7 @@ func _build_from_widget_design_scene(path: String, root: Control) -> Array[Outpu
 	var widget_name := path.get_file().get_basename()
 	if not _name_regex.search(widget_name):
 		_error("%s: shared widget name '%s' (the file name) must be snake_case: a-z, 0-9, _." % [path, widget_name])
-	if String(root.name).to_snake_case() != widget_name:
+	if _widget_name(root) != widget_name:
 		_warn("%s: the root node is called '%s' but the file name '%s' is the widget name. Renaming the root to match." % [path, root.name, widget_name])
 
 	for node in _descendants(root):
@@ -376,7 +390,7 @@ func _check_widget(path: String, root: Node, widget: Control) -> void:
 	if widget.scene_file_path != "":
 		_error("%s is an instance of '%s'. Widgets must be authored in a design scene or instanced from a shared widget scene." % [where, widget.scene_file_path])
 
-	var widget_name := String(widget.name).to_snake_case()
+	var widget_name := _widget_name(widget)
 	if not _name_regex.search(widget_name):
 		_error("%s: generated widget name '%s' must be snake_case: a-z, 0-9, _. Rename the node." % [where, widget_name])
 
@@ -488,7 +502,7 @@ func _pack_slide(design_path: String, slide_name: String, root: Node) -> Output:
 
 
 func _pack_widget(design_path: String, widget: Control, editable_instances: Array[Node]) -> Output:
-	var widget_name := String(widget.name).to_snake_case()
+	var widget_name := _widget_name(widget)
 	var source := "%s : %s" % [design_path, widget.name]
 
 	# 1. Move the design placement into an inner layout node (see WIDGET POSITIONING).

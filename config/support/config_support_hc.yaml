@@ -10,6 +10,10 @@ slide_player:
   # over BCP and hc_super_slide would flash in between. So slide_1 gets a longer safety
   # expire and is removed in the SAME event that plays slide_2: play first, then remove
   # (one BCP message, one frame, no slide becomes active in between).
+  # high_caliber is removed here too, after the play (2026-12-22). It used to be removed by
+  # activate_jackpot_to_super, which starts sh_jackpot_to_super, whose time-0 step posts this
+  # event: two BCP messages, so hc_super_slide became the active slide for an instant in
+  # between and its slide_hc_super_slide_active started the gun_*_side widgets too early.
   activate_super_transition_slide_1:
     super_transition_slide_1:
       priority: 600
@@ -17,6 +21,8 @@ slide_player:
       transition:
         type: fade
         duration: 0.3s
+    high_caliber:
+      action: remove
   activate_super_transition_slide_2:
     super_transition_slide_2:
       priority: 610
@@ -25,9 +31,6 @@ slide_player:
         type: fade
         duration: 0.3s
     super_transition_slide_1:
-      action: remove
-  activate_jackpot_to_super:
-    high_caliber:
       action: remove
 
 #~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.

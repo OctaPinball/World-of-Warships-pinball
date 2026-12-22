@@ -104,7 +104,12 @@ instances; a plain `instantiate()` flattens them.
 
 ## Conventions
 
-- Slide and widget names must match `^[a-z0-9_]+$`. The generator enforces this.
+- Slide and widget names must match `^[a-z0-9_]+$`. The generator enforces this, and uses a
+  valid widget node name unchanged (Godot's `to_snake_case()` would turn `mb1_aiming` into
+  `mb_1_aiming`; only other names, e.g. PascalCase, are converted). After generating,
+  `tools/check_player_names.py` (venv python) lists every slide / widget the yaml players or
+  shows ask for that has no scene — otherwise that only shows at runtime as GMC's
+  "Unknown widget name".
 - Spritesheets are horizontal strips. The frame count is derivable:
   `hframes = width of <name>_spritesheet.png / width of <name>.gif`, `vframes = 1`.
 - **Frame animations always run at 10 FPS**, no exceptions. The generator creates one
