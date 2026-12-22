@@ -3,7 +3,7 @@
 # Usage (Git Bash, from the project folder): sh tools/vpin/run_all.sh [scenario names...]
 PY=/e/MPF/wows/venv/mpf/Scripts/python.exe
 V="$PY tools/vpin/vpin.py"
-names="${*:-status_report mode_7 mode_2_aa aircraft_carrier dmg_con hc hc_no_hold commander container_more_time port_hole port_hole_mode_4 bomb}"
+names="${*:-status_report mode_7 mode_2_aa aircraft_carrier dmg_con hc hc_no_hold commander container_more_time port_hole port_hole_mode_4 bomb capture battle hc_fx}"
 stamp=$(date +%H%M%S)
 for n in $names; do
   echo "################ $n"

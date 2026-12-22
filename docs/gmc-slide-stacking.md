@@ -228,8 +228,20 @@ Checked in a running game with `tools/vpin` (2026-12-22; scenarios in `tools/vpi
   (`slide_container_time_removed` played the text, a 26 ms `score_single` FLASH): the show
   `sh_container_time` hands over in one step.
 - **No flash seen:** the main hole queue (port_hole_manager phases, container award text and
-  `container_slide_end`, `scenarios/port_hole.py`) and the HC start (`slide_hc_start_end_removed`,
-  battle_manager, `scenarios/hc.py`).
+  `container_slide_end`, `scenarios/port_hole.py`).
+- **Fixed (game bug):** the battle start waited for `slide_hc_start_end_removed`, but its show
+  (then `sh_start_hc_multiball`, on `battle_will_start`) had been an empty `#TODO` since the
+  2025 rework, so the battle never started and the citadel magnet kept the ball. Now
+  `sh_battle_start` plays a placeholder text slide `battle_start` (2 s; the final battle intro
+  is still to be made, the 2021 show used the old HC intro) and its show_player posts
+  `battle_start_show_finished` when it completes (`events_when_completed`, not `_stopped`: a
+  ball end during the show must not start the battle), which starts the battle
+  (`scenarios/battle.py`, 2026-12-23).
+- **Open risk (game design):** when all ten mode achievements are completed, phase 2 of the
+  main hole queue posts `start_mode`, which starts nothing, and `select_consumable_wizard`
+  (mode_lit's `events_when_all_completed`) has no handler, so the phase would wait for
+  `mode_start_slide_end` forever. Could not be reached with vpin (a real mode end is needed);
+  from the MPF achievement code.
 - **Fixed (game bug):** phase 1 of the main hole queue waited for
   `slide_mode_4_shot_made_slide_2_removed`, but `sh_mode_4_shot_made` had been an empty `#TODO`
   since the 2025 rework, so with mode_4 running the ball stayed in the main hole. The show now

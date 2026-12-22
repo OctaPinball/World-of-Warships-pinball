@@ -26,7 +26,11 @@ event_player:
     - disable_drop_target
     - drop_target_knockdown
   s_citadel_active{device.counters.battle_counter.completed}: battle_will_start
-  slide_hc_start_end_removed:
+  # The battle starts when the battle start show has run (show_player below, 2026-12-23).
+  # Before, it waited for slide_hc_start_end_removed, a slide the old show (sh_start_hc_multiball,
+  # an empty #TODO since the 2025 rework) never played, so the battle never started and the
+  # citadel magnet kept the ball.
+  battle_start_show_finished:
     - start_battle
     - citadel_relase
 
@@ -153,6 +157,10 @@ multiballs:
     start_events: start_battle
 
 show_player:
+  # events_when_completed: only when the show has run to its end. Not events_when_stopped:
+  # that also comes when battle_manager stops during the show (ball end) and would start the
+  # battle multiball then.
   battle_will_start:
-    sh_start_hc_multiball:
+    sh_battle_start:
       loops: 0
+      events_when_completed: battle_start_show_finished

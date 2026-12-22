@@ -1,0 +1,11 @@
+#show_version=6
+# Battle start (2026-12-23): a PLACEHOLDER text slide (design/battle_start.tscn) until the final
+# battle intro. Was sh_start_hc_multiball: an empty #TODO since the 2025 rework (the 2021
+# version showed the old HC intro, which does not belong to the battle), so the battle never
+# started. When the show has run to its end, battle_manager.yaml starts the battle and releases
+# the citadel magnet (events_when_completed); its length is how long the ball waits.
+- time: 0
+  slides:
+    battle_start:
+      priority: 400
+- time: "+2"
