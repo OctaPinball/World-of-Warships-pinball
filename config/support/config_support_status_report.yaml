@@ -4,100 +4,61 @@
 #~ slides:
 #~   status_report_scores: []
 
+# Status report (finished 2026-12-22; it never worked, not in mpf-mc either: nothing played
+# status_report_scores, and its widgets went to that missing slide at game start / player
+# changes). Holding a flipper button for 3 s posts flipper_cradle -> sh_status_report
+# (game.yaml) -> +2 s activate_status_report_scores -> this slide; releasing the button
+# (flipper_cradle_release) removes it. The widgets are put on the slide each time it appears,
+# for the current number of players:
+#   1 player : the score in the middle, BALL n bottom left, FREE PLAY bottom right
+#   2-4      : the current score in the middle, one corner per player (1 top left, 2 top
+#              right, 3 bottom left, 4 bottom right) with that player's score, or the name
+#              for the player whose turn it is; BALL n / FREE PLAY stay while their corner
+#              is free (player 3's corner is BALL's, player 4's is FREE PLAY's).
 slide_player:
-  
+  activate_status_report_scores:
+    status_report_scores:
+      priority: 1600
+  flipper_cradle_release:
+    status_report_scores:
+      action: remove
 
 widget_player:
-  
-  # First event, before additional players have a chance to enter
-  game_started:
+  slide_status_report_scores_active{game.num_players == 1}:
     sr_base_score_widget:
       slide: status_report_scores
-    sr_base_level_widget:
-      slide: status_report_scores
-    sr_base_ball_widget:
-      slide: status_report_scores
-
-  # Player 2 has entered the game
-  player_added{num==2}:
+  slide_status_report_scores_active{game.num_players > 1}:
     sr_mp_score_widget:
       slide: status_report_scores
-    sr_base_level_widget:
-      slide: status_report_scores
+  slide_status_report_scores_active{game.num_players < 3}:
     sr_base_ball_widget:
       slide: status_report_scores
-    # Start with player1 name and player2 score
+  slide_status_report_scores_active{game.num_players < 4}:
+    sr_base_level_widget:
+      slide: status_report_scores
+  slide_status_report_scores_active{game.num_players >= 1 and game.num_players > 1 and current_player.number == 1}:
     sr_mp_name_widget_player_1:
       slide: status_report_scores
-    sr_mp_score_widget_player_2:
-      slide: status_report_scores
-
-
-  # Player 3 has entered the game
-  player_added{num==3}:
-    sr_mp_score_widget_player_3:
-      slide: status_report_scores
-    # Remove the "Level" widget and place the player3 score
-
-
-  # Player 4 has entered the game
-  player_added{num==4}:
-    sr_mp_score_widget_player_4:
-      slide: status_report_scores
-    # Remove the "Ball" widget and place the player4 score
-
-
-
-  #{ ... base and multi-player widgets ...}
-
-  # Player Turns: Swap scores -> names when turn starts, revert when turn ends
-  player_turn_started{number==1}:
-    sr_mp_score_widget_player_1:
-      action: remove
-      slide: status_report_scores
-    sr_mp_name_widget_player_1:
-      slide: status_report_scores
-  player_turn_ended{number==1}:
+  slide_status_report_scores_active{game.num_players >= 1 and game.num_players > 1 and current_player.number != 1}:
     sr_mp_score_widget_player_1:
       slide: status_report_scores
-    sr_mp_name_widget_player_1:
-      action: remove
-      slide: status_report_scores
-  player_turn_started{number==2}:
-    sr_mp_score_widget_player_2:
-      action: remove
-      slide: status_report_scores
+  slide_status_report_scores_active{game.num_players >= 2 and game.num_players > 1 and current_player.number == 2}:
     sr_mp_name_widget_player_2:
       slide: status_report_scores
-  player_turn_ended{number==2}:
+  slide_status_report_scores_active{game.num_players >= 2 and game.num_players > 1 and current_player.number != 2}:
     sr_mp_score_widget_player_2:
       slide: status_report_scores
-    sr_mp_name_widget_player_2:
-      action: remove
-      slide: status_report_scores
-  player_turn_started{number==3}:
-    sr_mp_score_widget_player_3:
-      action: remove
-      slide: status_report_scores
+  slide_status_report_scores_active{game.num_players >= 3 and game.num_players > 1 and current_player.number == 3}:
     sr_mp_name_widget_player_3:
       slide: status_report_scores
-  player_turn_ended{number==3}:
+  slide_status_report_scores_active{game.num_players >= 3 and game.num_players > 1 and current_player.number != 3}:
     sr_mp_score_widget_player_3:
       slide: status_report_scores
-    sr_mp_name_widget_player_3:
-      action: remove
-      slide: status_report_scores
-  player_turn_started{number==4}:
-    sr_mp_score_widget_player_4:
-      action: remove
-      slide: status_report_scores
+  slide_status_report_scores_active{game.num_players >= 4 and game.num_players > 1 and current_player.number == 4}:
     sr_mp_name_widget_player_4:
       slide: status_report_scores
-  player_turn_ended{number==4}:
+  slide_status_report_scores_active{game.num_players >= 4 and game.num_players > 1 and current_player.number != 4}:
     sr_mp_score_widget_player_4:
-      slide: status_report_scores
-    sr_mp_name_widget_player_4:
-      action: remove
       slide: status_report_scores
 
 

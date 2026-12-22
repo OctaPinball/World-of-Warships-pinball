@@ -25,10 +25,14 @@ counters:
     disable_on_complete: false
 
 event_player:
+  # add_aa_slide_check first (2026-12-22): MPF queues the events posted while one is handled,
+  # so search_aa_fire's random found_aa_fire_N (the aa_fire_N widget, on mode_2_shot_made_slide)
+  # ran before add_aa_slide (the slide itself) and GMC dropped the widget on the first hit:
+  # "target slide 'mode_2_shot_made_slide' is not on this display".
   sw_bumper_hit{current_player.mode_shot_enabled == 1}:
+    - add_aa_slide_check
     - search_aa_fire
     - restart_aa_timer
-    - add_aa_slide_check
     - award_aa_fire
     - mode_2_switch_hit
   add_aa_slide_check{current_player.aa_fire_timer_active == 0 and current_player.mode_shot_enabled == 1}:

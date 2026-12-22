@@ -89,6 +89,17 @@ and stays on screen.
 re-verifies by reparsing with MPF's loader). **Run it again after adding new removes.** A remove
 whose slide is not on screen only logs a GMC warning, it does no harm.
 
+### A widget for a slide that is not on the display
+
+`MPFDisplay.process_widget` drops a widget whose `slide:` is not in the stack ("Unable to add
+widget ... target slide ... is not on this display"; GMC prints the same for a `remove`).
+Fixed cases (2026-12-22): the mode icon/info widgets went to `mode_slide` on `start_mode_N`,
+2.4 s before that slide exists (now `slide_mode_slide_active{mode.mode_N.active}`); mode 2's
+`aa_fire_N` ran before `add_aa_slide` because of MPF's event queue (the event order in
+`sw_bumper_hit` swapped); the status report widgets went to a slide nothing played (the
+feature finished: config_support_status_report.yaml); capturing widget_2's late remove after
+capturing_slide had expired (now its own `expire`).
+
 ## 6. Flicker during slide hand-overs
 
 **Symptom:** a slide that should already be gone shows for an instant, e.g. `capturing_slide_6`

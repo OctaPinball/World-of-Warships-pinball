@@ -103,14 +103,15 @@ widget_player:
     capturing_1_widget_1:
       action: remove
       slide: capturing_slide
+  # widget_2 expires by itself 1 s after it appears (2026-12-22), exactly when sh_capturing_N
+  # used to remove it (remove_capturing_widget_N_2 at 0.58 + 1 s; the show still posts that
+  # event, nothing uses it now). capturing_slide itself expires after 1 s, so the remove usually
+  # came for a slide that was already gone and GMC logged "target slide is not on this display".
   active_capturing_widget_1_2:
     capturing_1_widget_2:
       action: play
       slide: capturing_slide
-  remove_capturing_widget_1_2:
-    capturing_1_widget_2:
-      action: remove
-      slide: capturing_slide
+      expire: 1s
 
   active_capturing_widget_2_1:
     capturing_2_widget_1:
@@ -124,10 +125,7 @@ widget_player:
     capturing_2_widget_2:
       action: play
       slide: capturing_slide
-  remove_capturing_widget_2_2:
-    capturing_2_widget_2:
-      action: remove
-      slide: capturing_slide
+      expire: 1s
 
   active_capturing_widget_3_1:
     capturing_3_widget_1:
@@ -141,10 +139,7 @@ widget_player:
     capturing_3_widget_2:
       action: play
       slide: capturing_slide
-  remove_capturing_widget_3_2:
-    capturing_3_widget_2:
-      action: remove
-      slide: capturing_slide
+      expire: 1s
 
   active_capturing_widget_4_1:
     capturing_4_widget_1:
@@ -158,10 +153,7 @@ widget_player:
     capturing_4_widget_2:
       action: play
       slide: capturing_slide
-  remove_capturing_widget_4_2:
-    capturing_4_widget_2:
-      action: remove
-      slide: capturing_slide
+      expire: 1s
 
   active_capturing_widget_5_1:
     capturing_5_widget_1:
@@ -175,10 +167,7 @@ widget_player:
     capturing_5_widget_2:
       action: play
       slide: capturing_slide
-  remove_capturing_widget_5_2:
-    capturing_5_widget_2:
-      action: remove
-      slide: capturing_slide
+      expire: 1s
 
 
 #  remove_capturing_letter:

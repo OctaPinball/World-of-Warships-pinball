@@ -22,6 +22,14 @@ Background and the reasons: `docs/gmc-slide-stacking.md`. A flicker to diagnose:
   only); the event removes the slide.
 - **Reacting to `slide_X_removed`** (stop a mode, post the next step): first make sure no other
   slide of the same mode is left below it, or remove those in the event that removes slide X.
+- **A widget can only go on a slide that is on the display.** GMC drops it otherwise and logs
+  "Unable to add widget ... target slide ... is not on this display". Play it on
+  `slide_<slide>_active` (with a condition if it depends on state, e.g.
+  `{mode.mode_2.active}`, `{game.num_players > 1}`), or in the same event after the slide's
+  play. Watch MPF's event order: events posted while one is handled are queued, so a widget
+  event posted before the slide's event runs first (mode_2.yaml `sw_bumper_hit`).
+  The same warning for a `remove` means the slide was already gone (usually its `expire`):
+  give the widget its own `expire` instead of a late remove (capture.yaml).
 - **Every widget `remove` names its `slide:`**, the one its `play` used. Without it GMC only
   looks at the top slide. `tools/mpf_yaml_import/fix_widget_removes.py` adds missing ones.
 - **Slides of one mode that can be on screen together get different `priority` values**;

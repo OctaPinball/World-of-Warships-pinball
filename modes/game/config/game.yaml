@@ -52,10 +52,17 @@ slide_player:
       priority: 800
 
 show_player:
+  # Status report (config/support/config_support_status_report.yaml): once, not looping
+  # (a show loops by default and re-posted activate_status_report_scores every 2 s), and
+  # stopped on release, so a short hold does not bring the slide up after the release.
   flipper_cradle:
     sh_status_report:
       action: play
       priority: 1600
+      loops: 0
+  flipper_cradle_release:
+    sh_status_report:
+      action: stop
   both_flippers:
     sh_status_report:
       action: advance
