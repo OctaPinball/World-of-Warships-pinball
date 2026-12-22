@@ -74,36 +74,14 @@ widget root — that is why the generator emits the `_design_layout` wrapper.
 **`MPFSlide.process_widget()`** puts widgets into a `_<name>_widgets` container that is added
 *after* all slide content, so at runtime a widget always draws above the slide beneath it.
 
-**GMC renders the whole slide stack** (`mpf_display.gd`): every slide in the stack stays on
-screen, sorted by priority, and lower slides are never hidden. mpf-mc was different: slides
-defaulted to an opaque black background, so only the top slide was visible. A slide with no
-background of its own shows the slides beneath it.
-
-**Godot's `z_index` is global to the canvas**, not per slide: a high-z element of a lower slide
-draws over a higher slide. Hence the z bands under Conventions.
-
-**MPFDisplay only listens to MPF's mode `clear` if it has an `initial_slide`**: `mpf_display.gd`
-connects `MPF.server.clear` after an early `return` for displays without one. Ours has none,
-so stopped modes never removed their slides and widgets. `scripts/display_clear_hook.gd` (a node
-next to the display in `slides/dmd_window.tscn`) connects it; keep it unless GMC fixes this.
-
-**A `widget_player` `remove` without `slide:` only looks at the current (top) slide**
-(`MPFDisplay.process_widget` → `get_slide(null)`). A widget sitting on a lower slide is not found
-and stays. Give every remove the slide its play used
-(`tools/mpf_yaml_import/fix_widget_removes.py` did this for the 225 yaml removes; run it again
-after adding new ones). A remove whose slide is not on screen only logs a GMC warning.
-
-**Slide hand-overs: one event, play first, then remove bottom-up.** One slide_player event
-reaches GMC as one BCP message and is handled within one frame, so nothing flashes inside it.
-Between two events there is a ~20–60 ms BCP round trip, and the slide below shows meanwhile:
-e.g. an `expire` (GMC's own timer) racing a show event, or `slide_X_removed` → MPF stops the
-mode → `clear` comes back later. So put "remove the old" into the same event as "play the new"
-(and lengthen the old one's `expire`). Inside the event the yaml order is kept: `remove` re-sorts
-the stack immediately (`MPFDisplay.action_remove`), `play` only at the end of the message, so
-list the `play` first, then the removes from the covered slides up to the visible one —
-otherwise a lower slide becomes active for an instant and posts `slide_…_active` (which can
-restart shows). Examples: `config_support_hc.yaml` super transitions, `capture_hurryup.yaml`
-`remove_captured_slide`.
+**Slides stack differently from mpf-mc: read `docs/gmc-slide-stacking.md` before touching slide
+order, z, backgrounds, widget removes or slide hand-overs.** In short: GMC keeps every slide of
+the stack on screen and Godot's `z_index` is global (fixed by z bands and black slide
+backgrounds, see Conventions); stopped modes only clear their slides thanks to
+`scripts/display_clear_hook.gd` (keep it); a widget `remove` needs `slide:`; a slide hand-over
+goes into **one event, play first, then remove bottom-up**, otherwise the slide below flashes.
+`.claude/rules/slide-yaml.md` (loaded for yaml files) has the yaml rules, the `slide-flicker`
+skill the diagnosis recipe, and `tools/find_slide_flicker.py` finds flashes in an MPF log.
 
 **The `animation_player` export** (on `MPFSceneBase`) drives the `created` / `active` /
 `inactive` / `removed` animations and the widget_player `action: animation` call. If it is empty,
@@ -142,22 +120,14 @@ instances; a plain `instantiate()` flattens them.
 - A **non-looping** generated frame animation hides the widget's contents when it ends
   (e.g. the HC super gun turns in, then the static gun widget below it shows). Metadata
   `anim_hide_at_end = false` on the widget keeps it on its last frame instead.
-- **Z bands:** each slide owns 100 z values. The slide root gets `100 × its place in the stack`
-  (set at runtime by `scripts/slide_z_bands.gd`, a node next to the display in
-  `slides/dmd_window.tscn`; it reads GMC's slide container, the addon is untouched; the
-  design root's own z stays 0), and
-  every element adds its z on top (`z_as_relative`). Inside a design scene the **effective**
-  z of every element (own + parents') must be **0..99**; the generator warns otherwise.
-  Level rule per slide: 0 = bottom / background, the other distinct values 10 apart around
-  50 (1 → 50, 3 → 40 50 60, 9 → 10..90), 5 apart above 9 levels (high_caliber: 30..75),
-  100 never. Slides that share a widget are levelled together.
-  `tools/mpf_yaml_import/normalize_z.py` applies it (the rule: `mpf_yaml/z_levels.py`, also
-  used by the yaml export).
+- **Z bands:** each slide owns 100 z values (the slide root's z is set at runtime by
+  `scripts/slide_z_bands.gd`; the design root stays 0). Inside a design scene the **effective**
+  z of every element (own + parents') must be **0..99**, the generator warns otherwise. Level
+  rule per slide: 0 = background, the other values 10 apart around 50, 5 apart above 9 levels,
+  100 never (`tools/mpf_yaml_import/normalize_z.py`). Details: `docs/gmc-slide-stacking.md` §2.
 - **Slide backgrounds:** every slide migrated from yaml has a black full-screen `ColorRect`
-  named `background` as its first child (z 0), replacing mpf-mc's default opaque
-  `background_color`. Delete it where a slide should be see-through. The importer adds it to
-  new slides; `tools/mpf_yaml_import/add_slide_backgrounds.py` added it to the existing ones.
-  Hand-made design scenes (no `metadata/mpf_source` on the root) are not touched.
+  named `background` as its first child (z 0). Delete it where a slide should be see-through.
+  Details: `docs/gmc-slide-stacking.md` §3.
 
 ## Working style
 

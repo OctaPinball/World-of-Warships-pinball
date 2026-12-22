@@ -1,0 +1,210 @@
+# Slide stacking under GMC: findings and fixes
+
+Moving from mpf-mc to GMC changed how slides cover each other. This file records what we found
+(December 2026, branch `migrate-to-0.80`), why it happens, and how each problem was fixed, so the
+fixes are not undone by accident and new cases can be handled the same way.
+
+GMC source references are to `addons/mpf-gmc/classes/` (the installed addon, not edited by us).
+
+Contents:
+
+1. [GMC shows the whole slide stack](#1-gmc-shows-the-whole-slide-stack)
+2. [z_index is global: z bands](#2-z_index-is-global-z-bands)
+3. [Slide backgrounds](#3-slide-backgrounds)
+4. [Stopped modes did not clear their slides](#4-stopped-modes-did-not-clear-their-slides)
+5. [A widget remove without `slide:`](#5-a-widget-remove-without-slide)
+6. [Flicker during slide hand-overs](#6-flicker-during-slide-hand-overs)
+7. [Equal priorities have no fixed order](#7-equal-priorities-have-no-fixed-order)
+8. [Known open cases](#8-known-open-cases)
+
+---
+
+## 1. GMC shows the whole slide stack
+
+In `mpf_display.gd` every slide in the stack stays a child of the `_<display>_slides`
+container, ordered by priority (`_update_stack` sorts and `move_child`s them). Lower slides are
+never hidden. mpf-mc behaved differently: a slide's default `background_color` was opaque black
+(`000000ff`), so only the top slide was ever visible.
+
+Result after the migration: slides seemed to "stay" or "stack up". They were removed correctly
+in most cases; what we saw was a lower slide showing through a top slide that had no
+background, plus high-z widgets of a lower slide drawing over the top slide (section 2).
+
+**Decision:** keep transparency possible (a slide may deliberately show what is below it), but
+slides get the primary order and z only decides inside one slide.
+
+## 2. z_index is global: z bands
+
+Godot's `z_index` is global to the canvas, not per slide. A `z_index = 60` widget on a lower
+slide draws over a `z_index = 0` label on a higher slide. Before the migration this was hidden
+because `score_single` used z 0 everywhere and the slides above it used higher values.
+
+**Fix: z bands.** Each slide owns 100 z values:
+
+- `scripts/slide_z_bands.gd` (a node next to the display in `slides/dmd_window.tscn`) listens
+  to `child_order_changed` on GMC's slide container and sets each slide root to
+  `z_index = 100 × its index` with `z_as_relative = true`. The cap is 3900 (GMC's overlay slide
+  is at 4000, Godot's limit is 4096); above it a warning is printed once. The addon is untouched.
+- Every element inside a slide adds its own z on top (`z_as_relative`). The **effective** z of
+  an element (its own plus its parents' up to the slide root) must be **0..99**. The design root
+  keeps z 0. The generator (`_check_z_band` in `addons/mpf_design_tools/mpf_scene_generator.gd`)
+  warns about a nonzero root z, `z_as_relative = false`, or an effective z outside 0..99.
+- **Level rule per slide** (`tools/mpf_yaml_import/mpf_yaml/z_levels.py`): 0 = bottom /
+  background; the other distinct values are spaced 10 apart around 50 (1 value → 50,
+  3 → 40 50 60, 9 → 10..90); above 9 levels 5 apart (high_caliber has 11: 30..75); 100 is never
+  used. Slides that share a widget are levelled together.
+- `tools/mpf_yaml_import/normalize_z.py` applied the rule to all design scenes (815 lines in
+  42 files). The yaml export uses the same rule.
+
+## 3. Slide backgrounds
+
+To get back mpf-mc's look, every slide migrated from yaml has a black full-screen `ColorRect`
+named `background` as its **first child** (z 0, `mouse_filter = IGNORE`). Delete it where a slide
+should be see-through.
+
+- New slides: the importer (`_make_slide` in `addons/mpf_design_tools/mpf_yaml_importer.gd`) adds
+  it.
+- Existing slides: `tools/mpf_yaml_import/add_slide_backgrounds.py` added it to 53 slides.
+  Hand-made design scenes (no `metadata/mpf_source` on the root) are not touched.
+
+## 4. Stopped modes did not clear their slides
+
+mpf-mc removed a mode's slides and widgets when the mode stopped. GMC does the same in
+`MPFDisplay._on_clear`, **but** `_ready` connects `MPF.server.clear` only after
+`if not self.initial_slide: return`. Our display has no `initial_slide`, so the signal was never
+connected: e.g. the last capture phase (`capturing_slide_6`) stayed after the hurry-up ended.
+
+**Fix:** `scripts/display_clear_hook.gd` (a node next to the display in
+`slides/dmd_window.tscn`) connects `MPF.server.clear` to the display's `_on_clear` if it is not
+connected yet. Keep it unless GMC fixes this.
+
+## 5. A widget remove without `slide:`
+
+`MPFDisplay.process_widget` calls `get_slide(settings.get("slide"))`; without `slide:` that is
+`get_slide(null)` → the **current (top)** slide. A widget that sits on a lower slide is not found
+and stays on screen.
+
+**Fix:** every `widget_player` / show-step `remove` names the slide its `play` used.
+`tools/mpf_yaml_import/fix_widget_removes.py` inserted 225 `slide:` lines in 11 files (it
+re-verifies by reparsing with MPF's loader). **Run it again after adding new removes.** A remove
+whose slide is not on screen only logs a GMC warning, it does no harm.
+
+## 6. Flicker during slide hand-overs
+
+**Symptom:** a slide that should already be gone shows for an instant, e.g. `capturing_slide_6`
+between `captured_slide` and `score_single`, or `hc_super_slide` between the two super jackpot
+transition slides.
+
+### How GMC processes slide commands
+
+- One MPF event that triggers a `slide_player` (or `widget_player`) reaches GMC as **one BCP
+  message**, and GMC handles it **within one frame**. Nothing can flash inside one message.
+- Inside the message the yaml order is kept, but the two actions differ:
+  - `remove` re-sorts the stack **immediately** (`MPFDisplay.action_remove` → `_update_stack`);
+  - `play` only adds the slide; the stack is re-sorted **once, at the end of the message**
+    (`MPFWindow._play_scene` → `display.update_stack`).
+- Between **two** messages there is a BCP round trip of ~20–60 ms. During it the display shows
+  whatever is on top at that moment.
+
+### The two causes we found
+
+1. **An `expire` racing an event.** `expire` is a GMC-side timer. If the slide that should
+   replace the expiring one comes from MPF (a show step, a timer), GMC's timer usually wins and
+   the slide below is visible until the BCP message arrives.
+   Case: `super_transition_slide_1` (expire 2 s) and the show that plays `super_transition_slide_2`
+   at +2 s → `hc_super_slide` flashed.
+2. **A chain through MPF.** The top slide is removed → GMC posts `slide_X_removed` → MPF reacts
+   (stops the mode, posts another event) → the `clear` or the next slide comes back over BCP.
+   Meanwhile the slide below is on top.
+   Case: `captured_slide` removed → `slide_captured_slide_removed` → capture hurry-up stops →
+   `clear` removes `capturing_slide_6` ~55 ms later → `capturing_slide_6` flashed.
+
+### The fix: one event, play first, then remove bottom-up
+
+- Put "remove the old slide(s)" into **the same event** as "play the new one", so it is one BCP
+  message and one frame.
+- If the old slide has an `expire`, make it **longer** than the hand-over (a safety net only), so
+  GMC's timer cannot beat the event.
+- **Order inside the event:** list the `play` first, then the `remove`s, starting from the
+  covered slides and ending with the visible one. If the visible slide were removed first, the
+  slide below it would become the current slide for an instant: not visible (same frame), but
+  GMC posts `slide_<below>_active`, which can start shows and widgets again.
+- Removing a slide that is not on screen is harmless (GMC logs a warning).
+
+Example 1, `config/support/config_support_hc.yaml`:
+
+```yaml
+slide_player:
+  activate_super_transition_slide_1:
+    super_transition_slide_1:
+      priority: 600
+      expire: 2.5s          # was 2s; now only a safety net, slide_2's event removes it
+  activate_super_transition_slide_2:
+    super_transition_slide_2:      # 1. play the new slide
+      priority: 610
+      expire: 2s
+    super_transition_slide_1:      # 2. then remove the old one, in the same event
+      action: remove
+```
+
+Example 2, `modes/capture_hurryup/config/capture_hurryup.yaml`: `remove_captured_slide` removes
+`capturing_slide_6` (covered) first and `captured_slide` (visible) second, so the mode stop that
+follows `slide_captured_slide_removed` has nothing left to uncover. `captured_slide` has
+`priority: 20` and `capturing_slide_6` `priority: 10` so their order is fixed (section 7).
+
+### Finding new cases
+
+`tools/find_slide_flicker.py` scans an MPF log (standard-library python, any interpreter):
+
+```
+python tools/find_slide_flicker.py                       # newest logs/*-mpf-*.log
+python tools/find_slide_flicker.py logs/<file>.log --max-ms 500
+```
+
+GMC posts `slide_<name>_active` / `_inactive` back to MPF, and MPF logs them. The script reports
+every slide that was active for a short time:
+
+- `FLASH` (5 ms .. `--max-ms`, default 300): visible on the DMD. Cause 1 or 2 above.
+- `BLIP` (< 5 ms): inside one message, not visible, but `slide_<name>_active` was posted.
+  Usually a `remove` listed before the `play`, or a removal arriving just before a play.
+- `uncovered` means the slide became active because the one above it went away (no
+  `'cmd': 'slides_play'` in the event args); `played` means it was just played and covered at
+  once.
+
+Then open the log at the printed line numbers and read the `Event: ======'…'======` lines
+before them: which event removed the top slide, and which event brought the next one. Checked
+against the logs of 2026-12-22: the run before the fix shows the three ~55 ms flashes
+(`capturing_slide_6`, `hc_super_slide` twice), the runs after it do not.
+
+Not every hit is a bug: a slide that is meant to show for a moment, or a `played` slide that a
+higher one covers in the next message on purpose, is fine.
+
+## 7. Equal priorities have no fixed order
+
+`_update_stack` sorts with `sort_custom` (`a.priority < b.priority`), which is **not stable**: two
+slides with the same priority (mode priority + slide_player `priority`) can swap places on any
+re-sort. If two slides of the same mode can be on screen together, give them different
+`priority` values in the `slide_player`.
+
+## 8. Known open cases
+
+Found by pattern or in the logs, **not fixed and not analysed further** yet:
+
+- **`slide_X_removed` → mode stop chains** (cause 2): they flash only if the stopping mode has
+  another slide below the removed one.
+  - `modes/commander_skill/config/commander_skill.yaml`: `slide_t_<n>_<m>_slide_removed` →
+    `exit_commader_skill` (16 slides).
+  - `modes/container/config/container.yaml`: `slide_container_*_text_removed` →
+    `container_slide_end`, and `slide_container_time_removed`.
+  - `modes/port_hole_manager/config/port_hole_manager.yaml`:
+    `slide_mode_4_shot_made_slide_2_removed`, `slide_container_ball_text_removed`.
+  - `modes/battle_manager/config/battle_manager.yaml`: `slide_hc_start_end_removed`.
+- **`hc_super_slide` BLIP at the start of the super jackpot** (log 2026-12-22 02:31, lines
+  1802–1806): `high_caliber` is removed (`activate_jackpot_to_super` in
+  `config_support_hc.yaml`, from the show `sh_jackpot_to_super_prepare`) in a separate message
+  just before `super_transition_slide_1` is played (`sh_jackpot_to_super`, time 0). So
+  `hc_super_slide` becomes active for 0 ms and `slide_hc_super_slide_active` is posted; that event
+  plays the `gun_*_side` widgets in `hc_multiball_super.yaml`, so they may be played twice.
+  Likely fix: move the `high_caliber` remove after the play in `activate_super_transition_slide_1`.
+- `slide_container_ball_text_removed` has two unordered handlers (container and
+  port_hole_manager); MPF warns that their order is random.
