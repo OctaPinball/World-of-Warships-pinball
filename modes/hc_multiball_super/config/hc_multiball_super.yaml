@@ -95,6 +95,13 @@ event_player:
     award_super_jackpot{current_player.super_lock == 1}: award_simple_super_jackpot
     award_super_jackpot{current_player.super_lock == 2}: award_double_super_jackpot
     award_super_jackpot{current_player.super_lock == 3}: award_triple_super_jackpot
+    # No ball held when the super ends (2026-12-22, found with tools/vpin): exit_super_phase
+    # was only posted by the sh_super_N shows of the awards above, so with no award nothing
+    # left the super. With the multiball still running the HC stayed in the super; with the
+    # multiball already over, wait_for_hc_super (config_support_hc.yaml) waited forever, so
+    # the HC never ended (no hc_lock_lit, the HC music kept playing). Leave the super the same
+    # way as after an award: back to the jackpot phase, or the HC ends.
+    award_no_super_jackpot: exit_super_phase
     s_side_ramp_made{current_player.super_lock == 3}: award_ultra_jackpot
     check_super_text_locked{current_player.super_lock == 0}:
       - update_super_text_0_locked

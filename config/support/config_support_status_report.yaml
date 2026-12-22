@@ -24,40 +24,45 @@ slide_player:
       action: remove
 
 widget_player:
-  slide_status_report_scores_active{game.num_players == 1}:
+  # The widgets come in the SAME event as the slide (2026-12-22), not on
+  # slide_status_report_scores_active: that event goes to MPF and back, so for one frame the
+  # slide's black background showed alone (a black blink, caught by the vpin frame capture).
+  # In one event MPF runs slide_player before widget_player, so the slide is on the display
+  # when its widgets arrive.
+  activate_status_report_scores{game.num_players == 1}:
     sr_base_score_widget:
       slide: status_report_scores
-  slide_status_report_scores_active{game.num_players > 1}:
+  activate_status_report_scores{game.num_players > 1}:
     sr_mp_score_widget:
       slide: status_report_scores
-  slide_status_report_scores_active{game.num_players < 3}:
+  activate_status_report_scores{game.num_players < 3}:
     sr_base_ball_widget:
       slide: status_report_scores
-  slide_status_report_scores_active{game.num_players < 4}:
+  activate_status_report_scores{game.num_players < 4}:
     sr_base_level_widget:
       slide: status_report_scores
-  slide_status_report_scores_active{game.num_players >= 1 and game.num_players > 1 and current_player.number == 1}:
+  activate_status_report_scores{game.num_players >= 1 and game.num_players > 1 and current_player.number == 1}:
     sr_mp_name_widget_player_1:
       slide: status_report_scores
-  slide_status_report_scores_active{game.num_players >= 1 and game.num_players > 1 and current_player.number != 1}:
+  activate_status_report_scores{game.num_players >= 1 and game.num_players > 1 and current_player.number != 1}:
     sr_mp_score_widget_player_1:
       slide: status_report_scores
-  slide_status_report_scores_active{game.num_players >= 2 and game.num_players > 1 and current_player.number == 2}:
+  activate_status_report_scores{game.num_players >= 2 and game.num_players > 1 and current_player.number == 2}:
     sr_mp_name_widget_player_2:
       slide: status_report_scores
-  slide_status_report_scores_active{game.num_players >= 2 and game.num_players > 1 and current_player.number != 2}:
+  activate_status_report_scores{game.num_players >= 2 and game.num_players > 1 and current_player.number != 2}:
     sr_mp_score_widget_player_2:
       slide: status_report_scores
-  slide_status_report_scores_active{game.num_players >= 3 and game.num_players > 1 and current_player.number == 3}:
+  activate_status_report_scores{game.num_players >= 3 and game.num_players > 1 and current_player.number == 3}:
     sr_mp_name_widget_player_3:
       slide: status_report_scores
-  slide_status_report_scores_active{game.num_players >= 3 and game.num_players > 1 and current_player.number != 3}:
+  activate_status_report_scores{game.num_players >= 3 and game.num_players > 1 and current_player.number != 3}:
     sr_mp_score_widget_player_3:
       slide: status_report_scores
-  slide_status_report_scores_active{game.num_players >= 4 and game.num_players > 1 and current_player.number == 4}:
+  activate_status_report_scores{game.num_players >= 4 and game.num_players > 1 and current_player.number == 4}:
     sr_mp_name_widget_player_4:
       slide: status_report_scores
-  slide_status_report_scores_active{game.num_players >= 4 and game.num_players > 1 and current_player.number != 4}:
+  activate_status_report_scores{game.num_players >= 4 and game.num_players > 1 and current_player.number != 4}:
     sr_mp_score_widget_player_4:
       slide: status_report_scores
 

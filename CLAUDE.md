@@ -102,6 +102,15 @@ by `config.yaml`). Sound setup since 2026-12-22:
 - GMC finds a sound by file basename under `sounds/` (like slides); a sound name with no file
   is an assert at runtime — `match_sound` / `no_match_sound` are commented out for that reason.
 
+## Testing in the running game (vpin)
+
+`tools/vpin/vpin.py` (venv python, see its README) launches the GMC window + MPF and plays the
+virtual machine through MPF's BCP port 5051 (switches, events, waiting for events / modes,
+placeholders); the GMC window saves every changed DMD picture with a wall-clock time
+(`scripts/dmd_capture.gd`, an autoload that is inert without `-- --dmd-capture=<dir>`). Use it
+to check a change in a real game instead of asking the user to play it. Never connect to port
+5050 to see whether GMC runs: GMC takes that connection as MPF and quits when it closes.
+
 ## GMC pitfalls
 
 **GMC looks scenes up by file basename only.** `media.gd` walks `res://slides`, `res://widgets`,
