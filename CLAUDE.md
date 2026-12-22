@@ -108,7 +108,8 @@ by `config.yaml`). Sound setup since 2026-12-22:
 virtual machine through MPF's BCP port 5051 (switches, events, waiting for events / modes,
 placeholders); the GMC window saves every changed DMD picture with a wall-clock time
 (`scripts/dmd_capture.gd`, an autoload that is inert without `-- --dmd-capture=<dir>`). Use it
-to check a change in a real game instead of asking the user to play it. Never connect to port
+to check a change in a real game instead of asking the user to play it (the README's
+"Checking a change" is the workflow; `sh tools/vpin/run_all.sh` replays every scenario). Never connect to port
 5050 to see whether GMC runs: GMC takes that connection as MPF and quits when it closes.
 
 ## GMC pitfalls

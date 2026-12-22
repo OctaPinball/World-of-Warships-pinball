@@ -70,8 +70,9 @@ Do not change the GMC addon (`addons/mpf-gmc/`) to fix this.
 
 ## 4. Verify and record
 
-- If possible, ask the user to replay the case, then rerun the detector on the new log: the hit
-  should be gone. A headless Godot test of the display is possible (how to run GMC headless:
+- Replay the case yourself with `tools/vpin` (README there: a scenario, `run_all.sh`, then the
+  report and the DMD frames); otherwise ask the user to replay it. Rerun the detector on the new
+  log: the hit should be gone. A headless Godot test of the display is possible (how to run GMC headless:
   `tools/mpf_yaml_import/godot_cli/README.md`), but the log check is the cheapest proof.
 - If the fix added or renamed a slide / widget name, `tools/check_player_names.py` must report
   `0 unknown name(s)`.

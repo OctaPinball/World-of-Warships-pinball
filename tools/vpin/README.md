@@ -25,6 +25,29 @@ $py = "E:\MPF\wows\venv\mpf\Scripts\python.exe"
 `sh tools/vpin/run_all.sh [names]` (Git Bash) runs scenarios each in a fresh game:
 launch → run → report → stop; output under `tools/vpin/out/`.
 
+## Checking a change (the usual workflow)
+
+1. **Is a game already running?** `netstat -ano -p TCP | grep -E ":505[01] .*LISTENING"`. If it
+   is the user's own (e.g. `mpf.exe both`, check the process with `Get-CimInstance
+   Win32_Process`), ask them to close it; never stop a process vpin did not start (`stop` only
+   kills the pids in `out/pids.json`).
+2. **Write or pick a scenario** in `scenarios/`. Reach the state the way the game does: real
+   switches where it is cheap, otherwise the events the game itself posts (read the yaml for
+   them; e.g. mode_lit posts `start_mode_N` + `mode_will_enabled`, the HC super comes from the
+   state machine event `jackpots_lit_complete`). An event posted outside its context can give
+   misleading results (`more_time` outside a mode: widget warnings; `mode_N_completed` does not
+   complete an achievement that was not started).
+3. **Run it** in a fresh game: `sh tools/vpin/run_all.sh <name>` (launch, run, report, stop).
+   The report lists Godot/GMC warnings, MPF errors and slide flashes (`find_slide_flicker.py`).
+4. **Look at the frames**: the scenario output and `vpin_log.txt` give the wall times of the
+   actions; `vpin.py at --run <run dir> <times...>` builds a sheet of what was on screen at those
+   times (open the PNG with Read). `frames.csv` lists every change, so a one-frame blink shows up
+   as two rows a frame apart (the status report black blink was found that way).
+5. **Check the MPF log** of the run (`<run dir>/mpf_log.txt` names it) when a wait times out:
+   the events after the last good one usually show what the game waited for (empty `#TODO`
+   shows were the cause twice: mode_4 shot made, battle start).
+6. Add the scenario to `run_all.sh`'s default list and the table below.
+
 ## Scenarios (`tools/vpin/scenarios/`)
 
 | Scenario | Checks | Reaching the state |
