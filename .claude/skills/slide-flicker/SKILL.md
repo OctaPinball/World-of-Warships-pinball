@@ -1,6 +1,6 @@
 ---
 name: slide-flicker
-description: Diagnose and fix a slide that flashes, flickers, reappears for an instant, or comes back after it should be gone on the DMD (GMC display), and slides that stay on screen or stack wrongly. Use when the user reports "felvillan", "villog", "villódzik", "megmarad a slide", "nem tűnik el", or a slide hand-over looks wrong.
+description: Diagnose and fix a slide that flashes, flickers, reappears for an instant, or comes back after it should be gone on the DMD (GMC display), and slides that stay on screen or stack wrongly. Use when the user reports "felvillan", "villog", "villódzik", "megmarad a slide", "nem tűnik el", "nem jelenik meg", a GMC "Unknown widget name" error, or a slide hand-over looks wrong.
 ---
 
 # Slide flicker: diagnose and fix
@@ -28,6 +28,16 @@ flicker, sections 1–5 and 7 for slides that stay, show through, or stack wrong
 If the detector finds nothing, the problem is probably not a hand-over: check z bands (section
 2 of the doc), a missing `background` (section 3), a slide-less widget remove (section 5),
 equal priorities (section 7), or a mode whose `clear` never came (section 4).
+
+A widget or slide that never appears, or a widget that never goes away, may simply have a name
+GMC does not know. Check both:
+
+- the Godot log, `%APPDATA%\Godot\app_userdata\wows-godot\logs\godot.log` (older runs:
+  `godot<date>.log` next to it), for `Unknown widget name` / `Unknown slide` and GMC warnings
+  such as "Unable to add widget ... target slide ... is not on this display";
+- `E:\MPF\wows\venv\mpf\Scripts\python.exe tools/check_player_names.py`: every slide / widget
+  a yaml player or show asks for that has no scene (run the generator first). A name the
+  yaml removes but that is a plain node on the slide instead of an `MPFWidget` shows up here.
 
 ## 2. Classify
 
@@ -63,5 +73,7 @@ Do not change the GMC addon (`addons/mpf-gmc/`) to fix this.
 - If possible, ask the user to replay the case, then rerun the detector on the new log: the hit
   should be gone. A headless Godot test of the display is possible (how to run GMC headless:
   `tools/mpf_yaml_import/godot_cli/README.md`), but the log check is the cheapest proof.
+- If the fix added or renamed a slide / widget name, `tools/check_player_names.py` must report
+  `0 unknown name(s)`.
 - Update section 8 ("Known open cases") of `docs/gmc-slide-stacking.md`: remove the fixed case,
   add new ones you found but did not fix.
