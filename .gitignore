@@ -9,3 +9,7 @@
 
 /tools/mpf_yaml_import/out/
 __pycache__/
+
+# Godot's working copies of GDExtension libraries (it copies e.g. foo.dll to ~foo.dll so
+# the original is not locked) and the Windows ~RF*.TMP leftovers of replacing them
+addons/**/bin/~*
