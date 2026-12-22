@@ -40,6 +40,7 @@ launch → run → report → stop; output under `tools/vpin/out/`.
 | `container_more_time` | container "more time" picture → text, no flash | `more_time` (outside a mode: `frozen_widget` warnings are expected) |
 | `port_hole` | main hole queue: mode start + container award | `container_lanes_lit_complete`, `s_main_hole`; without mode_4 |
 | `port_hole_mode_4` | main hole during mode_4: SMOKE GENERATOR slide, the queue ends, the ball comes out (twice) | `start_mode_4` + `mode_will_enabled`, `s_main_hole` |
+| `bomb` | bomb award: cargo steps queued in order, nothing after the landing, TOTAL BOMBS counts the bomb at the landing | `s_pen_1..3`: three single hits, a burst of three, one hit + a burst of three |
 | `hc_no_hold` | the same with no ball held: the super ends with `award_no_super_jackpot` and the HC must still end | as `hc`, without the hold |
 
 - Only one game can run (GMC port 5050, MPF port 5051): `launch` refuses if either is in use.

@@ -182,6 +182,10 @@ instances; a plain `instantiate()` flattens them.
   of its own. Override via metadata on the widget node: `anim_fps`, `anim_name`, `anim_loop`,
   `anim_autoplay`, `anim_hide_at_end`, `no_anim` (the last also works on an individual `Sprite2D`).
 - The generator never touches a hand-authored `AnimationPlayer`.
+- A widget may have its own script extending `MPFWidget` (e.g. `scripts/bomb_cargo.gd`, called
+  by widget_player `action: method`). It must find its children with `find_child` or
+  `%UniqueName` (the generator moves them into `_design_layout`); metadata
+  `layout_aware = true` on the widget tells the generator so and silences its warning.
 - **DMD text is never smoothed** (decision 2026-12-22): the pixel fonts in use (Minecraftia,
   Quadrit, pixelmix, smallest_pixel-7) are imported with antialiasing, hinting and subpixel
   positioning off (`fonts/*.ttf.import`), so every font size, also mid-animation, is whole lit

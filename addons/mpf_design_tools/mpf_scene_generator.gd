@@ -420,7 +420,9 @@ func _check_widget(path: String, root: Node, widget: Control) -> void:
 		_warn("%s uses anchors. The generator assumes absolute (top-left anchored) positions." % where)
 
 	var script: Script = widget.get_script()
-	if script and script.resource_path != MPF_WIDGET_SCRIPT:
+	# metadata/layout_aware = true on the widget: its script already finds its children
+	# without $Child paths (find_child or %UniqueName), so the warning is not needed.
+	if script and script.resource_path != MPF_WIDGET_SCRIPT and not widget.get_meta("layout_aware", false):
 		_warn("%s uses a custom script. Generated widgets have an extra '%s' node, so reach children with %%UniqueName instead of $Child paths." % [where, LAYOUT_NODE_NAME])
 
 

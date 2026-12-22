@@ -169,3 +169,9 @@ PROGRESS_EVENTS = {   # event -> (player variable, start value, travel in pixels
     "advance_m9_progress": ("m9_shot_need", 4, 16),
     "advance_m10_progress": ("m10_shot_need", 1, 16),
 }
+
+# Widgets replaced by hand-made design (their migrated yaml animations are not imported any more).
+# bomb_*: rebuilt 2026-12-22 as one queued widget, design/bomb_advance_slide.tscn
+# (bomb_cargo_widget, scripts/bomb_cargo.gd).
+HAND_MADE_WIDGETS = {"bomb_1_advance_widget", "bomb_2_advance_widget", "bomb_3_advance_widget",
+                     "bomb_advance_widget", "bomb_complete_widget"}

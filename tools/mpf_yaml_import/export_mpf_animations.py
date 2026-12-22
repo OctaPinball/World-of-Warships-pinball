@@ -81,6 +81,8 @@ def run(root=settings.PROJECT_ROOT) -> dict:
     per_owner = defaultdict(lambda: defaultdict(list))   # (kind, owner) -> anim name -> [source]
     for kind, store in (("slide", c.slides), ("widget", c.widgets)):
         for name, definition in sorted(store.items()):
+            if kind == "widget" and name in settings.HAND_MADE_WIDGETS:
+                continue   # replaced by hand-made design, nothing to import
             for index, element in enumerate(definition.elements):
                 if not isinstance(element, dict) or not element.get("animations"):
                     continue
