@@ -15,6 +15,9 @@ Background and the reasons: `docs/gmc-slide-stacking.md`. A flicker to diagnose:
   `remove`s from the covered slides up to the visible one. Two separate events (an `expire`
   racing a show step, or `slide_X_removed` → mode stop → `clear`) let the slide below flash for
   ~20–60 ms.
+- **No slide transitions:** don't add `transition:` (GMC ignores it; the fade the importer
+  can build greys the whole DMD halfway, rejected by the user 2026-12-22). If one is ever
+  wanted, it needs the later-removal wiring in `docs/gmc-slide-stacking.md` §6.
 - **An `expire` that a later event replaces** must be longer than that event's timing (safety net
   only); the event removes the slide.
 - **Reacting to `slide_X_removed`** (stop a mode, post the next step): first make sure no other

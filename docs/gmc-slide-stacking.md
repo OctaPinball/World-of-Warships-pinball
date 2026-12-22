@@ -131,32 +131,37 @@ transition slides.
   GMC posts `slide_<below>_active`, which can start shows and widgets again.
 - Removing a slide that is not on screen is harmless (GMC logs a warning).
 
-Example 1, `config/support/config_support_hc.yaml`:
-
-```yaml
-slide_player:
-  activate_super_transition_slide_1:
-    super_transition_slide_1:
-      priority: 600
-      expire: 2.5s          # was 2s; now only a safety net, slide_2's event removes it
-  activate_super_transition_slide_2:
-    super_transition_slide_2:      # 1. play the new slide
-      priority: 610
-      expire: 2s
-    super_transition_slide_1:      # 2. then remove the old one, in the same event
-      action: remove
-```
-
-Example 1b, same file: `activate_super_transition_slide_1` plays `super_transition_slide_1`
-and then removes `high_caliber`. The remove used to sit in `activate_jackpot_to_super`, the event
-that starts the show posting `activate_super_transition_slide_1`: two messages, so
-`hc_super_slide` was active for 0 ms (a BLIP) and its `slide_hc_super_slide_active` played the
-`gun_*_side` widgets early.
+Example 1, `config/support/config_support_hc.yaml`, the super jackpot instructions:
+`activate_super_transition_slide_2` plays slide 2, then removes slide 1 (whose expire, 2.5 s,
+is only a safety net); `activate_super_transition_slide_1` plays slide 1, then removes
+high_caliber (that remove used to sit in `activate_jackpot_to_super`, one message earlier, and
+made `hc_super_slide` active for 0 ms, starting the `gun_*_side` widgets early).
 
 Example 2, `modes/capture_hurryup/config/capture_hurryup.yaml`: `remove_captured_slide` removes
 `capturing_slide_6` (covered) first and `captured_slide` (visible) second, so the mode stop that
 follows `slide_captured_slide_removed` has nothing left to uncover. `captured_slide` has
 `priority: 20` and `capturing_slide_6` `priority: 10` so their order is fixed (section 7).
+
+### Exception: a cross-fade (tried, not used)
+
+Tried on the super jackpot instructions on 2026-12-22 and rejected: halfway through an opacity
+cross-fade both pictures show at half brightness, so the whole DMD greys out. The user prefers
+the hard cut, so no yaml uses `transition:` now. The tooling stays, in case a fade is wanted
+somewhere; this is how it has to be wired:
+
+GMC ignores mpf-mc's slide_player `transition:`. `import_mpf_animations.gd` turns
+`transition: type: fade` into a `created` animation on the slide root (opacity 0 → 1). GMC does
+try to keep the outgoing current slide until the incoming slide's animation ends
+(`MPFDisplay._update_stack`: `await new_slide.animation_finished`), but at the end of every
+BCP message it re-sorts the stack once more, and then the waiting slide is no longer the
+current one, so it is deleted at once. A remove in the same event as the play therefore cuts
+the fade to "out of black".
+
+For a cross-fade, keep the old slide in the stack while the new one fades in, and remove it
+later, once it is covered: the play alone in the event, the old slide's removal in a later
+event (or its `expire`) after the fade time. Removing a covered, non-current slide changes
+nothing on screen and makes no slide active, so it cannot flash. (Tried for HC → slide 1 →
+slide 2: high_caliber removed with slide 2's play, slide 1 by its own 2.5 s expire.)
 
 ### Finding new cases
 

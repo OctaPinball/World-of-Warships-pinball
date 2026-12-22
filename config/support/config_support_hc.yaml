@@ -10,26 +10,21 @@ slide_player:
   # over BCP and hc_super_slide would flash in between. So slide_1 gets a longer safety
   # expire and is removed in the SAME event that plays slide_2: play first, then remove
   # (one BCP message, one frame, no slide becomes active in between).
-  # high_caliber is removed here too, after the play (2026-12-22). It used to be removed by
-  # activate_jackpot_to_super, which starts sh_jackpot_to_super, whose time-0 step posts this
-  # event: two BCP messages, so hc_super_slide became the active slide for an instant in
-  # between and its slide_hc_super_slide_active started the gun_*_side widgets too early.
+  # high_caliber is removed the same way with slide_1's play: removed one message earlier,
+  # hc_super_slide became active for an instant and started the gun_*_side widgets.
+  # No `transition:` (2026-12-22): GMC has no slide transitions, and a fade built as a
+  # `created` opacity animation greyed the whole screen halfway (both pictures at half
+  # brightness); the user prefers the hard cut.
   activate_super_transition_slide_1:
     super_transition_slide_1:
       priority: 600
       expire: 2.5s
-      transition:
-        type: fade
-        duration: 0.3s
     high_caliber:
       action: remove
   activate_super_transition_slide_2:
     super_transition_slide_2:
       priority: 610
       expire: 2s
-      transition:
-        type: fade
-        duration: 0.3s
     super_transition_slide_1:
       action: remove
 

@@ -21,6 +21,8 @@ extends RefCounted
 ##   * A "ValueBinding_..." node (scripts/mpf_player_value_binding.gd) under every element
 ##     whose animation followed a player variable (value bars).
 ##   * An animated font size needs its own LabelSettings: the Label gets a local copy.
+##   * A slide played with `transition: type: fade` (slide_player / show) gets a `created`
+##     animation fading its root in: GMC keeps the old slide until it ends = a cross-fade.
 ##
 ## Re-running is safe: players and bindings made by an earlier run (recognised by their
 ## metadata) are rebuilt from the JSON; nothing else in the scene is touched. Position and
@@ -49,6 +51,7 @@ var warnings: PackedStringArray = []
 var saved: PackedStringArray = []
 
 var _binding_script: Script
+var _bindings_made := {}   # value binding nodes built in this run
 var _stats := {"animations": 0, "tracks": 0, "bindings": 0, "players": 0}
 
 
@@ -66,18 +69,35 @@ func run() -> bool:
 
 	# Which design scene holds which element: read metadata/mpf_source from the files.
 	var scene_of := _index_design_scenes()
-	var per_scene := {}   # scene path -> [element dict]
+	var per_scene := {}   # scene path -> {"elements": [element dict], "transitions": [dict]}
 	for element in data["elements"]:
 		var path: String = scene_of.get(element["source"], "")
 		if path == "":
 			_error("%s: no design scene node has this metadata/mpf_source." % element["source"])
 			continue
-		per_scene.get_or_add(path, []).append(element)
+		per_scene.get_or_add(path, {"elements": [], "transitions": []})["elements"].append(element)
+	# Slide fade-ins (mpf-mc slide_player `transition: fade`): the design scene is named
+	# after the slide.
+	var scene_files := {}
+	for path in _tscn_files(DESIGN_DIR):
+		scene_files[path.get_file().get_basename()] = path
+	for t in data.get("slide_transitions", []):
+		var path: String = scene_files.get(t["slide"], "")
+		if path == "":
+			_error("%s: slide fade (%s), but there is no design scene for it." % [t["slide"], t["source"]])
+			continue
+		per_scene.get_or_add(path, {"elements": [], "transitions": []})["transitions"].append(t)
+
+	# Scenes with players / bindings from an earlier run but nothing in the JSON any more:
+	# processed too, so the leftovers are removed (see _remove_stale).
+	for path in scene_files.values():
+		if not per_scene.has(path) and FileAccess.get_file_as_string(path).contains("metadata/mpf_animations = true"):
+			per_scene[path] = {"elements": [], "transitions": []}
 
 	var paths := per_scene.keys()
 	paths.sort()
 	for path in paths:
-		_process_scene(path, per_scene[path])
+		_process_scene(path, per_scene[path]["elements"], per_scene[path]["transitions"])
 	_info("%d scene(s) saved: %d player(s), %d animation(s), %d track(s), %d value binding(s)." % [
 		saved.size(), _stats.players, _stats.animations, _stats.tracks, _stats.bindings])
 	return _finish(errors.is_empty())
@@ -129,7 +149,7 @@ func _tscn_files(dir_path: String) -> PackedStringArray:
 
 # --- One scene ----------------------------------------------------------------
 
-func _process_scene(path: String, elements: Array) -> void:
+func _process_scene(path: String, elements: Array, transitions: Array = []) -> void:
 	var packed := ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
 	if packed == null:
 		_error("%s: could not load." % path)
@@ -158,6 +178,22 @@ func _process_scene(path: String, elements: Array) -> void:
 			for anim in element["animations"]:
 				_add_animation(player, owner_node, node, anim, element)
 		_rebuild_bindings(node, element.get("bindings", []), element["source"])
+	# A slide fade-in: the slide root's opacity 0 -> 1 as its `created` animation. GMC keeps
+	# the outgoing current slide on screen until this animation ends (MPFDisplay._update_stack:
+	# `await new_slide.animation_finished`), so with the old slide removed in the same event
+	# it is a cross-fade. mpf-mc's `transition:` key itself is ignored by GMC.
+	for t in transitions:
+		var player := _player_for(root, players, path)
+		if player == null:
+			ok = false
+			continue
+		var d := float(t["duration"])
+		_add_animation(player, root, root, {
+			"name": "created", "loop": false, "length": d,
+			"tracks": [{"property": "modulate:a", "initial": 1.0, "relative": false,
+						"keys": [[0.0, 0.0, 1.0], [d, 1.0, 1.0]]}],
+		}, {"source": t["source"]})
+	_remove_stale(root, root, players)
 	if not ok:
 		root.free()
 		return
@@ -295,6 +331,29 @@ func _make_label_settings_local(node: Node, key: String) -> void:
 	label.label_settings.resource_scene_unique_id = _stable_id("font", key)
 
 
+## Removes players and value bindings made by an earlier run that this run did not rebuild
+## (their yaml animation or transition is gone), and clears an animation_player property that
+## pointed at a removed player.
+func _remove_stale(node: Node, root: Node, players: Dictionary) -> void:
+	for child in node.get_children():
+		if child.owner != root and child.owner != null:
+			continue   # inside an instanced sub-scene
+		if child.get_meta(META, false):
+			var stale := false
+			if child is AnimationPlayer:
+				stale = not players.values().has(child)
+				if stale and node.get("animation_player") == child:
+					node.set("animation_player", null)
+			elif child.get_script() == _binding_script:
+				stale = not _bindings_made.has(child)
+			if stale:
+				_info("%s: removed leftover '%s'." % [root.name, root.get_path_to(child)])
+				node.remove_child(child)
+				child.free()
+				continue
+		_remove_stale(child, root, players)
+
+
 # --- Value bindings -----------------------------------------------------------
 
 func _rebuild_bindings(node: Node, bindings: Array, source: String) -> void:
@@ -321,6 +380,7 @@ func _rebuild_bindings(node: Node, bindings: Array, source: String) -> void:
 		binding.transition = TRANS.get(b["trans"], Tween.TRANS_LINEAR)
 		binding.easing = EASE.get(b["ease"], Tween.EASE_IN_OUT)
 		node.add_child(binding)
+		_bindings_made[binding] = true
 		_stats.bindings += 1
 
 

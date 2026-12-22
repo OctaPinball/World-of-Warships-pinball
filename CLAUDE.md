@@ -103,6 +103,9 @@ the stack on screen and Godot's `z_index` is global (fixed by z bands and black 
 backgrounds, see Conventions); stopped modes only clear their slides thanks to
 `scripts/display_clear_hook.gd` (keep it); a widget `remove` needs `slide:`; a slide hand-over
 goes into **one event, play first, then remove bottom-up**, otherwise the slide below flashes.
+Slide transitions: GMC has none; a `transition: type: fade` would be built as a fade-in
+`created` animation, but it greys the DMD halfway and the user prefers hard cuts — none are
+used (doc §6 says how one would have to be wired).
 `.claude/rules/slide-yaml.md` (loaded for yaml files) has the yaml rules, the `slide-flicker`
 skill the diagnosis recipe, and `tools/find_slide_flicker.py` finds flashes in an MPF log.
 

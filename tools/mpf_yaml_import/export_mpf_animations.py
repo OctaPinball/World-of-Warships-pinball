@@ -34,6 +34,41 @@ from mpf_yaml.loader import load_all                  # noqa: E402
 from mpf_yaml.report import Report                    # noqa: E402
 
 
+def slide_transitions(files, c, report) -> list:
+    """slide_player / show step `transition:` -> [{"slide", "duration", "source"}] (fade only)."""
+    from mpf.core.utility_functions import Util
+    found = {}   # slide -> entry
+
+    def take(slide, entry, where):
+        if not isinstance(entry, dict) or not isinstance(entry.get("transition"), dict):
+            return
+        t = entry["transition"]
+        kind = str(t.get("type", "")).strip()
+        if kind != "fade":
+            report.warn("slide transition type not supported (only fade)", "%s: %s %s" % (where, slide, kind))
+            return
+        duration = Util.string_to_secs(t.get("duration", "1s"))
+        if slide in found and found[slide]["duration"] != duration:
+            report.warn("slide played with different fade durations (the first is used)",
+                        "%s: %s %.2fs vs %.2fs" % (where, slide, duration, found[slide]["duration"]))
+            return
+        found.setdefault(slide, {"slide": slide, "duration": duration, "source": where})
+
+    for f in files:
+        if f.kind == "show":
+            for index, step in enumerate(f.data if isinstance(f.data, list) else []):
+                slides = step.get("slides") if isinstance(step, dict) else None
+                if isinstance(slides, dict):
+                    for slide, entry in slides.items():
+                        take(str(slide), entry, "%s step %d" % (f.path, index + 1))
+            continue
+        for event, block in ((f.data or {}).get("slide_player") or {}).items():
+            if isinstance(block, dict):
+                for slide, entry in block.items():
+                    take(str(slide), entry, "%s slide_player '%s'" % (f.path, event))
+    return sorted(found.values(), key=lambda e: e["slide"])
+
+
 def run(root=settings.PROJECT_ROOT) -> dict:
     report = Report()
     files = load_all(root, include_migrated=True)
@@ -94,10 +129,17 @@ def run(root=settings.PROJECT_ROOT) -> dict:
             wiring.append({"event": items[0][1]["trigger"], "widget": owner, "animation": anim_name,
                            "slides": slides, "file": c.widgets[owner].source})
 
+    # mpf-mc slide transitions. GMC has none (slide_player `transition:` is ignored), but it
+    # keeps the outgoing current slide until the incoming slide's `created` animation ends
+    # (MPFDisplay._update_stack), so a fade-in `created` animation is a cross-fade.
+    transitions = slide_transitions(files, c, report)
+
     report.stats["elements with animations"] = len(elements)
+    report.stats["slide fade-in transitions"] = len(transitions)
     report.stats["owners (slides/widgets) with animations"] = len(per_owner)
     report.stats["widget_player entries to add"] = sum(len(w["slides"]) for w in wiring)
-    return {"format": 1, "elements": elements, "yaml_wiring": wiring, "report": report.as_dict(),
+    return {"format": 1, "elements": elements, "yaml_wiring": wiring,
+            "slide_transitions": transitions, "report": report.as_dict(),
             "_report": report}
 
 
