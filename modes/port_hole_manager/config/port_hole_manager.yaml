@@ -38,7 +38,9 @@ event_player:
     - start_fire_search
   port_check_phase_1_started{current_player.m4_active == 1 and current_player.mode_shot_enabled == 1}: m4calculate
   port_check_phase_1_started{current_player.m4_active == 0 or current_player.mode_shot_enabled == 0}: port_check_phase_1_finished
-  slide_mode_4_shot_made_slide_2_removed: port_check_phase_1_finished
+  # Phase 1 ends when the mode_4 shot made show stops (mode_4.yaml, 2026-12-22); it waited for a
+  # slide that was never played (slide_mode_4_shot_made_slide_2_removed), so the ball stayed in.
+  mode_4_shot_made_end: port_check_phase_1_finished
   port_check_phase_2_started{device.state_machines.global_state.state == "main"}: start_mode
   port_check_phase_2_started{device.state_machines.global_state.state != "main"}: port_check_phase_2_finished
   mode_start_slide_end: port_check_phase_2_finished

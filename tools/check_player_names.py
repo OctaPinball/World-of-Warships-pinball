@@ -42,6 +42,9 @@ def main():
     missing = {}  # (kind, name) -> set of files
 
     def note(kind, name, where):
+        # "(award_slide)" is a show token, filled in by the show_player's show_tokens.
+        if isinstance(name, str) and name.startswith("(") and name.endswith(")"):
+            return
         if name not in known[kind]:
             missing.setdefault((kind, name), set()).add(where)
 

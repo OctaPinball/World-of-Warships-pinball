@@ -1,0 +1,19 @@
+#show_version=6
+# Container award "more time" (2026-12-22): the picture for 1.3 s, then the text for 1 s,
+# handed over in ONE step (play the text first, then remove the picture) so nothing below
+# shows in between. The expires are safety nets; the text's ends the award as before
+# (slide_container_time_text_removed -> container_slide_end, container.yaml).
+- time: 0
+  slides:
+    container_time:
+      priority: 200
+      expire: 3s
+- time: "+1.3"
+  slides:
+    container_time_text:
+      priority: 200
+      expire: 1s
+    container_time:
+      action: remove
+# Keeps the show running until the text is gone: a show that ends clears the slides it played.
+- time: "+1.1"

@@ -220,17 +220,23 @@ re-sort. If two slides of the same mode can be on screen together, give them dif
 
 ## 8. Known open cases
 
-Found by pattern or in the logs, **not fixed and not analysed further** yet:
+Checked in a running game with `tools/vpin` (2026-12-22; scenarios in `tools/vpin/scenarios/`):
 
-- **`slide_X_removed` → mode stop chains** (cause 2): they flash only if the stopping mode has
-  another slide below the removed one.
-  - `modes/commander_skill/config/commander_skill.yaml`: `slide_t_<n>_<m>_slide_removed` →
-    `exit_commader_skill` (16 slides).
-  - `modes/container/config/container.yaml`: `slide_container_*_text_removed` →
-    `container_slide_end`, and `slide_container_time_removed`.
-  - `modes/port_hole_manager/config/port_hole_manager.yaml`:
-    `slide_mode_4_shot_made_slide_2_removed`, `slide_container_ball_text_removed`.
-  - `modes/battle_manager/config/battle_manager.yaml`: `slide_hc_start_end_removed`.
+- **Fixed:** commander skill (`slide_t_<n>_<m>_slide_removed` -> `exit_commader_skill`, a 23 ms
+  `commander_skill_slide` FLASH): the award slide now comes from the show `sh_commander_award`,
+  which removes it and `commander_skill_slide` in one step. Container "more time"
+  (`slide_container_time_removed` played the text, a 26 ms `score_single` FLASH): the show
+  `sh_container_time` hands over in one step.
+- **No flash seen:** the main hole queue (port_hole_manager phases, container award text and
+  `container_slide_end`, `scenarios/port_hole.py`) and the HC start (`slide_hc_start_end_removed`,
+  battle_manager, `scenarios/hc.py`).
+- **Fixed (game bug):** phase 1 of the main hole queue waited for
+  `slide_mode_4_shot_made_slide_2_removed`, but `sh_mode_4_shot_made` had been an empty `#TODO`
+  since the 2025 rework, so with mode_4 running the ball stayed in the main hole. The show now
+  plays a temporary text slide (`design/mode_4_shot_made.tscn`) and its show_player posts
+  `mode_4_shot_made_end` when it stops (`events_when_stopped`: at its end or when mode_4 stops),
+  which ends the phase (`scenarios/port_hole_mode_4.py`).
+
 - **`score_single` BLIP when the HC super ends** (accepted): stopping hc_multiball_super
   `clear`s `hc_super_slide` one message before hc_multiball's `mode_hc_multiball_started` plays
   `high_caliber`, so `score_single` is active for 0 ms. Not visible, and nothing listens to

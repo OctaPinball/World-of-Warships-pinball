@@ -36,6 +36,10 @@ launch → run → report → stop; output under `tools/vpin/out/`.
 | `aircraft_carrier` | slide + plane animations | `s_side_ramp_pre` |
 | `dmg_con` | mode 10 countdown bar | `start_mode_10` |
 | `hc` | locks → multiball → super → multiball ends in the super | ramps light the lock, `s_lock_N`; super = `jackpots_lit_complete` (the state machine event; `super_jackpot_start` alone skips `sh_jackpot_to_super`); a ball into the super hold (`s_lock_1`) |
+| `commander` | commander skill award → mode stop, no flash | `increase_commander_skill`, `start_commander_skill`, `select_commander_skill` (config_keys events) |
+| `container_more_time` | container "more time" picture → text, no flash | `more_time` (outside a mode: `frozen_widget` warnings are expected) |
+| `port_hole` | main hole queue: mode start + container award | `container_lanes_lit_complete`, `s_main_hole`; without mode_4 |
+| `port_hole_mode_4` | main hole during mode_4: SMOKE GENERATOR slide, the queue ends, the ball comes out (twice) | `start_mode_4` + `mode_will_enabled`, `s_main_hole` |
 | `hc_no_hold` | the same with no ball held: the super ends with `award_no_super_jackpot` and the HC must still end | as `hc`, without the hold |
 
 - Only one game can run (GMC port 5050, MPF port 5051): `launch` refuses if either is in use.

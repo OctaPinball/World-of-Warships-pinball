@@ -22,8 +22,8 @@ flicker, sections 1–5 and 7 for slides that stay, show through, or stack wrong
 3. Open the log at the printed line numbers and read the `Event: ======'…'======` lines before
    and after: which MPF event removed or expired the top slide, and which event brought the next
    slide. Note the timestamps: a gap of ~20–60 ms between them means two BCP messages.
-4. Find those events in the yaml (`grep -rn "<event>" --include=*.yaml modes config shows`,
-   skip `config/support/legacy[not used]`), and the shows that post them (`shows/*.yaml`).
+4. Find those events in the yaml (`grep -rn "<event>" --include=*.yaml modes config shows`),
+   and the shows that post them (`shows/*.yaml`).
 
 If the detector finds nothing, the problem is probably not a hand-over: check z bands (section
 2 of the doc), a missing `background` (section 3), a slide-less widget remove (section 5),

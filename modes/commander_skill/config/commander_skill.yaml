@@ -254,77 +254,13 @@ variable_player:
     current_commander: 1
 
 slide_player:
+  # The award slides t_N_M_slide are played by the show sh_commander_award (show_player below,
+  # 2026-12-22, found with tools/vpin). Before, each played here with expire: 1.5s, and its
+  # _removed event stops the mode (exit_commader_skill); commander_skill_slide below it then
+  # showed for ~25 ms until the mode's clear came. The show removes both slides in one step.
   mode_commander_skill_started:
     commander_skill_slide:
       action: play
-  award_t_1_1:
-    t_1_1_slide:
-      action: play
-      expire: 1.5s
-  award_t_1_2:
-    t_1_2_slide:
-      action: play
-      expire: 1.5s
-  award_t_1_3:
-    t_1_3_slide:
-      action: play
-      expire: 1.5s
-  award_t_1_4:
-    t_1_4_slide:
-      action: play
-      expire: 1.5s
-
-  award_t_2_1:
-    t_2_1_slide:
-      action: play
-      expire: 1.5s
-  award_t_2_2:
-    t_2_2_slide:
-      action: play
-      expire: 1.5s
-  award_t_2_3:
-    t_2_3_slide:
-      action: play
-      expire: 1.5s
-  award_t_2_4:
-    t_2_4_slide:
-      action: play
-      expire: 1.5s
-
-  award_t_3_1:
-    t_3_1_slide:
-      action: play
-      expire: 1.5s
-  award_t_3_2:
-    t_3_2_slide:
-      action: play
-      expire: 1.5s
-  award_t_3_3:
-    t_3_3_slide:
-      action: play
-      expire: 1.5s
-  award_t_3_4:
-    t_3_4_slide:
-      action: play
-      expire: 1.5s
-
-  award_t_4_1:
-    t_4_1_slide:
-      action: play
-      expire: 1.5s
-  award_t_4_2:
-    t_4_2_slide:
-      action: play
-      expire: 1.5s
-  award_t_4_3:
-    t_4_3_slide:
-      action: play
-      expire: 1.5s
-  award_t_4_4:
-    t_4_4_slide:
-      action: play
-      expire: 1.5s
-
 
 
 
@@ -2015,3 +1951,84 @@ widget_player:
 #~       round_anchor_y: top
 #~       style: small
 
+show_player:
+  award_t_1_1:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_1_1_slide
+  award_t_1_2:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_1_2_slide
+  award_t_1_3:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_1_3_slide
+  award_t_1_4:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_1_4_slide
+  award_t_2_1:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_2_1_slide
+  award_t_2_2:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_2_2_slide
+  award_t_2_3:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_2_3_slide
+  award_t_2_4:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_2_4_slide
+  award_t_3_1:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_3_1_slide
+  award_t_3_2:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_3_2_slide
+  award_t_3_3:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_3_3_slide
+  award_t_3_4:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_3_4_slide
+  award_t_4_1:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_4_1_slide
+  award_t_4_2:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_4_2_slide
+  award_t_4_3:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_4_3_slide
+  award_t_4_4:
+    sh_commander_award:
+      loops: 0
+      show_tokens:
+        award_slide: t_4_4_slide

@@ -48,7 +48,13 @@ variable_player:
       action: set
 
 show_player:
+  # mode_4_shot_made_end (2026-12-22) ends phase 1 of the main hole queue
+  # (port_hole_manager.yaml), which holds the ball in the main hole until then. Posted when the
+  # show stops for any reason: at its end, or when mode_4 stops during it (time up, mode over).
+  # Before, the queue waited for slide_mode_4_shot_made_slide_2_removed, a slide this show had
+  # not played since the 2025 rework (#TODO), so with mode_4 running the ball stayed in the hole.
   m4calculate:
     sh_mode_4_shot_made:
       loops: 0
       priority: 400
+      events_when_stopped: mode_4_shot_made_end
