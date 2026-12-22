@@ -23,10 +23,12 @@ mode_settings:
   non_match_number_step: 10
 
 
-sound_player:
-  match_no_match:
-    no_match_sound:
-      action: play
-  match_has_match:
-    match_sound:
-      action: play
+# Disabled 2026-12-22: no_match_sound and match_sound have no file under sounds/, and GMC
+# stops with "Unknown sound file" on them. Put the files in sounds/sfx/ and uncomment.
+#sound_player:
+#  match_no_match:
+#    no_match_sound:
+#      action: play
+#  match_has_match:
+#    match_sound:
+#      action: play

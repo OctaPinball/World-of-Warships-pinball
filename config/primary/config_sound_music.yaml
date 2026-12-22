@@ -1,118 +1,131 @@
 #config_version=6
 
-sound_system:
-  master_volume: 1
-  tracks:
-    music:
-      type: standard
-      simultaneous_sounds: 1
-      volume: 0.5
-    voice:
-      type: standard
-      simultaneous_sounds: 1
-      volume: 0.7
-    sfx:
-      type: standard
-      simultaneous_sounds: 8
-      volume: 0.8
-    critical_dmg_bus:
-      type: standard
-      simultaneous_sounds: 1
-      volume: 0.6
-
-assets:
-  sounds:
-    default:
-      load: on_demand
-    music:
-      bus: music
-    sfx:
-      bus: sfx
-    voice:
-      bus: voice
-
-sounds:
-  defeat:
-    bus: music
-  battle:
-    bus: music
-  heavy_dmg:
-    simultaneous_limit: 1
-    bus: sfx
-    volume: 0.6
-  critical_dmg:
-    bus: critical_dmg_track
-    simultaneous_limit: 1
-    ducking:
-      target: music, voice, sfx
-      delay: 0
-      attack: 0.6 sec
-      attenuation: -13db
-      release_point: 3 sec
-      release: 1 sec
-  enemy_shoot_2:
-    simultaneous_limit: 1
-    bus: sfx
-  enemy_shoot_3:
-    simultaneous_limit: 1
-    bus: sfx
-  enemy_shoot_4:
-    simultaneous_limit: 1
-    bus: sfx
-  enemy_shoot_22:
-    simultaneous_limit: 1
-    bus: sfx
-  far_explosion_1:
-    simultaneous_limit: 1
-    bus: sfx
-    volume: 0.9
-  far_explosion_2:
-    simultaneous_limit: 1
-    bus: sfx
-    volume: 0.9
-  far_explosion_3:
-    simultaneous_limit: 1
-    bus: sfx
-    volume: 0.9
-  shoot_1:
-    simultaneous_limit: 1
-    bus: sfx
-  shoot_6:
-    simultaneous_limit: 1
-    bus: sfx
-  shoot_16:
-    simultaneous_limit: 1
-    bus: sfx
-  shoot_17:
-    simultaneous_limit: 1
-    bus: sfx
-  shoot_18:
-    simultaneous_limit: 1
-    bus: sfx
-  shoot_19:
-    simultaneous_limit: 1
-    bus: sfx
-  shell_arrive_5:
-    simultaneous_limit: 1
-    bus: sfx
-  shell_exit_1:
-    simultaneous_limit: 1
-    bus: sfx
-  enemy_shoot_5:
-    simultaneous_limit: 1
-    bus: sfx
-  ricochet_loud_7:
-    simultaneous_limit: 1
-    bus: sfx
-    volume: 0.9
-  enemy_shoot_19:
-    simultaneous_limit: 1
-    bus: sfx
-    volume: 0.9
-  shell_arrive_8:
-    simultaneous_limit: 1
-    bus: sfx
-    volume: 0.7
-  shell_exit_3:
-    simultaneous_limit: 1
-    bus: sfx
+# Sound migration (2026-12-22): MPF 0.80 ignores sound_system, sounds and the assets: sounds
+# block ("removed in MPF 0.80"); the sound settings now live on the GMC side:
+#   - tracks -> Godot audio buses: default_bus_layout.tres (bus volumes; music, sfx and voice
+#     send to main_mix) and gmc.cfg [sound_system] (bus types, channel counts, default bus sfx).
+#     critical_dmg_track is the critical_dmg bus.
+#   - per-sound bus / volume / ducking -> on the sound_player entry or show step that plays it
+#     (GMC's sound asset resource has no volume): battle (hc_multiball.yaml), the shows
+#     sh_hc_crit_dmg, sh_hc_heavy_dmg and sh_multiple_jackpot_background_sound_N.
+#     critical_dmg ducks main_mix, i.e. music, voice and sfx together, as before.
+#   - simultaneous_limit: 1 has no GMC equivalent (a simultaneous bus may play the same file
+#     twice); not migrated.
+# Kept below for reference.
+#~
+#~ sound_system:
+#~   master_volume: 1
+#~   tracks:
+#~     music:
+#~       type: standard
+#~       simultaneous_sounds: 1
+#~       volume: 0.5
+#~     voice:
+#~       type: standard
+#~       simultaneous_sounds: 1
+#~       volume: 0.7
+#~     sfx:
+#~       type: standard
+#~       simultaneous_sounds: 8
+#~       volume: 0.8
+#~     critical_dmg_bus:
+#~       type: standard
+#~       simultaneous_sounds: 1
+#~       volume: 0.6
+#~
+#~ assets:
+#~   sounds:
+#~     default:
+#~       load: on_demand
+#~     music:
+#~       bus: music
+#~     sfx:
+#~       bus: sfx
+#~     voice:
+#~       bus: voice
+#~
+#~ sounds:
+#~   defeat:
+#~     bus: music
+#~   battle:
+#~     bus: music
+#~   heavy_dmg:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~     volume: 0.6
+#~   critical_dmg:
+#~     bus: critical_dmg_track
+#~     simultaneous_limit: 1
+#~     ducking:
+#~       target: music, voice, sfx
+#~       delay: 0
+#~       attack: 0.6 sec
+#~       attenuation: -13db
+#~       release_point: 3 sec
+#~       release: 1 sec
+#~   enemy_shoot_2:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   enemy_shoot_3:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   enemy_shoot_4:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   enemy_shoot_22:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   far_explosion_1:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~     volume: 0.9
+#~   far_explosion_2:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~     volume: 0.9
+#~   far_explosion_3:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~     volume: 0.9
+#~   shoot_1:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   shoot_6:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   shoot_16:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   shoot_17:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   shoot_18:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   shoot_19:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   shell_arrive_5:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   shell_exit_1:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   enemy_shoot_5:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~   ricochet_loud_7:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~     volume: 0.9
+#~   enemy_shoot_19:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~     volume: 0.9
+#~   shell_arrive_8:
+#~     simultaneous_limit: 1
+#~     bus: sfx
+#~     volume: 0.7
+#~   shell_exit_3:
+#~     simultaneous_limit: 1
+#~     bus: sfx

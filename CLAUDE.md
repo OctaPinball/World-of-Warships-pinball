@@ -83,6 +83,25 @@ Decisions: easing = Godot's key transition curve (approximate, one key per step)
 `duration` takes 0.3 s (mpf-mc's default is unknown); a progress bar (`settings.PROGRESS_EVENTS`)
 empties completely between its start value and 0, whatever the yaml's fixed step was.
 
+## Sound
+
+MPF 0.80 ignores the mpf-mc `sound_system` / `sounds` sections ("removed in MPF 0.80"); the
+old ones are kept commented out in `config/primary/config_sound_music.yaml` (no longer included
+by `config.yaml`). Sound setup since 2026-12-22:
+- **Buses** = `default_bus_layout.tres` (volumes) + `gmc.cfg [sound_system]` (type, channels):
+  `music` (solo), `sfx` (simultaneous 8, **default** — a sound without `bus:` plays here),
+  `voice` (sequential), `critical_dmg` (simultaneous 1). `music`, `sfx`, `voice` send to
+  `main_mix`, which `critical_dmg` ducks (ducking hits one bus, so this lowers all three).
+- **Per-sound bus / volume / ducking** go on the `sound_player` entry or show `sounds:` step
+  that plays it (GMC's `MPFSoundAsset` has no volume). GMC ducking `attenuation` is the
+  fraction taken away (−13 dB → 0.78), not dB.
+- **A stopping mode silences its sounds at once** (GMC clears them by context; mpf-mc's
+  `mode_end_action: stop_looping`, which let a loop finish its pass, does not exist in MPF 0.80).
+  Music that must outlive a mode is played from a longer-running one: the HC battle music is in
+  `modes/game/config/game.yaml`, because MPF stops `hc_multiball` during the HC super.
+- GMC finds a sound by file basename under `sounds/` (like slides); a sound name with no file
+  is an assert at runtime — `match_sound` / `no_match_sound` are commented out for that reason.
+
 ## GMC pitfalls
 
 **GMC looks scenes up by file basename only.** `media.gd` walks `res://slides`, `res://widgets`,

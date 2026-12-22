@@ -1,19 +1,25 @@
 #show_version=6
+# Sound volumes (2026-12-22) moved here from the old mpf-mc sounds: section
+# (config/primary/config_sound_music.yaml); without bus: a sound plays on sfx.
 - time: 0
   sounds:
     enemy_shoot_19:
       loops: 0
+      volume: 0.9
     shell_exit_3:
       loops: 0
 - time: "+0.5"
   sounds:
     shell_arrive_8:
       loops: 0
+      volume: 0.7
 - time: "+2"
   sounds:
     ricochet_loud_7:
       loops: 0
+      volume: 0.9
 - time: "+0.3"
   sounds:
     heavy_dmg:
       loops: 0
+      volume: 0.6

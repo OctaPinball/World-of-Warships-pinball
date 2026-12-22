@@ -8,7 +8,9 @@ config:
   - primary/config_logic.yaml
   - primary/config_modes.yaml
   - primary/config_operator_settings.yaml
-  - primary/config_sound_music.yaml
+  # config_sound_music.yaml only holds the migrated sound settings now, all commented out
+  # (MPF 0.80 ignores them; the sound setup is in gmc.cfg / default_bus_layout.tres).
+  #- primary/config_sound_music.yaml
   - primary/config_values.yaml
   - primary/config_virtual_hardware.yaml
 

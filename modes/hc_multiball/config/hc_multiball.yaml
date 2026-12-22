@@ -107,10 +107,8 @@ random_event_player:
       - take_crit_dmg
       - take_heavy_dmg
 
-sound_player:
-  mode_hc_multiball_started:
-    battle:
-      loops: -1
+# The HC battle music is played from modes/game/config/game.yaml (2026-12-22), so it keeps
+# playing while this mode is stopped during the HC super.
 
 event_player:
   spot_double_jackpot: spot_multiple_jackpot_sfx

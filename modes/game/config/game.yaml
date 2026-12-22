@@ -189,3 +189,31 @@ ball_saves:
     timer_start_events: s_main_hole_inactive
     enable_events: multiball_consumable_multiball_started
 
+sound_player:
+  # HC battle music (2026-12-22, moved here from hc_multiball.yaml). MPF stops hc_multiball
+  # while the HC super runs and restarts it afterwards; GMC stops a mode's sounds at once when
+  # the mode stops (mpf-mc let a looping sound finish its current pass, mode_end_action:
+  # stop_looping; not implemented in MPF 0.80 / GMC), so played from hc_multiball the music
+  # went silent during the super. From the game mode it keeps playing: the restart after the
+  # super is a no-op (the solo music bus is already playing this file). It stops when the HC
+  # really ends. The logs show the HC always ends by hc_lock_lit starting again: at a normal
+  # end (then hc_multiball stops) and when the multiball ends during the super (then the
+  # super stops and hc_multiball does not restart, so its stop event never comes).
+  # hc_lock_lit also starts at every ball start, where the stop is a harmless no-op.
+  # ball_will_end and a hc_multiball stop outside the super are safety nets.
+  mode_hc_multiball_started:
+    battle:
+      loops: -1
+      bus: music
+  mode_hc_lock_lit_started:
+    battle:
+      action: stop
+      bus: music
+  ball_will_end:
+    battle:
+      action: stop
+      bus: music
+  mode_hc_multiball_stopped{not mode.hc_multiball_super.active}:
+    battle:
+      action: stop
+      bus: music
