@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://cadi3n4isus5m"
+path="res://.godot/imported/m6_ping.gif-5e196de488c0ff60a5cdffd0fd433197.tres"
+
+[deps]
+
+source_file="res://images/m6_ping.gif"
+dest_files=["res://.godot/imported/m6_ping.gif-5e196de488c0ff60a5cdffd0fd433197.tres"]
+
+[params]
+
+frames_per_second=30

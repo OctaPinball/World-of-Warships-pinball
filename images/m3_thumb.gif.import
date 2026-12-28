@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://bx1v6pspk38oq"
+path="res://.godot/imported/m3_thumb.gif-26d61eeb03ba795846da35b6d9e84723.tres"
+
+[deps]
+
+source_file="res://images/m3_thumb.gif"
+dest_files=["res://.godot/imported/m3_thumb.gif-26d61eeb03ba795846da35b6d9e84723.tres"]
+
+[params]
+
+frames_per_second=30

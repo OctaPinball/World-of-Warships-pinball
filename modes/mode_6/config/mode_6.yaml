@@ -49,7 +49,17 @@ variable_player:
       action: set
 
 show_player:
-  m6calculate:
+  # Shot made (2026-12-27): the shots 1-3 play the sonar load, the 4th the underwater reveal.
+  # Chosen on the player variable event, which comes after m6calculate's variable_player has
+  # counted the shot (a condition on m6calculate itself could see the old count).
+  # sh_mode_6_ready also delays the COMPLETED show to the end of its scene (see that file).
+  player_m6shotmade{value > 0 and value < 4}:
     sh_mode_6_shot_made:
       loops: 0
       priority: 400
+  player_m6shotmade{value == 4}:
+    sh_mode_6_ready:
+      loops: 0
+      priority: 410
+    sh_mode_6_shot_made:
+      action: stop

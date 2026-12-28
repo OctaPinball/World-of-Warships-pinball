@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://dutg650m8x162"
+path="res://.godot/imported/m5_tg_pointer.gif-8001d193f04cbc1f07f28b6e12edd194.tres"
+
+[deps]
+
+source_file="res://images/m5_tg_pointer.gif"
+dest_files=["res://.godot/imported/m5_tg_pointer.gif-8001d193f04cbc1f07f28b6e12edd194.tres"]
+
+[params]
+
+frames_per_second=30

@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://dto4p4sd03ly5"
+path="res://.godot/imported/m5_wake.gif-4ac4153b4b500bb88c7163ae8f3b9fde.tres"
+
+[deps]
+
+source_file="res://images/m5_wake.gif"
+dest_files=["res://.godot/imported/m5_wake.gif-4ac4153b4b500bb88c7163ae8f3b9fde.tres"]
+
+[params]
+
+frames_per_second=30

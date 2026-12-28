@@ -1,5 +1,5 @@
 # Main hole during mode_4 (smoke generator): the ball in the main hole is the mode_4 shot.
-# Phase 1 of the queue plays sh_mode_4_shot_made (SMOKE GENERATOR + value, 3.1 s) and ends on
+# Phase 1 of the queue plays sh_mode_4_shot_made (m4_load since 2026-12-27, 3.0 s) and ends on
 # mode_4_shot_made_end (2026-12-22); before, it waited for a slide that never came and the
 # ball stayed in the hole. Two shots: each must end the queue and eject the ball.
 pin.start_game()

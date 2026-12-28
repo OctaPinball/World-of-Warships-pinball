@@ -1,0 +1,1014 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_slide"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="3_mko87"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_7twtr"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_top.png" id="10_m7_launcher_top"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_clamps.png" id="11_m7_launcher_clamps"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_torpedo_1.png" id="12_m7_launcher_torpedo_1"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_torpedo_2.png" id="13_m7_launcher_torpedo_2"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_torpedo_3.png" id="14_m7_launcher_torpedo_3"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_lamp_1.png" id="15_m7_launcher_lamp_1"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_lamp_2.png" id="16_m7_launcher_lamp_2"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_lamp_3.png" id="17_m7_launcher_lamp_3"]
+[ext_resource type="Texture2D" path="res://images/m7_own_hull.png" id="18_m7_own_hull"]
+[ext_resource type="Texture2D" path="res://images/m7f_torpedo.png" id="19_m7f_torpedo"]
+[ext_resource type="Texture2D" path="res://images/m7f_sea.png" id="20_m7f_sea"]
+[ext_resource type="Texture2D" path="res://images/m7_splash_spritesheet.png" id="21_m7_splash_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/enemy_ship.png" id="22_enemy_ship"]
+[ext_resource type="Texture2D" path="res://images/m7f_wake.png" id="23_m7f_wake"]
+[ext_resource type="Texture2D" path="res://images/m7_water_column_spritesheet.png" id="24_m7_water_column_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/enemy_ship_left.png" id="25_enemy_ship_left"]
+[ext_resource type="Texture2D" path="res://images/enemy_ship_right.png" id="26_enemy_ship_right"]
+[ext_resource type="Texture2D" path="res://images/m7f_ship_left_t1.png" id="27_m7f_ship_left_t1"]
+[ext_resource type="Texture2D" path="res://images/m7f_ship_left_t2.png" id="28_m7f_ship_left_t2"]
+[ext_resource type="Texture2D" path="res://images/m7f_ship_right_t1.png" id="29_m7f_ship_right_t1"]
+[ext_resource type="Texture2D" path="res://images/m7f_ship_right_t2.png" id="30_m7f_ship_right_t2"]
+[ext_resource type="Texture2D" path="res://images/m7_break_fire_spritesheet.png" id="31_m7_break_fire_spritesheet"]
+
+[sub_resource type="Animation" id="anim_m7_final"]
+length = 5.52
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shake/shot1:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.52),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shake/shot2:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.52, 1.24),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shake/shot3:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.24, 2.64),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("flash:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.64, 2.72),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Shake/shot5:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2.72, 3.48),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Shake/shot6:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.48, 4.52),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("shot7:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 4.52),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Shake/shot1/fire_text:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.2, 0.32, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Shake/shot1/torpedo_1:position")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, 0), Vector2(4, 0), Vector2(8, 0), Vector2(14, 0), Vector2(22, 0), Vector2(32, 0), Vector2(44, 0), Vector2(57, 0), Vector2(72, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Shake/shot1/torpedo_2:position")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, 0), Vector2(4, 0), Vector2(8, 0), Vector2(14, 0), Vector2(22, 0), Vector2(32, 0), Vector2(44, 0), Vector2(57, 0), Vector2(72, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Shake/shot1/torpedo_3:position")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, 0), Vector2(4, 0), Vector2(8, 0), Vector2(14, 0), Vector2(22, 0), Vector2(32, 0), Vector2(44, 0), Vector2(57, 0), Vector2(72, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Shake:position")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(2, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(0, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Shake/shot2/torpedo_1:visible")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.52, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Shake/shot2/torpedo_1:position")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(2, 0), Vector2(5, 1), Vector2(7, 2), Vector2(9, 3), Vector2(12, 5), Vector2(14, 7)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Shake/shot2/splash_1:visible")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.52, 0.76, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Shake/shot2/torpedo_2:visible")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0.52, 0.68, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Shake/shot2/splash_2:visible")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0.52, 0.92, 1.16),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Shake/shot2/torpedo_3:visible")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0.52, 0.84, 1.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Shake/shot2/splash_3:visible")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0.52, 1.08),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Shake/shot2/torpedo_2:position")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(4, 0), Vector2(8, 1), Vector2(12, 2), Vector2(15, 3), Vector2(19, 5), Vector2(23, 7)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Shake/shot2/splash_1:frame")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0.76, 0.8, 0.84, 0.88, 0.92, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Shake/shot2/torpedo_3:position")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(5, 0), Vector2(11, 1), Vector2(16, 2), Vector2(21, 3), Vector2(27, 5), Vector2(32, 7)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Shake/shot2/splash_2:frame")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0.92, 0.96, 1, 1.04, 1.08, 1.12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Shake/shot2/splash_3:frame")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(1.08, 1.12, 1.16, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Shake/shot3/wake_1:position")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(1.24, 1.32, 1.4, 1.48, 1.6, 1.68, 1.76, 1.88, 1.96, 2.08, 2.16, 2.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 11), Vector2(0, 10), Vector2(0, 9), Vector2(0, 8), Vector2(0, 7), Vector2(0, 6), Vector2(0, 5), Vector2(0, 4), Vector2(0, 3), Vector2(0, 2), Vector2(0, 1), Vector2(0, 0)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Shake/shot3/wake_2:position")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(1.24, 1.44, 1.52, 1.6, 1.72, 1.8, 1.88, 2, 2.08, 2.2, 2.28, 2.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(14, 11), Vector2(14, 10), Vector2(14, 9), Vector2(14, 8), Vector2(14, 7), Vector2(14, 6), Vector2(14, 5), Vector2(14, 4), Vector2(14, 3), Vector2(14, 2), Vector2(14, 1), Vector2(14, 0)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Shake/shot3/wake_3:position")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(1.24, 1.56, 1.64, 1.72, 1.84, 1.92, 2, 2.12, 2.2, 2.32, 2.4, 2.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(30, 11), Vector2(30, 10), Vector2(30, 9), Vector2(30, 8), Vector2(30, 7), Vector2(30, 6), Vector2(30, 5), Vector2(30, 4), Vector2(30, 3), Vector2(30, 2), Vector2(30, 1), Vector2(30, 0)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Shake/shot5/column_1:visible")
+tracks/27/interp = 0
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(2.72, 3.04),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Shake/shot5/column_1:frame")
+tracks/28/interp = 0
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Shake/shot5/glow_1:visible")
+tracks/29/interp = 0
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(2.72, 2.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Shake/shot5/column_2:visible")
+tracks/30/interp = 0
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(2.72, 2.84, 3.16),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Shake/shot5/glow_2:visible")
+tracks/31/interp = 0
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(2.72, 2.84, 2.96),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Shake/shot5/column_3:visible")
+tracks/32/interp = 0
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(2.72, 2.96, 3.28),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Shake/shot5/glow_3:visible")
+tracks/33/interp = 0
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(2.72, 2.96, 3.08),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Shake/shot5/column_2:frame")
+tracks/34/interp = 0
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Shake/shot5/column_3:frame")
+tracks/35/interp = 0
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Shake/shot6/left_0:visible")
+tracks/36/interp = 0
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(3.48, 3.68),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Shake/shot6/right_0:visible")
+tracks/37/interp = 0
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(3.48, 3.68),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Shake/shot6/left_0:position")
+tracks/38/interp = 0
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(3.48, 3.56, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(12, 1), Vector2(11, 1), Vector2(10, 2), Vector2(10, 3), Vector2(10, 4), Vector2(10, 5), Vector2(10, 6), Vector2(10, 7), Vector2(10, 8), Vector2(10, 9), Vector2(10, 10)]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Shake/shot6/right_0:position")
+tracks/39/interp = 0
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(3.48, 3.56, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(12, 1), Vector2(13, 1), Vector2(14, 2), Vector2(14, 3), Vector2(14, 4), Vector2(14, 5), Vector2(14, 6), Vector2(14, 7), Vector2(14, 8), Vector2(14, 9), Vector2(14, 10)]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Shake/shot6/left_1:visible")
+tracks/40/interp = 0
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(3.48, 3.68, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("Shake/shot6/right_1:visible")
+tracks/41/interp = 0
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(3.48, 3.68, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("Shake/shot6/left_1:position")
+tracks/42/interp = 0
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(3.48, 3.56, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(-1, 0), Vector2(-2, 1), Vector2(-2, 2), Vector2(-2, 3), Vector2(-2, 4), Vector2(-2, 5), Vector2(-2, 6), Vector2(-2, 7), Vector2(-2, 8), Vector2(-2, 9)]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("Shake/shot6/right_1:position")
+tracks/43/interp = 0
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(3.48, 3.56, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, 0), Vector2(2, 1), Vector2(2, 2), Vector2(2, 3), Vector2(2, 4), Vector2(2, 5), Vector2(2, 6), Vector2(2, 7), Vector2(2, 8), Vector2(2, 9)]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("Shake/shot6/left_2:visible")
+tracks/44/interp = 0
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(3.48, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("Shake/shot6/right_2:visible")
+tracks/45/interp = 0
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(3.48, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("Shake/shot6/left_2:position")
+tracks/46/interp = 0
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(3.48, 3.56, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(-1, 0), Vector2(-2, 1), Vector2(-2, 2), Vector2(-2, 3), Vector2(-2, 4), Vector2(-2, 5), Vector2(-2, 6), Vector2(-2, 7), Vector2(-2, 8), Vector2(-2, 9)]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("Shake/shot6/right_2:position")
+tracks/47/interp = 0
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(3.48, 3.56, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, 0), Vector2(2, 1), Vector2(2, 2), Vector2(2, 3), Vector2(2, 4), Vector2(2, 5), Vector2(2, 6), Vector2(2, 7), Vector2(2, 8), Vector2(2, 9)]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("Shake/shot6/fire:position")
+tracks/48/interp = 0
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(3.48, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(57, 7), Vector2(57, 8), Vector2(57, 9), Vector2(57, 10), Vector2(57, 11), Vector2(57, 12), Vector2(57, 13), Vector2(57, 14), Vector2(57, 15), Vector2(57, 16)]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("Shake/shot6/fire:frame")
+tracks/49/interp = 0
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(3.48, 3.56, 3.64, 3.72, 3.8, 3.88, 3.96, 4.04, 4.12, 4.2, 4.28, 4.36, 4.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("Shake/shot6/fire:visible")
+tracks/50/interp = 0
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(3.48, 3.56),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("shot7/value:visible")
+tracks/51/interp = 0
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(4.52, 4.64, 4.76, 4.88, 5, 5.12, 5.24, 5.36, 5.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m7_final"]
+_data = {
+&"finale": SubResource("anim_m7_final")
+}
+[node name="m7_final" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_slide")
+editor_description = "mode_7 finale, 4th shot (hand-made 2026-12-27, storyboard m7_final): FIRE! top view, launch from the own hull, run, white flash, impact with water columns and shake, break-up (halves tilt and sink, fire), SHIP DESTROYED + value. One slide, the shots cut by the FinaleAnim player (25 FPS discrete keys). Art: art/m7_final, m7_splash, m7_water_column, m7_break_fire, m7_launcher_top, m7_own_hull, enemy_ship (.aseprite). Built by a script; edit the keys or rebuild."
+
+[node name="background" type="ColorRect" parent="."]
+z_index = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Shake" type="Node2D" parent="."]
+
+[node name="shot1" type="Node2D" parent="Shake"]
+
+[node name="launcher" type="Sprite2D" parent="Shake/shot1"]
+z_index = 30
+texture = ExtResource("10_m7_launcher_top")
+centered = false
+
+[node name="torpedo_1" type="Sprite2D" parent="Shake/shot1"]
+z_index = 40
+texture = ExtResource("12_m7_launcher_torpedo_1")
+centered = false
+
+[node name="lamp_1" type="Sprite2D" parent="Shake/shot1"]
+z_index = 40
+texture = ExtResource("15_m7_launcher_lamp_1")
+centered = false
+
+[node name="torpedo_2" type="Sprite2D" parent="Shake/shot1"]
+z_index = 40
+texture = ExtResource("13_m7_launcher_torpedo_2")
+centered = false
+
+[node name="lamp_2" type="Sprite2D" parent="Shake/shot1"]
+z_index = 40
+texture = ExtResource("16_m7_launcher_lamp_2")
+centered = false
+
+[node name="torpedo_3" type="Sprite2D" parent="Shake/shot1"]
+z_index = 40
+texture = ExtResource("14_m7_launcher_torpedo_3")
+centered = false
+
+[node name="lamp_3" type="Sprite2D" parent="Shake/shot1"]
+z_index = 40
+texture = ExtResource("17_m7_launcher_lamp_3")
+centered = false
+
+[node name="clamps" type="Sprite2D" parent="Shake/shot1"]
+z_index = 50
+texture = ExtResource("11_m7_launcher_clamps")
+centered = false
+
+[node name="fire_text" type="Node2D" parent="Shake/shot1"]
+
+[node name="box" type="ColorRect" parent="Shake/shot1/fire_text"]
+z_index = 70
+offset_left = 40.0
+offset_top = 0.0
+offset_right = 88.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="text" type="Label" parent="Shake/shot1/fire_text"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 80
+layout_mode = 0
+offset_left = -64.0
+offset_right = 192.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "FIRE!"
+label_settings = ExtResource("3_mko87")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+
+
+[node name="shot2" type="Node2D" parent="Shake"]
+visible = false
+
+[node name="hull" type="Sprite2D" parent="Shake/shot2"]
+z_index = 20
+texture = ExtResource("18_m7_own_hull")
+centered = false
+
+[node name="torpedo_1" type="Sprite2D" parent="Shake/shot2"]
+visible = false
+z_index = 30
+texture = ExtResource("19_m7f_torpedo")
+centered = false
+
+[node name="torpedo_2" type="Sprite2D" parent="Shake/shot2"]
+visible = false
+z_index = 30
+texture = ExtResource("19_m7f_torpedo")
+centered = false
+
+[node name="torpedo_3" type="Sprite2D" parent="Shake/shot2"]
+visible = false
+z_index = 30
+texture = ExtResource("19_m7f_torpedo")
+centered = false
+
+[node name="sea" type="Sprite2D" parent="Shake/shot2"]
+z_index = 50
+texture = ExtResource("20_m7f_sea")
+centered = false
+
+[node name="splash_1" type="Sprite2D" parent="Shake/shot2"]
+visible = false
+z_index = 60
+position = Vector2(61, 12)
+texture = ExtResource("21_m7_splash_spritesheet")
+centered = false
+hframes = 6
+
+[node name="splash_2" type="Sprite2D" parent="Shake/shot2"]
+visible = false
+z_index = 60
+position = Vector2(70, 12)
+texture = ExtResource("21_m7_splash_spritesheet")
+centered = false
+hframes = 6
+
+[node name="splash_3" type="Sprite2D" parent="Shake/shot2"]
+visible = false
+z_index = 60
+position = Vector2(79, 12)
+texture = ExtResource("21_m7_splash_spritesheet")
+centered = false
+hframes = 6
+
+[node name="shot3" type="Node2D" parent="Shake"]
+visible = false
+
+[node name="ship" type="Sprite2D" parent="Shake/shot3"]
+z_index = 20
+position = Vector2(12, 1)
+texture = ExtResource("22_enemy_ship")
+centered = false
+
+[node name="sea" type="Sprite2D" parent="Shake/shot3"]
+z_index = 50
+texture = ExtResource("20_m7f_sea")
+centered = false
+
+[node name="wake_1" type="Sprite2D" parent="Shake/shot3"]
+z_index = 55
+position = Vector2(0, 11)
+texture = ExtResource("23_m7f_wake")
+centered = false
+
+[node name="wake_2" type="Sprite2D" parent="Shake/shot3"]
+z_index = 55
+position = Vector2(14, 11)
+texture = ExtResource("23_m7f_wake")
+centered = false
+
+[node name="wake_3" type="Sprite2D" parent="Shake/shot3"]
+z_index = 55
+position = Vector2(30, 11)
+texture = ExtResource("23_m7f_wake")
+centered = false
+
+[node name="shot5" type="Node2D" parent="Shake"]
+visible = false
+
+[node name="ship" type="Sprite2D" parent="Shake/shot5"]
+z_index = 20
+position = Vector2(12, 1)
+texture = ExtResource("22_enemy_ship")
+centered = false
+
+[node name="sea" type="Sprite2D" parent="Shake/shot5"]
+z_index = 50
+texture = ExtResource("20_m7f_sea")
+centered = false
+
+[node name="column_1" type="Sprite2D" parent="Shake/shot5"]
+visible = false
+z_index = 60
+position = Vector2(42, 1)
+texture = ExtResource("24_m7_water_column_spritesheet")
+centered = false
+hframes = 8
+
+[node name="glow_1" type="ColorRect" parent="Shake/shot5"]
+visible = false
+z_index = 45
+offset_left = 45.0
+offset_top = 19.0
+offset_right = 48.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(1, 0.509804, 0, 1)
+
+[node name="column_2" type="Sprite2D" parent="Shake/shot5"]
+visible = false
+z_index = 60
+position = Vector2(56, 1)
+texture = ExtResource("24_m7_water_column_spritesheet")
+centered = false
+hframes = 8
+
+[node name="glow_2" type="ColorRect" parent="Shake/shot5"]
+visible = false
+z_index = 45
+offset_left = 59.0
+offset_top = 19.0
+offset_right = 62.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(1, 0.509804, 0, 1)
+
+[node name="column_3" type="Sprite2D" parent="Shake/shot5"]
+visible = false
+z_index = 60
+position = Vector2(72, 1)
+texture = ExtResource("24_m7_water_column_spritesheet")
+centered = false
+hframes = 8
+
+[node name="glow_3" type="ColorRect" parent="Shake/shot5"]
+visible = false
+z_index = 45
+offset_left = 75.0
+offset_top = 19.0
+offset_right = 78.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(1, 0.509804, 0, 1)
+
+[node name="shot6" type="Node2D" parent="Shake"]
+visible = false
+
+[node name="left_0" type="Sprite2D" parent="Shake/shot6"]
+z_index = 20
+position = Vector2(12, 1)
+texture = ExtResource("25_enemy_ship_left")
+centered = false
+
+[node name="right_0" type="Sprite2D" parent="Shake/shot6"]
+z_index = 20
+position = Vector2(12, 1)
+texture = ExtResource("26_enemy_ship_right")
+centered = false
+
+[node name="left_1" type="Sprite2D" parent="Shake/shot6"]
+visible = false
+z_index = 20
+texture = ExtResource("27_m7f_ship_left_t1")
+centered = false
+
+[node name="right_1" type="Sprite2D" parent="Shake/shot6"]
+visible = false
+z_index = 20
+texture = ExtResource("29_m7f_ship_right_t1")
+centered = false
+
+[node name="left_2" type="Sprite2D" parent="Shake/shot6"]
+visible = false
+z_index = 20
+texture = ExtResource("28_m7f_ship_left_t2")
+centered = false
+
+[node name="right_2" type="Sprite2D" parent="Shake/shot6"]
+visible = false
+z_index = 20
+texture = ExtResource("30_m7f_ship_right_t2")
+centered = false
+
+[node name="fire" type="Sprite2D" parent="Shake/shot6"]
+visible = false
+z_index = 30
+position = Vector2(57, 7)
+texture = ExtResource("31_m7_break_fire_spritesheet")
+centered = false
+hframes = 6
+
+[node name="sea" type="Sprite2D" parent="Shake/shot6"]
+z_index = 50
+texture = ExtResource("20_m7f_sea")
+centered = false
+
+[node name="flash" type="ColorRect" parent="."]
+visible = false
+z_index = 90
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="shot7" type="Node2D" parent="."]
+visible = false
+
+[node name="box" type="ColorRect" parent="shot7"]
+z_index = 70
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="title" type="Label" parent="shot7"]
+self_modulate = Color(0, 1, 1, 1)
+z_index = 80
+layout_mode = 0
+offset_left = -64.0
+offset_right = 192.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "SHIP DESTROYED"
+label_settings = ExtResource("3_mko87")
+horizontal_alignment = 1
+metadata/mpf_ink_shift = -2.0
+
+
+[node name="value" type="Label" parent="shot7"]
+z_index = 80
+layout_mode = 0
+offset_left = -64.0
+offset_top = -30.0
+offset_right = 192.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "(m7value)"
+label_settings = ExtResource("3_mko87")
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("4_7twtr")
+variable_name = "m7value"
+comma_separate = true
+min_digits = 2
+metadata/mpf_ink_shift = 4.0
+
+
+[node name="FinaleAnim" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2026-12-27): the whole finale, one discrete key per change at 25 FPS. Not touched by the importer or the generator."
+libraries = {
+&"": SubResource("lib_m7_final")
+}
+autoplay = "finale"

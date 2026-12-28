@@ -1,0 +1,777 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://images/m6_scope.png" id="1_m6_scope"]
+[ext_resource type="Texture2D" path="res://images/m6_ping_spritesheet.png" id="2_m6_ping_spritesheet"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="3_font_5px"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_conditional_children.gd" id="4_mpf_conditional_children"]
+[ext_resource type="Texture2D" path="res://images/m6_echo_1_spritesheet.png" id="5_m6_echo_1_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m6_scope_contact_1.png" id="6_m6_scope_contact_1"]
+[ext_resource type="Texture2D" path="res://images/m6_scope_pip_1.png" id="7_m6_scope_pip_1"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="8_font_10_b"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="9_mpf_variable"]
+[ext_resource type="Texture2D" path="res://images/m6_echo_2_spritesheet.png" id="10_m6_echo_2_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m6_scope_contact_2.png" id="11_m6_scope_contact_2"]
+[ext_resource type="Texture2D" path="res://images/m6_scope_pip_2.png" id="12_m6_scope_pip_2"]
+[ext_resource type="Texture2D" path="res://images/m6_echo_3_spritesheet.png" id="13_m6_echo_3_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m6_scope_contact_3.png" id="14_m6_scope_contact_3"]
+[ext_resource type="Texture2D" path="res://images/m6_scope_pip_3.png" id="15_m6_scope_pip_3"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="16_mpf_slide"]
+
+[sub_resource type="Animation" id="anim_m6_load"]
+length = 3.00
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ping:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ping:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("shots/1/echo:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("shots/1/echo:frame")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("shots/1/new_contact:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.48, 1, 1.16, 1.4, 1.56, 1.8, 1.96, 2.2, 2.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("shots/1/new_pip:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.76, 1, 1.16, 1.4, 1.56, 1.8, 1.96, 2.2, 2.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("shots/1/contact_flash:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("shots/1/pip_flash:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.84),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("shots/1/read_old:visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.76),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("shots/1/read_new:visible")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.76),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("shots/1/centre_flash:visible")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.76, 0.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("shots/1/value:self_modulate")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.76, 1, 1.16, 1.4, 1.56, 1.8, 1.96, 2.2, 2.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("shots/2/echo:visible")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.44, 0.88),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("shots/2/echo:frame")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("shots/2/new_contact:visible")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.52, 1.08, 1.24, 1.48, 1.64, 1.88, 2.04, 2.28, 2.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("shots/2/new_pip:visible")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.84, 1.08, 1.24, 1.48, 1.64, 1.88, 2.04, 2.28, 2.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("shots/2/contact_flash:visible")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.44, 0.52),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("shots/2/pip_flash:visible")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.84, 0.92),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("shots/2/read_old:visible")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("shots/2/read_new:visible")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("shots/2/centre_flash:visible")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.84, 0.92),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("shots/2/value:self_modulate")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.84, 1.08, 1.24, 1.48, 1.64, 1.88, 2.04, 2.28, 2.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("shots/3/echo:visible")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("shots/3/echo:frame")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("shots/3/new_contact:visible")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 0.48, 1, 1.16, 1.4, 1.56, 1.8, 1.96, 2.2, 2.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("shots/3/new_pip:visible")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.76, 1, 1.16, 1.4, 1.56, 1.8, 1.96, 2.2, 2.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("shots/3/contact_flash:visible")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("shots/3/pip_flash:visible")
+tracks/27/interp = 0
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.84),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("shots/3/read_old:visible")
+tracks/28/interp = 0
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 0.76),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("shots/3/read_new:visible")
+tracks/29/interp = 0
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 0.76),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("shots/3/centre_flash:visible")
+tracks/30/interp = 0
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.76, 0.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("shots/3/value:self_modulate")
+tracks/31/interp = 0
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 0.76, 1, 1.16, 1.4, 1.56, 1.8, 1.96, 2.2, 2.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m6_load"]
+_data = {
+&"load": SubResource("anim_m6_load")
+}
+
+[node name="m6_load" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("16_mpf_slide")
+editor_description = "mode_6 shot made, shots 1-3 (hand-made 2026-12-27, idea 6A v3): the hydrophone operator's sonar scope; a ping ring spreads, the echo comes back from the new contact; when it is home the readout shows its bearing / range, its pip lights and the shot value (m6value) appears bottom right; contact, pip and value blink together 4 times, then hold. Which contact is new comes from m6shotmade (the shots MPFConditionalChildren shows child 1, 2 or 3). Art: art/m6_sonar_scope.aseprite (export with tools/art/export_art.py). Timing: LoadAnim, written by build_m6.py, 3.0 s."
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="scope" type="Sprite2D" parent="."]
+z_index = 10
+texture = ExtResource("1_m6_scope")
+centered = false
+
+[node name="ping" type="Sprite2D" parent="."]
+visible = false
+z_index = 20
+texture = ExtResource("2_m6_ping_spritesheet")
+centered = false
+hframes = 16
+metadata/no_anim = true
+
+[node name="contacts_label" type="Label" parent="."]
+z_index = 40
+self_modulate = Color(0, 0.647059, 0.686275, 1)
+layout_mode = 0
+offset_left = 37.0
+offset_top = 7.0
+offset_right = 87.0
+offset_bottom = 15.0
+text = "CONTACTS"
+label_settings = ExtResource("3_font_5px")
+
+[node name="shots" type="Control" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+script = ExtResource("4_mpf_conditional_children")
+variable_name = "m6shotmade"
+editor_description = "MPFConditionalChildren: shows only the child named after m6shotmade (1, 2 or 3): the contacts found before, the echo, the new contact, its pip and readout."
+
+[node name="1" type="Node2D" parent="shots"]
+
+[node name="echo" type="Sprite2D" parent="shots/1"]
+visible = false
+z_index = 25
+texture = ExtResource("5_m6_echo_1_spritesheet")
+centered = false
+hframes = 16
+metadata/no_anim = true
+
+[node name="new_contact" type="Sprite2D" parent="shots/1"]
+visible = false
+z_index = 30
+texture = ExtResource("6_m6_scope_contact_1")
+centered = false
+
+[node name="new_pip" type="Sprite2D" parent="shots/1"]
+visible = false
+z_index = 30
+texture = ExtResource("7_m6_scope_pip_1")
+centered = false
+
+[node name="contact_flash" type="ColorRect" parent="shots/1"]
+visible = false
+z_index = 35
+layout_mode = 0
+offset_left = 7.0
+offset_top = 10.0
+offset_right = 11.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="pip_flash" type="ColorRect" parent="shots/1"]
+visible = false
+z_index = 35
+layout_mode = 0
+offset_left = 80.0
+offset_top = 11.0
+offset_right = 84.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="read_old" type="Label" parent="shots/1"]
+z_index = 40
+self_modulate = Color(0, 0.823529, 0.862745, 1)
+layout_mode = 0
+offset_left = 37.0
+offset_top = 0.0
+offset_right = 121.0
+offset_bottom = 8.0
+text = "BRG ---  RNG -.-"
+label_settings = ExtResource("3_font_5px")
+
+[node name="read_new" type="Label" parent="shots/1"]
+visible = false
+z_index = 40
+self_modulate = Color(0, 0.823529, 0.862745, 1)
+layout_mode = 0
+offset_left = 37.0
+offset_top = 0.0
+offset_right = 121.0
+offset_bottom = 8.0
+text = "BRG 315  RNG 2.4"
+label_settings = ExtResource("3_font_5px")
+
+[node name="centre_flash" type="ColorRect" parent="shots/1"]
+visible = false
+z_index = 60
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="value" type="Label" parent="shots/1"]
+z_index = 70
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 34.0
+offset_top = 17.0
+offset_right = 128.0
+offset_bottom = 32.0
+text = "(m6value)"
+label_settings = ExtResource("8_font_10_b")
+horizontal_alignment = 1
+script = ExtResource("9_mpf_variable")
+variable_name = "m6value"
+comma_separate = true
+min_digits = 2
+
+[node name="2" type="Node2D" parent="shots"]
+
+[node name="contact_1" type="Sprite2D" parent="shots/2"]
+z_index = 30
+texture = ExtResource("6_m6_scope_contact_1")
+centered = false
+
+[node name="pip_1" type="Sprite2D" parent="shots/2"]
+z_index = 30
+texture = ExtResource("7_m6_scope_pip_1")
+centered = false
+
+[node name="echo" type="Sprite2D" parent="shots/2"]
+visible = false
+z_index = 25
+texture = ExtResource("10_m6_echo_2_spritesheet")
+centered = false
+hframes = 16
+metadata/no_anim = true
+
+[node name="new_contact" type="Sprite2D" parent="shots/2"]
+visible = false
+z_index = 30
+texture = ExtResource("11_m6_scope_contact_2")
+centered = false
+
+[node name="new_pip" type="Sprite2D" parent="shots/2"]
+visible = false
+z_index = 30
+texture = ExtResource("12_m6_scope_pip_2")
+centered = false
+
+[node name="contact_flash" type="ColorRect" parent="shots/2"]
+visible = false
+z_index = 35
+layout_mode = 0
+offset_left = 22.0
+offset_top = 8.0
+offset_right = 26.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="pip_flash" type="ColorRect" parent="shots/2"]
+visible = false
+z_index = 35
+layout_mode = 0
+offset_left = 86.0
+offset_top = 11.0
+offset_right = 90.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="read_old" type="Label" parent="shots/2"]
+z_index = 40
+self_modulate = Color(0, 0.823529, 0.862745, 1)
+layout_mode = 0
+offset_left = 37.0
+offset_top = 0.0
+offset_right = 121.0
+offset_bottom = 8.0
+text = "BRG 315  RNG 2.4"
+label_settings = ExtResource("3_font_5px")
+
+[node name="read_new" type="Label" parent="shots/2"]
+visible = false
+z_index = 40
+self_modulate = Color(0, 0.823529, 0.862745, 1)
+layout_mode = 0
+offset_left = 37.0
+offset_top = 0.0
+offset_right = 121.0
+offset_bottom = 8.0
+text = "BRG 044  RNG 2.6"
+label_settings = ExtResource("3_font_5px")
+
+[node name="centre_flash" type="ColorRect" parent="shots/2"]
+visible = false
+z_index = 60
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="value" type="Label" parent="shots/2"]
+z_index = 70
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 34.0
+offset_top = 17.0
+offset_right = 128.0
+offset_bottom = 32.0
+text = "(m6value)"
+label_settings = ExtResource("8_font_10_b")
+horizontal_alignment = 1
+script = ExtResource("9_mpf_variable")
+variable_name = "m6value"
+comma_separate = true
+min_digits = 2
+
+[node name="3" type="Node2D" parent="shots"]
+
+[node name="contact_1" type="Sprite2D" parent="shots/3"]
+z_index = 30
+texture = ExtResource("6_m6_scope_contact_1")
+centered = false
+
+[node name="pip_1" type="Sprite2D" parent="shots/3"]
+z_index = 30
+texture = ExtResource("7_m6_scope_pip_1")
+centered = false
+
+[node name="contact_2" type="Sprite2D" parent="shots/3"]
+z_index = 30
+texture = ExtResource("11_m6_scope_contact_2")
+centered = false
+
+[node name="pip_2" type="Sprite2D" parent="shots/3"]
+z_index = 30
+texture = ExtResource("12_m6_scope_pip_2")
+centered = false
+
+[node name="echo" type="Sprite2D" parent="shots/3"]
+visible = false
+z_index = 25
+texture = ExtResource("13_m6_echo_3_spritesheet")
+centered = false
+hframes = 16
+metadata/no_anim = true
+
+[node name="new_contact" type="Sprite2D" parent="shots/3"]
+visible = false
+z_index = 30
+texture = ExtResource("14_m6_scope_contact_3")
+centered = false
+
+[node name="new_pip" type="Sprite2D" parent="shots/3"]
+visible = false
+z_index = 30
+texture = ExtResource("15_m6_scope_pip_3")
+centered = false
+
+[node name="contact_flash" type="ColorRect" parent="shots/3"]
+visible = false
+z_index = 35
+layout_mode = 0
+offset_left = 10.0
+offset_top = 23.0
+offset_right = 14.0
+offset_bottom = 27.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="pip_flash" type="ColorRect" parent="shots/3"]
+visible = false
+z_index = 35
+layout_mode = 0
+offset_left = 92.0
+offset_top = 11.0
+offset_right = 96.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="read_old" type="Label" parent="shots/3"]
+z_index = 40
+self_modulate = Color(0, 0.823529, 0.862745, 1)
+layout_mode = 0
+offset_left = 37.0
+offset_top = 0.0
+offset_right = 121.0
+offset_bottom = 8.0
+text = "BRG 044  RNG 2.6"
+label_settings = ExtResource("3_font_5px")
+
+[node name="read_new" type="Label" parent="shots/3"]
+visible = false
+z_index = 40
+self_modulate = Color(0, 0.823529, 0.862745, 1)
+layout_mode = 0
+offset_left = 37.0
+offset_top = 0.0
+offset_right = 121.0
+offset_bottom = 8.0
+text = "BRG 212  RNG 2.5"
+label_settings = ExtResource("3_font_5px")
+
+[node name="centre_flash" type="ColorRect" parent="shots/3"]
+visible = false
+z_index = 60
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="value" type="Label" parent="shots/3"]
+z_index = 70
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 34.0
+offset_top = 17.0
+offset_right = 128.0
+offset_bottom = 32.0
+text = "(m6value)"
+label_settings = ExtResource("8_font_10_b")
+horizontal_alignment = 1
+script = ExtResource("9_mpf_variable")
+variable_name = "m6value"
+comma_separate = true
+min_digits = 2
+
+[node name="LoadAnim" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2026-12-27, written by build_m6.py), not touched by the importer or the generator. One discrete key per change at 25 FPS (0.04 s steps), whole-pixel values."
+libraries = {
+&"": SubResource("lib_m6_load")
+}
+autoplay = "load"

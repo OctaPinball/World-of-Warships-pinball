@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://o716qjokr5hc"
+path="res://.godot/imported/m7_run.gif-9755088b2c60a9cdcae2f16691a6bde6.tres"
+
+[deps]
+
+source_file="res://images/m7_run.gif"
+dest_files=["res://.godot/imported/m7_run.gif-9755088b2c60a9cdcae2f16691a6bde6.tres"]
+
+[params]
+
+frames_per_second=30

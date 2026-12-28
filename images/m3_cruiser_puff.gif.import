@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://dsop56buciq1n"
+path="res://.godot/imported/m3_cruiser_puff.gif-53a4da227576abc45b0fffe7b784cc6b.tres"
+
+[deps]
+
+source_file="res://images/m3_cruiser_puff.gif"
+dest_files=["res://.godot/imported/m3_cruiser_puff.gif-53a4da227576abc45b0fffe7b784cc6b.tres"]
+
+[params]
+
+frames_per_second=30

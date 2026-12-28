@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://bmkfutbocptrc"
+path="res://.godot/imported/m3_pilot_horizon.gif-31a1bdd95e3daadd2e81e709b6149c8b.tres"
+
+[deps]
+
+source_file="res://images/m3_pilot_horizon.gif"
+dest_files=["res://.godot/imported/m3_pilot_horizon.gif-31a1bdd95e3daadd2e81e709b6149c8b.tres"]
+
+[params]
+
+frames_per_second=30

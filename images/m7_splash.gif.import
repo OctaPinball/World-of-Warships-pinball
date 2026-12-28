@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://d1ox6tejfdemf"
+path="res://.godot/imported/m7_splash.gif-b4f1389840fe9f040bd4e2b5f9df5f46.tres"
+
+[deps]
+
+source_file="res://images/m7_splash.gif"
+dest_files=["res://.godot/imported/m7_splash.gif-b4f1389840fe9f040bd4e2b5f9df5f46.tres"]
+
+[params]
+
+frames_per_second=30

@@ -1,0 +1,11 @@
+#show_version=6
+# mode_3 (FIGHTER) shot made, shot 3 of 4: m3_sight (design/m3_sight.tscn, one 3.0 s animation): the view through the ring
+# reflector sight, the bomber jinks, the ring tightens, the bomber fills it; cut: the thumb flips up the fire
+# button's safety cover, IN MY SIGHTS and the blinking value. Ends on that cliffhanger: part 4 fires.
+# The four mode_3 shots tell one short film (shot made storyboard, 2026-12-27); each part also reads
+# on its own. Played by modes/mode_3/config/mode_3.yaml on player_m3shotmade == 3.
+- time: 0
+  slides:
+    m3_sight:
+      action: play
+- time: "+3.0"

@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://byra6hv4ml14a"
+path="res://.godot/imported/m3_bomber_rear.gif-11818ff9dc1e3ffb88b110797ae45b86.tres"
+
+[deps]
+
+source_file="res://images/m3_bomber_rear.gif"
+dest_files=["res://.godot/imported/m3_bomber_rear.gif-11818ff9dc1e3ffb88b110797ae45b86.tres"]
+
+[params]
+
+frames_per_second=30

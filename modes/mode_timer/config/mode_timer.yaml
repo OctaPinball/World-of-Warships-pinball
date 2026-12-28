@@ -78,6 +78,15 @@ timers:
     control_events:
       - event: mode_finish_timer_restart
         action: restart
+  # after a mode finale show (mode_7: sh_mode_7_final, 5.5 s); see mode_manager.yaml
+  mode_finish_long:
+    start_value: 6
+    end_value: 0
+    start_running: false
+    direction: down
+    control_events:
+      - event: mode_finish_long_timer_restart
+        action: restart
 
 queue_relay_player:
   mode_timer_quick_pause_starting:

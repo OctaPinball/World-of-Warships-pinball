@@ -1,0 +1,273 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://images/m7f_sea.png" id="1_m7f_sea"]
+[ext_resource type="Texture2D" path="res://images/m4_destroyer.png" id="2_m4_destroyer"]
+[ext_resource type="Texture2D" path="res://images/m4_smoke_screen_spritesheet.png" id="3_m4_smoke_screen_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m4_smoke_dark.png" id="4_m4_smoke_dark"]
+[ext_resource type="Texture2D" path="res://images/m4_reticle.png" id="5_m4_reticle"]
+[ext_resource type="Texture2D" path="res://images/m4_reticle_open.png" id="6_m4_reticle_open"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="7_font_5px"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="8_font_10_b"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="9_mpf_variable"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="10_mpf_slide"]
+
+[sub_resource type="Animation" id="anim_m4_ready"]
+length = 3.48
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ship:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.68, 1.92, 2.16, 2.4, 2.64, 2.88, 3.12, 3.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-58, 10), Vector2(-54, 10), Vector2(-49, 10), Vector2(-45, 10), Vector2(-41, 10), Vector2(-36, 10), Vector2(-32, 11), Vector2(-28, 11), Vector2(-24, 11), Vector2(-20, 11), Vector2(-16, 11), Vector2(-12, 11), Vector2(-8, 10), Vector2(-4, 10), Vector2(0, 10), Vector2(4, 10), Vector2(8, 10), Vector2(12, 10), Vector2(15, 11), Vector2(19, 11), Vector2(22, 11), Vector2(26, 11), Vector2(29, 11), Vector2(33, 11), Vector2(36, 10), Vector2(39, 10), Vector2(42, 10), Vector2(46, 10), Vector2(49, 10), Vector2(51, 10), Vector2(54, 11), Vector2(57, 11), Vector2(59, 11), Vector2(62, 11), Vector2(64, 11), Vector2(66, 11), Vector2(68, 10), Vector2(70, 10), Vector2(70, 11), Vector2(70, 10), Vector2(70, 11), Vector2(70, 10), Vector2(70, 11), Vector2(70, 10), Vector2(70, 11), Vector2(70, 10)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ship:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.64),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("smoke:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.32),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("smoke:frame")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("smoke_dark:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2.32),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("reticle:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.16, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("reticle:position")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(-16, 4), Vector2(-11, 4), Vector2(-7, 5), Vector2(-3, 5), Vector2(1, 5), Vector2(5, 5), Vector2(9, 5), Vector2(13, 5), Vector2(17, 4), Vector2(21, 4), Vector2(25, 4), Vector2(29, 4), Vector2(33, 4), Vector2(37, 4), Vector2(40, 5), Vector2(44, 5), Vector2(48, 5), Vector2(51, 5), Vector2(55, 5), Vector2(58, 5), Vector2(62, 4)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("reticle_open:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1, 1.08, 1.12, 1.24, 1.28, 1.4, 1.44, 1.6, 1.68, 1.84, 1.92, 2.08, 2.16, 2.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("reticle_open:position")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1, 1.12, 1.2, 1.36, 1.48, 1.52, 1.56, 1.68, 1.72, 1.76, 1.92, 1.96, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(62, 4), Vector2(63, 4), Vector2(64, 4), Vector2(65, 4), Vector2(66, 4), Vector2(53, 6), Vector2(64, 5), Vector2(58, 5), Vector2(35, 7), Vector2(23, 8), Vector2(40, 9), Vector2(57, 10), Vector2(65, 10)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("question:self_modulate")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.6, 1.8, 2, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 0, 0, 0), Color(1, 0, 0, 1), Color(1, 0, 0, 0), Color(1, 0, 0, 1), Color(1, 0, 0, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("question:position")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1.6, 1.64, 1.68, 1.72, 1.76, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(98, 5), Vector2(104, 4), Vector2(81, 6), Vector2(58, 8), Vector2(46, 9), Vector2(88, 11)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("line1:self_modulate")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 2.32, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Color(0, 1, 1, 0), Color(1, 1, 1, 1), Color(0, 1, 1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("value:self_modulate")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 2.32, 2.44, 2.56, 2.68, 2.8, 2.92, 3.04, 3.16, 3.28, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m4_ready"]
+_data = {
+&"ready": SubResource("anim_m4_ready")
+}
+
+[node name="m4_ready" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("10_mpf_slide")
+editor_description = "mode_4 shot made, shot 4 (hand-made 2026-12-27, idea 4A): our destroyer crosses the screen laying smoke from its stern; the enemy's red reticle is locked on its bridge; the smoke rolls over everything, the lock breaks and the reticle searches; the smoke darkens, SMOKE SCREEN SET (cyan, white for 2 frames) with the blinking shot value (m4value). Art: art/m4_smoke_screen, m4_destroyer, m4_reticle .aseprite, the sea is images/m7f_sea.png. Timing: ReadyAnim, written by build_m4.py, 3.48 s."
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="sea" type="Sprite2D" parent="."]
+z_index = 10
+texture = ExtResource("1_m7f_sea")
+centered = false
+
+[node name="ship" type="Sprite2D" parent="."]
+z_index = 20
+position = Vector2(-58, 10)
+texture = ExtResource("2_m4_destroyer")
+centered = false
+
+[node name="smoke" type="Sprite2D" parent="."]
+z_index = 30
+texture = ExtResource("3_m4_smoke_screen_spritesheet")
+centered = false
+hframes = 41
+metadata/no_anim = true
+
+[node name="smoke_dark" type="Sprite2D" parent="."]
+visible = false
+z_index = 30
+texture = ExtResource("4_m4_smoke_dark")
+centered = false
+
+[node name="reticle" type="Sprite2D" parent="."]
+visible = false
+z_index = 40
+texture = ExtResource("5_m4_reticle")
+centered = false
+
+[node name="reticle_open" type="Sprite2D" parent="."]
+visible = false
+z_index = 40
+texture = ExtResource("6_m4_reticle_open")
+centered = false
+
+[node name="question" type="Label" parent="."]
+z_index = 45
+self_modulate = Color(1, 0, 0, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 6.0
+offset_bottom = 8.0
+text = "?"
+label_settings = ExtResource("7_font_5px")
+
+[node name="line1" type="Label" parent="."]
+z_index = 60
+self_modulate = Color(0, 1, 1, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = 3.0
+offset_right = 128.0
+offset_bottom = 17.0
+text = "SMOKE SCREEN SET"
+label_settings = ExtResource("8_font_10_b")
+horizontal_alignment = 1
+
+[node name="value" type="Label" parent="."]
+z_index = 60
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = 18.0
+offset_right = 128.0
+offset_bottom = 32.0
+text = "(m4value)"
+label_settings = ExtResource("8_font_10_b")
+horizontal_alignment = 1
+script = ExtResource("9_mpf_variable")
+variable_name = "m4value"
+comma_separate = true
+min_digits = 2
+
+[node name="ReadyAnim" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2026-12-27, written by build_m4.py), not touched by the importer or the generator. One discrete key per change at 25 FPS (0.04 s steps), whole-pixel values."
+libraries = {
+&"": SubResource("lib_m4_ready")
+}
+autoplay = "ready"

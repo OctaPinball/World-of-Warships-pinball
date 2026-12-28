@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://cvqxl054r6c1n"
+path="res://.godot/imported/m2_dive_bomber_moon.gif-a534744822de341a09c60a16d158107f.tres"
+
+[deps]
+
+source_file="res://images/m2_dive_bomber_moon.gif"
+dest_files=["res://.godot/imported/m2_dive_bomber_moon.gif-a534744822de341a09c60a16d158107f.tres"]
+
+[params]
+
+frames_per_second=30

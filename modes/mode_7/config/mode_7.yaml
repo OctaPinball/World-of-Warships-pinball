@@ -109,22 +109,24 @@ variable_player:
 
 
 show_player:
-  m7calculate:
+  # shots 1-3: the load (m7shotmade is still the old value here: 0, 1, 2); the 4th: the finale
+  m7calculate{current_player.m7shotmade < 3}:
     sh_mode_7_shot_made:
+      loops: 0
+      priority: 400
+  m7calculate{current_player.m7shotmade == 3}:
+    sh_mode_7_final:
       loops: 0
       priority: 400
 
 widget_player:
-  # The torpedo picture (2026-12-22): the three torpedoes and the foreground that hides them
-  # at their start position go on mode_7_shot_made when it is created. Nothing played them
-  # since the 2022 rework (the 2021 sh_mode_7_shot_made did, with slide_1), so the torpedo
-  # animations below (m7_torpedo_N_active: launch, _instant: already launched) never showed.
-  # The TORPEDO LOADED text and its black page appear 1.2 s after the slide's creation, after
-  # the launch (the 2021 show played slide_2 1 s after slide_1): the hand-made TextReveal
-  # player in design/mode_7_shot_made.tscn.
+  # The status picture (reworked 2026-12-27, after the m7_load close-up): the triple launcher
+  # from above; each tube's torpedo + lamp is a widget, hidden until refresh_m7_widgets starts
+  # its animation (m7_torpedo_N_active: the new torpedo flashes three times, _instant: an
+  # earlier one, steady; hand-made players in design/mode_7_shot_made.tscn). The TORPEDO LOADED
+  # text and its black page appear 0.9 s after the slide's creation (the TextReveal player).
+  # The old cons_7 foreground widget (m7_foreground) is gone: nothing slides out any more.
   slide_mode_7_shot_made_created:
-    m7_foreground:
-      slide: mode_7_shot_made
     m7_torpedo_1:
       slide: mode_7_shot_made
     m7_torpedo_2:

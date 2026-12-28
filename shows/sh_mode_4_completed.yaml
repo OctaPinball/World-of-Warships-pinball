@@ -19,7 +19,16 @@
     - mode_4_end_desc_slide_add
     - mode_4_end_desc_slide_transition_remove
     - mode_4_end_total_slide_remove
-- time: "+2"
+# mode_4 (2026-12-27): mode_4_shot_made_end ends phase 1 of the main hole queue. After the 4th
+# shot the ball waits in the main hole through the final (sh_mode_4_ready) and this whole show;
+# then phase 2 starts the next lit mode (its start slide, priority 1300) and the ball comes out.
+# Posted 0.3 s before the last step: the start slide appears ~70 ms after it, so it already
+# covers the description when that is removed (removing first showed the score for 54 ms).
+# Harmless when no ball waits (a bomb award). The show's total length is unchanged.
+- time: "+1.7"
+  events:
+    - mode_4_shot_made_end
+- time: "+0.3"
   events:
     - mode_4_end_desc_slide_remove
     - mode_completed_finished

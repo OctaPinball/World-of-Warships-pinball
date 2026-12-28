@@ -58,7 +58,24 @@ variable_player:
       action: set
 
 show_player:
-  m3calculate:
-    sh_mode_3_shot_made:
+  # Shot made (2026-12-27): the four shots are the four parts of one short film (takeoff, getting
+  # behind the bombers, the ring sight, the shoot-down). Chosen on the player variable event, which
+  # comes after m3calculate's variable_player has counted the shot (a condition on m3calculate
+  # itself could see the old count). sh_mode_3_shot_made_4 also delays the COMPLETED show to the end
+  # of its scene (see that file).
+  player_m3shotmade{value == 1}:
+    sh_mode_3_shot_made_1:
       loops: 0
       priority: 400
+  player_m3shotmade{value == 2}:
+    sh_mode_3_shot_made_2:
+      loops: 0
+      priority: 400
+  player_m3shotmade{value == 3}:
+    sh_mode_3_shot_made_3:
+      loops: 0
+      priority: 400
+  player_m3shotmade{value == 4}:
+    sh_mode_3_shot_made_4:
+      loops: 0
+      priority: 410

@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://cwl4c3uqgcew6"]
+[gd_scene load_steps=8 format=3 uid="uid://cwl4c3uqgcew6"]
 
 [ext_resource type="Script" uid="uid://b7l2vx2o7yb2q" path="res://addons/mpf-gmc/classes/mpf_window.gd" id="1_uh2dl"]
 [ext_resource type="Script" uid="uid://d0084sbwuq70s" path="res://addons/mpf-gmc/classes/mpf_dmd_display.gd" id="2_l813t"]
 [ext_resource type="Shader" uid="uid://dnq7d2irqvs1x" path="res://addons/mpf-gmc/resources/rgb_shift_rbg.gdshader" id="3_osxc0"]
 [ext_resource type="Script" path="res://scripts/slide_z_bands.gd" id="4_zband"]
 [ext_resource type="Script" path="res://scripts/display_clear_hook.gd" id="5_clear"]
+[ext_resource type="Script" path="res://scripts/dmd_calibration.gd" id="6_cal"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6psgm"]
 shader = ExtResource("3_osxc0")
@@ -46,3 +47,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="dmd_calibration" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+script = ExtResource("6_cal")

@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://i10eeu2qmm7i"
+path="res://.godot/imported/m4_smoke_screen.gif-ec368ba4ab06d5c3ef176845e2ea98b5.tres"
+
+[deps]
+
+source_file="res://images/m4_smoke_screen.gif"
+dest_files=["res://.godot/imported/m4_smoke_screen.gif-ec368ba4ab06d5c3ef176845e2ea98b5.tres"]
+
+[params]
+
+frames_per_second=30

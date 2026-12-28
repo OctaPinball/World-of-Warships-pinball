@@ -1,0 +1,296 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://images/m3_sight_horizon_spritesheet.png" id="1_m3_sight_horizon_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m3_bomber_rear_spritesheet.png" id="2_m3_bomber_rear_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m3_sight_frame.png" id="3_m3_sight_frame"]
+[ext_resource type="Texture2D" path="res://images/m3_sight_ring_spritesheet.png" id="4_m3_sight_ring_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m3_grip.png" id="5_m3_grip"]
+[ext_resource type="Texture2D" path="res://images/m3_grip_cover_spritesheet.png" id="6_m3_grip_cover_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m3_grip_glint.png" id="7_m3_grip_glint"]
+[ext_resource type="Texture2D" path="res://images/m3_thumb_spritesheet.png" id="8_m3_thumb_spritesheet"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="9_font_10_b"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="10_mpf_variable"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="11_mpf_slide"]
+
+[sub_resource type="Animation" id="anim_m3_sight"]
+length = 3.00
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sight:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sight/horizon:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.36, 1.4, 1.44, 1.52, 1.56),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [9, 10, 12, 13, 15, 16, 17, 15, 12, 9, 6, 3, 1, 3, 5, 8, 10, 13, 14, 15, 13, 12, 10, 8, 6, 5, 4, 5, 6, 7, 8, 9]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sight/bomber:position")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.36, 1.4, 1.44, 1.52, 1.56),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(74, 0), Vector2(73, 0), Vector2(71, 0), Vector2(70, 1), Vector2(69, 1), Vector2(67, 1), Vector2(66, 1), Vector2(65, 1), Vector2(61, 1), Vector2(55, 2), Vector2(49, 3), Vector2(43, 3), Vector2(37, 4), Vector2(33, 4), Vector2(32, 4), Vector2(33, 4), Vector2(36, 4), Vector2(40, 3), Vector2(45, 3), Vector2(50, 3), Vector2(54, 2), Vector2(57, 2), Vector2(58, 2), Vector2(57, 2), Vector2(56, 2), Vector2(53, 2), Vector2(50, 3), Vector2(48, 3), Vector2(45, 3), Vector2(44, 3), Vector2(43, 3), Vector2(44, 3), Vector2(45, 3), Vector2(46, 3), Vector2(47, 3), Vector2(48, 3)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sight/bomber:frame")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.24, 0.4, 0.48, 0.52, 0.6, 0.72, 0.8, 0.88, 1.12, 1.2, 1.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1, 0, 1, 5, 4, 3, 4, 6, 7, 6]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("sight/bomber:flip_h")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.52, 0.8, 1.2, 1.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("sight/ring:frame")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.28, 0.84, 1.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("sight/ring:self_modulate")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.68, 1.76),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Color(0, 1, 0.588235, 1), Color(1, 1, 1, 1), Color(0, 1, 0.588235, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("grip:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("grip/cover:frame")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.24, 2.28),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("grip/glint:visible")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.28, 2.36),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("grip/thumb:frame")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.24, 2.28),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("title:position")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1.84, 1.88, 1.92, 1.96, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(45, -2), Vector2(141, -2), Vector2(93, -2), Vector2(61, -2), Vector2(44, -2), Vector2(45, -2)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("title:self_modulate")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0, 1, 0.588235, 0), Color(0, 1, 0.588235, 1)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("value:self_modulate")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1.96, 2.08, 2.2, 2.32, 2.44, 2.56, 2.68, 2.8, 2.92),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m3_sight"]
+_data = {
+&"film": SubResource("anim_m3_sight")
+}
+
+[node name="m3_sight" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("11_mpf_slide")
+editor_description = "mode_3 shot made, shot 3 of 4 (hand-made 2026-12-27, the FIGHTER short film): the pilot's view through the ring reflector sight (the mode_3 icon's green ring): the bomber jinks, the ring tightens, the bomber fills it (1.84 s); cut: the thumb flips up the fire button's safety cover, IN MY SIGHTS and the shot value (m3value), cut (the shot fires in part 4). Art: art/m3_sight, m3_sight_ring, m3_bomber_rear, m3_grip, m3_thumb .aseprite. Timing: FilmAnim, written by build_m3.py, 3.0 s."
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="sight" type="Node2D" parent="."]
+editor_description = "Shot 1 (0-1.84 s): the sight; the bomber (seen from behind) jinks and grows, the horizon tilts with our bank, the ring tightens 15 -> 12 px and flashes white when the bomber fills it."
+
+[node name="horizon" type="Sprite2D" parent="sight"]
+z_index = 5
+texture = ExtResource("1_m3_sight_horizon_spritesheet")
+centered = false
+hframes = 19
+metadata/no_anim = true
+
+[node name="bomber" type="Sprite2D" parent="sight"]
+z_index = 20
+texture = ExtResource("2_m3_bomber_rear_spritesheet")
+centered = false
+hframes = 14
+metadata/no_anim = true
+
+[node name="frame" type="Sprite2D" parent="sight"]
+z_index = 40
+texture = ExtResource("3_m3_sight_frame")
+centered = false
+
+[node name="ring" type="Sprite2D" parent="sight"]
+z_index = 50
+self_modulate = Color(0, 1, 0.588235, 1)
+texture = ExtResource("4_m3_sight_ring_spritesheet")
+centered = false
+hframes = 4
+metadata/no_anim = true
+
+[node name="grip" type="Node2D" parent="."]
+editor_description = "Shot 2 (1.84-3.0 s): the stick grip; the thumb reaches for the safety cover and flips it up (2.24 s), the red button glints."
+
+[node name="grip" type="Sprite2D" parent="grip"]
+z_index = 10
+texture = ExtResource("5_m3_grip")
+centered = false
+
+[node name="cover" type="Sprite2D" parent="grip"]
+z_index = 20
+texture = ExtResource("6_m3_grip_cover_spritesheet")
+centered = false
+hframes = 3
+metadata/no_anim = true
+
+[node name="glint" type="Sprite2D" parent="grip"]
+z_index = 25
+texture = ExtResource("7_m3_grip_glint")
+centered = false
+
+[node name="thumb" type="Sprite2D" parent="grip"]
+z_index = 30
+texture = ExtResource("8_m3_thumb_spritesheet")
+centered = false
+hframes = 10
+metadata/no_anim = true
+
+[node name="title" type="Label" parent="."]
+z_index = 60
+self_modulate = Color(0, 1, 0.588235, 0)
+layout_mode = 0
+offset_left = 45.0
+offset_top = -2.0
+offset_right = 127.0
+offset_bottom = 12.0
+text = "IN MY SIGHTS"
+label_settings = ExtResource("9_font_10_b")
+horizontal_alignment = 1
+
+[node name="value" type="Label" parent="."]
+z_index = 60
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 45.0
+offset_top = 9.0
+offset_right = 127.0
+offset_bottom = 23.0
+text = "(m3value)"
+label_settings = ExtResource("9_font_10_b")
+horizontal_alignment = 1
+script = ExtResource("10_mpf_variable")
+variable_name = "m3value"
+comma_separate = true
+min_digits = 2
+
+[node name="FilmAnim" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2026-12-27, written by build_m3.py), not touched by the importer or the generator. One discrete key per change at 25 FPS (0.04 s steps), whole-pixel values."
+libraries = {
+&"": SubResource("lib_m3_sight")
+}
+autoplay = "film"

@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://c6o8x5xpkc78b"
+path="res://.godot/imported/m3_fighter.gif-2a66b96f6e40468fd218f69c96f80699.tres"
+
+[deps]
+
+source_file="res://images/m3_fighter.gif"
+dest_files=["res://.godot/imported/m3_fighter.gif-2a66b96f6e40468fd218f69c96f80699.tres"]
+
+[params]
+
+frames_per_second=30

@@ -1,0 +1,41 @@
+GIMP Palette
+Name: wows_dmd
+Channels: RGBA
+#
+  0   0   0   0	transparent
+  0   0   0 255	black
+ 40  40  40 255	grey near-black (barely lit)
+110 110 110 255	grey dark
+135 135 135 255	grey mid-dark
+160 160 160 255	grey mid
+200 200 200 255	grey light
+255 255 255 255	white
+  0 110 120 255	sea deep
+  0 135 145 255	sea dark
+  0 165 175 255	sea
+  0 210 220 255	sea light
+170 240 245 255	foam
+ 60 110 135 255	steel dark
+100 140 170 255	steel
+140 180 210 255	steel light
+190 220 240 255	steel highlight
+135  40   0 255	ember
+160   0   0 255	red dark
+210   0   0 255	red
+255   0   0 255	red bright
+255 130   0 255	red-orange
+255 170   0 255	orange
+255 210   0 255	amber
+255 255   0 255	yellow
+255 235 170 255	flame pale
+160 110   0 255	brass dark
+200 160  30 255	brass
+240 210  90 255	brass light
+  0 160  60 255	green dark
+  0 210  70 255	green
+  0 255   0 255	green bright
+  0 255 150 255	mint
+  0 255 210 255	aqua
+  0 255 255 255	cyan
+  0 170 255 255	sky blue
+  0   0 255 255	blue

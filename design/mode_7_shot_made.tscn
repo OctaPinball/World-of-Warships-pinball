@@ -1,116 +1,196 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_ci3pr"]
-[ext_resource type="Texture2D" path="res://images/cons_7_background.png" id="2_ryo1m"]
 [ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="3_mko87"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_7twtr"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="5_vxngp"]
-[ext_resource type="Texture2D" path="res://images/cons_7_foreground.png" id="6_p0226"]
-[ext_resource type="Texture2D" path="res://images/cons_7_torp.png" id="7_1ri7l"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_top.png" id="10_m7_launcher_top"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_clamps.png" id="11_m7_launcher_clamps"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_torpedo_1.png" id="12_m7_launcher_torpedo_1"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_torpedo_2.png" id="13_m7_launcher_torpedo_2"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_torpedo_3.png" id="14_m7_launcher_torpedo_3"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_lamp_1.png" id="15_m7_launcher_lamp_1"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_lamp_2.png" id="16_m7_launcher_lamp_2"]
+[ext_resource type="Texture2D" path="res://images/m7_launcher_lamp_3.png" id="17_m7_launcher_lamp_3"]
 
-[sub_resource type="Animation" id="anim_5ece74514c"]
+[sub_resource type="Animation" id="anim_m7_t1_active"]
+length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("cons_7_torp:position:x")
-tracks/0/interp = 1
+tracks/0/path = NodePath("torpedo:visible")
+tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(-5, 1),
-"update": 0,
-"values": [13.0, 65.0]
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("lamp:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
 }
 
-[sub_resource type="Animation" id="anim_4d13ba4cdf"]
+[sub_resource type="Animation" id="anim_m7_t1_instant"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("cons_7_torp:position:x")
-tracks/0/interp = 1
+tracks/0/path = NodePath("torpedo:visible")
+tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.001),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [13.0, 65.0]
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("lamp:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
-[sub_resource type="AnimationLibrary" id="lib_87f9dbe636"]
+[sub_resource type="AnimationLibrary" id="lib_m7_t1"]
 _data = {
-&"m7_torpedo_1_active": SubResource("anim_5ece74514c"),
-&"m7_torpedo_1_instant": SubResource("anim_4d13ba4cdf")
+&"m7_torpedo_1_active": SubResource("anim_m7_t1_active"),
+&"m7_torpedo_1_instant": SubResource("anim_m7_t1_instant")
 }
 
-[sub_resource type="Animation" id="anim_6f132175a8"]
+[sub_resource type="Animation" id="anim_m7_t2_active"]
+length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("cons_7_torp:position:x")
-tracks/0/interp = 1
+tracks/0/path = NodePath("torpedo:visible")
+tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(-5, 1),
-"update": 0,
-"values": [13.0, 65.0]
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("lamp:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
 }
 
-[sub_resource type="Animation" id="anim_b5cbf18e3b"]
+[sub_resource type="Animation" id="anim_m7_t2_instant"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("cons_7_torp:position:x")
-tracks/0/interp = 1
+tracks/0/path = NodePath("torpedo:visible")
+tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.001),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [13.0, 65.0]
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("lamp:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
-[sub_resource type="AnimationLibrary" id="lib_6a1650a841"]
+[sub_resource type="AnimationLibrary" id="lib_m7_t2"]
 _data = {
-&"m7_torpedo_2_active": SubResource("anim_6f132175a8"),
-&"m7_torpedo_2_instant": SubResource("anim_b5cbf18e3b")
+&"m7_torpedo_2_active": SubResource("anim_m7_t2_active"),
+&"m7_torpedo_2_instant": SubResource("anim_m7_t2_instant")
 }
 
-[sub_resource type="Animation" id="anim_1db310ed6d"]
+[sub_resource type="Animation" id="anim_m7_t3_active"]
+length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("cons_7_torp:position:x")
-tracks/0/interp = 1
+tracks/0/path = NodePath("torpedo:visible")
+tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(-5, 1),
-"update": 0,
-"values": [13.0, 65.0]
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("lamp:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
 }
 
-[sub_resource type="Animation" id="anim_9bf3b10aec"]
+[sub_resource type="Animation" id="anim_m7_t3_instant"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("cons_7_torp:position:x")
-tracks/0/interp = 1
+tracks/0/path = NodePath("torpedo:visible")
+tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.001),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [13.0, 65.0]
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("lamp:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
-[sub_resource type="AnimationLibrary" id="lib_57c489fb1b"]
+[sub_resource type="AnimationLibrary" id="lib_m7_t3"]
 _data = {
-&"m7_torpedo_3_active": SubResource("anim_1db310ed6d"),
-&"m7_torpedo_3_instant": SubResource("anim_9bf3b10aec")
+&"m7_torpedo_3_active": SubResource("anim_m7_t3_active"),
+&"m7_torpedo_3_instant": SubResource("anim_m7_t3_instant")
 }
 
 [sub_resource type="Animation" id="anim_4e02662301"]
@@ -135,7 +215,7 @@ _data = {
 }
 
 [sub_resource type="Animation" id="anim_m7_text_reveal"]
-length = 1.2
+length = 0.9
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -143,7 +223,7 @@ tracks/0/path = NodePath("text_background:visible")
 tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.2),
+"times": PackedFloat32Array(0, 0.9),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -155,7 +235,7 @@ tracks/1/path = NodePath("Label:visible")
 tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.2),
+"times": PackedFloat32Array(0, 0.9),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -167,7 +247,7 @@ tracks/2/path = NodePath("Label_2:visible")
 tracks/2/interp = 0
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 1.2),
+"times": PackedFloat32Array(0, 0.9),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -185,6 +265,7 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("1_ci3pr")
 animation_player = NodePath("MPFAnimations")
+editor_description = "mode_7 status picture (reworked 2026-12-27): the triple launcher from above, the loaded torpedoes in their tubes (widgets m7_torpedo_N: _active = three flashes then steady, _instant = steady, started by refresh_m7_widgets in mode_7.yaml), then the TORPEDO LOADED page at 0.9 s. Art: art/m7_launcher_top.aseprite."
 metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
 
 [node name="background" type="ColorRect" parent="."]
@@ -194,10 +275,16 @@ offset_bottom = 32.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="cons_7_background" type="Sprite2D" parent="."]
-texture = ExtResource("2_ryo1m")
+[node name="launcher" type="Sprite2D" parent="."]
+z_index = 30
+texture = ExtResource("10_m7_launcher_top")
 centered = false
-metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: mode_7_shot_made_slide_1 #1"
+
+[node name="clamps" type="Sprite2D" parent="."]
+z_index = 50
+texture = ExtResource("11_m7_launcher_clamps")
+centered = false
+editor_description = "Above the torpedo widgets (z 40): the clamps hold the tubes."
 
 [node name="text_background" type="ColorRect" parent="."]
 visible = false
@@ -244,84 +331,80 @@ min_digits = 2
 metadata/mpf_ink_shift = 4.0
 metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: mode_7_shot_made_slide_2 #2"
 
-[node name="m7_foreground" type="Control" parent="."]
-anchors_preset = 0
-offset_right = 128.0
-offset_bottom = 32.0
-script = ExtResource("5_vxngp")
-metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
-
-[node name="cons_7_foreground" type="Sprite2D" parent="m7_foreground"]
-z_index = 60
-texture = ExtResource("6_p0226")
-centered = false
-metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: m7_foreground #1"
-
 [node name="m7_torpedo_1" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("5_vxngp")
-animation_player = NodePath("MPFAnimations")
-metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
+animation_player = NodePath("TorpedoState")
 
-[node name="cons_7_torp" type="Sprite2D" parent="m7_torpedo_1"]
-z_index = 50
-position = Vector2(13, 22)
-texture = ExtResource("7_1ri7l")
+[node name="torpedo" type="Sprite2D" parent="m7_torpedo_1"]
+visible = false
+z_index = 40
+texture = ExtResource("12_m7_launcher_torpedo_1")
 centered = false
-metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: m7_torpedo_1 #1"
 
-[node name="MPFAnimations" type="AnimationPlayer" parent="m7_torpedo_1"]
-editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+[node name="lamp" type="Sprite2D" parent="m7_torpedo_1"]
+visible = false
+z_index = 40
+texture = ExtResource("15_m7_launcher_lamp_1")
+centered = false
+
+[node name="TorpedoState" type="AnimationPlayer" parent="m7_torpedo_1"]
+editor_description = "Hand-made (2026-12-27), not rebuilt by the importer (m7_torpedo_N are in settings.HAND_MADE_WIDGETS). _active: the new torpedo flashes three times, _instant: an earlier one, steady."
 libraries = {
-&"": SubResource("lib_87f9dbe636")
+&"": SubResource("lib_m7_t1")
 }
-metadata/mpf_animations = true
 
 [node name="m7_torpedo_2" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("5_vxngp")
-animation_player = NodePath("MPFAnimations")
-metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
+animation_player = NodePath("TorpedoState")
 
-[node name="cons_7_torp" type="Sprite2D" parent="m7_torpedo_2"]
-z_index = 50
-position = Vector2(13, 12)
-texture = ExtResource("7_1ri7l")
+[node name="torpedo" type="Sprite2D" parent="m7_torpedo_2"]
+visible = false
+z_index = 40
+texture = ExtResource("13_m7_launcher_torpedo_2")
 centered = false
-metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: m7_torpedo_2 #1"
 
-[node name="MPFAnimations" type="AnimationPlayer" parent="m7_torpedo_2"]
-editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+[node name="lamp" type="Sprite2D" parent="m7_torpedo_2"]
+visible = false
+z_index = 40
+texture = ExtResource("16_m7_launcher_lamp_2")
+centered = false
+
+[node name="TorpedoState" type="AnimationPlayer" parent="m7_torpedo_2"]
+editor_description = "Hand-made (2026-12-27), not rebuilt by the importer (m7_torpedo_N are in settings.HAND_MADE_WIDGETS). _active: the new torpedo flashes three times, _instant: an earlier one, steady."
 libraries = {
-&"": SubResource("lib_6a1650a841")
+&"": SubResource("lib_m7_t2")
 }
-metadata/mpf_animations = true
 
 [node name="m7_torpedo_3" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("5_vxngp")
-animation_player = NodePath("MPFAnimations")
-metadata/mpf_source = "modes/mode_7/config/mode_7.yaml"
+animation_player = NodePath("TorpedoState")
 
-[node name="cons_7_torp" type="Sprite2D" parent="m7_torpedo_3"]
-z_index = 50
-position = Vector2(13, 2)
-texture = ExtResource("7_1ri7l")
+[node name="torpedo" type="Sprite2D" parent="m7_torpedo_3"]
+visible = false
+z_index = 40
+texture = ExtResource("14_m7_launcher_torpedo_3")
 centered = false
-metadata/mpf_source = "modes/mode_7/config/mode_7.yaml: m7_torpedo_3 #1"
 
-[node name="MPFAnimations" type="AnimationPlayer" parent="m7_torpedo_3"]
-editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
+[node name="lamp" type="Sprite2D" parent="m7_torpedo_3"]
+visible = false
+z_index = 40
+texture = ExtResource("17_m7_launcher_lamp_3")
+centered = false
+
+[node name="TorpedoState" type="AnimationPlayer" parent="m7_torpedo_3"]
+editor_description = "Hand-made (2026-12-27), not rebuilt by the importer (m7_torpedo_N are in settings.HAND_MADE_WIDGETS). _active: the new torpedo flashes three times, _instant: an earlier one, steady."
 libraries = {
-&"": SubResource("lib_57c489fb1b")
+&"": SubResource("lib_m7_t3")
 }
-metadata/mpf_animations = true
 
 [node name="MPFAnimations" type="AnimationPlayer" parent="."]
 editor_description = "Migrated mpf-mc animations (import_mpf_animations.gd). Rebuilt on every import run."
@@ -331,7 +414,7 @@ libraries = {
 metadata/mpf_animations = true
 
 [node name="TextReveal" type="AnimationPlayer" parent="."]
-editor_description = "Hand-made (2026-12-22): the torpedo launch shows first, then the TORPEDO LOADED page on black (the 2021 show played slide_2 1 s after slide_1). Not rebuilt by the importer."
+editor_description = "Hand-made: the status picture first, then the TORPEDO LOADED page on black at 0.9 s. Not rebuilt by the importer."
 libraries = {
 &"": SubResource("lib_m7_text_reveal")
 }

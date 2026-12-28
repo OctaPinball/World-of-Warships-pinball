@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://chnqwp67x7jeo"
+path="res://.godot/imported/m3_sight_horizon.gif-ab87f1d753bed3c4720a590fef87adfb.tres"
+
+[deps]
+
+source_file="res://images/m3_sight_horizon.gif"
+dest_files=["res://.godot/imported/m3_sight_horizon.gif-ab87f1d753bed3c4720a590fef87adfb.tres"]
+
+[params]
+
+frames_per_second=30

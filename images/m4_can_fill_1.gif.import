@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://bavoejdyxtayo"
+path="res://.godot/imported/m4_can_fill_1.gif-ee00f933bad748a8e7e2619e40c27491.tres"
+
+[deps]
+
+source_file="res://images/m4_can_fill_1.gif"
+dest_files=["res://.godot/imported/m4_can_fill_1.gif-ee00f933bad748a8e7e2619e40c27491.tres"]
+
+[params]
+
+frames_per_second=30

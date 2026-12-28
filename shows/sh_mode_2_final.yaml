@@ -1,0 +1,33 @@
+#show_version=6
+# mode_2 (DEF. AA) finale (2026-12-28, storyboard variant A): played by mode_2.yaml on the 20th
+# plane (player_m2shotmade reaching 20, also from the bomb's global award).
+#   0.0 s  the last plane is shot down in m2_air_defense (mode_2_shot_made_slide) and falls
+#   1.2 s  m2_final (design/m2_final.tscn, 2.8 s): close-up behind the twin AA gun, then the
+#          wide shot with crossed searchlights and RAID REPELLED (no score, user 2026-12-28)
+#   4.0 s  COMPLETED
+# Timing: the 20th hit makes modeshotremaining 0, and mode_manager.yaml restarts the shared
+# mode_finish timer (2 s, mode_timer.yaml); its end posts mode_completed, which plays the COMPLETED
+# show and stops mode_2 (that also clears m2_final). 2 s would cut into the finale, so this show
+# restarts the same timer at 1.5 s and 2.0 s (a restart only helps while the timer still runs):
+# it ends 4.0 s after the hit, as the finale ends. The shared timer itself is unchanged.
+# mode_2_shot_made_slide is removed under m2_final by aa_fire_expire_timer 2 s after the hit; it
+# does not show, m2_final has a black background and a higher priority.
+# The last step is later than 4.0 s on purpose: the mode stop removes the slide in the same
+# moment the COMPLETED show starts, so the show's own end cannot uncover the slide below first.
+- time: 0
+  events:
+    - m2_final_started
+- time: "+1.2"
+  slides:
+    m2_final:
+      action: play
+      priority: 500
+- time: "+0.3"
+  events:
+    - mode_finish_timer_restart
+- time: "+0.5"
+  events:
+    - mode_finish_timer_restart
+- time: "+4"
+  events:
+    - m2_final_hold_end

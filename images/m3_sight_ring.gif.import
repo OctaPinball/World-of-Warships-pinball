@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://da6besfeoarw5"
+path="res://.godot/imported/m3_sight_ring.gif-ae364a11c4a74ab959d6463d7f6a077d.tres"
+
+[deps]
+
+source_file="res://images/m3_sight_ring.gif"
+dest_files=["res://.godot/imported/m3_sight_ring.gif-ae364a11c4a74ab959d6463d7f6a077d.tres"]
+
+[params]
+
+frames_per_second=30

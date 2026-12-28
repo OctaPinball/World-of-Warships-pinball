@@ -173,5 +173,8 @@ PROGRESS_EVENTS = {   # event -> (player variable, start value, travel in pixels
 # Widgets replaced by hand-made design (their migrated yaml animations are not imported any more).
 # bomb_*: rebuilt 2026-12-22 as one queued widget, design/bomb_advance_slide.tscn
 # (bomb_cargo_widget, scripts/bomb_cargo.gd).
+# m7_torpedo_*: the mode_7 status picture, reworked 2026-12-27 (design/mode_7_shot_made.tscn,
+# art/m7_launcher_top.aseprite); m7_foreground was dropped then.
 HAND_MADE_WIDGETS = {"bomb_1_advance_widget", "bomb_2_advance_widget", "bomb_3_advance_widget",
-                     "bomb_advance_widget", "bomb_complete_widget"}
+                     "bomb_advance_widget", "bomb_complete_widget",
+                     "m7_torpedo_1", "m7_torpedo_2", "m7_torpedo_3", "m7_foreground"}

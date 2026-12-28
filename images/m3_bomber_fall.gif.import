@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://cvjmuq61q2vb6"
+path="res://.godot/imported/m3_bomber_fall.gif-32fcb8447eba9ed8079d90ee0213b517.tres"
+
+[deps]
+
+source_file="res://images/m3_bomber_fall.gif"
+dest_files=["res://.godot/imported/m3_bomber_fall.gif-32fcb8447eba9ed8079d90ee0213b517.tres"]
+
+[params]
+
+frames_per_second=30

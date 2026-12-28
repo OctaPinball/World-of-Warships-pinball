@@ -1,0 +1,603 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://images/m4_gen.png" id="1_m4_gen"]
+[ext_resource type="Texture2D" path="res://images/m4_gen_wheel_spritesheet.png" id="2_m4_gen_wheel_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m4_gen_needle_1.png" id="3_m4_gen_needle_1"]
+[ext_resource type="Texture2D" path="res://images/m4_gen_needle_2.png" id="4_m4_gen_needle_2"]
+[ext_resource type="Texture2D" path="res://images/m4_gen_needle_3.png" id="5_m4_gen_needle_3"]
+[ext_resource type="Texture2D" path="res://images/m4_gen_needle_4.png" id="6_m4_gen_needle_4"]
+[ext_resource type="Texture2D" path="res://images/m4_gen_hiss_1.png" id="7_m4_gen_hiss_1"]
+[ext_resource type="Texture2D" path="res://images/m4_gen_hiss_2.png" id="8_m4_gen_hiss_2"]
+[ext_resource type="Texture2D" path="res://images/m4_puff_spritesheet.png" id="9_m4_puff_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m4_rack.png" id="10_m4_rack"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_conditional_children.gd" id="11_mpf_conditional_children"]
+[ext_resource type="Texture2D" path="res://images/m4_can_fill_1_spritesheet.png" id="12_m4_can_fill_1_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m4_can_full_1.png" id="13_m4_can_full_1"]
+[ext_resource type="Texture2D" path="res://images/m4_can_fill_2_spritesheet.png" id="14_m4_can_fill_2_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m4_can_full_2.png" id="15_m4_can_full_2"]
+[ext_resource type="Texture2D" path="res://images/m4_can_fill_3_spritesheet.png" id="16_m4_can_fill_3_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m4_can_full_3.png" id="17_m4_can_full_3"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="18_font_10_b"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="19_mpf_variable"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="20_mpf_slide"]
+
+[sub_resource type="Animation" id="anim_m4_load"]
+length = 3.00
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("gen:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("gen:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.72, 0.76, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("gen/wheel:frame")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("gen/needle_1:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.52),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("gen/needle_2:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.52, 0.56),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("gen/needle_3:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.64),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("gen/needle_4:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.56, 0.64),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("gen/hiss_1:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("gen/hiss_2:visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("gen/puff:visible")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.72, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("gen/puff:frame")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("rack_shot:visible")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("rack_shot/text:position")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(128, 0), Vector2(96, 0), Vector2(84, 0), Vector2(72, 0), Vector2(60, 0), Vector2(47, 0), Vector2(48, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("rack_shot/cans/1/fill:visible")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.04),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("rack_shot/cans/1/fill:frame")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("rack_shot/cans/1/full:visible")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 2.04),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("rack_shot/cans/1/flash:visible")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 2.04, 2.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("rack_shot/cans/2/fill:visible")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.04),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("rack_shot/cans/2/fill:frame")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 0]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("rack_shot/cans/2/full:visible")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 2.04),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("rack_shot/cans/2/flash:visible")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 2.04, 2.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("rack_shot/cans/3/fill:visible")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.04),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("rack_shot/cans/3/fill:frame")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 0]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("rack_shot/cans/3/full:visible")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 2.04),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("rack_shot/cans/3/flash:visible")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 2.04, 2.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("rack_shot/text/filling:self_modulate")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 2.04),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0, 1, 1, 1), Color(0, 1, 1, 0)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("rack_shot/text/filled:self_modulate")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 2.04, 2.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Color(0, 1, 1, 0), Color(1, 1, 1, 1), Color(0, 1, 1, 1)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("rack_shot/text/value:self_modulate")
+tracks/27/interp = 0
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 2.04, 2.16, 2.28, 2.4, 2.52, 2.64, 2.76, 2.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m4_load"]
+_data = {
+&"load": SubResource("anim_m4_load")
+}
+
+[node name="m4_load" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("20_mpf_slide")
+editor_description = "mode_4 shot made, shots 1-3 (hand-made 2026-12-27, idea 4A): close-up of the stern smoke generator (valve wheel, gauge needle, hiss, puff; 1.2 s), cut to the rack of 4 smoke canisters: the new one fills, FILLING slides in from the right and flips to CAN FILLED when it is full, the shot value (m4value) blinks below. Which canister comes from m4shotmade (the cans and counts MPFConditionalChildren show child 1, 2 or 3). Art: art/m4_smoke_gen, m4_puff, m4_canisters .aseprite (export with tools/art/export_art.py). Timing: LoadAnim, written by build_m4.py, 3.0 s."
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="gen" type="Node2D" parent="."]
+editor_description = "Shot 1 (0-1.2 s): close-up of the stern smoke generator: the valve wheel turns, the gauge needle jumps into the red (1 px shake), a hiss and a puff of smoke."
+
+[node name="base" type="Sprite2D" parent="gen"]
+z_index = 10
+texture = ExtResource("1_m4_gen")
+centered = false
+
+[node name="wheel" type="Sprite2D" parent="gen"]
+z_index = 20
+texture = ExtResource("2_m4_gen_wheel_spritesheet")
+centered = false
+hframes = 4
+metadata/no_anim = true
+
+[node name="needle_1" type="Sprite2D" parent="gen"]
+z_index = 20
+texture = ExtResource("3_m4_gen_needle_1")
+centered = false
+
+[node name="needle_2" type="Sprite2D" parent="gen"]
+visible = false
+z_index = 20
+texture = ExtResource("4_m4_gen_needle_2")
+centered = false
+
+[node name="needle_3" type="Sprite2D" parent="gen"]
+visible = false
+z_index = 20
+texture = ExtResource("5_m4_gen_needle_3")
+centered = false
+
+[node name="needle_4" type="Sprite2D" parent="gen"]
+visible = false
+z_index = 20
+texture = ExtResource("6_m4_gen_needle_4")
+centered = false
+
+[node name="hiss_1" type="Sprite2D" parent="gen"]
+visible = false
+z_index = 30
+texture = ExtResource("7_m4_gen_hiss_1")
+centered = false
+
+[node name="hiss_2" type="Sprite2D" parent="gen"]
+visible = false
+z_index = 30
+texture = ExtResource("8_m4_gen_hiss_2")
+centered = false
+
+[node name="puff" type="Sprite2D" parent="gen"]
+visible = false
+z_index = 40
+texture = ExtResource("9_m4_puff_spritesheet")
+centered = false
+hframes = 12
+metadata/no_anim = true
+
+[node name="rack_shot" type="Node2D" parent="."]
+visible = false
+editor_description = "Shot 2 (1.2-3.0 s): the rack of 4 smoke canisters; the new one fills up, FILLING slides in from the right and turns into CAN FILLED, the value blinks."
+
+[node name="rack" type="Sprite2D" parent="rack_shot"]
+z_index = 10
+texture = ExtResource("10_m4_rack")
+centered = false
+
+[node name="cans" type="Control" parent="rack_shot"]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+script = ExtResource("11_mpf_conditional_children")
+variable_name = "m4shotmade"
+editor_description = "MPFConditionalChildren: shows only the child named after m4shotmade (1, 2 or 3): the canisters filled before, the new one filling, its white flash."
+
+[node name="1" type="Node2D" parent="rack_shot/cans"]
+
+[node name="fill" type="Sprite2D" parent="rack_shot/cans/1"]
+visible = false
+z_index = 20
+texture = ExtResource("12_m4_can_fill_1_spritesheet")
+centered = false
+hframes = 20
+metadata/no_anim = true
+
+[node name="full" type="Sprite2D" parent="rack_shot/cans/1"]
+visible = false
+z_index = 20
+texture = ExtResource("13_m4_can_full_1")
+centered = false
+
+[node name="flash" type="ColorRect" parent="rack_shot/cans/1"]
+visible = false
+z_index = 30
+layout_mode = 0
+offset_left = 6.0
+offset_top = 7.0
+offset_right = 13.0
+offset_bottom = 27.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="2" type="Node2D" parent="rack_shot/cans"]
+
+[node name="full_1" type="Sprite2D" parent="rack_shot/cans/2"]
+z_index = 20
+texture = ExtResource("13_m4_can_full_1")
+centered = false
+
+[node name="fill" type="Sprite2D" parent="rack_shot/cans/2"]
+visible = false
+z_index = 20
+texture = ExtResource("14_m4_can_fill_2_spritesheet")
+centered = false
+hframes = 20
+metadata/no_anim = true
+
+[node name="full" type="Sprite2D" parent="rack_shot/cans/2"]
+visible = false
+z_index = 20
+texture = ExtResource("15_m4_can_full_2")
+centered = false
+
+[node name="flash" type="ColorRect" parent="rack_shot/cans/2"]
+visible = false
+z_index = 30
+layout_mode = 0
+offset_left = 16.0
+offset_top = 7.0
+offset_right = 23.0
+offset_bottom = 27.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="3" type="Node2D" parent="rack_shot/cans"]
+
+[node name="full_1" type="Sprite2D" parent="rack_shot/cans/3"]
+z_index = 20
+texture = ExtResource("13_m4_can_full_1")
+centered = false
+
+[node name="full_2" type="Sprite2D" parent="rack_shot/cans/3"]
+z_index = 20
+texture = ExtResource("15_m4_can_full_2")
+centered = false
+
+[node name="fill" type="Sprite2D" parent="rack_shot/cans/3"]
+visible = false
+z_index = 20
+texture = ExtResource("16_m4_can_fill_3_spritesheet")
+centered = false
+hframes = 20
+metadata/no_anim = true
+
+[node name="full" type="Sprite2D" parent="rack_shot/cans/3"]
+visible = false
+z_index = 20
+texture = ExtResource("17_m4_can_full_3")
+centered = false
+
+[node name="flash" type="ColorRect" parent="rack_shot/cans/3"]
+visible = false
+z_index = 30
+layout_mode = 0
+offset_left = 26.0
+offset_top = 7.0
+offset_right = 33.0
+offset_bottom = 27.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="text" type="Node2D" parent="rack_shot"]
+editor_description = "The text block; slides in from the right (position keys)."
+
+[node name="filling" type="Label" parent="rack_shot/text"]
+z_index = 50
+self_modulate = Color(0, 1, 1, 1)
+layout_mode = 0
+offset_left = 0.0
+offset_top = 3.0
+offset_right = 80.0
+offset_bottom = 17.0
+text = "FILLING"
+label_settings = ExtResource("18_font_10_b")
+horizontal_alignment = 1
+
+[node name="filled" type="Label" parent="rack_shot/text"]
+z_index = 50
+self_modulate = Color(0, 1, 1, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = 3.0
+offset_right = 80.0
+offset_bottom = 17.0
+text = "CAN FILLED"
+label_settings = ExtResource("18_font_10_b")
+horizontal_alignment = 1
+
+[node name="value" type="Label" parent="rack_shot/text"]
+z_index = 60
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = 18.0
+offset_right = 80.0
+offset_bottom = 32.0
+text = "(m4value)"
+label_settings = ExtResource("18_font_10_b")
+horizontal_alignment = 1
+script = ExtResource("19_mpf_variable")
+variable_name = "m4value"
+comma_separate = true
+min_digits = 2
+
+[node name="LoadAnim" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2026-12-27, written by build_m4.py), not touched by the importer or the generator. One discrete key per change at 25 FPS (0.04 s steps), whole-pixel values."
+libraries = {
+&"": SubResource("lib_m4_load")
+}
+autoplay = "load"
