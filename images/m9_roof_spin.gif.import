@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://cbee13sxdtf2w"
+path="res://.godot/imported/m9_roof_spin.gif-e70835aae4920c6a17dc5e8dd5766295.tres"
+
+[deps]
+
+source_file="res://images/m9_roof_spin.gif"
+dest_files=["res://.godot/imported/m9_roof_spin.gif-e70835aae4920c6a17dc5e8dd5766295.tres"]
+
+[params]
+
+frames_per_second=30

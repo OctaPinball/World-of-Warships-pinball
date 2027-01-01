@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://qnkrj3vi4ev8"
+path="res://.godot/imported/m9_gun_smoke.gif-115633537ef999bbd012e91478acdcbe.tres"
+
+[deps]
+
+source_file="res://images/m9_gun_smoke.gif"
+dest_files=["res://.godot/imported/m9_gun_smoke.gif-115633537ef999bbd012e91478acdcbe.tres"]
+
+[params]
+
+frames_per_second=30

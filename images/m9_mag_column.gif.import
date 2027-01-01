@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://cdhwkn35g73wt"
+path="res://.godot/imported/m9_mag_column.gif-27dff778768feae74a75bd5889392f6f.tres"
+
+[deps]
+
+source_file="res://images/m9_mag_column.gif"
+dest_files=["res://.godot/imported/m9_mag_column.gif-27dff778768feae74a75bd5889392f6f.tres"]
+
+[params]
+
+frames_per_second=30

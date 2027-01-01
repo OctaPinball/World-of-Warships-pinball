@@ -30,7 +30,7 @@ for n in (1, 2, 3):
     pin.wait_event("slide_mode_7_shot_made_created", timeout=5, since=since)
     pin.note(f"torpedo shot {n}: m7shotmade = {pin.eval('current_player.m7shotmade')}")
     pin.wait(4)                            # the show is 3.7 s; 1.7 s of it already passed
-# the 4th shot: the finale (m7_final v2, 6.0 s); COMPLETED must come after it (mode_finish_long, 6 s)
+# the 4th shot: the finale (m7_final v2, 5.76 s); COMPLETED must come after it (mode_finish_long, 6 s)
 since = pin.mark()
 pin.tap("s_torpedo")
 pin.wait_event("slide_m7_final_created", timeout=5, since=since)

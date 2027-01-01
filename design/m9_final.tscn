@@ -1,0 +1,1792 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_slide"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="3_mko87"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_7twtr"]
+[ext_resource type="Texture2D" path="res://images/m9f_own_ship.png" id="10_m9f_own_ship"]
+[ext_resource type="Texture2D" path="res://images/m9f_barrels_low.png" id="11_m9f_barrels_low"]
+[ext_resource type="Texture2D" path="res://images/m9f_barrels_mid.png" id="12_m9f_barrels_mid"]
+[ext_resource type="Texture2D" path="res://images/m9f_barrels_high.png" id="13_m9f_barrels_high"]
+[ext_resource type="Texture2D" path="res://images/m9f_citadel.png" id="14_m9f_citadel"]
+[ext_resource type="Texture2D" path="res://images/m9f_sea_long.png" id="15_m9f_sea_long"]
+[ext_resource type="Texture2D" path="res://images/m9f_target_1.png" id="16_m9f_target_1"]
+[ext_resource type="Texture2D" path="res://images/m9f_target_2.png" id="17_m9f_target_2"]
+[ext_resource type="Texture2D" path="res://images/m9f_target_3.png" id="18_m9f_target_3"]
+[ext_resource type="Texture2D" path="res://images/m9_muzzle_flash_spritesheet.png" id="19_m9_muzzle_flash_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m9_gun_smoke_spritesheet.png" id="20_m9_gun_smoke_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m9_flight_spritesheet.png" id="21_m9_flight_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m9_deck_hit_spritesheet.png" id="22_m9_deck_hit_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m9_pen_spritesheet.png" id="23_m9_pen_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m9_mag_column_spritesheet.png" id="24_m9_mag_column_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m9_roof_spin_spritesheet.png" id="25_m9_roof_spin_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m7f_sea.png" id="26_m7f_sea"]
+[ext_resource type="Texture2D" path="res://images/enemy_ship.png" id="27_enemy_ship"]
+[ext_resource type="Texture2D" path="res://images/enemy_ship_left.png" id="28_enemy_ship_left"]
+[ext_resource type="Texture2D" path="res://images/enemy_ship_right.png" id="29_enemy_ship_right"]
+[ext_resource type="Texture2D" path="res://images/m7f_ship_left_t1.png" id="30_m7f_ship_left_t1"]
+[ext_resource type="Texture2D" path="res://images/m7f_ship_left_t2.png" id="31_m7f_ship_left_t2"]
+[ext_resource type="Texture2D" path="res://images/m7f_ship_right_t1.png" id="32_m7f_ship_right_t1"]
+[ext_resource type="Texture2D" path="res://images/m7f_ship_right_t2.png" id="33_m7f_ship_right_t2"]
+[ext_resource type="Texture2D" path="res://images/m7_column_wide_spritesheet.png" id="34_m7_column_wide_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m7_spray_fan_spritesheet.png" id="35_m7_spray_fan_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m7_shockwave_spritesheet.png" id="36_m7_shockwave_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m7_break_fire_spritesheet.png" id="37_m7_break_fire_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m7_smoke_column_spritesheet.png" id="38_m7_smoke_column_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m7_oil_fire_spritesheet.png" id="39_m7_oil_fire_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m7_splash_spritesheet.png" id="40_m7_splash_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m7_debris_1.png" id="41_m7_debris_1"]
+[ext_resource type="Texture2D" path="res://images/m7_debris_2.png" id="42_m7_debris_2"]
+[ext_resource type="Texture2D" path="res://images/m7_debris_3.png" id="43_m7_debris_3"]
+[ext_resource type="Texture2D" path="res://images/m7_debris_4.png" id="44_m7_debris_4"]
+
+[sub_resource type="Animation" id="anim_m9_final"]
+length = 5.92
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shake/own:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shake/flight:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.12, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shake/approach:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2, 2.48),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Shake/cut:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.48, 3.36),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Shake/wreck:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.36),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Shake/own/barrels_low:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Shake/own/barrels_low:position")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Shake/own/barrels_mid:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Shake/own/barrels_high:visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Shake/own/muzzle:visible")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.64, 0.88),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Shake/own/smoke:visible")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.64),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Shake/own/blast:visible")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.64, 0.92),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("flash:visible")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.64, 3.36, 3.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Shake:position")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 3.72, 3.76, 3.8, 3.84, 3.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(0, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(0, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(0, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(0, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(0, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-1, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(0, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("dim:visible")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 4.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("dim:color")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 4.64, 4.68, 4.72, 4.76, 4.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(0, 0, 0, 0.08), Color(0, 0, 0, 0.16), Color(0, 0, 0, 0.25), Color(0, 0, 0, 0.33), Color(0, 0, 0, 0.42), Color(0, 0, 0, 0.5)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("title:visible")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 4.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("title:position")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 4.88, 4.92, 4.96, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(40, 0), Vector2(20, 0), Vector2(6, 0), Vector2(-1, 0), Vector2(0, 0)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("value:visible")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 5, 5.12, 5.24, 5.36, 5.48, 5.6, 5.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Shake/own/barrels_mid:position")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0.2, 0.24),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, -1), Vector2(0, 0)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Shake/own/barrels_high:position")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0.4, 0.44, 0.64, 0.72, 0.76, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, -1), Vector2(0, 0), Vector2(-3, 1), Vector2(-2, 0), Vector2(-1, 0), Vector2(0, 0)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Shake/own/muzzle:frame")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0.64, 0.68, 0.72, 0.76, 0.8, 0.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Shake/own/smoke:frame")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Shake/own/blast:frame")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Shake/flight/sea:position")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 21), Vector2(-2, 21), Vector2(-4, 21), Vector2(-6, 21), Vector2(-8, 21), Vector2(-10, 21), Vector2(-12, 21), Vector2(-14, 21), Vector2(-16, 21), Vector2(-18, 21), Vector2(-20, 21), Vector2(-22, 21), Vector2(-24, 21), Vector2(-26, 21), Vector2(-28, 21), Vector2(-30, 21), Vector2(-32, 21), Vector2(-34, 21), Vector2(-36, 21), Vector2(-38, 21), Vector2(-40, 21), Vector2(-42, 21)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Shake/flight/shells:frame")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Shake/flight/target_1:visible")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(1.12, 1.44),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Shake/flight/target_2:visible")
+tracks/27/interp = 0
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(1.12, 1.44, 1.72),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Shake/flight/target_3:visible")
+tracks/28/interp = 0
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(1.12, 1.72),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Shake/flight/target_1:position")
+tracks/29/interp = 0
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(86, 7), Vector2(85, 7), Vector2(84, 7), Vector2(83, 7), Vector2(82, 7), Vector2(80, 7), Vector2(79, 7), Vector2(78, 7)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Shake/flight/target_2:position")
+tracks/30/interp = 0
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(70, 7), Vector2(69, 7), Vector2(68, 7), Vector2(67, 7), Vector2(66, 7), Vector2(65, 7), Vector2(64, 7)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Shake/flight/target_3:position")
+tracks/31/interp = 0
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(54, 7), Vector2(52, 7), Vector2(51, 7), Vector2(50, 7), Vector2(49, 7), Vector2(48, 7), Vector2(47, 7)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Shake/approach/column_rear:visible")
+tracks/32/interp = 0
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Shake/approach/column_rear:frame")
+tracks/33/interp = 0
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Shake/approach/spray_rear:visible")
+tracks/34/interp = 0
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(2, 2.04, 2.28),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Shake/approach/column_front:visible")
+tracks/35/interp = 0
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(2, 2.04),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Shake/approach/spray_front:visible")
+tracks/36/interp = 0
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(2, 2.08, 2.32),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Shake/approach/deck_hit:visible")
+tracks/37/interp = 0
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(2, 2.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Shake/approach/spray_rear:frame")
+tracks/38/interp = 0
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(2.04, 2.08, 2.12, 2.16, 2.2, 2.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Shake/approach/column_front:frame")
+tracks/39/interp = 0
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Shake/approach/spray_front:frame")
+tracks/40/interp = 0
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(2.08, 2.12, 2.16, 2.2, 2.24, 2.28),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("Shake/approach/deck_hit:frame")
+tracks/41/interp = 0
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("Shake/cut/pen:frame")
+tracks/42/interp = 0
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("Shake/cut/citadel_text:visible")
+tracks/43/interp = 0
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(2.48, 2.72, 2.76, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("Shake/wreck/ship:visible")
+tracks/44/interp = 0
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(3.36, 3.44),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("Shake/wreck/left_0:visible")
+tracks/45/interp = 0
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(3.36, 3.44, 3.56),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("Shake/wreck/right_0:visible")
+tracks/46/interp = 0
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(3.36, 3.44, 3.56),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("Shake/wreck/left_0:position")
+tracks/47/interp = 0
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(3.36, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 4, 4.28, 4.36, 4.48, 4.52, 4.76, 4.96, 5, 5.24, 5.44, 5.48, 5.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(12, 1), Vector2(11, 0), Vector2(10, -1), Vector2(9, -1), Vector2(9, 2), Vector2(9, 3), Vector2(9, 4), Vector2(9, 5), Vector2(8, 5), Vector2(8, 6), Vector2(8, 9), Vector2(7, 9), Vector2(7, 10), Vector2(7, 11), Vector2(6, 11), Vector2(6, 12), Vector2(6, 13), Vector2(5, 13), Vector2(5, 14), Vector2(5, 15)]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("Shake/wreck/right_0:position")
+tracks/48/interp = 0
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(3.36, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 4, 4.28, 4.36, 4.48, 4.52, 4.76, 4.96, 5, 5.24, 5.44, 5.48, 5.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(12, 1), Vector2(13, 0), Vector2(14, -1), Vector2(15, -1), Vector2(15, 2), Vector2(15, 3), Vector2(15, 4), Vector2(15, 5), Vector2(16, 5), Vector2(16, 6), Vector2(16, 9), Vector2(17, 9), Vector2(17, 10), Vector2(17, 11), Vector2(18, 11), Vector2(18, 12), Vector2(18, 13), Vector2(19, 13), Vector2(19, 14), Vector2(19, 15)]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("Shake/wreck/left_1:visible")
+tracks/49/interp = 0
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(3.36, 3.56, 4.36),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("Shake/wreck/right_1:visible")
+tracks/50/interp = 0
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(3.36, 3.56, 4.36),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("Shake/wreck/left_1:position")
+tracks/51/interp = 0
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(3.36, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 4, 4.28, 4.36, 4.48, 4.52, 4.76, 4.96, 5, 5.24, 5.44, 5.48, 5.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(-1, -1), Vector2(-2, -2), Vector2(-3, -2), Vector2(-3, 1), Vector2(-3, 2), Vector2(-3, 3), Vector2(-3, 4), Vector2(-4, 4), Vector2(-4, 5), Vector2(-4, 8), Vector2(-5, 8), Vector2(-5, 9), Vector2(-5, 10), Vector2(-6, 10), Vector2(-6, 11), Vector2(-6, 12), Vector2(-7, 12), Vector2(-7, 13), Vector2(-7, 14)]
+}
+tracks/52/type = "value"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("Shake/wreck/right_1:position")
+tracks/52/interp = 0
+tracks/52/loop_wrap = true
+tracks/52/keys = {
+"times": PackedFloat32Array(3.36, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 4, 4.28, 4.36, 4.48, 4.52, 4.76, 4.96, 5, 5.24, 5.44, 5.48, 5.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, -1), Vector2(2, -2), Vector2(3, -2), Vector2(3, 1), Vector2(3, 2), Vector2(3, 3), Vector2(3, 4), Vector2(4, 4), Vector2(4, 5), Vector2(4, 8), Vector2(5, 8), Vector2(5, 9), Vector2(5, 10), Vector2(6, 10), Vector2(6, 11), Vector2(6, 12), Vector2(7, 12), Vector2(7, 13), Vector2(7, 14)]
+}
+tracks/53/type = "value"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("Shake/wreck/left_2:visible")
+tracks/53/interp = 0
+tracks/53/loop_wrap = true
+tracks/53/keys = {
+"times": PackedFloat32Array(3.36, 4.36),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/54/type = "value"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("Shake/wreck/right_2:visible")
+tracks/54/interp = 0
+tracks/54/loop_wrap = true
+tracks/54/keys = {
+"times": PackedFloat32Array(3.36, 4.36),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/55/type = "value"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("Shake/wreck/left_2:position")
+tracks/55/interp = 0
+tracks/55/loop_wrap = true
+tracks/55/keys = {
+"times": PackedFloat32Array(3.36, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 4, 4.28, 4.36, 4.48, 4.52, 4.76, 4.96, 5, 5.24, 5.44, 5.48, 5.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(-1, -1), Vector2(-2, -2), Vector2(-3, -2), Vector2(-3, 1), Vector2(-3, 2), Vector2(-3, 3), Vector2(-3, 4), Vector2(-4, 4), Vector2(-4, 5), Vector2(-4, 8), Vector2(-5, 8), Vector2(-5, 9), Vector2(-5, 10), Vector2(-6, 10), Vector2(-6, 11), Vector2(-6, 12), Vector2(-7, 12), Vector2(-7, 13), Vector2(-7, 14)]
+}
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("Shake/wreck/right_2:position")
+tracks/56/interp = 0
+tracks/56/loop_wrap = true
+tracks/56/keys = {
+"times": PackedFloat32Array(3.36, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 4, 4.28, 4.36, 4.48, 4.52, 4.76, 4.96, 5, 5.24, 5.44, 5.48, 5.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, -1), Vector2(2, -2), Vector2(3, -2), Vector2(3, 1), Vector2(3, 2), Vector2(3, 3), Vector2(3, 4), Vector2(4, 4), Vector2(4, 5), Vector2(4, 8), Vector2(5, 8), Vector2(5, 9), Vector2(5, 10), Vector2(6, 10), Vector2(6, 11), Vector2(6, 12), Vector2(7, 12), Vector2(7, 13), Vector2(7, 14)]
+}
+tracks/57/type = "value"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("Shake/wreck/column:visible")
+tracks/57/interp = 0
+tracks/57/loop_wrap = true
+tracks/57/keys = {
+"times": PackedFloat32Array(3.36, 3.44, 4.16),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/58/type = "value"
+tracks/58/imported = false
+tracks/58/enabled = true
+tracks/58/path = NodePath("Shake/wreck/shockwave:visible")
+tracks/58/interp = 0
+tracks/58/loop_wrap = true
+tracks/58/keys = {
+"times": PackedFloat32Array(3.36, 3.44, 3.72),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/59/type = "value"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("Shake/wreck/fire:visible")
+tracks/59/interp = 0
+tracks/59/loop_wrap = true
+tracks/59/keys = {
+"times": PackedFloat32Array(3.36, 3.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/60/type = "value"
+tracks/60/imported = false
+tracks/60/enabled = true
+tracks/60/path = NodePath("Shake/wreck/fire:frame")
+tracks/60/interp = 0
+tracks/60/loop_wrap = true
+tracks/60/keys = {
+"times": PackedFloat32Array(3.36, 3.52, 3.6, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32, 4.4, 4.48, 4.56, 4.64, 4.72, 4.8, 4.88, 4.96, 5.04, 5.12, 5.2, 5.28, 5.36, 5.44, 5.52, 5.6, 5.68, 5.76, 5.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0]
+}
+tracks/61/type = "value"
+tracks/61/imported = false
+tracks/61/enabled = true
+tracks/61/path = NodePath("Shake/wreck/fire:position")
+tracks/61/interp = 0
+tracks/61/loop_wrap = true
+tracks/61/keys = {
+"times": PackedFloat32Array(3.36, 3.56, 3.6, 3.64, 3.68, 4.28, 4.36, 4.52, 4.76, 5, 5.24, 5.48, 5.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(57, 6), Vector2(57, 7), Vector2(57, 8), Vector2(57, 9), Vector2(57, 10), Vector2(57, 11), Vector2(57, 14), Vector2(57, 15), Vector2(57, 16), Vector2(57, 17), Vector2(57, 18), Vector2(57, 19), Vector2(57, 20)]
+}
+tracks/62/type = "value"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("Shake/wreck/smoke:visible")
+tracks/62/interp = 0
+tracks/62/loop_wrap = true
+tracks/62/keys = {
+"times": PackedFloat32Array(3.36, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/63/type = "value"
+tracks/63/imported = false
+tracks/63/enabled = true
+tracks/63/path = NodePath("Shake/wreck/smoke:frame")
+tracks/63/interp = 0
+tracks/63/loop_wrap = true
+tracks/63/keys = {
+"times": PackedFloat32Array(3.36, 3.52, 3.6, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32, 4.4, 4.48, 4.56, 4.64, 4.72, 4.8, 4.88, 4.96, 5.04, 5.12, 5.2, 5.28, 5.36, 5.44, 5.52, 5.6, 5.68, 5.76, 5.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6]
+}
+tracks/64/type = "value"
+tracks/64/imported = false
+tracks/64/enabled = true
+tracks/64/path = NodePath("Shake/wreck/oil_1:visible")
+tracks/64/interp = 0
+tracks/64/loop_wrap = true
+tracks/64/keys = {
+"times": PackedFloat32Array(3.36, 4.04),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/65/type = "value"
+tracks/65/imported = false
+tracks/65/enabled = true
+tracks/65/path = NodePath("Shake/wreck/oil_1:frame")
+tracks/65/interp = 0
+tracks/65/loop_wrap = true
+tracks/65/keys = {
+"times": PackedFloat32Array(3.36, 3.52, 3.6, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32, 4.4, 4.48, 4.56, 4.64, 4.72, 4.8, 4.88, 4.96, 5.04, 5.12, 5.2, 5.28, 5.36, 5.44, 5.52, 5.6, 5.68, 5.76, 5.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2]
+}
+tracks/66/type = "value"
+tracks/66/imported = false
+tracks/66/enabled = true
+tracks/66/path = NodePath("Shake/wreck/oil_2:visible")
+tracks/66/interp = 0
+tracks/66/loop_wrap = true
+tracks/66/keys = {
+"times": PackedFloat32Array(3.36, 4.16),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/67/type = "value"
+tracks/67/imported = false
+tracks/67/enabled = true
+tracks/67/path = NodePath("Shake/wreck/oil_2:frame")
+tracks/67/interp = 0
+tracks/67/loop_wrap = true
+tracks/67/keys = {
+"times": PackedFloat32Array(3.36, 3.52, 3.6, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32, 4.4, 4.48, 4.56, 4.64, 4.72, 4.8, 4.88, 4.96, 5.04, 5.12, 5.2, 5.28, 5.36, 5.44, 5.52, 5.6, 5.68, 5.76, 5.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+}
+tracks/68/type = "value"
+tracks/68/imported = false
+tracks/68/enabled = true
+tracks/68/path = NodePath("Shake/wreck/oil_3:visible")
+tracks/68/interp = 0
+tracks/68/loop_wrap = true
+tracks/68/keys = {
+"times": PackedFloat32Array(3.36, 4.28),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/69/type = "value"
+tracks/69/imported = false
+tracks/69/enabled = true
+tracks/69/path = NodePath("Shake/wreck/oil_3:frame")
+tracks/69/interp = 0
+tracks/69/loop_wrap = true
+tracks/69/keys = {
+"times": PackedFloat32Array(3.36, 3.52, 3.6, 3.68, 3.76, 3.84, 3.92, 4, 4.08, 4.16, 4.24, 4.32, 4.4, 4.48, 4.56, 4.64, 4.72, 4.8, 4.88, 4.96, 5.04, 5.12, 5.2, 5.28, 5.36, 5.44, 5.52, 5.6, 5.68, 5.76, 5.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0]
+}
+tracks/70/type = "value"
+tracks/70/imported = false
+tracks/70/enabled = true
+tracks/70/path = NodePath("Shake/wreck/roof:visible")
+tracks/70/interp = 0
+tracks/70/loop_wrap = true
+tracks/70/keys = {
+"times": PackedFloat32Array(3.36, 3.48, 4.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/71/type = "value"
+tracks/71/imported = false
+tracks/71/enabled = true
+tracks/71/path = NodePath("Shake/wreck/roof_splash:visible")
+tracks/71/interp = 0
+tracks/71/loop_wrap = true
+tracks/71/keys = {
+"times": PackedFloat32Array(3.36, 4.8, 5.04),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/72/type = "value"
+tracks/72/imported = false
+tracks/72/enabled = true
+tracks/72/path = NodePath("Shake/wreck/debris_1:visible")
+tracks/72/interp = 0
+tracks/72/loop_wrap = true
+tracks/72/keys = {
+"times": PackedFloat32Array(3.36, 3.48, 4.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/73/type = "value"
+tracks/73/imported = false
+tracks/73/enabled = true
+tracks/73/path = NodePath("Shake/wreck/debris_2:visible")
+tracks/73/interp = 0
+tracks/73/loop_wrap = true
+tracks/73/keys = {
+"times": PackedFloat32Array(3.36, 3.48, 4.72),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/74/type = "value"
+tracks/74/imported = false
+tracks/74/enabled = true
+tracks/74/path = NodePath("Shake/wreck/debris_3:visible")
+tracks/74/interp = 0
+tracks/74/loop_wrap = true
+tracks/74/keys = {
+"times": PackedFloat32Array(3.36, 3.48, 4.36),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/75/type = "value"
+tracks/75/imported = false
+tracks/75/enabled = true
+tracks/75/path = NodePath("Shake/wreck/debris_4:visible")
+tracks/75/interp = 0
+tracks/75/loop_wrap = true
+tracks/75/keys = {
+"times": PackedFloat32Array(3.36, 3.48, 4.48),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/76/type = "value"
+tracks/76/imported = false
+tracks/76/enabled = true
+tracks/76/path = NodePath("Shake/wreck/debris_5:visible")
+tracks/76/interp = 0
+tracks/76/loop_wrap = true
+tracks/76/keys = {
+"times": PackedFloat32Array(3.36, 3.48, 4.84),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/77/type = "value"
+tracks/77/imported = false
+tracks/77/enabled = true
+tracks/77/path = NodePath("Shake/wreck/debris_6:visible")
+tracks/77/interp = 0
+tracks/77/loop_wrap = true
+tracks/77/keys = {
+"times": PackedFloat32Array(3.36, 3.48, 4.24),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/78/type = "value"
+tracks/78/imported = false
+tracks/78/enabled = true
+tracks/78/path = NodePath("Shake/wreck/dsplash_1:visible")
+tracks/78/interp = 0
+tracks/78/loop_wrap = true
+tracks/78/keys = {
+"times": PackedFloat32Array(3.36, 4.6, 4.84),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/79/type = "value"
+tracks/79/imported = false
+tracks/79/enabled = true
+tracks/79/path = NodePath("Shake/wreck/dsplash_2:visible")
+tracks/79/interp = 0
+tracks/79/loop_wrap = true
+tracks/79/keys = {
+"times": PackedFloat32Array(3.36, 4.72, 4.96),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/80/type = "value"
+tracks/80/imported = false
+tracks/80/enabled = true
+tracks/80/path = NodePath("Shake/wreck/dsplash_3:visible")
+tracks/80/interp = 0
+tracks/80/loop_wrap = true
+tracks/80/keys = {
+"times": PackedFloat32Array(3.36, 4.36, 4.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/81/type = "value"
+tracks/81/imported = false
+tracks/81/enabled = true
+tracks/81/path = NodePath("Shake/wreck/dsplash_4:visible")
+tracks/81/interp = 0
+tracks/81/loop_wrap = true
+tracks/81/keys = {
+"times": PackedFloat32Array(3.36, 4.48, 4.72),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/82/type = "value"
+tracks/82/imported = false
+tracks/82/enabled = true
+tracks/82/path = NodePath("Shake/wreck/dsplash_5:visible")
+tracks/82/interp = 0
+tracks/82/loop_wrap = true
+tracks/82/keys = {
+"times": PackedFloat32Array(3.36, 4.84, 5.08),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/83/type = "value"
+tracks/83/imported = false
+tracks/83/enabled = true
+tracks/83/path = NodePath("Shake/wreck/dsplash_6:visible")
+tracks/83/interp = 0
+tracks/83/loop_wrap = true
+tracks/83/keys = {
+"times": PackedFloat32Array(3.36, 4.24, 4.48),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/84/type = "value"
+tracks/84/imported = false
+tracks/84/enabled = true
+tracks/84/path = NodePath("Shake/wreck/column:frame")
+tracks/84/interp = 0
+tracks/84/loop_wrap = true
+tracks/84/keys = {
+"times": PackedFloat32Array(3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 3.72, 3.76, 3.8, 3.84, 3.88, 3.92, 3.96, 4, 4.04, 4.08, 4.12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+}
+tracks/85/type = "value"
+tracks/85/imported = false
+tracks/85/enabled = true
+tracks/85/path = NodePath("Shake/wreck/shockwave:frame")
+tracks/85/interp = 0
+tracks/85/loop_wrap = true
+tracks/85/keys = {
+"times": PackedFloat32Array(3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/86/type = "value"
+tracks/86/imported = false
+tracks/86/enabled = true
+tracks/86/path = NodePath("Shake/wreck/roof:position")
+tracks/86/interp = 0
+tracks/86/loop_wrap = true
+tracks/86/keys = {
+"times": PackedFloat32Array(3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 3.72, 3.76, 3.8, 3.84, 3.88, 3.92, 3.96, 4, 4.04, 4.08, 4.12, 4.16, 4.2, 4.24, 4.28, 4.32, 4.36, 4.4, 4.44, 4.48, 4.52, 4.56, 4.6, 4.64, 4.68, 4.72, 4.76, 4.8, 4.84, 4.88, 4.92, 4.96, 5, 5.04, 5.08, 5.12, 5.16, 5.2, 5.24, 5.28, 5.32, 5.36, 5.4, 5.44, 5.48, 5.52, 5.56, 5.6, 5.64, 5.68, 5.72, 5.76, 5.8, 5.84, 5.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(62, 4), Vector2(64, 1), Vector2(65, -2), Vector2(67, -5), Vector2(68, -7), Vector2(70, -9), Vector2(72, -11), Vector2(73, -13), Vector2(75, -15), Vector2(76, -16), Vector2(78, -17), Vector2(80, -18), Vector2(81, -19), Vector2(83, -19), Vector2(84, -19), Vector2(86, -19), Vector2(88, -19), Vector2(89, -19), Vector2(91, -18), Vector2(92, -17), Vector2(94, -16), Vector2(96, -15), Vector2(97, -13), Vector2(99, -11), Vector2(100, -9), Vector2(102, -7), Vector2(104, -5), Vector2(105, -2), Vector2(107, 1), Vector2(108, 4), Vector2(110, 7), Vector2(112, 11), Vector2(113, 14), Vector2(115, 18), Vector2(116, 22), Vector2(118, 27), Vector2(120, 31), Vector2(121, 36), Vector2(123, 41), Vector2(124, 47), Vector2(126, 52), Vector2(128, 58), Vector2(129, 64), Vector2(131, 70), Vector2(132, 76), Vector2(134, 83), Vector2(136, 90), Vector2(137, 97), Vector2(139, 104), Vector2(140, 111), Vector2(142, 119), Vector2(144, 127), Vector2(145, 135), Vector2(147, 143), Vector2(148, 152), Vector2(150, 161), Vector2(152, 170), Vector2(153, 179), Vector2(155, 188), Vector2(156, 198), Vector2(158, 208)]
+}
+tracks/87/type = "value"
+tracks/87/imported = false
+tracks/87/enabled = true
+tracks/87/path = NodePath("Shake/wreck/roof:frame")
+tracks/87/interp = 0
+tracks/87/loop_wrap = true
+tracks/87/keys = {
+"times": PackedFloat32Array(3.48, 3.56, 3.64, 3.72, 3.8, 3.88, 3.96, 4.04, 4.12, 4.2, 4.28, 4.36, 4.44, 4.52, 4.6, 4.68, 4.76, 4.84, 4.92, 5, 5.08, 5.16, 5.24, 5.32, 5.4, 5.48, 5.56, 5.64, 5.72, 5.8, 5.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2]
+}
+tracks/88/type = "value"
+tracks/88/imported = false
+tracks/88/enabled = true
+tracks/88/path = NodePath("Shake/wreck/debris_1:position")
+tracks/88/interp = 0
+tracks/88/loop_wrap = true
+tracks/88/keys = {
+"times": PackedFloat32Array(3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 3.72, 3.76, 3.8, 3.84, 3.88, 3.92, 3.96, 4, 4.04, 4.08, 4.12, 4.16, 4.2, 4.24, 4.28, 4.32, 4.36, 4.4, 4.44, 4.48, 4.52, 4.56, 4.6, 4.64, 4.68, 4.72, 4.76, 4.8, 4.84, 4.88, 4.92, 4.96, 5, 5.04, 5.08, 5.12, 5.16, 5.2, 5.24, 5.28, 5.32, 5.36, 5.4, 5.44, 5.48, 5.52, 5.56, 5.6, 5.64, 5.68, 5.72, 5.76, 5.8, 5.84, 5.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(61, 9), Vector2(60, 7), Vector2(58, 4), Vector2(57, 2), Vector2(55, 0), Vector2(54, -1), Vector2(53, -3), Vector2(51, -4), Vector2(50, -5), Vector2(48, -5), Vector2(47, -6), Vector2(46, -6), Vector2(44, -6), Vector2(43, -6), Vector2(41, -6), Vector2(40, -5), Vector2(39, -4), Vector2(37, -3), Vector2(36, -2), Vector2(34, -1), Vector2(33, 1), Vector2(32, 3), Vector2(30, 5), Vector2(29, 7), Vector2(27, 10), Vector2(26, 13), Vector2(25, 16), Vector2(23, 19), Vector2(22, 22), Vector2(20, 26), Vector2(19, 30), Vector2(18, 34), Vector2(16, 38), Vector2(15, 43), Vector2(13, 48), Vector2(12, 53), Vector2(11, 58), Vector2(9, 63), Vector2(8, 69), Vector2(6, 75), Vector2(5, 81), Vector2(4, 87), Vector2(2, 94), Vector2(1, 101), Vector2(-1, 108), Vector2(-2, 115), Vector2(-3, 122), Vector2(-5, 130), Vector2(-6, 138), Vector2(-8, 146), Vector2(-9, 154), Vector2(-10, 163), Vector2(-12, 171), Vector2(-13, 180), Vector2(-15, 189), Vector2(-16, 199), Vector2(-17, 208), Vector2(-19, 218), Vector2(-20, 228), Vector2(-22, 239), Vector2(-23, 249)]
+}
+tracks/89/type = "value"
+tracks/89/imported = false
+tracks/89/enabled = true
+tracks/89/path = NodePath("Shake/wreck/debris_2:position")
+tracks/89/interp = 0
+tracks/89/loop_wrap = true
+tracks/89/keys = {
+"times": PackedFloat32Array(3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 3.72, 3.76, 3.8, 3.84, 3.88, 3.92, 3.96, 4, 4.04, 4.08, 4.12, 4.16, 4.2, 4.24, 4.28, 4.32, 4.36, 4.4, 4.44, 4.48, 4.52, 4.56, 4.6, 4.64, 4.68, 4.72, 4.76, 4.8, 4.84, 4.88, 4.92, 4.96, 5, 5.04, 5.08, 5.12, 5.16, 5.2, 5.24, 5.28, 5.32, 5.36, 5.4, 5.44, 5.48, 5.52, 5.56, 5.6, 5.64, 5.68, 5.72, 5.76, 5.8, 5.84, 5.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(62, 9), Vector2(63, 6), Vector2(64, 3), Vector2(66, 1), Vector2(67, -1), Vector2(68, -3), Vector2(69, -5), Vector2(70, -7), Vector2(72, -8), Vector2(73, -9), Vector2(74, -10), Vector2(75, -11), Vector2(76, -11), Vector2(78, -11), Vector2(79, -11), Vector2(80, -11), Vector2(81, -11), Vector2(82, -10), Vector2(84, -9), Vector2(85, -8), Vector2(86, -7), Vector2(87, -5), Vector2(88, -4), Vector2(90, -2), Vector2(91, 0), Vector2(92, 3), Vector2(93, 5), Vector2(94, 8), Vector2(96, 11), Vector2(97, 15), Vector2(98, 18), Vector2(99, 22), Vector2(100, 26), Vector2(102, 30), Vector2(103, 34), Vector2(104, 39), Vector2(105, 44), Vector2(106, 49), Vector2(108, 54), Vector2(109, 59), Vector2(110, 65), Vector2(111, 71), Vector2(112, 77), Vector2(114, 83), Vector2(115, 90), Vector2(116, 97), Vector2(117, 104), Vector2(118, 111), Vector2(120, 118), Vector2(121, 126), Vector2(122, 134), Vector2(123, 142), Vector2(124, 150), Vector2(126, 159), Vector2(127, 168), Vector2(128, 177), Vector2(129, 186), Vector2(130, 195), Vector2(132, 205), Vector2(133, 215), Vector2(134, 225)]
+}
+tracks/90/type = "value"
+tracks/90/imported = false
+tracks/90/enabled = true
+tracks/90/path = NodePath("Shake/wreck/debris_3:position")
+tracks/90/interp = 0
+tracks/90/loop_wrap = true
+tracks/90/keys = {
+"times": PackedFloat32Array(3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 3.72, 3.76, 3.8, 3.84, 3.88, 3.92, 3.96, 4, 4.04, 4.08, 4.12, 4.16, 4.2, 4.24, 4.28, 4.32, 4.36, 4.4, 4.44, 4.48, 4.52, 4.56, 4.6, 4.64, 4.68, 4.72, 4.76, 4.8, 4.84, 4.88, 4.92, 4.96, 5, 5.04, 5.08, 5.12, 5.16, 5.2, 5.24, 5.28, 5.32, 5.36, 5.4, 5.44, 5.48, 5.52, 5.56, 5.6, 5.64, 5.68, 5.72, 5.76, 5.8, 5.84, 5.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(63, 9), Vector2(61, 7), Vector2(59, 6), Vector2(56, 5), Vector2(54, 4), Vector2(52, 3), Vector2(50, 2), Vector2(48, 2), Vector2(45, 2), Vector2(43, 2), Vector2(41, 2), Vector2(39, 3), Vector2(37, 3), Vector2(34, 4), Vector2(32, 5), Vector2(30, 7), Vector2(28, 8), Vector2(26, 10), Vector2(23, 12), Vector2(21, 15), Vector2(19, 17), Vector2(17, 20), Vector2(15, 23), Vector2(12, 26), Vector2(10, 29), Vector2(8, 33), Vector2(6, 37), Vector2(4, 41), Vector2(1, 45), Vector2(-1, 49), Vector2(-3, 54), Vector2(-5, 59), Vector2(-7, 64), Vector2(-10, 69), Vector2(-12, 75), Vector2(-14, 81), Vector2(-16, 87), Vector2(-18, 93), Vector2(-21, 99), Vector2(-23, 106), Vector2(-25, 113), Vector2(-27, 120), Vector2(-29, 127), Vector2(-32, 135), Vector2(-34, 143), Vector2(-36, 151), Vector2(-38, 159), Vector2(-40, 167), Vector2(-43, 176), Vector2(-45, 185), Vector2(-47, 194), Vector2(-49, 203), Vector2(-51, 213), Vector2(-54, 223), Vector2(-56, 233), Vector2(-58, 243), Vector2(-60, 253), Vector2(-62, 264), Vector2(-65, 275), Vector2(-67, 286), Vector2(-69, 297)]
+}
+tracks/91/type = "value"
+tracks/91/imported = false
+tracks/91/enabled = true
+tracks/91/path = NodePath("Shake/wreck/debris_4:position")
+tracks/91/interp = 0
+tracks/91/loop_wrap = true
+tracks/91/keys = {
+"times": PackedFloat32Array(3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 3.72, 3.76, 3.8, 3.84, 3.88, 3.92, 3.96, 4, 4.04, 4.08, 4.12, 4.16, 4.2, 4.24, 4.28, 4.32, 4.36, 4.4, 4.44, 4.48, 4.52, 4.56, 4.6, 4.64, 4.68, 4.72, 4.76, 4.8, 4.84, 4.88, 4.92, 4.96, 5, 5.04, 5.08, 5.12, 5.16, 5.2, 5.24, 5.28, 5.32, 5.36, 5.4, 5.44, 5.48, 5.52, 5.56, 5.6, 5.64, 5.68, 5.72, 5.76, 5.8, 5.84, 5.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(61, 9), Vector2(63, 7), Vector2(65, 5), Vector2(67, 3), Vector2(69, 2), Vector2(71, 1), Vector2(73, 0), Vector2(75, -1), Vector2(77, -2), Vector2(79, -2), Vector2(81, -2), Vector2(83, -2), Vector2(85, -2), Vector2(87, -1), Vector2(89, 0), Vector2(91, 1), Vector2(93, 2), Vector2(95, 3), Vector2(97, 5), Vector2(99, 7), Vector2(101, 9), Vector2(103, 11), Vector2(105, 14), Vector2(107, 17), Vector2(109, 20), Vector2(111, 23), Vector2(113, 26), Vector2(115, 30), Vector2(117, 34), Vector2(119, 38), Vector2(121, 42), Vector2(123, 47), Vector2(125, 51), Vector2(127, 56), Vector2(129, 61), Vector2(131, 67), Vector2(133, 72), Vector2(135, 78), Vector2(137, 84), Vector2(139, 91), Vector2(141, 97), Vector2(143, 104), Vector2(145, 111), Vector2(147, 118), Vector2(149, 125), Vector2(151, 133), Vector2(153, 141), Vector2(155, 149), Vector2(157, 157), Vector2(159, 165), Vector2(161, 174), Vector2(163, 183), Vector2(165, 192), Vector2(167, 201), Vector2(169, 211), Vector2(171, 221), Vector2(173, 231), Vector2(175, 241), Vector2(177, 251), Vector2(179, 262), Vector2(181, 273)]
+}
+tracks/92/type = "value"
+tracks/92/imported = false
+tracks/92/enabled = true
+tracks/92/path = NodePath("Shake/wreck/debris_5:position")
+tracks/92/interp = 0
+tracks/92/loop_wrap = true
+tracks/92/keys = {
+"times": PackedFloat32Array(3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 3.72, 3.76, 3.8, 3.84, 3.88, 3.92, 3.96, 4, 4.08, 4.12, 4.2, 4.24, 4.28, 4.32, 4.36, 4.4, 4.44, 4.48, 4.52, 4.56, 4.6, 4.64, 4.68, 4.72, 4.76, 4.8, 4.84, 4.88, 4.92, 4.96, 5, 5.04, 5.08, 5.12, 5.16, 5.2, 5.24, 5.28, 5.32, 5.36, 5.4, 5.44, 5.48, 5.52, 5.56, 5.6, 5.64, 5.68, 5.72, 5.76, 5.8, 5.84, 5.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(62, 9), Vector2(63, 6), Vector2(63, 3), Vector2(64, 0), Vector2(64, -3), Vector2(65, -5), Vector2(66, -7), Vector2(66, -9), Vector2(67, -11), Vector2(67, -13), Vector2(68, -14), Vector2(69, -15), Vector2(69, -16), Vector2(70, -17), Vector2(71, -17), Vector2(72, -17), Vector2(73, -17), Vector2(73, -16), Vector2(74, -15), Vector2(75, -14), Vector2(75, -13), Vector2(76, -11), Vector2(76, -9), Vector2(77, -7), Vector2(78, -5), Vector2(78, -3), Vector2(79, 0), Vector2(79, 3), Vector2(80, 6), Vector2(81, 9), Vector2(81, 13), Vector2(82, 17), Vector2(82, 21), Vector2(83, 25), Vector2(84, 29), Vector2(84, 34), Vector2(85, 39), Vector2(85, 44), Vector2(86, 49), Vector2(87, 55), Vector2(87, 60), Vector2(88, 66), Vector2(88, 72), Vector2(89, 79), Vector2(90, 85), Vector2(90, 92), Vector2(91, 99), Vector2(91, 107), Vector2(92, 114), Vector2(93, 122), Vector2(93, 130), Vector2(94, 138), Vector2(94, 146), Vector2(95, 155), Vector2(96, 164), Vector2(96, 173), Vector2(97, 182), Vector2(97, 191), Vector2(98, 201)]
+}
+tracks/93/type = "value"
+tracks/93/imported = false
+tracks/93/enabled = true
+tracks/93/path = NodePath("Shake/wreck/debris_6:position")
+tracks/93/interp = 0
+tracks/93/loop_wrap = true
+tracks/93/keys = {
+"times": PackedFloat32Array(3.48, 3.52, 3.56, 3.6, 3.64, 3.68, 3.72, 3.76, 3.8, 3.84, 3.88, 3.92, 3.96, 4, 4.04, 4.08, 4.12, 4.16, 4.2, 4.24, 4.28, 4.32, 4.36, 4.4, 4.44, 4.48, 4.52, 4.56, 4.6, 4.64, 4.68, 4.72, 4.76, 4.8, 4.84, 4.88, 4.92, 4.96, 5, 5.04, 5.08, 5.12, 5.16, 5.2, 5.24, 5.28, 5.32, 5.36, 5.4, 5.44, 5.48, 5.52, 5.56, 5.6, 5.64, 5.68, 5.72, 5.76, 5.8, 5.84, 5.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(63, 9), Vector2(66, 8), Vector2(69, 7), Vector2(71, 6), Vector2(74, 5), Vector2(77, 5), Vector2(80, 5), Vector2(83, 5), Vector2(85, 5), Vector2(88, 5), Vector2(91, 6), Vector2(94, 7), Vector2(97, 8), Vector2(99, 9), Vector2(102, 11), Vector2(105, 13), Vector2(108, 15), Vector2(111, 17), Vector2(113, 19), Vector2(116, 22), Vector2(119, 25), Vector2(122, 28), Vector2(125, 31), Vector2(127, 35), Vector2(130, 39), Vector2(133, 43), Vector2(136, 47), Vector2(139, 51), Vector2(141, 56), Vector2(144, 61), Vector2(147, 66), Vector2(150, 71), Vector2(153, 77), Vector2(155, 83), Vector2(158, 89), Vector2(161, 95), Vector2(164, 101), Vector2(167, 108), Vector2(169, 115), Vector2(172, 122), Vector2(175, 129), Vector2(178, 137), Vector2(181, 144), Vector2(183, 152), Vector2(186, 160), Vector2(189, 169), Vector2(192, 177), Vector2(195, 186), Vector2(197, 195), Vector2(200, 205), Vector2(203, 214), Vector2(206, 224), Vector2(209, 234), Vector2(211, 244), Vector2(214, 254), Vector2(217, 265), Vector2(220, 276), Vector2(223, 287), Vector2(225, 298), Vector2(228, 309), Vector2(231, 321)]
+}
+tracks/94/type = "value"
+tracks/94/imported = false
+tracks/94/enabled = true
+tracks/94/path = NodePath("Shake/wreck/dsplash_6:frame")
+tracks/94/interp = 0
+tracks/94/loop_wrap = true
+tracks/94/keys = {
+"times": PackedFloat32Array(4.24, 4.28, 4.32, 4.36, 4.4, 4.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/95/type = "value"
+tracks/95/imported = false
+tracks/95/enabled = true
+tracks/95/path = NodePath("Shake/wreck/dsplash_6:position")
+tracks/95/interp = 0
+tracks/95/loop_wrap = true
+tracks/95/keys = {
+"times": PackedFloat32Array(4.24),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(110, 12)]
+}
+tracks/96/type = "value"
+tracks/96/imported = false
+tracks/96/enabled = true
+tracks/96/path = NodePath("Shake/wreck/dsplash_3:frame")
+tracks/96/interp = 0
+tracks/96/loop_wrap = true
+tracks/96/keys = {
+"times": PackedFloat32Array(4.36, 4.4, 4.44, 4.48, 4.52, 4.56),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/97/type = "value"
+tracks/97/imported = false
+tracks/97/enabled = true
+tracks/97/path = NodePath("Shake/wreck/dsplash_3:position")
+tracks/97/interp = 0
+tracks/97/loop_wrap = true
+tracks/97/keys = {
+"times": PackedFloat32Array(4.36),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(9, 12)]
+}
+tracks/98/type = "value"
+tracks/98/imported = false
+tracks/98/enabled = true
+tracks/98/path = NodePath("Shake/wreck/dsplash_4:frame")
+tracks/98/interp = 0
+tracks/98/loop_wrap = true
+tracks/98/keys = {
+"times": PackedFloat32Array(4.48, 4.52, 4.56, 4.6, 4.64, 4.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/99/type = "value"
+tracks/99/imported = false
+tracks/99/enabled = true
+tracks/99/path = NodePath("Shake/wreck/dsplash_4:position")
+tracks/99/interp = 0
+tracks/99/loop_wrap = true
+tracks/99/keys = {
+"times": PackedFloat32Array(4.48),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(105, 12)]
+}
+tracks/100/type = "value"
+tracks/100/imported = false
+tracks/100/enabled = true
+tracks/100/path = NodePath("Shake/wreck/dsplash_1:frame")
+tracks/100/interp = 0
+tracks/100/loop_wrap = true
+tracks/100/keys = {
+"times": PackedFloat32Array(4.6, 4.64, 4.68, 4.72, 4.76, 4.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/101/type = "value"
+tracks/101/imported = false
+tracks/101/enabled = true
+tracks/101/path = NodePath("Shake/wreck/dsplash_1:position")
+tracks/101/interp = 0
+tracks/101/loop_wrap = true
+tracks/101/keys = {
+"times": PackedFloat32Array(4.6),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(16, 12)]
+}
+tracks/102/type = "value"
+tracks/102/imported = false
+tracks/102/enabled = true
+tracks/102/path = NodePath("Shake/wreck/dsplash_2:frame")
+tracks/102/interp = 0
+tracks/102/loop_wrap = true
+tracks/102/keys = {
+"times": PackedFloat32Array(4.72, 4.76, 4.8, 4.84, 4.88, 4.92),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/103/type = "value"
+tracks/103/imported = false
+tracks/103/enabled = true
+tracks/103/path = NodePath("Shake/wreck/dsplash_2:position")
+tracks/103/interp = 0
+tracks/103/loop_wrap = true
+tracks/103/keys = {
+"times": PackedFloat32Array(4.72),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(93, 12)]
+}
+tracks/104/type = "value"
+tracks/104/imported = false
+tracks/104/enabled = true
+tracks/104/path = NodePath("Shake/wreck/roof_splash:frame")
+tracks/104/interp = 0
+tracks/104/loop_wrap = true
+tracks/104/keys = {
+"times": PackedFloat32Array(4.8, 4.84, 4.88, 4.92, 4.96, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/105/type = "value"
+tracks/105/imported = false
+tracks/105/enabled = true
+tracks/105/path = NodePath("Shake/wreck/roof_splash:position")
+tracks/105/interp = 0
+tracks/105/loop_wrap = true
+tracks/105/keys = {
+"times": PackedFloat32Array(4.8),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(113, 12)]
+}
+tracks/106/type = "value"
+tracks/106/imported = false
+tracks/106/enabled = true
+tracks/106/path = NodePath("Shake/wreck/dsplash_5:frame")
+tracks/106/interp = 0
+tracks/106/loop_wrap = true
+tracks/106/keys = {
+"times": PackedFloat32Array(4.84, 4.88, 4.92, 4.96, 5, 5.04),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/107/type = "value"
+tracks/107/imported = false
+tracks/107/enabled = true
+tracks/107/path = NodePath("Shake/wreck/dsplash_5:position")
+tracks/107/interp = 0
+tracks/107/loop_wrap = true
+tracks/107/keys = {
+"times": PackedFloat32Array(4.84),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(76, 12)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m9_final"]
+_data = {
+&"finale": SubResource("anim_m9_final")
+}
+[node name="m9_final" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_slide")
+editor_description = "mode_9 citadel finale, 4th shot (hand-made 2027-01-01, storyboard: mode_9 citadel-finálé, 2. terv): aim (the barrels rise in 3 steps), salvo (muzzle flashes, recoil, smoke), flight (camera pan, the target grows), straddle (columns in front of / behind the target, a deck hit), the cut-away (the shell through the armour deck into the magazine, CITADEL), white flash, the magazine explosion (fire column, turret roof flies, halves kicked apart, debris with splashes), the wreck fades darker, CITADEL HIT + blinking value (no boxes). 5.92 s. One slide, cut by the FinaleAnim player (25 FPS discrete keys). Art: art/m9_final, m9f_sea_long, m9f_target, m9_muzzle_flash, m9_gun_smoke, m9_flight, m9_deck_hit, m9_pen, m9_mag_column, m9_roof_spin, and the mode_7 finale effects (.aseprite). Built by a script (build_m9_final.py); edit the keys or rebuild."
+
+[node name="background" type="ColorRect" parent="."]
+z_index = 0
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Shake" type="Node2D" parent="."]
+
+[node name="own" type="Node2D" parent="Shake"]
+
+[node name="ship" type="Sprite2D" parent="Shake/own"]
+z_index = 20
+texture = ExtResource("10_m9f_own_ship")
+centered = false
+
+[node name="barrels_low" type="Sprite2D" parent="Shake/own"]
+z_index = 25
+texture = ExtResource("11_m9f_barrels_low")
+centered = false
+
+[node name="barrels_mid" type="Sprite2D" parent="Shake/own"]
+visible = false
+z_index = 25
+texture = ExtResource("12_m9f_barrels_mid")
+centered = false
+
+[node name="barrels_high" type="Sprite2D" parent="Shake/own"]
+visible = false
+z_index = 25
+texture = ExtResource("13_m9f_barrels_high")
+centered = false
+
+[node name="smoke" type="Sprite2D" parent="Shake/own"]
+visible = false
+z_index = 30
+position = Vector2(76, -11)
+texture = ExtResource("20_m9_gun_smoke_spritesheet")
+centered = false
+hframes = 12
+
+[node name="sea" type="Sprite2D" parent="Shake/own"]
+z_index = 50
+texture = ExtResource("26_m7f_sea")
+centered = false
+
+[node name="blast" type="Sprite2D" parent="Shake/own"]
+visible = false
+z_index = 55
+position = Vector2(30, 20)
+texture = ExtResource("36_m7_shockwave_spritesheet")
+centered = false
+hframes = 7
+
+[node name="muzzle" type="Sprite2D" parent="Shake/own"]
+visible = false
+z_index = 60
+position = Vector2(75, -10)
+texture = ExtResource("19_m9_muzzle_flash_spritesheet")
+centered = false
+hframes = 6
+
+[node name="flight" type="Node2D" parent="Shake"]
+visible = false
+
+[node name="target_1" type="Sprite2D" parent="Shake/flight"]
+visible = false
+z_index = 20
+texture = ExtResource("16_m9f_target_1")
+centered = false
+
+[node name="target_2" type="Sprite2D" parent="Shake/flight"]
+visible = false
+z_index = 20
+texture = ExtResource("17_m9f_target_2")
+centered = false
+
+[node name="target_3" type="Sprite2D" parent="Shake/flight"]
+visible = false
+z_index = 20
+texture = ExtResource("18_m9f_target_3")
+centered = false
+
+[node name="sea" type="Sprite2D" parent="Shake/flight"]
+z_index = 50
+position = Vector2(0, 21)
+texture = ExtResource("15_m9f_sea_long")
+centered = false
+
+[node name="shells" type="Sprite2D" parent="Shake/flight"]
+z_index = 60
+texture = ExtResource("21_m9_flight_spritesheet")
+centered = false
+hframes = 22
+
+[node name="approach" type="Node2D" parent="Shake"]
+visible = false
+
+[node name="column_rear" type="Sprite2D" parent="Shake/approach"]
+visible = false
+z_index = 15
+position = Vector2(91, -10)
+texture = ExtResource("34_m7_column_wide_spritesheet")
+centered = false
+hframes = 15
+
+[node name="ship" type="Sprite2D" parent="Shake/approach"]
+z_index = 20
+position = Vector2(12, 1)
+texture = ExtResource("27_enemy_ship")
+centered = false
+
+[node name="deck_hit" type="Sprite2D" parent="Shake/approach"]
+visible = false
+z_index = 45
+position = Vector2(86, 4)
+texture = ExtResource("22_m9_deck_hit_spritesheet")
+centered = false
+hframes = 9
+
+[node name="sea" type="Sprite2D" parent="Shake/approach"]
+z_index = 50
+texture = ExtResource("26_m7f_sea")
+centered = false
+
+[node name="column_front" type="Sprite2D" parent="Shake/approach"]
+visible = false
+z_index = 58
+position = Vector2(27, -10)
+texture = ExtResource("34_m7_column_wide_spritesheet")
+centered = false
+hframes = 15
+
+[node name="spray_rear" type="Sprite2D" parent="Shake/approach"]
+visible = false
+z_index = 60
+position = Vector2(88, 14)
+texture = ExtResource("35_m7_spray_fan_spritesheet")
+centered = false
+hframes = 6
+
+[node name="spray_front" type="Sprite2D" parent="Shake/approach"]
+visible = false
+z_index = 60
+position = Vector2(24, 14)
+texture = ExtResource("35_m7_spray_fan_spritesheet")
+centered = false
+hframes = 6
+
+[node name="cut" type="Node2D" parent="Shake"]
+visible = false
+
+[node name="citadel" type="Sprite2D" parent="Shake/cut"]
+z_index = 10
+texture = ExtResource("14_m9f_citadel")
+centered = false
+
+[node name="pen" type="Sprite2D" parent="Shake/cut"]
+z_index = 20
+texture = ExtResource("23_m9_pen_spritesheet")
+centered = false
+hframes = 22
+
+[node name="citadel_text" type="Label" parent="Shake/cut"]
+self_modulate = Color(1, 0, 0, 1)
+z_index = 85
+layout_mode = 0
+offset_left = 4.0
+offset_top = 7.0
+offset_right = 80.0
+offset_bottom = 21.0
+text = "CITADEL"
+label_settings = ExtResource("3_mko87")
+horizontal_alignment = 0
+
+[node name="wreck" type="Node2D" parent="Shake"]
+visible = false
+
+[node name="ship" type="Sprite2D" parent="Shake/wreck"]
+z_index = 20
+position = Vector2(12, 1)
+texture = ExtResource("27_enemy_ship")
+centered = false
+
+[node name="left_0" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 20
+position = Vector2(12, 1)
+texture = ExtResource("28_enemy_ship_left")
+centered = false
+
+[node name="right_0" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 20
+position = Vector2(12, 1)
+texture = ExtResource("29_enemy_ship_right")
+centered = false
+
+[node name="left_1" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 20
+texture = ExtResource("30_m7f_ship_left_t1")
+centered = false
+
+[node name="right_1" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 20
+texture = ExtResource("32_m7f_ship_right_t1")
+centered = false
+
+[node name="left_2" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 20
+texture = ExtResource("31_m7f_ship_left_t2")
+centered = false
+
+[node name="right_2" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 20
+texture = ExtResource("33_m7f_ship_right_t2")
+centered = false
+
+[node name="smoke" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 30
+position = Vector2(53, -5)
+texture = ExtResource("38_m7_smoke_column_spritesheet")
+centered = false
+hframes = 8
+
+[node name="fire" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 35
+position = Vector2(57, 7)
+texture = ExtResource("37_m7_break_fire_spritesheet")
+centered = false
+hframes = 6
+
+[node name="column" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 40
+position = Vector2(43, -6)
+texture = ExtResource("24_m9_mag_column_spritesheet")
+centered = false
+hframes = 18
+
+[node name="sea" type="Sprite2D" parent="Shake/wreck"]
+z_index = 50
+texture = ExtResource("26_m7f_sea")
+centered = false
+
+[node name="oil_1" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 55
+position = Vector2(49, 17)
+texture = ExtResource("39_m7_oil_fire_spritesheet")
+centered = false
+hframes = 4
+
+[node name="oil_2" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 55
+position = Vector2(59, 17)
+texture = ExtResource("39_m7_oil_fire_spritesheet")
+centered = false
+hframes = 4
+
+[node name="oil_3" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 55
+position = Vector2(69, 17)
+texture = ExtResource("39_m7_oil_fire_spritesheet")
+centered = false
+hframes = 4
+
+[node name="shockwave" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 55
+position = Vector2(15, 20)
+texture = ExtResource("36_m7_shockwave_spritesheet")
+centered = false
+hframes = 7
+
+[node name="roof" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 65
+texture = ExtResource("25_m9_roof_spin_spritesheet")
+centered = false
+hframes = 4
+
+[node name="roof_splash" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 60
+texture = ExtResource("40_m7_splash_spritesheet")
+centered = false
+hframes = 6
+
+[node name="debris_1" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 65
+texture = ExtResource("41_m7_debris_1")
+centered = false
+
+[node name="dsplash_1" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 60
+texture = ExtResource("40_m7_splash_spritesheet")
+centered = false
+hframes = 6
+
+[node name="debris_2" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 65
+texture = ExtResource("42_m7_debris_2")
+centered = false
+
+[node name="dsplash_2" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 60
+texture = ExtResource("40_m7_splash_spritesheet")
+centered = false
+hframes = 6
+
+[node name="debris_3" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 65
+texture = ExtResource("43_m7_debris_3")
+centered = false
+
+[node name="dsplash_3" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 60
+texture = ExtResource("40_m7_splash_spritesheet")
+centered = false
+hframes = 6
+
+[node name="debris_4" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 65
+texture = ExtResource("44_m7_debris_4")
+centered = false
+
+[node name="dsplash_4" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 60
+texture = ExtResource("40_m7_splash_spritesheet")
+centered = false
+hframes = 6
+
+[node name="debris_5" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 65
+texture = ExtResource("43_m7_debris_3")
+centered = false
+
+[node name="dsplash_5" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 60
+texture = ExtResource("40_m7_splash_spritesheet")
+centered = false
+hframes = 6
+
+[node name="debris_6" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 65
+texture = ExtResource("41_m7_debris_1")
+centered = false
+
+[node name="dsplash_6" type="Sprite2D" parent="Shake/wreck"]
+visible = false
+z_index = 60
+texture = ExtResource("40_m7_splash_spritesheet")
+centered = false
+hframes = 6
+
+[node name="dim" type="ColorRect" parent="."]
+visible = false
+z_index = 80
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="flash" type="ColorRect" parent="."]
+visible = false
+z_index = 90
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="title" type="Node2D" parent="."]
+visible = false
+
+[node name="text" type="Label" parent="title"]
+self_modulate = Color(1, 0.509804, 0, 1)
+z_index = 85
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 128.0
+offset_bottom = 13.0
+text = "CITADEL HIT"
+label_settings = ExtResource("3_mko87")
+horizontal_alignment = 1
+
+[node name="value" type="Node2D" parent="."]
+visible = false
+
+[node name="text" type="Label" parent="value"]
+self_modulate = Color(1, 1, 1, 1)
+z_index = 85
+layout_mode = 0
+offset_left = 0.0
+offset_top = 18.0
+offset_right = 128.0
+offset_bottom = 32.0
+text = "(m9value)"
+label_settings = ExtResource("3_mko87")
+horizontal_alignment = 1
+script = ExtResource("4_7twtr")
+variable_name = "m9value"
+comma_separate = true
+min_digits = 2
+
+[node name="FinaleAnim" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2027-01-01): the whole finale, one discrete key per change at 25 FPS. Not touched by the importer or the generator."
+libraries = {
+&"": SubResource("lib_m9_final")
+}
+autoplay = "finale"

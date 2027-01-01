@@ -157,8 +157,13 @@ widget_player:
 
 show_player:
   # shots 1-3 (m9calculate): the load, sh_mode_9_shot_made (m9_load close-up, then the turret
-  # status picture). The 4th, citadel shot (m9calculatefinal) has no show yet: the finale comes later.
+  # status picture). The 4th, citadel shot (m9calculatefinal): the finale sh_mode_9_final
+  # (2027-01-01, 5.92 s; COMPLETED waits for the 6 s mode_finish_long timer, mode_manager.yaml).
   m9calculate:
     sh_mode_9_shot_made:
+      loops: 0
+      priority: 400
+  m9calculatefinal:
+    sh_mode_9_final:
       loops: 0
       priority: 400

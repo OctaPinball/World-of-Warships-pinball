@@ -1,0 +1,12 @@
+#show_version=6
+# mode_9 finale, the 4th (citadel) shot (2027-01-01): design/m9_final.tscn, 5.92 s (aim, salvo,
+# flight, straddle, the cut-away into the citadel, white flash, the magazine explosion, the wreck
+# sinks, CITADEL HIT + value over it; its last frame is held). COMPLETED comes from the 6 s
+# mode_finish_long timer (mode_manager.yaml / mode_timer.yaml, as for mode_7 and mode_1); its slide
+# (priority 600) starts under this one (700), and the show ends 0.2 s later, so CITADEL HIT hands
+# over to COMPLETED with nothing in between.
+- time: 0
+  slides:
+    m9_final:
+      action: play
+- time: "+6.2"

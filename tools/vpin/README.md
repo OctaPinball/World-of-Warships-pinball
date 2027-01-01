@@ -55,7 +55,7 @@ launch → run → report → stop; output under `tools/vpin/out/`.
 | `smoke` | game start, launch, drain | — |
 | `status_report` | flipper cradle pages | hold `s_left_flipper` 3 s |
 | `mode_7` | load close-up (`m7_load`) → torpedoes + LOADED and the value | `start_mode_7` + `mode_will_enabled` (what mode_lit posts), `s_torpedo`; shoot after the mode start show |
-| `mode_9` | shell load close-up (`m9_load`) → turret + LOADED and the value on drop target shots 1–3 (the 4th, citadel shot has no show yet) | `start_mode_9` + `mode_will_enabled`, `s_drop_target`; shoot after the mode start show |
+| `mode_9` | shell load close-up (`m9_load`) → turret + LOADED and the value on drop target shots 1–3; the citadel finale (`m9_final`) on the 4th, COMPLETED 6.0 s after it | `start_mode_9` + `mode_will_enabled`, `s_drop_target`, then `s_citadel`; shoot after the mode start show |
 | `mode_8` | radar load (`m8_load`) on ramp shots 1–3, ENEMY SPOTTED (`m8_ready`) on the 4th, COMPLETED 5.1 s after it | `start_mode_8` + `mode_will_enabled`, `s_left_ramp_made` / `s_right_ramp_made` |
 | `mode_6` | sonar load (`m6_load`) on damage target shots 1–3, underwater reveal (`m6_ready`) on the 4th, COMPLETED 3.5 s after it | `start_mode_6` + `mode_will_enabled`, `s_ricochet_1..4` |
 | `mode_4` | main hole shots: smoke canister load (`m4_load`) on shots 1–3, ball out ~3.0 s after each; SMOKE READY (`m4_ready`) on the 4th, COMPLETED 3.5 s after it, then the ball | `start_mode_4` + `mode_will_enabled`, `s_main_hole` |

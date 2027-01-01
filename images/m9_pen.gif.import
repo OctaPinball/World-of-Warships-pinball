@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://cmjpy2m1818m2"
+path="res://.godot/imported/m9_pen.gif-0b34b9576339766a5503b432704af145.tres"
+
+[deps]
+
+source_file="res://images/m9_pen.gif"
+dest_files=["res://.godot/imported/m9_pen.gif-0b34b9576339766a5503b432704af145.tres"]
+
+[params]
+
+frames_per_second=30
