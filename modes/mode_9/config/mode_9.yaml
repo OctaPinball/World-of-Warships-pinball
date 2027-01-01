@@ -120,7 +120,8 @@ widget_player:
   # the triple turret from above with the roof cut away; each gun's shell + lamp is a widget,
   # hidden until refresh_m9_widgets starts its animation (m9_turret_gun_N_active: the new shell
   # flashes three times, _instant: an earlier one, steady; hand-made players in
-  # design/mode_9_shot_made.tscn). The SHELL LOADED page comes 0.9 s after the slide's creation.
+  # design/mode_9_shot_made.tscn). Since 2027-01-01 the text is on the picture (short turret
+  # left): LOADED slides in at 0.6 s, the value at 0.72 s.
   slide_mode_9_shot_made_created:
     m9_turret_gun_1:
       slide: mode_9_shot_made

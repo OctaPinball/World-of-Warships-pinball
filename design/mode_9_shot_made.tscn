@@ -4,13 +4,13 @@
 [ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="2_big"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3_var"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="4_widget"]
-[ext_resource type="Texture2D" path="res://images/m9_turret_top.png" id="10_m9_turret_top"]
-[ext_resource type="Texture2D" path="res://images/m9_turret_shell_1.png" id="11_m9_turret_shell_1"]
-[ext_resource type="Texture2D" path="res://images/m9_turret_shell_2.png" id="12_m9_turret_shell_2"]
-[ext_resource type="Texture2D" path="res://images/m9_turret_shell_3.png" id="13_m9_turret_shell_3"]
-[ext_resource type="Texture2D" path="res://images/m9_turret_lamp_1.png" id="14_m9_turret_lamp_1"]
-[ext_resource type="Texture2D" path="res://images/m9_turret_lamp_2.png" id="15_m9_turret_lamp_2"]
-[ext_resource type="Texture2D" path="res://images/m9_turret_lamp_3.png" id="16_m9_turret_lamp_3"]
+[ext_resource type="Texture2D" path="res://images/m9_turret_short.png" id="10_m9_turret_short"]
+[ext_resource type="Texture2D" path="res://images/m9_turret_short_shell_1.png" id="11_m9_turret_short_shell_1"]
+[ext_resource type="Texture2D" path="res://images/m9_turret_short_shell_2.png" id="12_m9_turret_short_shell_2"]
+[ext_resource type="Texture2D" path="res://images/m9_turret_short_shell_3.png" id="13_m9_turret_short_shell_3"]
+[ext_resource type="Texture2D" path="res://images/m9_turret_short_lamp_1.png" id="14_m9_turret_short_lamp_1"]
+[ext_resource type="Texture2D" path="res://images/m9_turret_short_lamp_2.png" id="15_m9_turret_short_lamp_2"]
+[ext_resource type="Texture2D" path="res://images/m9_turret_short_lamp_3.png" id="16_m9_turret_short_lamp_3"]
 
 [sub_resource type="Animation" id="anim_m9_g1_active"]
 length = 0.6
@@ -214,15 +214,15 @@ _data = {
 }
 
 [sub_resource type="Animation" id="anim_m9_text_reveal"]
-length = 0.9
+length = 0.76
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("text_background:visible")
+tracks/0/path = NodePath("Label:visible")
 tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.9),
+"times": PackedFloat32Array(0, 0.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -230,14 +230,14 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Label:visible")
+tracks/1/path = NodePath("Label:position:x")
 tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.9),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.6, 0.64, 0.68, 0.72, 0.76),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [80.0, 80.0, 68.0, 60.0, 55.0, 56.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -246,7 +246,7 @@ tracks/2/path = NodePath("Label_2:visible")
 tracks/2/interp = 0
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.9),
+"times": PackedFloat32Array(0, 0.72),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -264,7 +264,7 @@ offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("1_slide")
 animation_player = NodePath("SlideAnimations")
-editor_description = "mode_9 status picture (hand-made 2026-12-27), after the m9_load close-up: the triple turret from above with the roof cut away, the shells already loaded in their chambers (widgets m9_turret_gun_N: _active = three flashes then steady, _instant = steady, started by refresh_m9_widgets in mode_9.yaml), then the SHELL LOADED page with the value at 0.9 s. Art: art/m9_turret_top.aseprite."
+editor_description = "mode_9 status picture (hand-made 2026-12-27), after the m9_load close-up: the triple turret from above with the roof cut away, the shells already loaded in their chambers (widgets m9_turret_gun_N: _active = three flashes then steady, _instant = steady, started by refresh_m9_widgets in mode_9.yaml). Reworked 2027-01-01: the short turret on the left, LOADED slides in on the right at 0.6 s and the blinking value appears under it at 0.72 s (no separate text page). Art: art/m9_turret_top.aseprite (m9_turret_short*)."
 
 [node name="background" type="ColorRect" parent="."]
 layout_mode = 0
@@ -275,51 +275,37 @@ color = Color(0, 0, 0, 1)
 
 [node name="turret" type="Sprite2D" parent="."]
 z_index = 30
-texture = ExtResource("10_m9_turret_top")
+texture = ExtResource("10_m9_turret_short")
 centered = false
-
-[node name="text_background" type="ColorRect" parent="."]
-visible = false
-z_index = 70
-layout_mode = 0
-offset_right = 128.0
-offset_bottom = 32.0
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="."]
 visible = false
 self_modulate = Color(1, 0.509804, 0, 1)
 z_index = 80
 layout_mode = 0
-offset_left = -64.0
-offset_right = 192.0
-offset_bottom = 64.0
-grow_horizontal = 2
-text = "SHELL LOADED"
+offset_left = 80.0
+offset_top = 3.0
+offset_right = 152.0
+offset_bottom = 17.0
+text = "LOADED"
 label_settings = ExtResource("2_big")
 horizontal_alignment = 1
-metadata/mpf_ink_shift = -2.0
 
 [node name="Label_2" type="Label" parent="."]
 visible = false
 z_index = 80
 layout_mode = 0
-offset_left = -64.0
-offset_top = -30.0
-offset_right = 192.0
-offset_bottom = 34.0
-grow_horizontal = 2
-grow_vertical = 0
+offset_left = 56.0
+offset_top = 18.0
+offset_right = 128.0
+offset_bottom = 32.0
 text = "(m9value)"
 label_settings = ExtResource("2_big")
 horizontal_alignment = 1
-vertical_alignment = 2
 script = ExtResource("3_var")
 variable_name = "m9value"
 comma_separate = true
 min_digits = 2
-metadata/mpf_ink_shift = 4.0
 
 [node name="m9_turret_gun_1" type="Control" parent="." node_paths=PackedStringArray("animation_player")]
 anchors_preset = 0
@@ -331,13 +317,13 @@ animation_player = NodePath("GunState")
 [node name="shell" type="Sprite2D" parent="m9_turret_gun_1"]
 visible = false
 z_index = 40
-texture = ExtResource("11_m9_turret_shell_1")
+texture = ExtResource("11_m9_turret_short_shell_1")
 centered = false
 
 [node name="lamp" type="Sprite2D" parent="m9_turret_gun_1"]
 visible = false
 z_index = 40
-texture = ExtResource("14_m9_turret_lamp_1")
+texture = ExtResource("14_m9_turret_short_lamp_1")
 centered = false
 
 [node name="GunState" type="AnimationPlayer" parent="m9_turret_gun_1"]
@@ -356,13 +342,13 @@ animation_player = NodePath("GunState")
 [node name="shell" type="Sprite2D" parent="m9_turret_gun_2"]
 visible = false
 z_index = 40
-texture = ExtResource("12_m9_turret_shell_2")
+texture = ExtResource("12_m9_turret_short_shell_2")
 centered = false
 
 [node name="lamp" type="Sprite2D" parent="m9_turret_gun_2"]
 visible = false
 z_index = 40
-texture = ExtResource("15_m9_turret_lamp_2")
+texture = ExtResource("15_m9_turret_short_lamp_2")
 centered = false
 
 [node name="GunState" type="AnimationPlayer" parent="m9_turret_gun_2"]
@@ -381,13 +367,13 @@ animation_player = NodePath("GunState")
 [node name="shell" type="Sprite2D" parent="m9_turret_gun_3"]
 visible = false
 z_index = 40
-texture = ExtResource("13_m9_turret_shell_3")
+texture = ExtResource("13_m9_turret_short_shell_3")
 centered = false
 
 [node name="lamp" type="Sprite2D" parent="m9_turret_gun_3"]
 visible = false
 z_index = 40
-texture = ExtResource("16_m9_turret_lamp_3")
+texture = ExtResource("16_m9_turret_short_lamp_3")
 centered = false
 
 [node name="GunState" type="AnimationPlayer" parent="m9_turret_gun_3"]
@@ -403,7 +389,7 @@ libraries = {
 }
 
 [node name="TextReveal" type="AnimationPlayer" parent="."]
-editor_description = "Hand-made: the status picture first, then the SHELL LOADED page on black at 0.9 s."
+editor_description = "Hand-made: LOADED slides in at 0.6 s (after the new shell flashed), the value appears at 0.72 s."
 libraries = {
 &"": SubResource("lib_m9_text_reveal")
 }

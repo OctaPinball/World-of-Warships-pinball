@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://images/m5_tg_hub.png" id="5_m5_tg_hub"]
 [ext_resource type="Texture2D" path="res://images/m5_tg_bell.png" id="6_m5_tg_bell"]
 [ext_resource type="Texture2D" path="res://images/m5_tg_ring.png" id="7_m5_tg_ring"]
-[ext_resource type="Texture2D" path="res://images/m7f_sea.png" id="8_m7f_sea"]
+[ext_resource type="Texture2D" path="res://images/m5_sea.png" id="8_m5_sea"]
 [ext_resource type="Texture2D" path="res://images/m5_wake_spritesheet.png" id="9_m5_wake_spritesheet"]
 [ext_resource type="Texture2D" path="res://images/m4_destroyer.png" id="10_m4_destroyer"]
 [ext_resource type="Texture2D" path="res://images/m5_bow_wave_spritesheet.png" id="11_m5_bow_wave_spritesheet"]
@@ -135,7 +135,7 @@ tracks/9/keys = {
 "times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Vector2(0, 5), Vector2(-3, 5), Vector2(-6, 5), Vector2(-9, 5), Vector2(-12, 5), Vector2(-15, 5), Vector2(-18, 5), Vector2(-21, 5), Vector2(-24, 5), Vector2(-27, 5), Vector2(-30, 5), Vector2(-33, 5), Vector2(-36, 5), Vector2(-39, 5), Vector2(-42, 5), Vector2(-45, 5), Vector2(-48, 5), Vector2(-51, 5), Vector2(-54, 5), Vector2(-57, 5), Vector2(-60, 5), Vector2(-63, 5), Vector2(-66, 5), Vector2(-69, 5), Vector2(-72, 5), Vector2(-75, 5), Vector2(-78, 5), Vector2(-81, 5), Vector2(-84, 5), Vector2(-87, 5), Vector2(-90, 5), Vector2(-93, 5), Vector2(-96, 5), Vector2(-99, 5), Vector2(-102, 5), Vector2(-105, 5), Vector2(-108, 5), Vector2(-111, 5), Vector2(-114, 5), Vector2(-117, 5), Vector2(-120, 5), Vector2(-123, 5), Vector2(-126, 5), Vector2(-1, 5), Vector2(-4, 5), Vector2(-7, 5), Vector2(-10, 5), Vector2(-13, 5), Vector2(-16, 5), Vector2(-19, 5), Vector2(-22, 5), Vector2(-25, 5), Vector2(-28, 5), Vector2(-31, 5), Vector2(-34, 5), Vector2(-37, 5), Vector2(-40, 5), Vector2(-43, 5), Vector2(-46, 5), Vector2(-49, 5), Vector2(-52, 5), Vector2(-55, 5), Vector2(-58, 5), Vector2(-61, 5), Vector2(-64, 5), Vector2(-67, 5), Vector2(-70, 5), Vector2(-73, 5), Vector2(-76, 5), Vector2(-79, 5), Vector2(-82, 5), Vector2(-85, 5), Vector2(-88, 5), Vector2(-91, 5), Vector2(-94, 5)]
+"values": [Vector2(0, 0), Vector2(-3, 0), Vector2(-6, 0), Vector2(-9, 0), Vector2(-12, 0), Vector2(-15, 0), Vector2(-18, 0), Vector2(-21, 0), Vector2(-24, 0), Vector2(-27, 0), Vector2(-30, 0), Vector2(-33, 0), Vector2(-36, 0), Vector2(-39, 0), Vector2(-42, 0), Vector2(-45, 0), Vector2(-48, 0), Vector2(-51, 0), Vector2(-54, 0), Vector2(-57, 0), Vector2(-60, 0), Vector2(-63, 0), Vector2(-66, 0), Vector2(-69, 0), Vector2(-72, 0), Vector2(-75, 0), Vector2(-78, 0), Vector2(-81, 0), Vector2(-84, 0), Vector2(-87, 0), Vector2(-90, 0), Vector2(-93, 0), Vector2(-96, 0), Vector2(-99, 0), Vector2(-102, 0), Vector2(-105, 0), Vector2(-108, 0), Vector2(-111, 0), Vector2(-114, 0), Vector2(-117, 0), Vector2(-120, 0), Vector2(-123, 0), Vector2(-126, 0), Vector2(-1, 0), Vector2(-4, 0), Vector2(-7, 0), Vector2(-10, 0), Vector2(-13, 0), Vector2(-16, 0), Vector2(-19, 0), Vector2(-22, 0), Vector2(-25, 0), Vector2(-28, 0), Vector2(-31, 0), Vector2(-34, 0), Vector2(-37, 0), Vector2(-40, 0), Vector2(-43, 0), Vector2(-46, 0), Vector2(-49, 0), Vector2(-52, 0), Vector2(-55, 0), Vector2(-58, 0), Vector2(-61, 0), Vector2(-64, 0), Vector2(-67, 0), Vector2(-70, 0), Vector2(-73, 0), Vector2(-76, 0), Vector2(-79, 0), Vector2(-82, 0), Vector2(-85, 0), Vector2(-88, 0), Vector2(-91, 0), Vector2(-94, 0)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
@@ -147,7 +147,7 @@ tracks/10/keys = {
 "times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Vector2(128, 5), Vector2(125, 5), Vector2(122, 5), Vector2(119, 5), Vector2(116, 5), Vector2(113, 5), Vector2(110, 5), Vector2(107, 5), Vector2(104, 5), Vector2(101, 5), Vector2(98, 5), Vector2(95, 5), Vector2(92, 5), Vector2(89, 5), Vector2(86, 5), Vector2(83, 5), Vector2(80, 5), Vector2(77, 5), Vector2(74, 5), Vector2(71, 5), Vector2(68, 5), Vector2(65, 5), Vector2(62, 5), Vector2(59, 5), Vector2(56, 5), Vector2(53, 5), Vector2(50, 5), Vector2(47, 5), Vector2(44, 5), Vector2(41, 5), Vector2(38, 5), Vector2(35, 5), Vector2(32, 5), Vector2(29, 5), Vector2(26, 5), Vector2(23, 5), Vector2(20, 5), Vector2(17, 5), Vector2(14, 5), Vector2(11, 5), Vector2(8, 5), Vector2(5, 5), Vector2(2, 5), Vector2(127, 5), Vector2(124, 5), Vector2(121, 5), Vector2(118, 5), Vector2(115, 5), Vector2(112, 5), Vector2(109, 5), Vector2(106, 5), Vector2(103, 5), Vector2(100, 5), Vector2(97, 5), Vector2(94, 5), Vector2(91, 5), Vector2(88, 5), Vector2(85, 5), Vector2(82, 5), Vector2(79, 5), Vector2(76, 5), Vector2(73, 5), Vector2(70, 5), Vector2(67, 5), Vector2(64, 5), Vector2(61, 5), Vector2(58, 5), Vector2(55, 5), Vector2(52, 5), Vector2(49, 5), Vector2(46, 5), Vector2(43, 5), Vector2(40, 5), Vector2(37, 5), Vector2(34, 5)]
+"values": [Vector2(128, 0), Vector2(125, 0), Vector2(122, 0), Vector2(119, 0), Vector2(116, 0), Vector2(113, 0), Vector2(110, 0), Vector2(107, 0), Vector2(104, 0), Vector2(101, 0), Vector2(98, 0), Vector2(95, 0), Vector2(92, 0), Vector2(89, 0), Vector2(86, 0), Vector2(83, 0), Vector2(80, 0), Vector2(77, 0), Vector2(74, 0), Vector2(71, 0), Vector2(68, 0), Vector2(65, 0), Vector2(62, 0), Vector2(59, 0), Vector2(56, 0), Vector2(53, 0), Vector2(50, 0), Vector2(47, 0), Vector2(44, 0), Vector2(41, 0), Vector2(38, 0), Vector2(35, 0), Vector2(32, 0), Vector2(29, 0), Vector2(26, 0), Vector2(23, 0), Vector2(20, 0), Vector2(17, 0), Vector2(14, 0), Vector2(11, 0), Vector2(8, 0), Vector2(5, 0), Vector2(2, 0), Vector2(127, 0), Vector2(124, 0), Vector2(121, 0), Vector2(118, 0), Vector2(115, 0), Vector2(112, 0), Vector2(109, 0), Vector2(106, 0), Vector2(103, 0), Vector2(100, 0), Vector2(97, 0), Vector2(94, 0), Vector2(91, 0), Vector2(88, 0), Vector2(85, 0), Vector2(82, 0), Vector2(79, 0), Vector2(76, 0), Vector2(73, 0), Vector2(70, 0), Vector2(67, 0), Vector2(64, 0), Vector2(61, 0), Vector2(58, 0), Vector2(55, 0), Vector2(52, 0), Vector2(49, 0), Vector2(46, 0), Vector2(43, 0), Vector2(40, 0), Vector2(37, 0), Vector2(34, 0)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
@@ -389,7 +389,7 @@ anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("14_mpf_slide")
-editor_description = "mode_5 shot made, shot 4 (hand-made 2026-12-27, idea 5A): the engine order telegraph slams to FLANK (red); cut to our destroyer racing over the scrolling sea with bow wave, wake and speed lines, FLANK SPEED slams in, the ship pulls away out of the picture, the shot value (m5value) blinks below FLANK SPEED (on a black plate that cuts the speed lines). Art: art/m5_telegraph, m5_ship_fx .aseprite; the ship is images/m4_destroyer.png, the sea images/m7f_sea.png (placed 5 px lower). Timing: ReadyAnim, written by build_m5.py, 3.72 s; COMPLETED (sh_mode_5_ready restarts mode_finish) cuts it at 3.5 s."
+editor_description = "mode_5 shot made, shot 4 (hand-made 2026-12-27, idea 5A): the engine order telegraph slams to FLANK (red); cut to our destroyer racing over the scrolling sea with bow wave, wake and speed lines, FLANK SPEED slams in, the ship pulls away out of the picture, the shot value (m5value) blinks below FLANK SPEED (on a black plate that cuts the speed lines). Art: art/m5_telegraph, m5_ship_fx, m5_sea .aseprite (m5_sea = m7f_sea one step darker, so the ship stands out on the panel); the ship is images/m4_destroyer.png. Timing: ReadyAnim, written by build_m5.py, 3.72 s; COMPLETED (sh_mode_5_ready restarts mode_finish) cuts it at 3.5 s."
 
 [node name="background" type="ColorRect" parent="."]
 layout_mode = 0
@@ -447,14 +447,13 @@ editor_description = "Shot 2 (0.72-3.52 s): our destroyer races in over the scro
 
 [node name="sea_a" type="Sprite2D" parent="race"]
 z_index = 10
-position = Vector2(0, 5)
-texture = ExtResource("8_m7f_sea")
+texture = ExtResource("8_m5_sea")
 centered = false
 
 [node name="sea_b" type="Sprite2D" parent="race"]
 z_index = 10
-position = Vector2(128, 5)
-texture = ExtResource("8_m7f_sea")
+position = Vector2(128, 0)
+texture = ExtResource("8_m5_sea")
 centered = false
 
 [node name="line_0" type="ColorRect" parent="race"]

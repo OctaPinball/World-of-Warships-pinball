@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://cmo0jye6mt6go"
+path="res://.godot/imported/m7_oil_fire.gif-4945cdc468e53666235c8988b5dee3af.tres"
+
+[deps]
+
+source_file="res://images/m7_oil_fire.gif"
+dest_files=["res://.godot/imported/m7_oil_fire.gif-4945cdc468e53666235c8988b5dee3af.tres"]
+
+[params]
+
+frames_per_second=30

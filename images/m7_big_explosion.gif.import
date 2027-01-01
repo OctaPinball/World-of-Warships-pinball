@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://76c6e0b2fcjd"
+path="res://.godot/imported/m7_big_explosion.gif-03f96d77823b534ed975f2700a6d7cfd.tres"
+
+[deps]
+
+source_file="res://images/m7_big_explosion.gif"
+dest_files=["res://.godot/imported/m7_big_explosion.gif-03f96d77823b534ed975f2700a6d7cfd.tres"]
+
+[params]
+
+frames_per_second=30

@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://bh8118hp5h0t3"
+path="res://.godot/imported/m7_foam_ring.gif-1e58b56238efafc01d07bf6fbfa20d34.tres"
+
+[deps]
+
+source_file="res://images/m7_foam_ring.gif"
+dest_files=["res://.godot/imported/m7_foam_ring.gif-1e58b56238efafc01d07bf6fbfa20d34.tres"]
+
+[params]
+
+frames_per_second=30

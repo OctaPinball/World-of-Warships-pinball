@@ -1,19 +1,19 @@
 #show_version=6
 # mode_7 shot made (2026-12-27): first the torpedo load close-up m7_load (design/m7_load.tscn,
-# a 1.12 s animation: the torpedo slides into the tube on the loading tray, the chain rammer
+# a 1.6 s animation (slowed down 2027-01-01, it was 1.12 s): the torpedo slides into the tube on the loading tray, the chain rammer
 # pushes it home and pulls back, the hatch slams shut, the lamp lights), then the status
 # picture mode_7_shot_made (the launcher from above with the loaded torpedoes, the new one
-# flashing; the TORPEDO LOADED page with the value at 0.9 s). 3.6 s in all. The hand-over is ONE
+# flashing; since 2027-01-01 LOADED and the value on the same picture, at 0.6 / 0.72 s; 2.0 s). 3.7 s in all. The hand-over is ONE
 # step, play first, then remove (docs/gmc-slide-stacking.md section 6), so nothing below
 # flashes in between.
 - time: 0
   slides:
     m7_load:
       action: play
-- time: "+1.2"
+- time: "+1.7"
   slides:
     mode_7_shot_made:
       action: play
     m7_load:
       action: remove
-- time: "+2.4"
+- time: "+2.0"

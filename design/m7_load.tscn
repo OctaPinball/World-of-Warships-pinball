@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" path="res://images/m7_tube_light_on.png" id="9_m7_tube_light_on"]
 
 [sub_resource type="Animation" id="anim_m7_load"]
-length = 1.12
+length = 1.60
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -19,7 +19,7 @@ tracks/0/path = NodePath("Shake:position:x")
 tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.8, 0.84, 0.88, 0.92),
+"times": PackedFloat32Array(0, 1.28, 1.32, 1.36, 1.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [0.0, 1.0, -1.0, 1.0, 0.0]
@@ -31,10 +31,10 @@ tracks/1/path = NodePath("Shake/torpedo:position:x")
 tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [-87.0, -66.0, -47.0, -30.0, -15.0, -2.0, 8.0, 17.0, 24.0, 29.0, 33.0, 34.0, 35.0, 34.0]
+"values": [-87.0, -85.0, -81.0, -74.0, -65.0, -55.0, -45.0, -34.0, -23.0, -13.0, -3.0, 6.0, 13.0, 20.0, 25.0, 29.0, 32.0, 34.0, 35.0, 34.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -43,7 +43,7 @@ tracks/2/path = NodePath("Shake/torpedo/streaks:visible")
 tracks/2/interp = 0
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.36),
+"times": PackedFloat32Array(0, 0.28, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -55,10 +55,10 @@ tracks/3/path = NodePath("Shake/rammer:position:x")
 tracks/3/interp = 0
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [-121.0, -100.0, -81.0, -64.0, -49.0, -36.0, -26.0, -17.0, -10.0, -5.0, -1.0, 0.0, 1.0, 0.0, -6.0, -16.0, -30.0, -60.0]
+"values": [-121.0, -119.0, -115.0, -108.0, -99.0, -89.0, -79.0, -68.0, -57.0, -47.0, -37.0, -28.0, -21.0, -14.0, -9.0, -5.0, -2.0, 0.0, 1.0, 0.0, -4.0, -10.0, -18.0, -30.0, -45.0, -60.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -67,7 +67,7 @@ tracks/4/path = NodePath("Shake/rammer:visible")
 tracks/4/interp = 0
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.76),
+"times": PackedFloat32Array(0, 1.24),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -79,7 +79,7 @@ tracks/5/path = NodePath("Shake/hatch_open:visible")
 tracks/5/interp = 0
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.76),
+"times": PackedFloat32Array(0, 1.24),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -91,7 +91,7 @@ tracks/6/path = NodePath("Shake/hatch_mid:visible")
 tracks/6/interp = 0
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.76, 0.8),
+"times": PackedFloat32Array(0, 1.24, 1.28),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -103,7 +103,7 @@ tracks/7/path = NodePath("Shake/hatch_closed:visible")
 tracks/7/interp = 0
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.8),
+"times": PackedFloat32Array(0, 1.28),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -115,7 +115,7 @@ tracks/8/path = NodePath("Shake/lamp:visible")
 tracks/8/interp = 0
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.8),
+"times": PackedFloat32Array(0, 1.28),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -127,7 +127,7 @@ tracks/9/path = NodePath("Shake/spark_a:visible")
 tracks/9/interp = 0
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.8, 0.84),
+"times": PackedFloat32Array(0, 1.28, 1.32),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -139,7 +139,7 @@ tracks/10/path = NodePath("Shake/spark_b:visible")
 tracks/10/interp = 0
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.84, 0.88),
+"times": PackedFloat32Array(0, 1.32, 1.36),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -156,7 +156,7 @@ anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
 script = ExtResource("1_slide")
-editor_description = "mode_7 torpedo load close-up (hand-made 2026-12-27): the torpedo slides in on the loading tray, the chain rammer pushes it home and pulls back, the hatch slams shut (2 frames), lamp on, 1 px shake. Art: art/m7_tube_side.aseprite (export with tools/art/export_art.py). Timing: the LoadAnim player, 25 FPS, one discrete key per change."
+editor_description = "mode_7 torpedo load close-up (hand-made 2026-12-27): the torpedo slides in on the loading tray, the chain rammer pushes it home and pulls back, the hatch slams shut (2 frames), lamp on, 1 px shake. Slowed down 2027-01-01: 1.6 s. Art: art/m7_tube_side.aseprite (export with tools/art/export_art.py). Timing: the LoadAnim player, 25 FPS, one discrete key per change."
 
 [node name="background" type="ColorRect" parent="."]
 layout_mode = 0

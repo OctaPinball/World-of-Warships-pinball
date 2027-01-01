@@ -1,8 +1,8 @@
 # mode_9 (main battery shells): three drop target shots. Each plays sh_mode_9_shot_made: first
 # the load close-up m9_load (the shell is rammed, the powder bags are rammed in behind it, the
-# sliding block slams up, lamp; 1.44 s), then at 1.5 s the status picture mode_9_shot_made: the
+# sliding block slams up and locks, lamp; 2.56 s), then at 2.6 s the status picture mode_9_shot_made: the
 # turret from above, the loaded shells in their chambers and the new one flashing three times
-# (0.6 s), then SHELL LOADED on black at 0.9 s. Expected: shot 1 shows shell 1 flashing; shot 2
+# (0.6 s), then LOADED + the value on the same picture at 0.6 / 0.72 s. Expected: shot 1 shows shell 1 flashing; shot 2
 # shows 1 steady and 2 flashing; shot 3 shows 1 and 2 steady and 3 flashing. The 4th (citadel)
 # shot has no show yet (the finale comes later), so it is not shot here.
 import time
@@ -30,5 +30,5 @@ for n in (1, 2, 3):
     pin.note(f"shell shot {n}: load close-up")
     pin.wait_event("slide_mode_9_shot_made_created", timeout=5, since=since)
     pin.note(f"shell shot {n}: m9shotmade = {pin.eval('current_player.m9shotmade')}")
-    pin.wait(3)                            # the show is 3.6 s; 1.5 s of it already passed
+    pin.wait(3)                            # the show is 4.6 s; 2.6 s of it already passed
 pin.wait(1)

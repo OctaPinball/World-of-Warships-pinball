@@ -1,6 +1,7 @@
 #show_version=6
-# mode_7 finale, the 4th shot (2026-12-27): design/m7_final.tscn, 5.52 s (FIRE!, launch, run,
-# flash, impact, break-up, SHIP DESTROYED + value). COMPLETED comes from the 6 s mode_finish_long
+# mode_7 finale, the 4th shot (2026-12-27, v2 2027-01-01): design/m7_final.tscn, 6.0 s (FIRE!,
+# launch, run, then on the target: three wide water columns mid-ship, a big explosion that breaks
+# the ship, the halves sink, SHIP DESTROYED + value over the wreck). COMPLETED comes from the 6 s mode_finish_long
 # timer (mode_manager.yaml / mode_timer.yaml); its slide (priority 600) starts under this one
 # (700), and the show ends 0.2 s later, so SHIP DESTROYED hands over to COMPLETED with nothing in
 # between (a stopping show clears its slides; the mode slide flashed for 0.4 s when it ended first).

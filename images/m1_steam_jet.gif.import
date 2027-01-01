@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://bcqfuj3mfe0qp"
+path="res://.godot/imported/m1_steam_jet.gif-008225da374b5142da6640cb7379401a.tres"
+
+[deps]
+
+source_file="res://images/m1_steam_jet.gif"
+dest_files=["res://.godot/imported/m1_steam_jet.gif-008225da374b5142da6640cb7379401a.tres"]
+
+[params]
+
+frames_per_second=30

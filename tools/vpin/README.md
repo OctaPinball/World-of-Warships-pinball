@@ -54,12 +54,13 @@ launch → run → report → stop; output under `tools/vpin/out/`.
 | --- | --- | --- |
 | `smoke` | game start, launch, drain | — |
 | `status_report` | flipper cradle pages | hold `s_left_flipper` 3 s |
-| `mode_7` | load close-up (`m7_load`) → torpedoes + TORPEDO LOADED | `start_mode_7` + `mode_will_enabled` (what mode_lit posts), `s_torpedo`; shoot after the mode start show |
-| `mode_9` | shell load close-up (`m9_load`) → turret + SHELL LOADED on drop target shots 1–3 (the 4th, citadel shot has no show yet) | `start_mode_9` + `mode_will_enabled`, `s_drop_target`; shoot after the mode start show |
+| `mode_7` | load close-up (`m7_load`) → torpedoes + LOADED and the value | `start_mode_7` + `mode_will_enabled` (what mode_lit posts), `s_torpedo`; shoot after the mode start show |
+| `mode_9` | shell load close-up (`m9_load`) → turret + LOADED and the value on drop target shots 1–3 (the 4th, citadel shot has no show yet) | `start_mode_9` + `mode_will_enabled`, `s_drop_target`; shoot after the mode start show |
 | `mode_8` | radar load (`m8_load`) on ramp shots 1–3, ENEMY SPOTTED (`m8_ready`) on the 4th, COMPLETED 5.1 s after it | `start_mode_8` + `mode_will_enabled`, `s_left_ramp_made` / `s_right_ramp_made` |
 | `mode_6` | sonar load (`m6_load`) on damage target shots 1–3, underwater reveal (`m6_ready`) on the 4th, COMPLETED 3.5 s after it | `start_mode_6` + `mode_will_enabled`, `s_ricochet_1..4` |
 | `mode_4` | main hole shots: smoke canister load (`m4_load`) on shots 1–3, ball out ~3.0 s after each; SMOKE READY (`m4_ready`) on the 4th, COMPLETED 3.5 s after it, then the ball | `start_mode_4` + `mode_will_enabled`, `s_main_hole` |
 | `mode_5` | engine telegraph load (`m5_load`) on orbit shots 1–3, FLANK SPEED (`m5_ready`) on the 4th, COMPLETED 3.5 s after it | `start_mode_5` + `mode_will_enabled`, `s_left_loop_made` / `s_right_loop_pre` → `s_right_loop_made` |
+| `mode_1` | damage control charge (`m1_charge`: impact, leak / fire / turret repair, 4-compartment silhouette) on hits 1–3, the 6 s finale (`m1_final`) on the 4th, COMPLETED 6.0 s after it | `start_mode_1` + `mode_will_enabled`, `s_dmg_1` … `s_dmg_4` |
 | `mode_3` | the FIGHTER film: `m3_takeoff`, `m3_chase`, `m3_sight` on pen target shots 1–3, `m3_kill` (SKY CLEAR) on the 4th, COMPLETED 3.5 s after it | `start_mode_3` + `mode_will_enabled`, `s_pen_1..3` |
 | `mode_2` | DEF. AA shot made: one bomber per bumper hit in `m2_air_defense` (Godot output: one `[m2_air_defense] shot N` line per plane), single hits, the 2 s gap and the slide coming back with the same wave, a burst of 4, the global award (4 at once), the 20th: `m2_final` 1.2 s later, COMPLETED 4.0 s after it | `start_mode_2` + `mode_will_enabled`, `s_bumper_1..3`, `mglobalcalculate` |
 | `mode_2_aa` | bumper hits during mode_2, no "Unable to add widget" (the aa_fire widgets it was written for were replaced by `m2_air_defense` on 2026-12-28; `mode_2` is the full check) | `start_mode_2`, bumpers |

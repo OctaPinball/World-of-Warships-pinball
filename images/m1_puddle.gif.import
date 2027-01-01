@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://d1qbo4fb3iunr"
+path="res://.godot/imported/m1_puddle.gif-92f43537d0219d9fbb928f6ec1087bae.tres"
+
+[deps]
+
+source_file="res://images/m1_puddle.gif"
+dest_files=["res://.godot/imported/m1_puddle.gif-92f43537d0219d9fbb928f6ec1087bae.tres"]
+
+[params]
+
+frames_per_second=30

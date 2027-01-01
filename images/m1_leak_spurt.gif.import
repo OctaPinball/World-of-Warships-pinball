@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://qswmynvccdv1"
+path="res://.godot/imported/m1_leak_spurt.gif-1335ef3bfcfbac57a306a5b0db6122ed.tres"
+
+[deps]
+
+source_file="res://images/m1_leak_spurt.gif"
+dest_files=["res://.godot/imported/m1_leak_spurt.gif-1335ef3bfcfbac57a306a5b0db6122ed.tres"]
+
+[params]
+
+frames_per_second=30

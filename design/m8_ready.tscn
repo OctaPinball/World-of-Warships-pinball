@@ -14,8 +14,16 @@
 [ext_resource type="Texture2D" path="res://images/m8_ship_ghost.png" id="12_m8_ship_ghost"]
 [ext_resource type="Texture2D" path="res://images/m8_ship_outline.png" id="13_m8_ship_outline"]
 [ext_resource type="Texture2D" path="res://images/m8_spotted_eye.png" id="14_m8_spotted_eye"]
-[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="15_mpf_variable"]
-[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="16_mpf_slide"]
+[ext_resource type="FontFile" path="res://fonts/Quadrit.ttf" id="15_Quadrit"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="16_mpf_variable"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="17_mpf_slide"]
+
+[sub_resource type="LabelSettings" id="ls_outline"]
+line_spacing = 1.0
+font = ExtResource("15_Quadrit")
+font_size = 10
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Animation" id="anim_m8_ready"]
 length = 5.12
@@ -182,10 +190,10 @@ tracks/13/path = NodePath("horizon_shot/smoke:position")
 tracks/13/interp = 0
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4, 3.6, 3.8, 4, 4.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4, 3.6, 3.8, 4, 4.2, 4.4, 4.6, 4.8, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Vector2(0, 0), Vector2(-1, 0), Vector2(-2, 0), Vector2(-3, 0), Vector2(-4, 0), Vector2(-5, 0), Vector2(-6, 0), Vector2(-7, 0), Vector2(-8, 0), Vector2(-9, 0), Vector2(-10, 0), Vector2(-11, 0), Vector2(-12, 0), Vector2(-13, 0), Vector2(-14, 0)]
+"values": [Vector2(0, 0), Vector2(-1, 0), Vector2(-2, 0), Vector2(-3, 0), Vector2(-4, 0), Vector2(-5, 0), Vector2(-6, 0), Vector2(-7, 0), Vector2(-8, 0), Vector2(-9, 0), Vector2(-10, 0), Vector2(-11, 0), Vector2(-12, 0), Vector2(-13, 0), Vector2(-14, 0), Vector2(-15, 0), Vector2(-16, 0), Vector2(-17, 0), Vector2(-18, 0)]
 }
 tracks/14/type = "value"
 tracks/14/imported = false
@@ -254,10 +262,10 @@ tracks/19/path = NodePath("horizon_shot/eye:visible")
 tracks/19/interp = 0
 tracks/19/loop_wrap = true
 tracks/19/keys = {
-"times": PackedFloat32Array(0, 2.8),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 2.8, 3.92),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [false, true, false]
 }
 tracks/20/type = "value"
 tracks/20/imported = false
@@ -278,19 +286,19 @@ tracks/21/path = NodePath("horizon_shot:visible")
 tracks/21/interp = 0
 tracks/21/loop_wrap = true
 tracks/21/keys = {
-"times": PackedFloat32Array(0, 1.4, 4.24),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false, true, false]
+"values": [false, true]
 }
 tracks/22/type = "value"
 tracks/22/imported = false
 tracks/22/enabled = true
-tracks/22/path = NodePath("page:visible")
+tracks/22/path = NodePath("horizon_shot/texts:visible")
 tracks/22/interp = 0
 tracks/22/loop_wrap = true
 tracks/22/keys = {
-"times": PackedFloat32Array(0, 4.24),
+"times": PackedFloat32Array(0, 3.92),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -298,26 +306,14 @@ tracks/22/keys = {
 tracks/23/type = "value"
 tracks/23/imported = false
 tracks/23/enabled = true
-tracks/23/path = NodePath("page:position")
+tracks/23/path = NodePath("horizon_shot/texts/value:visible")
 tracks/23/interp = 0
 tracks/23/loop_wrap = true
 tracks/23/keys = {
-"times": PackedFloat32Array(4.24, 4.28, 4.32, 4.36, 4.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(3.92, 4.04, 4.16, 4.28, 4.4, 4.52, 4.64, 4.76, 4.88, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Vector2(44, 0), Vector2(20, 0), Vector2(6, 0), Vector2(-1, 0), Vector2(0, 0)]
-}
-tracks/24/type = "value"
-tracks/24/imported = false
-tracks/24/enabled = true
-tracks/24/path = NodePath("page/value:visible")
-tracks/24/interp = 0
-tracks/24/loop_wrap = true
-tracks/24/keys = {
-"times": PackedFloat32Array(4.24, 4.36, 4.48, 4.6, 4.72, 4.84, 4.96, 5.08),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [true, false, true, false, true, false, true, false]
+"values": [true, false, true, false, true, false, true, false, true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="lib_m8_ready"]
@@ -330,8 +326,8 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
-script = ExtResource("16_mpf_slide")
-editor_description = "mode_8 shot made, shot 4 (hand-made 2026-12-27, reworked the same day, idea 8A, smoke version): the scope searches, then locks on the 4th contact: TARGET LOCK (1.4 s), a smoke screen on the night horizon with the ship's dark silhouette in it, the radar line sweeps and paints the ship green (1.32 s), red outline + spotted eye (1.52 s: 6 blinks, then lit steady, so the cut never falls on a blink), then the ENEMY SPOTTED page with m8value. Art: art/m8_radar_scope.aseprite, art/m8_horizon.aseprite. Timing: ReadyAnim, written by build_m8.py."
+script = ExtResource("17_mpf_slide")
+editor_description = "mode_8 shot made, shot 4 (hand-made 2026-12-27, reworked the same day, idea 8A, smoke version): the scope searches, then locks on the 4th contact: TARGET LOCK (1.4 s), a smoke screen on the night horizon with the ship's dark silhouette in it, the radar line sweeps and paints the ship green (1.32 s), red outline + spotted eye (1.52 s: 6 blinks, then lit steady), then ENEMY SPOTTED and m8value (blinking) on the same picture, black-outlined like m3_kill (1.2 s), so no separate text slide (user, 2027-01-01). Art: art/m8_radar_scope.aseprite, art/m8_horizon.aseprite. Timing: ReadyAnim, written by build_m8.py."
 
 [node name="background" type="ColorRect" parent="."]
 layout_mode = 0
@@ -580,7 +576,7 @@ color = Color(1, 0, 0, 1)
 
 [node name="horizon_shot" type="Node2D" parent="."]
 visible = false
-editor_description = "Shots 2-3: the smoke screen, the radar line, then SPOTTED."
+editor_description = "Shots 2-3 to the end: the smoke screen, the radar line, SPOTTED, then the texts on it."
 
 [node name="horizon" type="Sprite2D" parent="horizon_shot"]
 z_index = 10
@@ -648,33 +644,32 @@ z_index = 70
 texture = ExtResource("14_m8_spotted_eye")
 centered = false
 
-[node name="page" type="Node2D" parent="."]
+[node name="texts" type="Node2D" parent="horizon_shot"]
 visible = false
 z_index = 80
-editor_description = "The text page; it slides in from the right."
+editor_description = "ENEMY SPOTTED + m8value over the spotted ship."
 
-[node name="title" type="Label" parent="page"]
+[node name="title" type="Label" parent="horizon_shot/texts"]
 self_modulate = Color(1, 0, 0, 1)
 layout_mode = 0
-offset_left = -64.0
-offset_top = 0.0
-offset_right = 192.0
-offset_bottom = 64.0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 128.0
+offset_bottom = 11.0
 text = "ENEMY SPOTTED"
-label_settings = ExtResource("8_font_10_b")
+label_settings = SubResource("ls_outline")
 horizontal_alignment = 1
 
-[node name="value" type="Label" parent="page"]
+[node name="value" type="Label" parent="horizon_shot/texts"]
 layout_mode = 0
-offset_left = -64.0
-offset_top = -30.0
-offset_right = 192.0
-offset_bottom = 34.0
+offset_left = 0.0
+offset_top = 13.0
+offset_right = 128.0
+offset_bottom = 27.0
 text = "(m8value)"
-label_settings = ExtResource("8_font_10_b")
+label_settings = SubResource("ls_outline")
 horizontal_alignment = 1
-vertical_alignment = 2
-script = ExtResource("15_mpf_variable")
+script = ExtResource("16_mpf_variable")
 variable_name = "m8value"
 comma_separate = true
 min_digits = 2

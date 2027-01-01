@@ -123,8 +123,8 @@ widget_player:
   # The status picture (reworked 2026-12-27, after the m7_load close-up): the triple launcher
   # from above; each tube's torpedo + lamp is a widget, hidden until refresh_m7_widgets starts
   # its animation (m7_torpedo_N_active: the new torpedo flashes three times, _instant: an
-  # earlier one, steady; hand-made players in design/mode_7_shot_made.tscn). The TORPEDO LOADED
-  # text and its black page appear 0.9 s after the slide's creation (the TextReveal player).
+  # earlier one, steady; hand-made players in design/mode_7_shot_made.tscn). Since 2027-01-01 the
+  # text is on the picture (short launcher left): LOADED slides in at 0.6 s, the value at 0.72 s.
   # The old cons_7 foreground widget (m7_foreground) is gone: nothing slides out any more.
   slide_mode_7_shot_made_created:
     m7_torpedo_1:

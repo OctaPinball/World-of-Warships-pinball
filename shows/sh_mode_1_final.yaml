@@ -1,0 +1,12 @@
+#show_version=6
+# mode_1 finale, the 4th shot (2027-01-01, idea 1A): design/m1_final.tscn, 6.0 s (the last hit
+# aft, the engine room repair, the last compartment + the white sweep, our cruiser bursts out of
+# the smoke while the HP bar fills, SHIP RESTORED + m1value). COMPLETED comes from the 6 s
+# mode_finish_long timer (mode_manager.yaml / mode_timer.yaml, as for mode_7); its slide (priority
+# 600) starts under this one (700), and the show ends 0.2 s later, so SHIP RESTORED hands over to
+# COMPLETED with nothing in between.
+- time: 0
+  slides:
+    m1_final:
+      action: play
+- time: "+6.2"

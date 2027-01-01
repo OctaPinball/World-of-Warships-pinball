@@ -1,7 +1,8 @@
 # mode_8 (SURV. RADAR): four ramp shots. Shots 1-3 play sh_mode_8_shot_made: m8_load (antenna
 # close-up 0.72 s, then the radar scope: the sweep lights the new contact, the readout shows
 # BRG + RNG, the blinking value and N of 4 contact boxes filled; 3.0 s). Shot 4 plays sh_mode_8_spotted: m8_ready (scope lock, the radar line
-# reveals the enemy ship, red outline + eye, ENEMY SPOTTED page from 4.2 s; 5.1 s), then the
+# reveals the enemy ship, red outline + eye, ENEMY SPOTTED + value on that picture from 3.9 s;
+# 5.1 s), then the
 # COMPLETED show must start 5.1 s after the shot (the show restarts the mode_finish timer at
 # 1.5 s and 3.1 s), not at 2 s. Expected: shot n lights contact n; no flash between m8_ready
 # and the COMPLETED slide.

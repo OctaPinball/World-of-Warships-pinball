@@ -1,8 +1,8 @@
 # mode_7 (torpedoes): three torpedo shots. Each plays sh_mode_7_shot_made: first the load
-# close-up m7_load (torpedo slides into the tube, rammer, hatch slams, lamp; 1.12 s), then at
-# 1.2 s the status picture mode_7_shot_made: the launcher from above, the earned torpedoes in
-# their tubes and the new one flashing three times (0.6 s), then TORPEDO LOADED on black at
-# 0.9 s. Expected: shot 1 shows torpedo 1 flashing; shot 2 shows 1 steady and 2 flashing; ...
+# close-up m7_load (torpedo slides into the tube, rammer, hatch slams, lamp; 1.6 s), then at
+# 1.7 s the status picture mode_7_shot_made: the launcher from above, the earned torpedoes in
+# their tubes and the new one flashing three times (0.6 s), then LOADED + the value on the
+# same picture at 0.6 / 0.72 s. Expected: shot 1 shows torpedo 1 flashing; shot 2 shows 1 steady and 2 flashing; ...
 import time
 pin.start_game()
 pin.plunge()
@@ -29,8 +29,8 @@ for n in (1, 2, 3):
     pin.note(f"torpedo shot {n}: load close-up")
     pin.wait_event("slide_mode_7_shot_made_created", timeout=5, since=since)
     pin.note(f"torpedo shot {n}: m7shotmade = {pin.eval('current_player.m7shotmade')}")
-    pin.wait(4)                            # the show is 3.6 s; 1.2 s of it already passed
-# the 4th shot: the finale (m7_final, 5.52 s); COMPLETED must come after it (mode_finish_long, 6 s)
+    pin.wait(4)                            # the show is 3.7 s; 1.7 s of it already passed
+# the 4th shot: the finale (m7_final v2, 6.0 s); COMPLETED must come after it (mode_finish_long, 6 s)
 since = pin.mark()
 pin.tap("s_torpedo")
 pin.wait_event("slide_m7_final_created", timeout=5, since=since)

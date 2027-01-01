@@ -1,7 +1,8 @@
 #show_version=6
 # mode_8 shot made, shot 4 (2026-12-27, idea 8A): ENEMY SPOTTED, m8_ready (design/m8_ready.tscn,
-# one 5.1 s animation): the scope searches and locks on the 4th contact (1.4 s), a radar line sweeps the night horizon
-# and reveals the enemy ship, red outline + spotted eye, then the ENEMY SPOTTED page.
+# one 5.1 s animation): the scope searches and locks on the 4th contact (1.4 s), a radar line
+# sweeps the night horizon and reveals the enemy ship, red outline + spotted eye, then ENEMY
+# SPOTTED and the value on that same picture (no separate text slide, 2027-01-01).
 #
 # Timing: the 4th shot makes modeshotremaining 0, and mode_manager.yaml restarts the shared
 # mode_finish timer (2 s, mode_timer.yaml); its end posts mode_completed, which plays the

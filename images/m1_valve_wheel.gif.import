@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://cekb06t8iv3xk"
+path="res://.godot/imported/m1_valve_wheel.gif-894c15cd4b572437bbb1d82df2ec7e14.tres"
+
+[deps]
+
+source_file="res://images/m1_valve_wheel.gif"
+dest_files=["res://.godot/imported/m1_valve_wheel.gif-894c15cd4b572437bbb1d82df2ec7e14.tres"]
+
+[params]
+
+frames_per_second=30

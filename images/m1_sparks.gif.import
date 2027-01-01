@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://bioswsjgqq4ir"
+path="res://.godot/imported/m1_sparks.gif-342690ea859016f2b87d19636b717dbd.tres"
+
+[deps]
+
+source_file="res://images/m1_sparks.gif"
+dest_files=["res://.godot/imported/m1_sparks.gif-342690ea859016f2b87d19636b717dbd.tres"]
+
+[params]
+
+frames_per_second=30
