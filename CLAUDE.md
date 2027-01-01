@@ -248,9 +248,8 @@ instances; a plain `instantiate()` flattens them.
   100 never (`tools/mpf_yaml_import/normalize_z.py`). Details: `docs/gmc-slide-stacking.md` §2.
 - **Slide backgrounds:** every slide migrated from yaml has a black full-screen `ColorRect`
   named `background` as its first child (z 0). Delete it where a slide should be see-through.
-  The hand-made slides in `slides/` (mode_N_start, container_*, mode_1_shot_made_1,
-  mode_3_shot_made) have one too (2026-12-22): their GIFs are transparent, the score showed
-  through. Details: `docs/gmc-slide-stacking.md` §3.
+  The hand-made slides in `slides/` (mode_N_start, container_*) have one too (2026-12-22):
+  their GIFs are transparent, the score showed through. Details: `docs/gmc-slide-stacking.md` §3.
 
 ## Working style
 

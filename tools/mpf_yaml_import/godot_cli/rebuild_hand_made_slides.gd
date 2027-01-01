@@ -1,6 +1,7 @@
 extends SceneTree
 # Rebuild of the hand-made slides in slides/ that animated with an AnimatedTexture (2026-12-22):
-# mode_N_start, container_add_a_ball/dmg/jet/x, mode_1_shot_made_1, mode_3_shot_made.
+# mode_N_start, container_add_a_ball/dmg/jet/x. (mode_1_shot_made_1 and mode_3_shot_made were
+# removed on 2027-01-01: the new shot made scenes replaced them.)
 #
 # An AnimatedTexture runs on its own clock from the moment the resource is loaded, not when
 # the slide appears, and every instance of the cached scene shares it: a one_shot one played
@@ -29,8 +30,6 @@ func _process(_d):
 		"container_dmg": ["ContainerDmg", "container_dmg", ""],
 		"container_jet": ["ContainerJet", "container_jet", ""],
 		"container_x": ["ContainerX", "container_x", ""],
-		"mode_1_shot_made_1": ["Cons11", "cons_1_1", ""],
-		"mode_3_shot_made": ["Cons3", "cons_3", ""],
 	}
 	for n in range(1, 11):
 		slides["mode_%d_start" % n] = ["Mode%dStart" % n, "mode_%d_start" % n, "mode_%d_start_text" % n]
