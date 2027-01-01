@@ -72,6 +72,20 @@ layers. It only overwrites images listed in `art/exported.txt`. Scene pieces are
 128 × 32 canvas at their final place, so they sit at (0,0) in Godot. Rules for the user:
 `art/README.md` (Hungarian). The palette is `art/palette/wows_dmd.gpl`.
 
+**The palette is made for the real panel (2026-12-28), not for a monitor.** Source of truth:
+`tools/art/panel_palette.py` (`NEW` = the palette, `OLD_TO_NEW` = the map from the old monitor
+palette, which is kept as `art/palette/wows_dmd_v1_monitor.gpl`); running it rewrites the `.gpl`.
+Rules learned by eye on the PIN2DMD (curve C7):
+- Neighbouring tones must differ about 2× in panel brightness, or they merge. Greys are
+  0 / 40 / 110 / 135 / 160 / 200 / 255; below ~16 is black, and 36 / 53 / 71 looked the same.
+- A secondary channel below ~100 vanishes (255,37,0 and 255,90,0 were the same red).
+- Dark scenes on black read well. Bright, daytime backgrounds could not be saved, so mode_2
+  is night only.
+- Use colours from the palette. Recolouring tools, for when the palette changes:
+  `tools/art/recolour_art.py` (every cel of every `.aseprite`, then re-export) and
+  `tools/art/recolour_scenes.py` (`Color` / `Color8` literals in scenes). The panel rules for
+  the user are in `art/README.md` ("Színek a valódi panelen").
+
 Scenes under `design/` are meant to be hand-edited. The migration importer writes into this
 directory and will not overwrite an existing design scene unless explicitly told to.
 
