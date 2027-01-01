@@ -1,13 +1,13 @@
 #show_version=6
 # mode_1 (REPAIR PARTY) shot made, shots 1-3 (2027-01-01, idea 1A "Karelharito csapat"):
-# design/m1_charge.tscn, one 3.0 s animation: the impact on our hull (0.40 s), the damage control
-# team (1.36 s; the slide shows the repair of shot m1shotmade: 1 leak + welding, 2 fire + hoses,
+# design/m1_charge.tscn, one 4.55 s animation (slowed down 2027-01-01): the impact on our cruiser
+# (1.30 s, a big blast), the damage control team (1.70 s; the slide shows the repair of shot m1shotmade: 1 leak + welding, 2 fire + hoses,
 # 3 the turret on deck), the full-size cons_1 silhouette with 4 compartments, this shot's turning
-# green, then LEAK SEALED / FIRE OUT / TURRET FIXED + m1value on the dimmed silhouette (1.24 s).
-# One show for the three shots: a hit within 3 s restarts it (MPF replaces a running show of the
+# green, then LEAK SEALED / FIRE OUT / TURRET FIXED + m1value on the dimmed silhouette (1.55 s).
+# One show for the three shots: a hit within 4.55 s restarts it (MPF replaces a running show of the
 # same key), so two charges never stack.
 - time: 0
   slides:
     m1_charge:
       action: play
-- time: "+3.0"
+- time: "+4.55"

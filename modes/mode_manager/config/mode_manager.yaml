@@ -22,9 +22,10 @@ event_player:
     - total_mode_timer_stop
     - mode_state_machine_reset
     - disable_mode_shots
-  # mode_1 (2027-01-01): the last shot plays the 6 s finale (sh_mode_1_final), the same way.
+  # mode_1 (2027-01-01): the last shot plays the 8 s finale (sh_mode_1_final), so it waits for its
+  # own 8 s mode_finish_m1 timer.
   player_modeshotremaining{value == 0 and current_player.m1_active == 1}:
-    - mode_finish_long_timer_restart
+    - mode_finish_m1_timer_restart
     - total_mode_timer_reset
     - total_mode_timer_stop
     - mode_state_machine_reset
@@ -38,6 +39,7 @@ event_player:
     - disable_mode_shots
   timer_mode_finish_complete: mode_completed
   timer_mode_finish_long_complete: mode_completed
+  timer_mode_finish_m1_complete: mode_completed
   timer_mode_overtime_complete: end_mode
   end_mode{current_player.m1_active == 1}:
     - end_mode_1

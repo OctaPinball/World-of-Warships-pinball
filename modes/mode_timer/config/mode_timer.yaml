@@ -87,6 +87,15 @@ timers:
     control_events:
       - event: mode_finish_long_timer_restart
         action: restart
+  # after the mode_1 finale (sh_mode_1_final, 8.0 s since it was slowed down 2027-01-01)
+  mode_finish_m1:
+    start_value: 8
+    end_value: 0
+    start_running: false
+    direction: down
+    control_events:
+      - event: mode_finish_m1_timer_restart
+        action: restart
 
 queue_relay_player:
   mode_timer_quick_pause_starting:

@@ -19,6 +19,8 @@ m1_cruiser.png
 m1_deck.png
 m1_deck_crew.png
 m1_deck_crew_wave.png
+m1_engine_bg.gif
+m1_engine_bg_spritesheet.png
 m1_fire_die.gif
 m1_fire_die_spritesheet.png
 m1_hole.png
@@ -59,6 +61,7 @@ m1_steam_jet_spritesheet.png
 m1_steam_main.png
 m1_steam_puff.gif
 m1_steam_puff_spritesheet.png
+m1_turret_side.png
 m1_turret_smoke.gif
 m1_turret_smoke_spritesheet.png
 m1_valve_wheel.gif
