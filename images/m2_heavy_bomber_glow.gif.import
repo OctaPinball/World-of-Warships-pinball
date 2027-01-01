@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://cxvur2hin4fu"
+path="res://.godot/imported/m2_heavy_bomber_glow.gif-1aa7184fdb36ab37c3d47f139bca2ef4.tres"
+
+[deps]
+
+source_file="res://images/m2_heavy_bomber_glow.gif"
+dest_files=["res://.godot/imported/m2_heavy_bomber_glow.gif-1aa7184fdb36ab37c3d47f139bca2ef4.tres"]
+
+[params]
+
+frames_per_second=30

@@ -50,10 +50,10 @@ FRAMES = [
     ("16_m7_tubes", "152605_mode_7", "00015361"),
     ("17_text_page", "111704_mode_2", "00030357"),
     # mode_2 night only (2026-12-28 evening), in the panel-safe palette: one frame per wave
-    ("34_m2_w1_dusk", "231625_mode_2", "00015544"),
-    ("35_m2_w2_moon", "231625_mode_2", "00020792"),
-    ("36_m2_w3_searchlights", "231625_mode_2", "00022442"),
-    ("37_m2_w4_flares_fire", "231625_mode_2", "00025226"),
+    ("34_m2_w1_dusk", "221433_mode_2", "00014052"),
+    ("35_m2_w2_moon", "221433_mode_2", "00019818"),
+    ("36_m2_w3_searchlights", "221433_mode_2", "00022202"),
+    ("37_m2_w4_fire_lit_bellies", "221433_mode_2", "00024785"),
 ]
 
 # Recolour trials (2026-12-28, after C7 won): a scene picture with some colours swapped, to see

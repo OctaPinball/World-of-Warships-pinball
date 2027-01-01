@@ -18,9 +18,10 @@ extends MPFWidget
 ##
 ## Night only (2026-12-28 evening: the day skies did not work on the PIN2DMD). The waves escalate
 ## by light source: 1 the sunset strip (planes lit orange from below), 2 the moon (white top rims,
-## a moon path on the water), 3 two searchlights (a plane in a beam turns white), 4 flares above and
-## a burning sea (yellow top, red bottom rims). Colours: the panel-safe palette (art/README.md,
-## "Színek a valódi panelen").
+## a moon path on the water), 3 a plain night sky, 4 flares above and a burning sea (grey planes
+## whose bellies the fire lights, flickering red-orange / orange). The ship's two searchlights sweep
+## in every wave (user 2027-01-01; they were wave 3 only): a plane in a beam turns white.
+## Colours: the panel-safe palette (art/README.md, "Színek a valódi panelen").
 ##
 ## Everything moves in 25 FPS ticks (0.04 s) and whole pixels. Tracers, muzzle flashes, smoke
 ## trails, engine fire, the searchlights, the flares, the moon path and the sea fires are drawn
@@ -44,7 +45,7 @@ const START_X := 26.0              # formation x when the widget appears
 ## mid-fore, stern, bow, mid-aft, so a burst comes from different points of the ship.
 const MOUNTS := [Vector2i(10, 18), Vector2i(27, 16), Vector2i(57, 12), Vector2i(70, 17)]
 const ORDER := [2, 0, 3, 1]
-const LIGHTS := [Vector2i(41, 11), Vector2i(52, 10)]     # searchlights on the bridge (wave 3)
+const LIGHTS := [Vector2i(41, 11), Vector2i(52, 10)]     # searchlights on the bridge (every wave)
 const MOON_X := 16                 # the moon on m2_sky_moon (centre 16,6): its path on the water
 const FLARE_X := [24, 62, 104, 44, 88, 12]               # wave 4: where the next flare is dropped
 const FIRES := [6, 30, 47, 70, 101]                      # wave 4: fires on the water (sea x)
@@ -64,7 +65,7 @@ const BANNER_OFF := [96, 48, 16, -1, 0]                  # text slides in from t
 
 ## Plane textures: 4 poses each (level, nose down 30 / 60 / 85 degrees), square frames. The key is
 ## type + "_" + light (see _tex); "_lit" = caught by a searchlight. The plain "T" / "D" are the
-## wave 3 planes outside the beams, the heavy bomber exists only in its wave 4 light.
+## wave 3 planes outside the beams; the heavy bomber (wave 4) has its two fire lights + "_lit".
 const TEX := {
 	"T_dusk": preload("res://images/m2_torpedo_bomber_dusk_spritesheet.png"),
 	"T_night": preload("res://images/m2_torpedo_bomber_spritesheet.png"),
@@ -72,7 +73,9 @@ const TEX := {
 	"D_moon": preload("res://images/m2_dive_bomber_moon_spritesheet.png"),
 	"D_night": preload("res://images/m2_dive_bomber_spritesheet.png"),
 	"D_lit": preload("res://images/m2_dive_bomber_lit_spritesheet.png"),
-	"H_fire": preload("res://images/m2_heavy_bomber_spritesheet.png"),
+	"H_fire": preload("res://images/m2_heavy_bomber_spritesheet.png"),      # belly red-orange
+	"H_glow": preload("res://images/m2_heavy_bomber_glow_spritesheet.png"), # belly orange (flicker)
+	"H_lit": preload("res://images/m2_heavy_bomber_lit_spritesheet.png"),
 }
 const SIZE := {"T": 16, "D": 16, "H": 20}
 const FLAK := preload("res://images/m2_flak_spritesheet.png")              # 16 frames of 13x9
@@ -123,8 +126,8 @@ var _trails: Node2D
 var _planes_layer: Node2D
 var _splash_layer: Node2D
 var _fx: Node2D
-var _wave_label: Label
-var _value_label: Label
+var _wave_labels: Array = []      # "WAVE n/4" and its 8 black outline copies
+var _value_group: Node2D          # m2value + its outline copies, blinked by modulate alpha
 var _banner: Node2D
 var _banner_labels: Array = []
 var _banner_text: Label
@@ -143,8 +146,10 @@ func _ready() -> void:
 	_planes_layer = find_child("planes_layer", true, false)
 	_splash_layer = find_child("splash_layer", true, false)
 	_fx = find_child("fx_layer", true, false)
-	_wave_label = find_child("wave", true, false)
-	_value_label = find_child("value", true, false)
+	for c in find_child("wave", true, false).get_children():
+		if c is Label:
+			_wave_labels.append(c)
+	_value_group = find_child("value", true, false)
 	_banner = find_child("banner", true, false)
 	for c in _banner.get_children():
 		if c is Label:
@@ -310,6 +315,8 @@ func _fall(k: Dictionary, i: int) -> void:
 		var ang := minf(75.0, i * 6.0) + (8.0 * sin(i * 0.9) if i > 6 else 0.0)
 		var half: int = SIZE[k.typ] / 2
 		k.sprite.position = Vector2(roundi(k.x) - half, roundi(k.y) - half)
+		if k.typ == "H":
+			k.sprite.texture = _fire_tex(k.slot)
 		k.sprite.frame = 0 if ang < 15 else (1 if ang < 45 else (2 if ang < 72 else 3))
 		k["angle"] = ang
 		k.vy += 0.11
@@ -344,22 +351,25 @@ func _refresh() -> void:
 		_sky[kind].visible = kind == sky
 		_sea[kind].visible = kind == sky
 		_sea[kind].region_rect.position.x = _sea_scroll()   # the sea rolls slowly
-	var night := sky == "night"
 	for i in 5:
 		var s: Sprite2D = _plane_sprites[i]
 		var t: String = WAVES[_wave].types[i]
 		s.visible = _alive[i] and _tick >= _enter_tick
 		if s.visible:
 			var p := _slot_pos(i, _tick)
-			s.texture = _tex(t, _wave, night and _in_beam(p))
+			var lit := _in_beam(p)
+			s.texture = _tex(t, _wave, lit)
+			if t == "H" and not lit:
+				s.texture = _fire_tex(i)
 			s.frame = 0
 			s.position = Vector2(p.x - SIZE[t] / 2, p.y - SIZE[t] / 2)
 	# Texts: the wave number flips when the banner leaves; the value blinks after a kill.
 	var b := _tick - _banner_tick
 	var hud_wave := _wave + (0 if b < BANNER_TICKS else 1)
-	_wave_label.text = "WAVE %d/4" % hud_wave
+	for l in _wave_labels:
+		l.text = "WAVE %d/4" % hud_wave
 	var v := _tick - _last_kill
-	_value_label.self_modulate.a = 0.0 if _last_kill < 0 else (1.0 if v >= BLINK_TICKS or (v / 3) % 2 == 0 else 0.0)
+	_value_group.modulate.a = 0.0 if _last_kill < 0 else (1.0 if v >= BLINK_TICKS or (v / 3) % 2 == 0 else 0.0)
 	if b < BANNER_TICKS:
 		_banner.modulate.a = 1.0
 		_banner.position.x = BANNER_OFF[mini(b, BANNER_OFF.size() - 1)]
@@ -372,11 +382,16 @@ func _refresh() -> void:
 	_fx.queue_redraw()
 
 
-## The texture of a plane of type t in wave w (lit: caught by a searchlight, wave 3 only).
+## The texture of a plane of type t in wave w (lit: caught by a searchlight).
 func _tex(t: String, w: int, lit: bool) -> Texture2D:
 	if lit:
 		return TEX[t + "_lit"]
 	return TEX[t + "_" + WAVES[w].sky]
+
+
+## Wave 4: the firelight on a heavy bomber's belly flickers, each plane on its own (every 2 ticks).
+func _fire_tex(slot: int) -> Texture2D:
+	return TEX["H_glow"] if _hash(slot, _tick / 2, 3) < 6 else TEX["H_fire"]
 
 
 func _sea_scroll() -> int:
@@ -413,16 +428,14 @@ func _in_beam(p: Vector2i) -> bool:
 	return false
 
 
-## Behind the planes: wave 3's searchlights, wave 4's flares.
+## Behind the planes: the searchlights (every wave), wave 4's flares.
 func _draw_beams(node: Node2D) -> void:
-	match WAVES[_wave].sky:
-		"night":
-			_draw_searchlights(node)
-		"fire":
-			_draw_flares(node)
+	_draw_searchlights(node)
+	if WAVES[_wave].sky == "fire":
+		_draw_flares(node)
 
 
-## Wave 3: two searchlight beams sweeping out of phase (dithered, brighter core).
+## Two searchlight beams sweeping out of phase (dithered, brighter core).
 func _draw_searchlights(node: Node2D) -> void:
 	var angles := _beam_angles()
 	for i in 2:

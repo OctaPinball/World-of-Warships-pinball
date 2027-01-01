@@ -94,6 +94,10 @@ m2_gun_fx.gif
 m2_gun_fx_spritesheet.png
 m2_gunner.png
 m2_heavy_bomber.gif
+m2_heavy_bomber_glow.gif
+m2_heavy_bomber_glow_spritesheet.png
+m2_heavy_bomber_lit.gif
+m2_heavy_bomber_lit_spritesheet.png
 m2_heavy_bomber_spritesheet.png
 m2_sea_dusk.png
 m2_sea_fire.png
