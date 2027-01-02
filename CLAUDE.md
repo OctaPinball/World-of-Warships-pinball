@@ -86,6 +86,10 @@ Rules learned by eye on the PIN2DMD (curve C7):
   `tools/art/recolour_scenes.py` (`Color` / `Color8` literals in scenes). The panel rules for
   the user are in `art/README.md` ("Színek a valódi panelen").
 
+**Before a new animation job, read `docs/dmd-animation-lessons.md`**: what the shot made rework
+taught about process, pace, text, effects and wiring (the user wanted every first version slower,
+no score-only slides, no boxes behind text).
+
 Scenes under `design/` are meant to be hand-edited. The migration importer writes into this
 directory and will not overwrite an existing design scene unless explicitly told to.
 
