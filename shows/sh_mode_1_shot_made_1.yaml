@@ -1,9 +1,0 @@
-#show_version=6
-- time: 0
-  slides:
-    mode_1_shot_made_1
-- time: "+1.1"
-  widgets:
-    mode_1_shot_made_score_widget:
-      slide: mode_1_shot_made_1
-- time: "+2"

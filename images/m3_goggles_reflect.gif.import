@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://di6tvybfjfmlt"
+path="res://.godot/imported/m3_goggles_reflect.gif-0cf7a0417db81839501c27bd603a3585.tres"
+
+[deps]
+
+source_file="res://images/m3_goggles_reflect.gif"
+dest_files=["res://.godot/imported/m3_goggles_reflect.gif-0cf7a0417db81839501c27bd603a3585.tres"]
+
+[params]
+
+frames_per_second=30

@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://c7r3m8yg31xwm"
+path="res://.godot/imported/m2_gun_fx.gif-9330a6ffc240316d390f21d73906a64a.tres"
+
+[deps]
+
+source_file="res://images/m2_gun_fx.gif"
+dest_files=["res://.godot/imported/m2_gun_fx.gif-9330a6ffc240316d390f21d73906a64a.tres"]
+
+[params]
+
+frames_per_second=30

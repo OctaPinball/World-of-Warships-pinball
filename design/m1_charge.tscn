@@ -1,0 +1,1983 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://images/m1_hull_side.png" id="1_m1_hull_side"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_conditional_children.gd" id="2_mpf_conditional_children"]
+[ext_resource type="Texture2D" path="res://images/m1_hole.png" id="3_m1_hole"]
+[ext_resource type="Texture2D" path="res://images/m1_blast_spritesheet.png" id="4_m1_blast_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_shell.png" id="5_m1_shell"]
+[ext_resource type="Texture2D" path="res://images/m1_room.png" id="6_m1_room"]
+[ext_resource type="Texture2D" path="res://images/m1_wall.png" id="7_m1_wall"]
+[ext_resource type="Texture2D" path="res://images/m1_wall_hole.png" id="8_m1_wall_hole"]
+[ext_resource type="Texture2D" path="res://images/m1_lamp_off.png" id="9_m1_lamp_off"]
+[ext_resource type="Texture2D" path="res://images/m1_lamp_red.png" id="10_m1_lamp_red"]
+[ext_resource type="Texture2D" path="res://images/m1_lamp_green.png" id="11_m1_lamp_green"]
+[ext_resource type="Texture2D" path="res://images/m1_puddle_spritesheet.png" id="12_m1_puddle_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_leak_jet_spritesheet.png" id="13_m1_leak_jet_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_leak_spurt_spritesheet.png" id="14_m1_leak_spurt_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_patch.png" id="15_m1_patch"]
+[ext_resource type="Texture2D" path="res://images/m1_weld_seam_spritesheet.png" id="16_m1_weld_seam_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_weld_sparks_spritesheet.png" id="17_m1_weld_sparks_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_carrier.png" id="18_m1_carrier"]
+[ext_resource type="Texture2D" path="res://images/m1_crew_stand.png" id="19_m1_crew_stand"]
+[ext_resource type="Texture2D" path="res://images/m1_crew_wave.png" id="20_m1_crew_wave"]
+[ext_resource type="Texture2D" path="res://images/m1_welder_idle.png" id="21_m1_welder_idle"]
+[ext_resource type="Texture2D" path="res://images/m1_welder.png" id="22_m1_welder"]
+[ext_resource type="Texture2D" path="res://images/m1_ceiling_smoke_spritesheet.png" id="23_m1_ceiling_smoke_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m7_break_fire_spritesheet.png" id="24_m7_break_fire_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_fire_die_spritesheet.png" id="25_m1_fire_die_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_steam_puff_spritesheet.png" id="26_m1_steam_puff_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_hose_crew.png" id="27_m1_hose_crew"]
+[ext_resource type="Texture2D" path="res://images/m1_spray_spritesheet.png" id="28_m1_spray_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_turret_smoke_spritesheet.png" id="29_m1_turret_smoke_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_barrels_droop_spritesheet.png" id="30_m1_barrels_droop_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_turret_side.png" id="31_m1_turret_side"]
+[ext_resource type="Texture2D" path="res://images/m1_deck.png" id="32_m1_deck"]
+[ext_resource type="Texture2D" path="res://images/m1_mount_lamp_off.png" id="33_m1_mount_lamp_off"]
+[ext_resource type="Texture2D" path="res://images/m1_mount_lamp_red.png" id="34_m1_mount_lamp_red"]
+[ext_resource type="Texture2D" path="res://images/m1_mount_lamp_green.png" id="35_m1_mount_lamp_green"]
+[ext_resource type="Texture2D" path="res://images/m1_wrench_up.png" id="36_m1_wrench_up"]
+[ext_resource type="Texture2D" path="res://images/m1_wrench_down.png" id="37_m1_wrench_down"]
+[ext_resource type="Texture2D" path="res://images/m1_deck_crew.png" id="38_m1_deck_crew"]
+[ext_resource type="Texture2D" path="res://images/m1_deck_crew_wave.png" id="39_m1_deck_crew_wave"]
+[ext_resource type="Texture2D" path="res://images/m1_sparks_spritesheet.png" id="40_m1_sparks_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m1_sil_comp_1.png" id="41_m1_sil_comp_1"]
+[ext_resource type="Texture2D" path="res://images/m1_sil_comp_2.png" id="42_m1_sil_comp_2"]
+[ext_resource type="Texture2D" path="res://images/m1_sil_comp_3.png" id="43_m1_sil_comp_3"]
+[ext_resource type="Texture2D" path="res://images/m1_sil_comp_4.png" id="44_m1_sil_comp_4"]
+[ext_resource type="Texture2D" path="res://images/m1_sil_outline.png" id="45_m1_sil_outline"]
+[ext_resource type="FontFile" path="res://fonts/Quadrit.ttf" id="46_Quadrit"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="47_mpf_variable"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="48_mpf_slide"]
+
+[sub_resource type="LabelSettings" id="ls_outline"]
+line_spacing = 1.0
+font = ExtResource("46_Quadrit")
+font_size = 10
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="anim_m1_charge"]
+length = 4.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("impact:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.35, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("impact:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(2, -2), Vector2(-2, 2), Vector2(2, -2), Vector2(-2, 2), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("flash:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("impact/hits/1/hole:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("impact/hits/1/blast:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.35, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("impact/hits/1/blast:frame")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95, 1.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("impact/hits/1/shell:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("impact/hits/1/shell:position")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(102, 8), Vector2(86, 9), Vector2(69, 11), Vector2(52, 13), Vector2(36, 14), Vector2(19, 16)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("impact/hits/2/hole:visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("impact/hits/2/blast:visible")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.35, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("impact/hits/2/blast:frame")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95, 1.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("impact/hits/2/shell:visible")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("impact/hits/2/shell:position")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(106, 2), Vector2(93, 3), Vector2(80, 5), Vector2(66, 7), Vector2(53, 8), Vector2(40, 10)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("impact/hits/3/hole:visible")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("impact/hits/3/blast:visible")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.35, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("impact/hits/3/blast:frame")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95, 1.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("impact/hits/3/shell:visible")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("impact/hits/3/shell:position")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(112, 3), Vector2(104, 4), Vector2(97, 6), Vector2(90, 8), Vector2(82, 9), Vector2(75, 11)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("interior:visible")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 1.3, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("interior/shots/1/lamp_red:visible")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4, 0.7, 1, 1.3, 1.6, 1.9, 2.2, 2.5, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("interior/shots/1/lamp_off:visible")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4, 0.7, 1, 1.3, 1.6, 1.9, 2.2, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true, false, true, false]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("interior/shots/1/lamp_green:visible")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 2.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("interior/shots/1:position")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 1.75, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, 0), Vector2(0, 0)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("interior/shots/1/wall_hole:visible")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 1.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("interior/shots/1/puddle:frame")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 1.45, 1.6, 1.75, 1.9, 2.05, 2.15, 2.3, 2.45, 2.6, 2.75, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("interior/shots/1/jet:visible")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 1.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("interior/shots/1/jet:frame")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5, 3.55, 3.6, 3.65, 3.7, 3.75, 3.8, 3.85, 3.9, 3.95, 4, 4.05, 4.1, 4.15, 4.2, 4.25, 4.3, 4.35, 4.4, 4.45, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("interior/shots/1/spurt:visible")
+tracks/27/interp = 0
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 1.75, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("interior/shots/1/spurt:frame")
+tracks/28/interp = 0
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 1.8, 1.85, 1.9, 1.95, 2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("interior/shots/1/patch:visible")
+tracks/29/interp = 0
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 1.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("interior/shots/1/seam:visible")
+tracks/30/interp = 0
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 1.85),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("interior/shots/1/seam:frame")
+tracks/31/interp = 0
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 1.95, 2.05, 2.15, 2.25, 2.35, 2.45, 2.55, 2.65, 2.7, 2.8, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("interior/shots/1/sparks:visible")
+tracks/32/interp = 0
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 1.9, 1.95, 2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("interior/shots/1/sparks:frame")
+tracks/33/interp = 0
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 1.95, 2.05, 2.15, 2.25, 2.35, 2.45, 2.55, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("interior/shots/1/carrier:visible")
+tracks/34/interp = 0
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 1.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("interior/shots/1/carrier:position")
+tracks/35/interp = 0
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(27, 0), Vector2(24, 0), Vector2(21, 0), Vector2(18, 0), Vector2(15, 0), Vector2(12, 0), Vector2(9, 0), Vector2(6, 0), Vector2(3, 0), Vector2(0, 0)]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("interior/shots/1/crew_stand:visible")
+tracks/36/interp = 0
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 1.75, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("interior/shots/1/crew_wave:visible")
+tracks/37/interp = 0
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0, 2.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("interior/shots/1/welder_idle:visible")
+tracks/38/interp = 0
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0, 1.85, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("interior/shots/1/welder_idle:position")
+tracks/39/interp = 0
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0, 1.85),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(10, 0), Vector2(0, 0)]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("interior/shots/1/welder:visible")
+tracks/40/interp = 0
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0, 1.85, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("interior/shots/2/lamp_red:visible")
+tracks/41/interp = 0
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4, 0.7, 1, 1.3, 1.6, 1.9, 2.2, 2.5, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("interior/shots/2/lamp_off:visible")
+tracks/42/interp = 0
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4, 0.7, 1, 1.3, 1.6, 1.9, 2.2, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true, false, true, false]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("interior/shots/2/lamp_green:visible")
+tracks/43/interp = 0
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0, 2.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("interior/shots/2/smoke:frame")
+tracks/44/interp = 0
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.6, 2.7, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("interior/shots/2/fire_1:visible")
+tracks/45/interp = 0
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("interior/shots/2/fire_1:frame")
+tracks/46/interp = 0
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5, 3.55, 3.6, 3.65, 3.7, 3.75, 3.8, 3.85, 3.9, 3.95, 4, 4.05, 4.1, 4.15, 4.2, 4.25, 4.3, 4.35, 4.4, 4.45, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("interior/shots/2/die_1:visible")
+tracks/47/interp = 0
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0, 1.6, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("interior/shots/2/die_1:frame")
+tracks/48/interp = 0
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("interior/shots/2/steam_1:visible")
+tracks/49/interp = 0
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(0, 2, 2.35),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("interior/shots/2/steam_1:frame")
+tracks/50/interp = 0
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(0, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("interior/shots/2/fire_2:visible")
+tracks/51/interp = 0
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(0, 1.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/52/type = "value"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("interior/shots/2/fire_2:frame")
+tracks/52/interp = 0
+tracks/52/loop_wrap = true
+tracks/52/keys = {
+"times": PackedFloat32Array(0, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5, 3.55, 3.6, 3.65, 3.7, 3.75, 3.8, 3.85, 3.9, 3.95, 4, 4.05, 4.1, 4.15, 4.2, 4.25, 4.3, 4.35, 4.4, 4.45, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0]
+}
+tracks/53/type = "value"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("interior/shots/2/die_2:visible")
+tracks/53/interp = 0
+tracks/53/loop_wrap = true
+tracks/53/keys = {
+"times": PackedFloat32Array(0, 1.8, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/54/type = "value"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("interior/shots/2/die_2:frame")
+tracks/54/interp = 0
+tracks/54/loop_wrap = true
+tracks/54/keys = {
+"times": PackedFloat32Array(0, 1.85, 1.9, 1.95, 2, 2.05, 2.1, 2.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/55/type = "value"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("interior/shots/2/steam_2:visible")
+tracks/55/interp = 0
+tracks/55/loop_wrap = true
+tracks/55/keys = {
+"times": PackedFloat32Array(0, 2.2, 2.55),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("interior/shots/2/steam_2:frame")
+tracks/56/interp = 0
+tracks/56/loop_wrap = true
+tracks/56/keys = {
+"times": PackedFloat32Array(0, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/57/type = "value"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("interior/shots/2/fire_3:visible")
+tracks/57/interp = 0
+tracks/57/loop_wrap = true
+tracks/57/keys = {
+"times": PackedFloat32Array(0, 2.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/58/type = "value"
+tracks/58/imported = false
+tracks/58/enabled = true
+tracks/58/path = NodePath("interior/shots/2/fire_3:frame")
+tracks/58/interp = 0
+tracks/58/loop_wrap = true
+tracks/58/keys = {
+"times": PackedFloat32Array(0, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5, 3.55, 3.6, 3.65, 3.7, 3.75, 3.8, 3.85, 3.9, 3.95, 4, 4.05, 4.1, 4.15, 4.2, 4.25, 4.3, 4.35, 4.4, 4.45, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2]
+}
+tracks/59/type = "value"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("interior/shots/2/die_3:visible")
+tracks/59/interp = 0
+tracks/59/loop_wrap = true
+tracks/59/keys = {
+"times": PackedFloat32Array(0, 2.1, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/60/type = "value"
+tracks/60/imported = false
+tracks/60/enabled = true
+tracks/60/path = NodePath("interior/shots/2/die_3:frame")
+tracks/60/interp = 0
+tracks/60/loop_wrap = true
+tracks/60/keys = {
+"times": PackedFloat32Array(0, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/61/type = "value"
+tracks/61/imported = false
+tracks/61/enabled = true
+tracks/61/path = NodePath("interior/shots/2/steam_3:visible")
+tracks/61/interp = 0
+tracks/61/loop_wrap = true
+tracks/61/keys = {
+"times": PackedFloat32Array(0, 2.5, 2.85),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/62/type = "value"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("interior/shots/2/steam_3:frame")
+tracks/62/interp = 0
+tracks/62/loop_wrap = true
+tracks/62/keys = {
+"times": PackedFloat32Array(0, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/63/type = "value"
+tracks/63/imported = false
+tracks/63/enabled = true
+tracks/63/path = NodePath("interior/shots/2/fire_4:visible")
+tracks/63/interp = 0
+tracks/63/loop_wrap = true
+tracks/63/keys = {
+"times": PackedFloat32Array(0, 2.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/64/type = "value"
+tracks/64/imported = false
+tracks/64/enabled = true
+tracks/64/path = NodePath("interior/shots/2/fire_4:frame")
+tracks/64/interp = 0
+tracks/64/loop_wrap = true
+tracks/64/keys = {
+"times": PackedFloat32Array(0, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5, 3.55, 3.6, 3.65, 3.7, 3.75, 3.8, 3.85, 3.9, 3.95, 4, 4.05, 4.1, 4.15, 4.2, 4.25, 4.3, 4.35, 4.4, 4.45, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4]
+}
+tracks/65/type = "value"
+tracks/65/imported = false
+tracks/65/enabled = true
+tracks/65/path = NodePath("interior/shots/2/die_4:visible")
+tracks/65/interp = 0
+tracks/65/loop_wrap = true
+tracks/65/keys = {
+"times": PackedFloat32Array(0, 2.4, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/66/type = "value"
+tracks/66/imported = false
+tracks/66/enabled = true
+tracks/66/path = NodePath("interior/shots/2/die_4:frame")
+tracks/66/interp = 0
+tracks/66/loop_wrap = true
+tracks/66/keys = {
+"times": PackedFloat32Array(0, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/67/type = "value"
+tracks/67/imported = false
+tracks/67/enabled = true
+tracks/67/path = NodePath("interior/shots/2/steam_4:visible")
+tracks/67/interp = 0
+tracks/67/loop_wrap = true
+tracks/67/keys = {
+"times": PackedFloat32Array(0, 2.8, 3.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/68/type = "value"
+tracks/68/imported = false
+tracks/68/enabled = true
+tracks/68/path = NodePath("interior/shots/2/steam_4:frame")
+tracks/68/interp = 0
+tracks/68/loop_wrap = true
+tracks/68/keys = {
+"times": PackedFloat32Array(0, 2.85, 2.9, 2.95, 3, 3.05, 3.1, 3.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/69/type = "value"
+tracks/69/imported = false
+tracks/69/enabled = true
+tracks/69/path = NodePath("interior/shots/2/spray:visible")
+tracks/69/interp = 0
+tracks/69/loop_wrap = true
+tracks/69/keys = {
+"times": PackedFloat32Array(0, 2.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/70/type = "value"
+tracks/70/imported = false
+tracks/70/enabled = true
+tracks/70/path = NodePath("interior/shots/2/spray:frame")
+tracks/70/interp = 0
+tracks/70/loop_wrap = true
+tracks/70/keys = {
+"times": PackedFloat32Array(0, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5, 3.55, 3.6, 3.65, 3.7, 3.75, 3.8, 3.85, 3.9, 3.95, 4, 4.05, 4.1, 4.15, 4.2, 4.25, 4.3, 4.35, 4.4, 4.45, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 6, 7, 4, 5, 10, 11, 8, 9, 10, 11, 12, 13, 14, 15, 12, 13, 14, 15, 12, 13, 14, 15, 12, 13, 14, 15, 12, 13, 14, 15, 12, 13, 14, 15, 12, 13, 14, 15, 12, 13, 14, 15, 12, 13, 14, 15, 12, 13, 14, 15, 12]
+}
+tracks/71/type = "value"
+tracks/71/imported = false
+tracks/71/enabled = true
+tracks/71/path = NodePath("interior/shots/3:position")
+tracks/71/interp = 0
+tracks/71/loop_wrap = true
+tracks/71/keys = {
+"times": PackedFloat32Array(0, 1.75, 1.8, 2.15, 2.2, 2.55, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, 0), Vector2(0, 0), Vector2(1, 0), Vector2(0, 0), Vector2(1, 0), Vector2(0, 0)]
+}
+tracks/72/type = "value"
+tracks/72/imported = false
+tracks/72/enabled = true
+tracks/72/path = NodePath("interior/shots/3/smoke:visible")
+tracks/72/interp = 0
+tracks/72/loop_wrap = true
+tracks/72/keys = {
+"times": PackedFloat32Array(0, 2.55),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/73/type = "value"
+tracks/73/imported = false
+tracks/73/enabled = true
+tracks/73/path = NodePath("interior/shots/3/smoke:frame")
+tracks/73/interp = 0
+tracks/73/loop_wrap = true
+tracks/73/keys = {
+"times": PackedFloat32Array(0, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5, 3.55, 3.6, 3.65, 3.7, 3.75, 3.8, 3.85, 3.9, 3.95, 4, 4.05, 4.1, 4.15, 4.2, 4.25, 4.3, 4.35, 4.4, 4.45, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4]
+}
+tracks/74/type = "value"
+tracks/74/imported = false
+tracks/74/enabled = true
+tracks/74/path = NodePath("interior/shots/3/barrels:frame")
+tracks/74/interp = 0
+tracks/74/loop_wrap = true
+tracks/74/keys = {
+"times": PackedFloat32Array(0, 1.75, 2.15, 2.55, 2.6, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 3]
+}
+tracks/75/type = "value"
+tracks/75/imported = false
+tracks/75/enabled = true
+tracks/75/path = NodePath("interior/shots/3/lamp_red:visible")
+tracks/75/interp = 0
+tracks/75/loop_wrap = true
+tracks/75/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4, 0.7, 1, 1.3, 1.6, 1.9, 2.2, 2.5, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/76/type = "value"
+tracks/76/imported = false
+tracks/76/enabled = true
+tracks/76/path = NodePath("interior/shots/3/lamp_off:visible")
+tracks/76/interp = 0
+tracks/76/loop_wrap = true
+tracks/76/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4, 0.7, 1, 1.3, 1.6, 1.9, 2.2, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true, false, true, false]
+}
+tracks/77/type = "value"
+tracks/77/imported = false
+tracks/77/enabled = true
+tracks/77/path = NodePath("interior/shots/3/lamp_green:visible")
+tracks/77/interp = 0
+tracks/77/loop_wrap = true
+tracks/77/keys = {
+"times": PackedFloat32Array(0, 2.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/78/type = "value"
+tracks/78/imported = false
+tracks/78/enabled = true
+tracks/78/path = NodePath("interior/shots/3/wrench_up:visible")
+tracks/78/interp = 0
+tracks/78/loop_wrap = true
+tracks/78/keys = {
+"times": PackedFloat32Array(0, 1.75, 1.85, 2.15, 2.25, 2.55, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true]
+}
+tracks/79/type = "value"
+tracks/79/imported = false
+tracks/79/enabled = true
+tracks/79/path = NodePath("interior/shots/3/wrench_down:visible")
+tracks/79/interp = 0
+tracks/79/loop_wrap = true
+tracks/79/keys = {
+"times": PackedFloat32Array(0, 1.75, 1.85, 2.15, 2.25, 2.55, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+tracks/80/type = "value"
+tracks/80/imported = false
+tracks/80/enabled = true
+tracks/80/path = NodePath("interior/shots/3/deck_crew:visible")
+tracks/80/interp = 0
+tracks/80/loop_wrap = true
+tracks/80/keys = {
+"times": PackedFloat32Array(0, 2.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/81/type = "value"
+tracks/81/imported = false
+tracks/81/enabled = true
+tracks/81/path = NodePath("interior/shots/3/deck_crew_wave:visible")
+tracks/81/interp = 0
+tracks/81/loop_wrap = true
+tracks/81/keys = {
+"times": PackedFloat32Array(0, 2.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/82/type = "value"
+tracks/82/imported = false
+tracks/82/enabled = true
+tracks/82/path = NodePath("interior/shots/3/sparks:visible")
+tracks/82/interp = 0
+tracks/82/loop_wrap = true
+tracks/82/keys = {
+"times": PackedFloat32Array(0, 1.75, 1.9, 2.15, 2.3, 2.55, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+tracks/83/type = "value"
+tracks/83/imported = false
+tracks/83/enabled = true
+tracks/83/path = NodePath("interior/shots/3/sparks:frame")
+tracks/83/interp = 0
+tracks/83/loop_wrap = true
+tracks/83/keys = {
+"times": PackedFloat32Array(0, 1.8, 1.85, 1.9, 2.2, 2.25, 2.3, 2.6, 2.65, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 0, 1, 2, 0, 1, 2, 0]
+}
+tracks/84/type = "value"
+tracks/84/imported = false
+tracks/84/enabled = true
+tracks/84/path = NodePath("status:visible")
+tracks/84/interp = 0
+tracks/84/loop_wrap = true
+tracks/84/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/85/type = "value"
+tracks/85/imported = false
+tracks/85/enabled = true
+tracks/85/path = NodePath("status/sils/1/comp_1:self_modulate")
+tracks/85/interp = 0
+tracks/85/loop_wrap = true
+tracks/85/keys = {
+"times": PackedFloat32Array(0, 3.1, 3.2, 3.3, 3.4, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 0, 0, 1), Color(0.627451, 0, 0, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 0.823529, 0.27451, 1), Color(0, 0.627451, 0.235294, 1)]
+}
+tracks/86/type = "value"
+tracks/86/imported = false
+tracks/86/enabled = true
+tracks/86/path = NodePath("status/sils/1/comp_2:self_modulate")
+tracks/86/interp = 0
+tracks/86/loop_wrap = true
+tracks/86/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0.823529, 0, 0, 1), Color(0.627451, 0, 0, 1)]
+}
+tracks/87/type = "value"
+tracks/87/imported = false
+tracks/87/enabled = true
+tracks/87/path = NodePath("status/sils/1/comp_3:self_modulate")
+tracks/87/interp = 0
+tracks/87/loop_wrap = true
+tracks/87/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0.823529, 0, 0, 1), Color(0.627451, 0, 0, 1)]
+}
+tracks/88/type = "value"
+tracks/88/imported = false
+tracks/88/enabled = true
+tracks/88/path = NodePath("status/sils/1/comp_4:self_modulate")
+tracks/88/interp = 0
+tracks/88/loop_wrap = true
+tracks/88/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0.823529, 0, 0, 1), Color(0.627451, 0, 0, 1)]
+}
+tracks/89/type = "value"
+tracks/89/imported = false
+tracks/89/enabled = true
+tracks/89/path = NodePath("status/sils/1/outline:self_modulate")
+tracks/89/interp = 0
+tracks/89/loop_wrap = true
+tracks/89/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0.784314, 0.784314, 0.784314, 1), Color(0.431373, 0.431373, 0.431373, 1)]
+}
+tracks/90/type = "value"
+tracks/90/imported = false
+tracks/90/enabled = true
+tracks/90/path = NodePath("status/sils/1/cap:position")
+tracks/90/interp = 0
+tracks/90/loop_wrap = true
+tracks/90/keys = {
+"times": PackedFloat32Array(0, 3.55, 3.6, 3.65, 3.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(96, 0), Vector2(48, 0), Vector2(16, 0), Vector2(-1, 0), Vector2(0, 0)]
+}
+tracks/91/type = "value"
+tracks/91/imported = false
+tracks/91/enabled = true
+tracks/91/path = NodePath("status/sils/1/cap/caption:self_modulate")
+tracks/91/interp = 0
+tracks/91/loop_wrap = true
+tracks/91/keys = {
+"times": PackedFloat32Array(0, 3.5, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(0, 0.823529, 0.27451, 1)]
+}
+tracks/92/type = "value"
+tracks/92/imported = false
+tracks/92/enabled = true
+tracks/92/path = NodePath("status/sils/2/comp_1:self_modulate")
+tracks/92/interp = 0
+tracks/92/loop_wrap = true
+tracks/92/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0, 0.823529, 0.27451, 1), Color(0, 0.627451, 0.235294, 1)]
+}
+tracks/93/type = "value"
+tracks/93/imported = false
+tracks/93/enabled = true
+tracks/93/path = NodePath("status/sils/2/comp_2:self_modulate")
+tracks/93/interp = 0
+tracks/93/loop_wrap = true
+tracks/93/keys = {
+"times": PackedFloat32Array(0, 3.1, 3.2, 3.3, 3.4, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 0, 0, 1), Color(0.627451, 0, 0, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 0.823529, 0.27451, 1), Color(0, 0.627451, 0.235294, 1)]
+}
+tracks/94/type = "value"
+tracks/94/imported = false
+tracks/94/enabled = true
+tracks/94/path = NodePath("status/sils/2/comp_3:self_modulate")
+tracks/94/interp = 0
+tracks/94/loop_wrap = true
+tracks/94/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0.823529, 0, 0, 1), Color(0.627451, 0, 0, 1)]
+}
+tracks/95/type = "value"
+tracks/95/imported = false
+tracks/95/enabled = true
+tracks/95/path = NodePath("status/sils/2/comp_4:self_modulate")
+tracks/95/interp = 0
+tracks/95/loop_wrap = true
+tracks/95/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0.823529, 0, 0, 1), Color(0.627451, 0, 0, 1)]
+}
+tracks/96/type = "value"
+tracks/96/imported = false
+tracks/96/enabled = true
+tracks/96/path = NodePath("status/sils/2/outline:self_modulate")
+tracks/96/interp = 0
+tracks/96/loop_wrap = true
+tracks/96/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0.784314, 0.784314, 0.784314, 1), Color(0.431373, 0.431373, 0.431373, 1)]
+}
+tracks/97/type = "value"
+tracks/97/imported = false
+tracks/97/enabled = true
+tracks/97/path = NodePath("status/sils/2/cap:position")
+tracks/97/interp = 0
+tracks/97/loop_wrap = true
+tracks/97/keys = {
+"times": PackedFloat32Array(0, 3.55, 3.6, 3.65, 3.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(96, 0), Vector2(48, 0), Vector2(16, 0), Vector2(-1, 0), Vector2(0, 0)]
+}
+tracks/98/type = "value"
+tracks/98/imported = false
+tracks/98/enabled = true
+tracks/98/path = NodePath("status/sils/2/cap/caption:self_modulate")
+tracks/98/interp = 0
+tracks/98/loop_wrap = true
+tracks/98/keys = {
+"times": PackedFloat32Array(0, 3.5, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(0, 0.823529, 0.27451, 1)]
+}
+tracks/99/type = "value"
+tracks/99/imported = false
+tracks/99/enabled = true
+tracks/99/path = NodePath("status/sils/3/comp_1:self_modulate")
+tracks/99/interp = 0
+tracks/99/loop_wrap = true
+tracks/99/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0, 0.823529, 0.27451, 1), Color(0, 0.627451, 0.235294, 1)]
+}
+tracks/100/type = "value"
+tracks/100/imported = false
+tracks/100/enabled = true
+tracks/100/path = NodePath("status/sils/3/comp_2:self_modulate")
+tracks/100/interp = 0
+tracks/100/loop_wrap = true
+tracks/100/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0, 0.823529, 0.27451, 1), Color(0, 0.627451, 0.235294, 1)]
+}
+tracks/101/type = "value"
+tracks/101/imported = false
+tracks/101/enabled = true
+tracks/101/path = NodePath("status/sils/3/comp_3:self_modulate")
+tracks/101/interp = 0
+tracks/101/loop_wrap = true
+tracks/101/keys = {
+"times": PackedFloat32Array(0, 3.1, 3.2, 3.3, 3.4, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 0, 0, 1), Color(0.627451, 0, 0, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(0, 0.823529, 0.27451, 1), Color(0, 0.627451, 0.235294, 1)]
+}
+tracks/102/type = "value"
+tracks/102/imported = false
+tracks/102/enabled = true
+tracks/102/path = NodePath("status/sils/3/comp_4:self_modulate")
+tracks/102/interp = 0
+tracks/102/loop_wrap = true
+tracks/102/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0.823529, 0, 0, 1), Color(0.627451, 0, 0, 1)]
+}
+tracks/103/type = "value"
+tracks/103/imported = false
+tracks/103/enabled = true
+tracks/103/path = NodePath("status/sils/3/outline:self_modulate")
+tracks/103/interp = 0
+tracks/103/loop_wrap = true
+tracks/103/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0.784314, 0.784314, 0.784314, 1), Color(0.431373, 0.431373, 0.431373, 1)]
+}
+tracks/104/type = "value"
+tracks/104/imported = false
+tracks/104/enabled = true
+tracks/104/path = NodePath("status/sils/3/cap:position")
+tracks/104/interp = 0
+tracks/104/loop_wrap = true
+tracks/104/keys = {
+"times": PackedFloat32Array(0, 3.55, 3.6, 3.65, 3.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(96, 0), Vector2(48, 0), Vector2(16, 0), Vector2(-1, 0), Vector2(0, 0)]
+}
+tracks/105/type = "value"
+tracks/105/imported = false
+tracks/105/enabled = true
+tracks/105/path = NodePath("status/sils/3/cap/caption:self_modulate")
+tracks/105/interp = 0
+tracks/105/loop_wrap = true
+tracks/105/keys = {
+"times": PackedFloat32Array(0, 3.5, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(0, 0.823529, 0.27451, 1)]
+}
+tracks/106/type = "value"
+tracks/106/imported = false
+tracks/106/enabled = true
+tracks/106/path = NodePath("status/value:self_modulate")
+tracks/106/interp = 0
+tracks/106/loop_wrap = true
+tracks/106/keys = {
+"times": PackedFloat32Array(0, 3.75, 3.9, 4.05, 4.2, 4.35, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m1_charge"]
+_data = {
+&"charge": SubResource("anim_m1_charge")
+}
+
+[node name="m1_charge" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("48_mpf_slide")
+editor_description = "mode_1 shot made, shots 1-3 (hand-made 2027-01-01, idea 1A): impact on our cruiser (1.30 s), the damage control team (1.70 s: 1 leak + welding, 2 fire + hoses, 3 turret on deck; m1shotmade picks the branch), the full-size cons_1 silhouette with 4 compartments, this one turning green, then LEAK SEALED / FIRE OUT / TURRET FIXED + m1value on the dimmed silhouette (1.55 s). Art: art/m1_*.aseprite. Timing: ChargeAnim, written by build_m1.py, 4.55 s."
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="impact" type="Node2D" parent="."]
+editor_description = "0-1.30 s: the impact on our cruiser (the whole ship on the night sea, as in the finale): the shell streaks in (6 frames), 1 white frame, the big blast (8 frames x 2), +-2 px shake; the hole stays. Where it lands depends on the shot (m1shotmade)."
+
+[node name="hull" type="Sprite2D" parent="impact"]
+z_index = 10
+texture = ExtResource("1_m1_hull_side")
+centered = false
+
+[node name="hits" type="Control" parent="impact"]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+script = ExtResource("2_mpf_conditional_children")
+variable_name = "m1shotmade"
+editor_description = "MPFConditionalChildren: the hit point of shot 1, 2 or 3 (m1shotmade): waterline, superstructure, turret."
+
+[node name="1" type="Node2D" parent="impact/hits"]
+
+[node name="hole" type="Sprite2D" parent="impact/hits/1"]
+visible = false
+z_index = 20
+position = Vector2(19, 16)
+texture = ExtResource("3_m1_hole")
+centered = false
+
+[node name="blast" type="Sprite2D" parent="impact/hits/1"]
+visible = false
+z_index = 30
+position = Vector2(11, 8)
+texture = ExtResource("4_m1_blast_spritesheet")
+centered = false
+hframes = 8
+metadata/no_anim = true
+
+[node name="shell" type="Sprite2D" parent="impact/hits/1"]
+z_index = 30
+position = Vector2(19, 16)
+texture = ExtResource("5_m1_shell")
+centered = false
+
+[node name="2" type="Node2D" parent="impact/hits"]
+
+[node name="hole" type="Sprite2D" parent="impact/hits/2"]
+visible = false
+z_index = 20
+position = Vector2(40, 10)
+texture = ExtResource("3_m1_hole")
+centered = false
+
+[node name="blast" type="Sprite2D" parent="impact/hits/2"]
+visible = false
+z_index = 30
+position = Vector2(32, 2)
+texture = ExtResource("4_m1_blast_spritesheet")
+centered = false
+hframes = 8
+metadata/no_anim = true
+
+[node name="shell" type="Sprite2D" parent="impact/hits/2"]
+z_index = 30
+position = Vector2(40, 10)
+texture = ExtResource("5_m1_shell")
+centered = false
+
+[node name="3" type="Node2D" parent="impact/hits"]
+
+[node name="hole" type="Sprite2D" parent="impact/hits/3"]
+visible = false
+z_index = 20
+position = Vector2(75, 11)
+texture = ExtResource("3_m1_hole")
+centered = false
+
+[node name="blast" type="Sprite2D" parent="impact/hits/3"]
+visible = false
+z_index = 30
+position = Vector2(67, 3)
+texture = ExtResource("4_m1_blast_spritesheet")
+centered = false
+hframes = 8
+metadata/no_anim = true
+
+[node name="shell" type="Sprite2D" parent="impact/hits/3"]
+z_index = 30
+position = Vector2(75, 11)
+texture = ExtResource("5_m1_shell")
+centered = false
+
+[node name="flash" type="ColorRect" parent="."]
+visible = false
+z_index = 90
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="interior" type="Node2D" parent="."]
+visible = false
+editor_description = "0.40-1.76 s: the damage control team: 1 welds the leak, 2 puts out the fire, 3 fixes the turret (m1shotmade)."
+
+[node name="shots" type="Control" parent="interior"]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+script = ExtResource("2_mpf_conditional_children")
+variable_name = "m1shotmade"
+editor_description = "MPFConditionalChildren: the repair of shot 1, 2 or 3 (m1shotmade)."
+
+[node name="1" type="Node2D" parent="interior/shots"]
+
+[node name="room" type="Sprite2D" parent="interior/shots/1"]
+z_index = 10
+texture = ExtResource("6_m1_room")
+centered = false
+
+[node name="wall" type="Sprite2D" parent="interior/shots/1"]
+z_index = 11
+texture = ExtResource("7_m1_wall")
+centered = false
+
+[node name="wall_hole" type="Sprite2D" parent="interior/shots/1"]
+z_index = 12
+texture = ExtResource("8_m1_wall_hole")
+centered = false
+
+[node name="lamp_off" type="Sprite2D" parent="interior/shots/1"]
+z_index = 15
+texture = ExtResource("9_m1_lamp_off")
+centered = false
+
+[node name="lamp_red" type="Sprite2D" parent="interior/shots/1"]
+z_index = 15
+texture = ExtResource("10_m1_lamp_red")
+centered = false
+
+[node name="lamp_green" type="Sprite2D" parent="interior/shots/1"]
+visible = false
+z_index = 15
+texture = ExtResource("11_m1_lamp_green")
+centered = false
+
+[node name="puddle" type="Sprite2D" parent="interior/shots/1"]
+z_index = 13
+texture = ExtResource("12_m1_puddle_spritesheet")
+centered = false
+hframes = 12
+metadata/no_anim = true
+
+[node name="jet" type="Sprite2D" parent="interior/shots/1"]
+z_index = 30
+texture = ExtResource("13_m1_leak_jet_spritesheet")
+centered = false
+hframes = 12
+metadata/no_anim = true
+
+[node name="spurt" type="Sprite2D" parent="interior/shots/1"]
+visible = false
+z_index = 30
+texture = ExtResource("14_m1_leak_spurt_spritesheet")
+centered = false
+hframes = 12
+metadata/no_anim = true
+
+[node name="patch" type="Sprite2D" parent="interior/shots/1"]
+visible = false
+z_index = 20
+texture = ExtResource("15_m1_patch")
+centered = false
+
+[node name="seam" type="Sprite2D" parent="interior/shots/1"]
+visible = false
+z_index = 21
+texture = ExtResource("16_m1_weld_seam_spritesheet")
+centered = false
+hframes = 12
+metadata/no_anim = true
+
+[node name="sparks" type="Sprite2D" parent="interior/shots/1"]
+visible = false
+z_index = 31
+texture = ExtResource("17_m1_weld_sparks_spritesheet")
+centered = false
+hframes = 12
+metadata/no_anim = true
+
+[node name="carrier" type="Sprite2D" parent="interior/shots/1"]
+z_index = 25
+position = Vector2(27, 0)
+texture = ExtResource("18_m1_carrier")
+centered = false
+
+[node name="crew_stand" type="Sprite2D" parent="interior/shots/1"]
+visible = false
+z_index = 25
+texture = ExtResource("19_m1_crew_stand")
+centered = false
+
+[node name="crew_wave" type="Sprite2D" parent="interior/shots/1"]
+visible = false
+z_index = 25
+texture = ExtResource("20_m1_crew_wave")
+centered = false
+
+[node name="welder_idle" type="Sprite2D" parent="interior/shots/1"]
+z_index = 26
+position = Vector2(10, 0)
+texture = ExtResource("21_m1_welder_idle")
+centered = false
+
+[node name="welder" type="Sprite2D" parent="interior/shots/1"]
+visible = false
+z_index = 26
+texture = ExtResource("22_m1_welder")
+centered = false
+
+[node name="2" type="Node2D" parent="interior/shots"]
+
+[node name="room" type="Sprite2D" parent="interior/shots/2"]
+z_index = 10
+texture = ExtResource("6_m1_room")
+centered = false
+
+[node name="wall" type="Sprite2D" parent="interior/shots/2"]
+z_index = 11
+texture = ExtResource("7_m1_wall")
+centered = false
+
+[node name="lamp_off" type="Sprite2D" parent="interior/shots/2"]
+z_index = 15
+texture = ExtResource("9_m1_lamp_off")
+centered = false
+
+[node name="lamp_red" type="Sprite2D" parent="interior/shots/2"]
+z_index = 15
+texture = ExtResource("10_m1_lamp_red")
+centered = false
+
+[node name="lamp_green" type="Sprite2D" parent="interior/shots/2"]
+visible = false
+z_index = 15
+texture = ExtResource("11_m1_lamp_green")
+centered = false
+
+[node name="smoke" type="Sprite2D" parent="interior/shots/2"]
+z_index = 12
+texture = ExtResource("23_m1_ceiling_smoke_spritesheet")
+centered = false
+hframes = 16
+metadata/no_anim = true
+
+[node name="fire_1" type="Sprite2D" parent="interior/shots/2"]
+z_index = 20
+position = Vector2(70, 17)
+texture = ExtResource("24_m7_break_fire_spritesheet")
+centered = false
+hframes = 6
+metadata/no_anim = true
+
+[node name="die_1" type="Sprite2D" parent="interior/shots/2"]
+visible = false
+z_index = 20
+position = Vector2(70, 17)
+texture = ExtResource("25_m1_fire_die_spritesheet")
+centered = false
+hframes = 8
+metadata/no_anim = true
+
+[node name="steam_1" type="Sprite2D" parent="interior/shots/2"]
+visible = false
+z_index = 21
+position = Vector2(70, 15)
+texture = ExtResource("26_m1_steam_puff_spritesheet")
+centered = false
+hframes = 8
+metadata/no_anim = true
+
+[node name="fire_2" type="Sprite2D" parent="interior/shots/2"]
+z_index = 20
+position = Vector2(82, 17)
+texture = ExtResource("24_m7_break_fire_spritesheet")
+centered = false
+hframes = 6
+metadata/no_anim = true
+
+[node name="die_2" type="Sprite2D" parent="interior/shots/2"]
+visible = false
+z_index = 20
+position = Vector2(82, 17)
+texture = ExtResource("25_m1_fire_die_spritesheet")
+centered = false
+hframes = 8
+metadata/no_anim = true
+
+[node name="steam_2" type="Sprite2D" parent="interior/shots/2"]
+visible = false
+z_index = 21
+position = Vector2(82, 15)
+texture = ExtResource("26_m1_steam_puff_spritesheet")
+centered = false
+hframes = 8
+metadata/no_anim = true
+
+[node name="fire_3" type="Sprite2D" parent="interior/shots/2"]
+z_index = 20
+position = Vector2(94, 17)
+texture = ExtResource("24_m7_break_fire_spritesheet")
+centered = false
+hframes = 6
+metadata/no_anim = true
+
+[node name="die_3" type="Sprite2D" parent="interior/shots/2"]
+visible = false
+z_index = 20
+position = Vector2(94, 17)
+texture = ExtResource("25_m1_fire_die_spritesheet")
+centered = false
+hframes = 8
+metadata/no_anim = true
+
+[node name="steam_3" type="Sprite2D" parent="interior/shots/2"]
+visible = false
+z_index = 21
+position = Vector2(94, 15)
+texture = ExtResource("26_m1_steam_puff_spritesheet")
+centered = false
+hframes = 8
+metadata/no_anim = true
+
+[node name="fire_4" type="Sprite2D" parent="interior/shots/2"]
+z_index = 20
+position = Vector2(106, 17)
+texture = ExtResource("24_m7_break_fire_spritesheet")
+centered = false
+hframes = 6
+metadata/no_anim = true
+
+[node name="die_4" type="Sprite2D" parent="interior/shots/2"]
+visible = false
+z_index = 20
+position = Vector2(106, 17)
+texture = ExtResource("25_m1_fire_die_spritesheet")
+centered = false
+hframes = 8
+metadata/no_anim = true
+
+[node name="steam_4" type="Sprite2D" parent="interior/shots/2"]
+visible = false
+z_index = 21
+position = Vector2(106, 15)
+texture = ExtResource("26_m1_steam_puff_spritesheet")
+centered = false
+hframes = 8
+metadata/no_anim = true
+
+[node name="hose_crew" type="Sprite2D" parent="interior/shots/2"]
+z_index = 25
+texture = ExtResource("27_m1_hose_crew")
+centered = false
+
+[node name="spray" type="Sprite2D" parent="interior/shots/2"]
+z_index = 30
+texture = ExtResource("28_m1_spray_spritesheet")
+centered = false
+hframes = 16
+metadata/no_anim = true
+
+[node name="3" type="Node2D" parent="interior/shots"]
+
+[node name="smoke" type="Sprite2D" parent="interior/shots/3"]
+z_index = 10
+texture = ExtResource("29_m1_turret_smoke_spritesheet")
+centered = false
+hframes = 5
+metadata/no_anim = true
+
+[node name="barrels" type="Sprite2D" parent="interior/shots/3"]
+z_index = 11
+texture = ExtResource("30_m1_barrels_droop_spritesheet")
+centered = false
+hframes = 5
+metadata/no_anim = true
+
+[node name="turret" type="Sprite2D" parent="interior/shots/3"]
+z_index = 12
+texture = ExtResource("31_m1_turret_side")
+centered = false
+
+[node name="deck" type="Sprite2D" parent="interior/shots/3"]
+z_index = 12
+texture = ExtResource("32_m1_deck")
+centered = false
+
+[node name="lamp_off" type="Sprite2D" parent="interior/shots/3"]
+visible = false
+z_index = 15
+texture = ExtResource("33_m1_mount_lamp_off")
+centered = false
+
+[node name="lamp_red" type="Sprite2D" parent="interior/shots/3"]
+z_index = 15
+texture = ExtResource("34_m1_mount_lamp_red")
+centered = false
+
+[node name="lamp_green" type="Sprite2D" parent="interior/shots/3"]
+visible = false
+z_index = 15
+texture = ExtResource("35_m1_mount_lamp_green")
+centered = false
+
+[node name="wrench_up" type="Sprite2D" parent="interior/shots/3"]
+z_index = 25
+texture = ExtResource("36_m1_wrench_up")
+centered = false
+
+[node name="wrench_down" type="Sprite2D" parent="interior/shots/3"]
+visible = false
+z_index = 25
+texture = ExtResource("37_m1_wrench_down")
+centered = false
+
+[node name="deck_crew" type="Sprite2D" parent="interior/shots/3"]
+z_index = 25
+texture = ExtResource("38_m1_deck_crew")
+centered = false
+
+[node name="deck_crew_wave" type="Sprite2D" parent="interior/shots/3"]
+visible = false
+z_index = 25
+texture = ExtResource("39_m1_deck_crew_wave")
+centered = false
+
+[node name="sparks" type="Sprite2D" parent="interior/shots/3"]
+visible = false
+z_index = 30
+position = Vector2(15, 4)
+texture = ExtResource("40_m1_sparks_spritesheet")
+centered = false
+hframes = 7
+metadata/no_anim = true
+
+[node name="status" type="Node2D" parent="."]
+visible = false
+editor_description = "1.76-3.00 s: the full-size cons_1 silhouette, 4 compartments stern -> bow: this shot's compartment blinks red, 2 white frames, turns green; at 2.16 s it dims and the caption (top) and the value (bottom) go on it, outlined."
+
+[node name="sils" type="Control" parent="status"]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+script = ExtResource("2_mpf_conditional_children")
+variable_name = "m1shotmade"
+editor_description = "MPFConditionalChildren: the compartments and the caption of shot 1, 2 or 3 (m1shotmade)."
+
+[node name="1" type="Node2D" parent="status/sils"]
+
+[node name="comp_1" type="Sprite2D" parent="status/sils/1"]
+z_index = 20
+self_modulate = Color(0.823529, 0, 0, 1)
+texture = ExtResource("41_m1_sil_comp_1")
+centered = false
+
+[node name="comp_2" type="Sprite2D" parent="status/sils/1"]
+z_index = 20
+self_modulate = Color(0.823529, 0, 0, 1)
+texture = ExtResource("42_m1_sil_comp_2")
+centered = false
+
+[node name="comp_3" type="Sprite2D" parent="status/sils/1"]
+z_index = 20
+self_modulate = Color(0.823529, 0, 0, 1)
+texture = ExtResource("43_m1_sil_comp_3")
+centered = false
+
+[node name="comp_4" type="Sprite2D" parent="status/sils/1"]
+z_index = 20
+self_modulate = Color(0.823529, 0, 0, 1)
+texture = ExtResource("44_m1_sil_comp_4")
+centered = false
+
+[node name="outline" type="Sprite2D" parent="status/sils/1"]
+z_index = 21
+self_modulate = Color(0.784314, 0.784314, 0.784314, 1)
+texture = ExtResource("45_m1_sil_outline")
+centered = false
+
+[node name="cap" type="Node2D" parent="status/sils/1"]
+
+[node name="caption" type="Label" parent="status/sils/1/cap"]
+z_index = 60
+self_modulate = Color(0, 0.823529, 0.27451, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 128.0
+offset_bottom = 13.0
+text = "LEAK SEALED"
+label_settings = SubResource("ls_outline")
+horizontal_alignment = 1
+
+[node name="2" type="Node2D" parent="status/sils"]
+
+[node name="comp_1" type="Sprite2D" parent="status/sils/2"]
+z_index = 20
+self_modulate = Color(0.823529, 0, 0, 1)
+texture = ExtResource("41_m1_sil_comp_1")
+centered = false
+
+[node name="comp_2" type="Sprite2D" parent="status/sils/2"]
+z_index = 20
+self_modulate = Color(0.823529, 0, 0, 1)
+texture = ExtResource("42_m1_sil_comp_2")
+centered = false
+
+[node name="comp_3" type="Sprite2D" parent="status/sils/2"]
+z_index = 20
+self_modulate = Color(0.823529, 0, 0, 1)
+texture = ExtResource("43_m1_sil_comp_3")
+centered = false
+
+[node name="comp_4" type="Sprite2D" parent="status/sils/2"]
+z_index = 20
+self_modulate = Color(0.823529, 0, 0, 1)
+texture = ExtResource("44_m1_sil_comp_4")
+centered = false
+
+[node name="outline" type="Sprite2D" parent="status/sils/2"]
+z_index = 21
+self_modulate = Color(0.784314, 0.784314, 0.784314, 1)
+texture = ExtResource("45_m1_sil_outline")
+centered = false
+
+[node name="cap" type="Node2D" parent="status/sils/2"]
+
+[node name="caption" type="Label" parent="status/sils/2/cap"]
+z_index = 60
+self_modulate = Color(0, 0.823529, 0.27451, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 128.0
+offset_bottom = 13.0
+text = "FIRE OUT"
+label_settings = SubResource("ls_outline")
+horizontal_alignment = 1
+
+[node name="3" type="Node2D" parent="status/sils"]
+
+[node name="comp_1" type="Sprite2D" parent="status/sils/3"]
+z_index = 20
+self_modulate = Color(0.823529, 0, 0, 1)
+texture = ExtResource("41_m1_sil_comp_1")
+centered = false
+
+[node name="comp_2" type="Sprite2D" parent="status/sils/3"]
+z_index = 20
+self_modulate = Color(0.823529, 0, 0, 1)
+texture = ExtResource("42_m1_sil_comp_2")
+centered = false
+
+[node name="comp_3" type="Sprite2D" parent="status/sils/3"]
+z_index = 20
+self_modulate = Color(0.823529, 0, 0, 1)
+texture = ExtResource("43_m1_sil_comp_3")
+centered = false
+
+[node name="comp_4" type="Sprite2D" parent="status/sils/3"]
+z_index = 20
+self_modulate = Color(0.823529, 0, 0, 1)
+texture = ExtResource("44_m1_sil_comp_4")
+centered = false
+
+[node name="outline" type="Sprite2D" parent="status/sils/3"]
+z_index = 21
+self_modulate = Color(0.784314, 0.784314, 0.784314, 1)
+texture = ExtResource("45_m1_sil_outline")
+centered = false
+
+[node name="cap" type="Node2D" parent="status/sils/3"]
+
+[node name="caption" type="Label" parent="status/sils/3/cap"]
+z_index = 60
+self_modulate = Color(0, 0.823529, 0.27451, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 128.0
+offset_bottom = 13.0
+text = "TURRET FIXED"
+label_settings = SubResource("ls_outline")
+horizontal_alignment = 1
+
+[node name="value" type="Label" parent="status"]
+z_index = 60
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = 19.0
+offset_right = 128.0
+offset_bottom = 33.0
+text = "(m1value)"
+label_settings = SubResource("ls_outline")
+horizontal_alignment = 1
+script = ExtResource("47_mpf_variable")
+variable_name = "m1value"
+comma_separate = true
+min_digits = 2
+
+[node name="ChargeAnim" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2027-01-01, written by build_m1.py), not touched by the importer or the generator. One discrete key per change at 20 FPS (0.05 s steps), whole-pixel values."
+libraries = {
+&"": SubResource("lib_m1_charge")
+}
+autoplay = "charge"

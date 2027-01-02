@@ -54,7 +54,17 @@ variable_player:
       action: set
 
 show_player:
-  m5calculate:
+  # Shot made (2026-12-27): the shots 1-3 play the engine telegraph load, the 4th FLANK SPEED.
+  # Chosen on the player variable event, which comes after m5calculate's variable_player has
+  # counted the shot (a condition on m5calculate itself could see the old count).
+  # sh_mode_5_ready also delays the COMPLETED show to the end of its scene (see that file).
+  player_m5shotmade{value > 0 and value < 4}:
     sh_mode_5_shot_made:
       loops: 0
       priority: 400
+  player_m5shotmade{value == 4}:
+    sh_mode_5_ready:
+      loops: 0
+      priority: 410
+    sh_mode_5_shot_made:
+      action: stop

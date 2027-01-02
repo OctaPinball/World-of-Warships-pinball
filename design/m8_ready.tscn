@@ -1,0 +1,682 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://images/m8_scope_bezel.png" id="1_m8_scope_bezel"]
+[ext_resource type="Texture2D" path="res://images/m8_scope_sweep_spritesheet.png" id="2_m8_scope_sweep_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m8_scope_blip_1.png" id="3_m8_scope_blip_1"]
+[ext_resource type="Texture2D" path="res://images/m8_scope_blip_2.png" id="4_m8_scope_blip_2"]
+[ext_resource type="Texture2D" path="res://images/m8_scope_blip_3.png" id="5_m8_scope_blip_3"]
+[ext_resource type="Texture2D" path="res://images/m8_scope_blip_4.png" id="6_m8_scope_blip_4"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="7_font_5px"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="8_font_10_b"]
+[ext_resource type="Texture2D" path="res://images/m8_horizon.png" id="9_m8_horizon"]
+[ext_resource type="Texture2D" path="res://images/m8_smoke.png" id="10_m8_smoke"]
+[ext_resource type="Texture2D" path="res://images/m8_ship_shadow.png" id="11_m8_ship_shadow"]
+[ext_resource type="Texture2D" path="res://images/m8_ship_ghost.png" id="12_m8_ship_ghost"]
+[ext_resource type="Texture2D" path="res://images/m8_ship_outline.png" id="13_m8_ship_outline"]
+[ext_resource type="Texture2D" path="res://images/m8_spotted_eye.png" id="14_m8_spotted_eye"]
+[ext_resource type="FontFile" path="res://fonts/Quadrit.ttf" id="15_Quadrit"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="16_mpf_variable"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="17_mpf_slide"]
+
+[sub_resource type="LabelSettings" id="ls_outline"]
+line_spacing = 1.0
+font = ExtResource("15_Quadrit")
+font_size = 10
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="anim_m8_ready"]
+length = 5.12
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("scope_shot/sweep:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("scope_shot/contacts/new_blip:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.68),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("scope_shot/contacts/flash:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.68),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("scope_shot/contacts/searching:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.32, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("scope_shot/contacts/fix:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("scope_shot/contacts/fill_4:color")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.64, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("scope_shot/contacts/mid:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.72, 0.84, 0.96, 1.08, 1.2, 1.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("scope_shot/contacts/brackets/lt:position")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(12, 11), Vector2(14, 13), Vector2(16, 15), Vector2(18, 17), Vector2(19, 18), Vector2(20, 19), Vector2(19, 18)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("scope_shot/contacts/brackets/lb:position")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(12, 34), Vector2(14, 32), Vector2(16, 30), Vector2(18, 28), Vector2(19, 27), Vector2(20, 26), Vector2(19, 27)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("scope_shot/contacts/brackets/rt:position")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(35, 11), Vector2(33, 13), Vector2(31, 15), Vector2(29, 17), Vector2(28, 18), Vector2(27, 19), Vector2(28, 18)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("scope_shot/contacts/brackets/rb:position")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(35, 34), Vector2(33, 32), Vector2(31, 30), Vector2(29, 28), Vector2(28, 27), Vector2(27, 26), Vector2(28, 27)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("scope_shot/contacts/brackets:visible")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("scope_shot:visible")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("horizon_shot/smoke:position")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4, 3.6, 3.8, 4, 4.2, 4.4, 4.6, 4.8, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(-1, 0), Vector2(-2, 0), Vector2(-3, 0), Vector2(-4, 0), Vector2(-5, 0), Vector2(-6, 0), Vector2(-7, 0), Vector2(-8, 0), Vector2(-9, 0), Vector2(-10, 0), Vector2(-11, 0), Vector2(-12, 0), Vector2(-13, 0), Vector2(-14, 0), Vector2(-15, 0), Vector2(-16, 0), Vector2(-17, 0), Vector2(-18, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("horizon_shot/scanline:position")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-2, 0), Vector2(3, 0), Vector2(8, 0), Vector2(13, 0), Vector2(18, 0), Vector2(23, 0), Vector2(28, 0), Vector2(33, 0), Vector2(38, 0), Vector2(43, 0), Vector2(48, 0), Vector2(53, 0), Vector2(58, 0), Vector2(63, 0), Vector2(68, 0), Vector2(73, 0), Vector2(78, 0), Vector2(83, 0), Vector2(88, 0), Vector2(93, 0), Vector2(98, 0), Vector2(103, 0), Vector2(108, 0), Vector2(113, 0), Vector2(118, 0), Vector2(123, 0), Vector2(128, 0), Vector2(133, 0), Vector2(138, 0), Vector2(143, 0), Vector2(148, 0), Vector2(153, 0), Vector2(158, 0), Vector2(136, 0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("horizon_shot/scanline:visible")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(1.4, 1.44, 2.44),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("horizon_shot/ghost:visible")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(1.4, 1.44),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("horizon_shot/ghost:region_rect")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 1, 32), Rect2(0, 0, 3, 32), Rect2(0, 0, 8, 32), Rect2(0, 0, 13, 32), Rect2(0, 0, 18, 32), Rect2(0, 0, 23, 32), Rect2(0, 0, 28, 32), Rect2(0, 0, 33, 32), Rect2(0, 0, 38, 32), Rect2(0, 0, 43, 32), Rect2(0, 0, 48, 32), Rect2(0, 0, 53, 32), Rect2(0, 0, 58, 32), Rect2(0, 0, 63, 32), Rect2(0, 0, 68, 32), Rect2(0, 0, 73, 32), Rect2(0, 0, 78, 32), Rect2(0, 0, 83, 32), Rect2(0, 0, 88, 32), Rect2(0, 0, 93, 32), Rect2(0, 0, 98, 32), Rect2(0, 0, 103, 32), Rect2(0, 0, 108, 32), Rect2(0, 0, 113, 32), Rect2(0, 0, 118, 32), Rect2(0, 0, 123, 32), Rect2(0, 0, 128, 32)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("horizon_shot/outline:visible")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 2.72, 2.84, 2.92, 3.04, 3.12, 3.24, 3.32, 3.44, 3.52, 3.64, 3.72, 3.84, 3.92),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false, true, false, true]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("horizon_shot/eye:visible")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 2.8, 3.92),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("horizon_shot/eye:position")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 2.8, 2.84, 2.88, 2.92),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, 4), Vector2(0, 1), Vector2(0, -1), Vector2(0, 0)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("horizon_shot:visible")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("horizon_shot/texts:visible")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 3.92),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("horizon_shot/texts/value:visible")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(3.92, 4.04, 4.16, 4.28, 4.4, 4.52, 4.64, 4.76, 4.88, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true, false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m8_ready"]
+_data = {
+&"ready": SubResource("anim_m8_ready")
+}
+
+[node name="m8_ready" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("17_mpf_slide")
+editor_description = "mode_8 shot made, shot 4 (hand-made 2026-12-27, reworked the same day, idea 8A, smoke version): the scope searches, then locks on the 4th contact: TARGET LOCK (1.4 s), a smoke screen on the night horizon with the ship's dark silhouette in it, the radar line sweeps and paints the ship green (1.32 s), red outline + spotted eye (1.52 s: 6 blinks, then lit steady), then ENEMY SPOTTED and m8value (blinking) on the same picture, black-outlined like m3_kill (1.2 s), so no separate text slide (user, 2027-01-01). Art: art/m8_radar_scope.aseprite, art/m8_horizon.aseprite. Timing: ReadyAnim, written by build_m8.py."
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="scope_shot" type="Node2D" parent="."]
+editor_description = "Shot 1: the scope, the 4th contact, the target brackets."
+
+[node name="bezel" type="Sprite2D" parent="scope_shot"]
+z_index = 10
+texture = ExtResource("1_m8_scope_bezel")
+centered = false
+
+[node name="sweep" type="Sprite2D" parent="scope_shot"]
+z_index = 20
+texture = ExtResource("2_m8_scope_sweep_spritesheet")
+centered = false
+hframes = 16
+metadata/no_anim = true
+
+[node name="contacts" type="Node2D" parent="scope_shot"]
+z_index = 30
+
+[node name="blip_1" type="Sprite2D" parent="scope_shot/contacts"]
+texture = ExtResource("3_m8_scope_blip_1")
+centered = false
+
+[node name="blip_2" type="Sprite2D" parent="scope_shot/contacts"]
+texture = ExtResource("4_m8_scope_blip_2")
+centered = false
+
+[node name="blip_3" type="Sprite2D" parent="scope_shot/contacts"]
+texture = ExtResource("5_m8_scope_blip_3")
+centered = false
+
+[node name="new_blip" type="Sprite2D" parent="scope_shot/contacts"]
+visible = false
+texture = ExtResource("6_m8_scope_blip_4")
+centered = false
+
+[node name="flash" type="ColorRect" parent="scope_shot/contacts"]
+visible = false
+z_index = 5
+layout_mode = 0
+offset_left = 22.0
+offset_top = 21.0
+offset_right = 26.0
+offset_bottom = 25.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="searching" type="Label" parent="scope_shot/contacts"]
+self_modulate = Color(0, 0.627451, 0.235294, 1)
+layout_mode = 0
+offset_left = 38.0
+offset_top = 9.0
+offset_right = 124.0
+offset_bottom = 21.0
+text = "SEARCHING"
+label_settings = ExtResource("7_font_5px")
+horizontal_alignment = 1
+
+[node name="fix" type="Label" parent="scope_shot/contacts"]
+visible = false
+self_modulate = Color(0, 0.627451, 0.235294, 1)
+layout_mode = 0
+offset_left = 38.0
+offset_top = 0.0
+offset_right = 124.0
+offset_bottom = 12.0
+text = "BRG 135  RNG 13.1"
+label_settings = ExtResource("7_font_5px")
+horizontal_alignment = 1
+
+[node name="mid" type="Label" parent="scope_shot/contacts"]
+visible = false
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_left = 38.0
+offset_top = 9.0
+offset_right = 124.0
+offset_bottom = 25.0
+text = "TARGET LOCK"
+label_settings = ExtResource("8_font_10_b")
+horizontal_alignment = 1
+
+[node name="box_1" type="ColorRect" parent="scope_shot/contacts"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 24.0
+offset_right = 67.0
+offset_bottom = 29.0
+mouse_filter = 2
+color = Color(0, 0.627451, 0.235294, 1)
+
+[node name="fill_1" type="ColorRect" parent="scope_shot/contacts"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 25.0
+offset_right = 66.0
+offset_bottom = 28.0
+mouse_filter = 2
+color = Color(0, 1, 0, 1)
+
+[node name="box_2" type="ColorRect" parent="scope_shot/contacts"]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 24.0
+offset_right = 79.0
+offset_bottom = 29.0
+mouse_filter = 2
+color = Color(0, 0.627451, 0.235294, 1)
+
+[node name="fill_2" type="ColorRect" parent="scope_shot/contacts"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 25.0
+offset_right = 78.0
+offset_bottom = 28.0
+mouse_filter = 2
+color = Color(0, 1, 0, 1)
+
+[node name="box_3" type="ColorRect" parent="scope_shot/contacts"]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 24.0
+offset_right = 91.0
+offset_bottom = 29.0
+mouse_filter = 2
+color = Color(0, 0.627451, 0.235294, 1)
+
+[node name="fill_3" type="ColorRect" parent="scope_shot/contacts"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 25.0
+offset_right = 90.0
+offset_bottom = 28.0
+mouse_filter = 2
+color = Color(0, 1, 0, 1)
+
+[node name="box_4" type="ColorRect" parent="scope_shot/contacts"]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 24.0
+offset_right = 103.0
+offset_bottom = 29.0
+mouse_filter = 2
+color = Color(0, 0.627451, 0.235294, 1)
+
+[node name="fill_4" type="ColorRect" parent="scope_shot/contacts"]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 25.0
+offset_right = 102.0
+offset_bottom = 28.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="brackets" type="Node2D" parent="scope_shot/contacts"]
+visible = false
+z_index = 8
+editor_description = "Target brackets: four corners, 3 px arms."
+
+[node name="lt" type="Node2D" parent="scope_shot/contacts/brackets"]
+
+[node name="h" type="ColorRect" parent="scope_shot/contacts/brackets/lt"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="v" type="ColorRect" parent="scope_shot/contacts/brackets/lt"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="lb" type="Node2D" parent="scope_shot/contacts/brackets"]
+
+[node name="h" type="ColorRect" parent="scope_shot/contacts/brackets/lb"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 3.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="v" type="ColorRect" parent="scope_shot/contacts/brackets/lb"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -2.0
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="rt" type="Node2D" parent="scope_shot/contacts/brackets"]
+
+[node name="h" type="ColorRect" parent="scope_shot/contacts/brackets/rt"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 0.0
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="v" type="ColorRect" parent="scope_shot/contacts/brackets/rt"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="rb" type="Node2D" parent="scope_shot/contacts/brackets"]
+
+[node name="h" type="ColorRect" parent="scope_shot/contacts/brackets/rb"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 0.0
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="v" type="ColorRect" parent="scope_shot/contacts/brackets/rb"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -2.0
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="horizon_shot" type="Node2D" parent="."]
+visible = false
+editor_description = "Shots 2-3 to the end: the smoke screen, the radar line, SPOTTED, then the texts on it."
+
+[node name="horizon" type="Sprite2D" parent="horizon_shot"]
+z_index = 10
+texture = ExtResource("9_m8_horizon")
+centered = false
+
+[node name="smoke" type="Node2D" parent="horizon_shot"]
+z_index = 20
+editor_description = "Drifts left 1 px every 0.2 s (two copies side by side)."
+
+[node name="a" type="Sprite2D" parent="horizon_shot/smoke"]
+texture = ExtResource("10_m8_smoke")
+centered = false
+
+[node name="b" type="Sprite2D" parent="horizon_shot/smoke"]
+position = Vector2(128, 0)
+texture = ExtResource("10_m8_smoke")
+centered = false
+
+[node name="shadow" type="Sprite2D" parent="horizon_shot"]
+z_index = 30
+texture = ExtResource("11_m8_ship_shadow")
+centered = false
+
+[node name="ghost" type="Sprite2D" parent="horizon_shot"]
+visible = false
+z_index = 40
+texture = ExtResource("12_m8_ship_ghost")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1, 32)
+
+[node name="scanline" type="Node2D" parent="horizon_shot"]
+visible = false
+z_index = 50
+editor_description = "The radar line: 1 px bright, 1 px dim behind it."
+
+[node name="bright" type="ColorRect" parent="horizon_shot/scanline"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 1, 0, 1)
+
+[node name="dim" type="ColorRect" parent="horizon_shot/scanline"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0.627451, 0.235294, 1)
+
+[node name="outline" type="Sprite2D" parent="horizon_shot"]
+visible = false
+z_index = 60
+texture = ExtResource("13_m8_ship_outline")
+centered = false
+
+[node name="eye" type="Sprite2D" parent="horizon_shot"]
+visible = false
+z_index = 70
+texture = ExtResource("14_m8_spotted_eye")
+centered = false
+
+[node name="texts" type="Node2D" parent="horizon_shot"]
+visible = false
+z_index = 80
+editor_description = "ENEMY SPOTTED + m8value over the spotted ship."
+
+[node name="title" type="Label" parent="horizon_shot/texts"]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 128.0
+offset_bottom = 11.0
+text = "ENEMY SPOTTED"
+label_settings = SubResource("ls_outline")
+horizontal_alignment = 1
+
+[node name="value" type="Label" parent="horizon_shot/texts"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 13.0
+offset_right = 128.0
+offset_bottom = 27.0
+text = "(m8value)"
+label_settings = SubResource("ls_outline")
+horizontal_alignment = 1
+script = ExtResource("16_mpf_variable")
+variable_name = "m8value"
+comma_separate = true
+min_digits = 2
+
+[node name="ReadyAnim" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2026-12-27, written by build_m8.py), not touched by the importer or the generator. One discrete key per change at 25 FPS (0.04 s steps; the antenna at 20 FPS), whole-pixel positions."
+libraries = {
+&"": SubResource("lib_m8_ready")
+}
+autoplay = "ready"

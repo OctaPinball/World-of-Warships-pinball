@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://sfo4a4teqt4r"
+path="res://.godot/imported/m2_final_beams.gif-2f11cc66712157a4bd3d2aaf78b7fd36.tres"
+
+[deps]
+
+source_file="res://images/m2_final_beams.gif"
+dest_files=["res://.godot/imported/m2_final_beams.gif-2f11cc66712157a4bd3d2aaf78b7fd36.tres"]
+
+[params]
+
+frames_per_second=30

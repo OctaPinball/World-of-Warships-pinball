@@ -1,0 +1,627 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://images/m5_tg_face.png" id="1_m5_tg_face"]
+[ext_resource type="Texture2D" path="res://images/m5_tg_win_full.png" id="2_m5_tg_win_full"]
+[ext_resource type="Texture2D" path="res://images/m5_tg_win_flank.png" id="3_m5_tg_win_flank"]
+[ext_resource type="Texture2D" path="res://images/m5_tg_pointer_spritesheet.png" id="4_m5_tg_pointer_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m5_tg_hub.png" id="5_m5_tg_hub"]
+[ext_resource type="Texture2D" path="res://images/m5_tg_bell.png" id="6_m5_tg_bell"]
+[ext_resource type="Texture2D" path="res://images/m5_tg_ring.png" id="7_m5_tg_ring"]
+[ext_resource type="Texture2D" path="res://images/m5_sea.png" id="8_m5_sea"]
+[ext_resource type="Texture2D" path="res://images/m5_wake_spritesheet.png" id="9_m5_wake_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m4_destroyer.png" id="10_m4_destroyer"]
+[ext_resource type="Texture2D" path="res://images/m5_bow_wave_spritesheet.png" id="11_m5_bow_wave_spritesheet"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="12_font_10_b"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="13_mpf_variable"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="14_mpf_slide"]
+
+[sub_resource type="Animation" id="anim_m5_ready"]
+length = 3.72
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("telegraph:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.72),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("telegraph:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(2, 1), Vector2(-2, 0), Vector2(2, 1), Vector2(-2, 0), Vector2(2, 1), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("telegraph/win_prev:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("telegraph/win_new:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("telegraph/win_new:self_modulate")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("telegraph/pointer:frame")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.28, 0.32, 0.36, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [22, 24, 26, 30, 31, 30]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("telegraph/bell:position")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.44, 0.48, 0.6, 0.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, 0), Vector2(0, 0), Vector2(1, 0), Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("telegraph/ring:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.48, 0.56, 0.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("race:visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.72),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("race/sea_a:position")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(-3, 0), Vector2(-6, 0), Vector2(-9, 0), Vector2(-12, 0), Vector2(-15, 0), Vector2(-18, 0), Vector2(-21, 0), Vector2(-24, 0), Vector2(-27, 0), Vector2(-30, 0), Vector2(-33, 0), Vector2(-36, 0), Vector2(-39, 0), Vector2(-42, 0), Vector2(-45, 0), Vector2(-48, 0), Vector2(-51, 0), Vector2(-54, 0), Vector2(-57, 0), Vector2(-60, 0), Vector2(-63, 0), Vector2(-66, 0), Vector2(-69, 0), Vector2(-72, 0), Vector2(-75, 0), Vector2(-78, 0), Vector2(-81, 0), Vector2(-84, 0), Vector2(-87, 0), Vector2(-90, 0), Vector2(-93, 0), Vector2(-96, 0), Vector2(-99, 0), Vector2(-102, 0), Vector2(-105, 0), Vector2(-108, 0), Vector2(-111, 0), Vector2(-114, 0), Vector2(-117, 0), Vector2(-120, 0), Vector2(-123, 0), Vector2(-126, 0), Vector2(-1, 0), Vector2(-4, 0), Vector2(-7, 0), Vector2(-10, 0), Vector2(-13, 0), Vector2(-16, 0), Vector2(-19, 0), Vector2(-22, 0), Vector2(-25, 0), Vector2(-28, 0), Vector2(-31, 0), Vector2(-34, 0), Vector2(-37, 0), Vector2(-40, 0), Vector2(-43, 0), Vector2(-46, 0), Vector2(-49, 0), Vector2(-52, 0), Vector2(-55, 0), Vector2(-58, 0), Vector2(-61, 0), Vector2(-64, 0), Vector2(-67, 0), Vector2(-70, 0), Vector2(-73, 0), Vector2(-76, 0), Vector2(-79, 0), Vector2(-82, 0), Vector2(-85, 0), Vector2(-88, 0), Vector2(-91, 0), Vector2(-94, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("race/sea_b:position")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(128, 0), Vector2(125, 0), Vector2(122, 0), Vector2(119, 0), Vector2(116, 0), Vector2(113, 0), Vector2(110, 0), Vector2(107, 0), Vector2(104, 0), Vector2(101, 0), Vector2(98, 0), Vector2(95, 0), Vector2(92, 0), Vector2(89, 0), Vector2(86, 0), Vector2(83, 0), Vector2(80, 0), Vector2(77, 0), Vector2(74, 0), Vector2(71, 0), Vector2(68, 0), Vector2(65, 0), Vector2(62, 0), Vector2(59, 0), Vector2(56, 0), Vector2(53, 0), Vector2(50, 0), Vector2(47, 0), Vector2(44, 0), Vector2(41, 0), Vector2(38, 0), Vector2(35, 0), Vector2(32, 0), Vector2(29, 0), Vector2(26, 0), Vector2(23, 0), Vector2(20, 0), Vector2(17, 0), Vector2(14, 0), Vector2(11, 0), Vector2(8, 0), Vector2(5, 0), Vector2(2, 0), Vector2(127, 0), Vector2(124, 0), Vector2(121, 0), Vector2(118, 0), Vector2(115, 0), Vector2(112, 0), Vector2(109, 0), Vector2(106, 0), Vector2(103, 0), Vector2(100, 0), Vector2(97, 0), Vector2(94, 0), Vector2(91, 0), Vector2(88, 0), Vector2(85, 0), Vector2(82, 0), Vector2(79, 0), Vector2(76, 0), Vector2(73, 0), Vector2(70, 0), Vector2(67, 0), Vector2(64, 0), Vector2(61, 0), Vector2(58, 0), Vector2(55, 0), Vector2(52, 0), Vector2(49, 0), Vector2(46, 0), Vector2(43, 0), Vector2(40, 0), Vector2(37, 0), Vector2(34, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("race/line_0:position")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-24, 14), Vector2(142, 14), Vector2(132, 14), Vector2(122, 14), Vector2(112, 14), Vector2(102, 14), Vector2(92, 14), Vector2(82, 14), Vector2(72, 14), Vector2(62, 14), Vector2(52, 14), Vector2(42, 14), Vector2(32, 14), Vector2(22, 14), Vector2(12, 14), Vector2(2, 14), Vector2(-8, 14), Vector2(-18, 14), Vector2(148, 14), Vector2(138, 14), Vector2(128, 14), Vector2(118, 14), Vector2(108, 14), Vector2(98, 14), Vector2(88, 14), Vector2(78, 14), Vector2(68, 14), Vector2(58, 14), Vector2(48, 14), Vector2(38, 14), Vector2(28, 14), Vector2(18, 14), Vector2(8, 14), Vector2(-2, 14), Vector2(-12, 14), Vector2(-22, 14), Vector2(144, 14), Vector2(134, 14), Vector2(124, 14), Vector2(114, 14), Vector2(104, 14), Vector2(94, 14), Vector2(84, 14), Vector2(74, 14), Vector2(64, 14), Vector2(54, 14), Vector2(44, 14), Vector2(34, 14), Vector2(24, 14), Vector2(14, 14), Vector2(4, 14), Vector2(-6, 14), Vector2(-16, 14), Vector2(150, 14), Vector2(140, 14), Vector2(130, 14), Vector2(120, 14), Vector2(110, 14), Vector2(100, 14), Vector2(90, 14), Vector2(80, 14), Vector2(70, 14), Vector2(60, 14), Vector2(50, 14), Vector2(40, 14), Vector2(30, 14), Vector2(20, 14), Vector2(10, 14), Vector2(0, 14), Vector2(-10, 14), Vector2(-20, 14), Vector2(146, 14), Vector2(136, 14), Vector2(126, 14), Vector2(116, 14)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("race/line_1:position")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(46, 17), Vector2(36, 17), Vector2(26, 17), Vector2(16, 17), Vector2(6, 17), Vector2(-4, 17), Vector2(-14, 17), Vector2(-24, 17), Vector2(142, 17), Vector2(132, 17), Vector2(122, 17), Vector2(112, 17), Vector2(102, 17), Vector2(92, 17), Vector2(82, 17), Vector2(72, 17), Vector2(62, 17), Vector2(52, 17), Vector2(42, 17), Vector2(32, 17), Vector2(22, 17), Vector2(12, 17), Vector2(2, 17), Vector2(-8, 17), Vector2(-18, 17), Vector2(148, 17), Vector2(138, 17), Vector2(128, 17), Vector2(118, 17), Vector2(108, 17), Vector2(98, 17), Vector2(88, 17), Vector2(78, 17), Vector2(68, 17), Vector2(58, 17), Vector2(48, 17), Vector2(38, 17), Vector2(28, 17), Vector2(18, 17), Vector2(8, 17), Vector2(-2, 17), Vector2(-12, 17), Vector2(-22, 17), Vector2(144, 17), Vector2(134, 17), Vector2(124, 17), Vector2(114, 17), Vector2(104, 17), Vector2(94, 17), Vector2(84, 17), Vector2(74, 17), Vector2(64, 17), Vector2(54, 17), Vector2(44, 17), Vector2(34, 17), Vector2(24, 17), Vector2(14, 17), Vector2(4, 17), Vector2(-6, 17), Vector2(-16, 17), Vector2(150, 17), Vector2(140, 17), Vector2(130, 17), Vector2(120, 17), Vector2(110, 17), Vector2(100, 17), Vector2(90, 17), Vector2(80, 17), Vector2(70, 17), Vector2(60, 17), Vector2(50, 17), Vector2(40, 17), Vector2(30, 17), Vector2(20, 17), Vector2(10, 17)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("race/line_2:position")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(6, 20), Vector2(-4, 20), Vector2(-14, 20), Vector2(-24, 20), Vector2(142, 20), Vector2(132, 20), Vector2(122, 20), Vector2(112, 20), Vector2(102, 20), Vector2(92, 20), Vector2(82, 20), Vector2(72, 20), Vector2(62, 20), Vector2(52, 20), Vector2(42, 20), Vector2(32, 20), Vector2(22, 20), Vector2(12, 20), Vector2(2, 20), Vector2(-8, 20), Vector2(-18, 20), Vector2(148, 20), Vector2(138, 20), Vector2(128, 20), Vector2(118, 20), Vector2(108, 20), Vector2(98, 20), Vector2(88, 20), Vector2(78, 20), Vector2(68, 20), Vector2(58, 20), Vector2(48, 20), Vector2(38, 20), Vector2(28, 20), Vector2(18, 20), Vector2(8, 20), Vector2(-2, 20), Vector2(-12, 20), Vector2(-22, 20), Vector2(144, 20), Vector2(134, 20), Vector2(124, 20), Vector2(114, 20), Vector2(104, 20), Vector2(94, 20), Vector2(84, 20), Vector2(74, 20), Vector2(64, 20), Vector2(54, 20), Vector2(44, 20), Vector2(34, 20), Vector2(24, 20), Vector2(14, 20), Vector2(4, 20), Vector2(-6, 20), Vector2(-16, 20), Vector2(150, 20), Vector2(140, 20), Vector2(130, 20), Vector2(120, 20), Vector2(110, 20), Vector2(100, 20), Vector2(90, 20), Vector2(80, 20), Vector2(70, 20), Vector2(60, 20), Vector2(50, 20), Vector2(40, 20), Vector2(30, 20), Vector2(20, 20), Vector2(10, 20), Vector2(0, 20), Vector2(-10, 20), Vector2(-20, 20), Vector2(146, 20)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("race/line_3:position")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(86, 23), Vector2(76, 23), Vector2(66, 23), Vector2(56, 23), Vector2(46, 23), Vector2(36, 23), Vector2(26, 23), Vector2(16, 23), Vector2(6, 23), Vector2(-4, 23), Vector2(-14, 23), Vector2(-24, 23), Vector2(142, 23), Vector2(132, 23), Vector2(122, 23), Vector2(112, 23), Vector2(102, 23), Vector2(92, 23), Vector2(82, 23), Vector2(72, 23), Vector2(62, 23), Vector2(52, 23), Vector2(42, 23), Vector2(32, 23), Vector2(22, 23), Vector2(12, 23), Vector2(2, 23), Vector2(-8, 23), Vector2(-18, 23), Vector2(148, 23), Vector2(138, 23), Vector2(128, 23), Vector2(118, 23), Vector2(108, 23), Vector2(98, 23), Vector2(88, 23), Vector2(78, 23), Vector2(68, 23), Vector2(58, 23), Vector2(48, 23), Vector2(38, 23), Vector2(28, 23), Vector2(18, 23), Vector2(8, 23), Vector2(-2, 23), Vector2(-12, 23), Vector2(-22, 23), Vector2(144, 23), Vector2(134, 23), Vector2(124, 23), Vector2(114, 23), Vector2(104, 23), Vector2(94, 23), Vector2(84, 23), Vector2(74, 23), Vector2(64, 23), Vector2(54, 23), Vector2(44, 23), Vector2(34, 23), Vector2(24, 23), Vector2(14, 23), Vector2(4, 23), Vector2(-6, 23), Vector2(-16, 23), Vector2(150, 23), Vector2(140, 23), Vector2(130, 23), Vector2(120, 23), Vector2(110, 23), Vector2(100, 23), Vector2(90, 23), Vector2(80, 23), Vector2(70, 23), Vector2(60, 23), Vector2(50, 23)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("race/line_4:position")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(116, 16), Vector2(106, 16), Vector2(96, 16), Vector2(86, 16), Vector2(76, 16), Vector2(66, 16), Vector2(56, 16), Vector2(46, 16), Vector2(36, 16), Vector2(26, 16), Vector2(16, 16), Vector2(6, 16), Vector2(-4, 16), Vector2(-14, 16), Vector2(-24, 16), Vector2(142, 16), Vector2(132, 16), Vector2(122, 16), Vector2(112, 16), Vector2(102, 16), Vector2(92, 16), Vector2(82, 16), Vector2(72, 16), Vector2(62, 16), Vector2(52, 16), Vector2(42, 16), Vector2(32, 16), Vector2(22, 16), Vector2(12, 16), Vector2(2, 16), Vector2(-8, 16), Vector2(-18, 16), Vector2(148, 16), Vector2(138, 16), Vector2(128, 16), Vector2(118, 16), Vector2(108, 16), Vector2(98, 16), Vector2(88, 16), Vector2(78, 16), Vector2(68, 16), Vector2(58, 16), Vector2(48, 16), Vector2(38, 16), Vector2(28, 16), Vector2(18, 16), Vector2(8, 16), Vector2(-2, 16), Vector2(-12, 16), Vector2(-22, 16), Vector2(144, 16), Vector2(134, 16), Vector2(124, 16), Vector2(114, 16), Vector2(104, 16), Vector2(94, 16), Vector2(84, 16), Vector2(74, 16), Vector2(64, 16), Vector2(54, 16), Vector2(44, 16), Vector2(34, 16), Vector2(24, 16), Vector2(14, 16), Vector2(4, 16), Vector2(-6, 16), Vector2(-16, 16), Vector2(150, 16), Vector2(140, 16), Vector2(130, 16), Vector2(120, 16), Vector2(110, 16), Vector2(100, 16), Vector2(90, 16), Vector2(80, 16)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("race/line_5:position")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(66, 22), Vector2(56, 22), Vector2(46, 22), Vector2(36, 22), Vector2(26, 22), Vector2(16, 22), Vector2(6, 22), Vector2(-4, 22), Vector2(-14, 22), Vector2(-24, 22), Vector2(142, 22), Vector2(132, 22), Vector2(122, 22), Vector2(112, 22), Vector2(102, 22), Vector2(92, 22), Vector2(82, 22), Vector2(72, 22), Vector2(62, 22), Vector2(52, 22), Vector2(42, 22), Vector2(32, 22), Vector2(22, 22), Vector2(12, 22), Vector2(2, 22), Vector2(-8, 22), Vector2(-18, 22), Vector2(148, 22), Vector2(138, 22), Vector2(128, 22), Vector2(118, 22), Vector2(108, 22), Vector2(98, 22), Vector2(88, 22), Vector2(78, 22), Vector2(68, 22), Vector2(58, 22), Vector2(48, 22), Vector2(38, 22), Vector2(28, 22), Vector2(18, 22), Vector2(8, 22), Vector2(-2, 22), Vector2(-12, 22), Vector2(-22, 22), Vector2(144, 22), Vector2(134, 22), Vector2(124, 22), Vector2(114, 22), Vector2(104, 22), Vector2(94, 22), Vector2(84, 22), Vector2(74, 22), Vector2(64, 22), Vector2(54, 22), Vector2(44, 22), Vector2(34, 22), Vector2(24, 22), Vector2(14, 22), Vector2(4, 22), Vector2(-6, 22), Vector2(-16, 22), Vector2(150, 22), Vector2(140, 22), Vector2(130, 22), Vector2(120, 22), Vector2(110, 22), Vector2(100, 22), Vector2(90, 22), Vector2(80, 22), Vector2(70, 22), Vector2(60, 22), Vector2(50, 22), Vector2(40, 22), Vector2(30, 22)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("race/line_6:position")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(136, 19), Vector2(126, 19), Vector2(116, 19), Vector2(106, 19), Vector2(96, 19), Vector2(86, 19), Vector2(76, 19), Vector2(66, 19), Vector2(56, 19), Vector2(46, 19), Vector2(36, 19), Vector2(26, 19), Vector2(16, 19), Vector2(6, 19), Vector2(-4, 19), Vector2(-14, 19), Vector2(-24, 19), Vector2(142, 19), Vector2(132, 19), Vector2(122, 19), Vector2(112, 19), Vector2(102, 19), Vector2(92, 19), Vector2(82, 19), Vector2(72, 19), Vector2(62, 19), Vector2(52, 19), Vector2(42, 19), Vector2(32, 19), Vector2(22, 19), Vector2(12, 19), Vector2(2, 19), Vector2(-8, 19), Vector2(-18, 19), Vector2(148, 19), Vector2(138, 19), Vector2(128, 19), Vector2(118, 19), Vector2(108, 19), Vector2(98, 19), Vector2(88, 19), Vector2(78, 19), Vector2(68, 19), Vector2(58, 19), Vector2(48, 19), Vector2(38, 19), Vector2(28, 19), Vector2(18, 19), Vector2(8, 19), Vector2(-2, 19), Vector2(-12, 19), Vector2(-22, 19), Vector2(144, 19), Vector2(134, 19), Vector2(124, 19), Vector2(114, 19), Vector2(104, 19), Vector2(94, 19), Vector2(84, 19), Vector2(74, 19), Vector2(64, 19), Vector2(54, 19), Vector2(44, 19), Vector2(34, 19), Vector2(24, 19), Vector2(14, 19), Vector2(4, 19), Vector2(-6, 19), Vector2(-16, 19), Vector2(150, 19), Vector2(140, 19), Vector2(130, 19), Vector2(120, 19), Vector2(110, 19), Vector2(100, 19)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("race/line_7:position")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(26, 24), Vector2(16, 24), Vector2(6, 24), Vector2(-4, 24), Vector2(-14, 24), Vector2(-24, 24), Vector2(142, 24), Vector2(132, 24), Vector2(122, 24), Vector2(112, 24), Vector2(102, 24), Vector2(92, 24), Vector2(82, 24), Vector2(72, 24), Vector2(62, 24), Vector2(52, 24), Vector2(42, 24), Vector2(32, 24), Vector2(22, 24), Vector2(12, 24), Vector2(2, 24), Vector2(-8, 24), Vector2(-18, 24), Vector2(148, 24), Vector2(138, 24), Vector2(128, 24), Vector2(118, 24), Vector2(108, 24), Vector2(98, 24), Vector2(88, 24), Vector2(78, 24), Vector2(68, 24), Vector2(58, 24), Vector2(48, 24), Vector2(38, 24), Vector2(28, 24), Vector2(18, 24), Vector2(8, 24), Vector2(-2, 24), Vector2(-12, 24), Vector2(-22, 24), Vector2(144, 24), Vector2(134, 24), Vector2(124, 24), Vector2(114, 24), Vector2(104, 24), Vector2(94, 24), Vector2(84, 24), Vector2(74, 24), Vector2(64, 24), Vector2(54, 24), Vector2(44, 24), Vector2(34, 24), Vector2(24, 24), Vector2(14, 24), Vector2(4, 24), Vector2(-6, 24), Vector2(-16, 24), Vector2(150, 24), Vector2(140, 24), Vector2(130, 24), Vector2(120, 24), Vector2(110, 24), Vector2(100, 24), Vector2(90, 24), Vector2(80, 24), Vector2(70, 24), Vector2(60, 24), Vector2(50, 24), Vector2(40, 24), Vector2(30, 24), Vector2(20, 24), Vector2(10, 24), Vector2(0, 24), Vector2(-10, 24)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("race/line_8:position")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-4, 12), Vector2(-14, 12), Vector2(-24, 12), Vector2(142, 12), Vector2(132, 12), Vector2(122, 12), Vector2(112, 12), Vector2(102, 12), Vector2(92, 12), Vector2(82, 12), Vector2(72, 12), Vector2(62, 12), Vector2(52, 12), Vector2(42, 12), Vector2(32, 12), Vector2(22, 12), Vector2(12, 12), Vector2(2, 12), Vector2(-8, 12), Vector2(-18, 12), Vector2(148, 12), Vector2(138, 12), Vector2(128, 12), Vector2(118, 12), Vector2(108, 12), Vector2(98, 12), Vector2(88, 12), Vector2(78, 12), Vector2(68, 12), Vector2(58, 12), Vector2(48, 12), Vector2(38, 12), Vector2(28, 12), Vector2(18, 12), Vector2(8, 12), Vector2(-2, 12), Vector2(-12, 12), Vector2(-22, 12), Vector2(144, 12), Vector2(134, 12), Vector2(124, 12), Vector2(114, 12), Vector2(104, 12), Vector2(94, 12), Vector2(84, 12), Vector2(74, 12), Vector2(64, 12), Vector2(54, 12), Vector2(44, 12), Vector2(34, 12), Vector2(24, 12), Vector2(14, 12), Vector2(4, 12), Vector2(-6, 12), Vector2(-16, 12), Vector2(150, 12), Vector2(140, 12), Vector2(130, 12), Vector2(120, 12), Vector2(110, 12), Vector2(100, 12), Vector2(90, 12), Vector2(80, 12), Vector2(70, 12), Vector2(60, 12), Vector2(50, 12), Vector2(40, 12), Vector2(30, 12), Vector2(20, 12), Vector2(10, 12), Vector2(0, 12), Vector2(-10, 12), Vector2(-20, 12), Vector2(146, 12), Vector2(136, 12)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("race/line_9:position")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(96, 0), Vector2(86, 0), Vector2(76, 0), Vector2(66, 0), Vector2(56, 0), Vector2(46, 0), Vector2(36, 0), Vector2(26, 0), Vector2(16, 0), Vector2(6, 0), Vector2(-4, 0), Vector2(-14, 0), Vector2(-24, 0), Vector2(142, 0), Vector2(132, 0), Vector2(122, 0), Vector2(112, 0), Vector2(102, 0), Vector2(92, 0), Vector2(82, 0), Vector2(72, 0), Vector2(62, 0), Vector2(52, 0), Vector2(42, 0), Vector2(32, 0), Vector2(22, 0), Vector2(12, 0), Vector2(2, 0), Vector2(-8, 0), Vector2(-18, 0), Vector2(148, 0), Vector2(138, 0), Vector2(128, 0), Vector2(118, 0), Vector2(108, 0), Vector2(98, 0), Vector2(88, 0), Vector2(78, 0), Vector2(68, 0), Vector2(58, 0), Vector2(48, 0), Vector2(38, 0), Vector2(28, 0), Vector2(18, 0), Vector2(8, 0), Vector2(-2, 0), Vector2(-12, 0), Vector2(-22, 0), Vector2(144, 0), Vector2(134, 0), Vector2(124, 0), Vector2(114, 0), Vector2(104, 0), Vector2(94, 0), Vector2(84, 0), Vector2(74, 0), Vector2(64, 0), Vector2(54, 0), Vector2(44, 0), Vector2(34, 0), Vector2(24, 0), Vector2(14, 0), Vector2(4, 0), Vector2(-6, 0), Vector2(-16, 0), Vector2(150, 0), Vector2(140, 0), Vector2(130, 0), Vector2(120, 0), Vector2(110, 0), Vector2(100, 0), Vector2(90, 0), Vector2(80, 0), Vector2(70, 0), Vector2(60, 0)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("race/ship:position")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-58, 13), Vector2(-30, 13), Vector2(-8, 13), Vector2(8, 13), Vector2(18, 13), Vector2(24, 13), Vector2(28, 13), Vector2(31, 13), Vector2(32, 13), Vector2(31, 13), Vector2(30, 13), Vector2(33, 13), Vector2(37, 13), Vector2(42, 13), Vector2(50, 13), Vector2(59, 13), Vector2(69, 13), Vector2(81, 13), Vector2(95, 13), Vector2(111, 13), Vector2(128, 13)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("race/ship:visible")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 2.52),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("race/ship/hull:position")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.88, 1.04, 1.2, 1.36, 1.52, 1.68, 1.84, 2, 2.16, 2.32, 2.48, 2.64, 2.8, 2.96, 3.12, 3.28, 3.44, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("race/ship/wake:frame")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("race/ship/bow:frame")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96, 3, 3.04, 3.08, 3.12, 3.16, 3.2, 3.24, 3.28, 3.32, 3.36, 3.4, 3.44, 3.48, 3.52, 3.56, 3.6, 3.64, 3.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("race/title:position")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.24, 1.28, 1.32, 1.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, -1), Vector2(60, -1), Vector2(30, -1), Vector2(10, -1), Vector2(-2, -1), Vector2(0, -1)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("race/title:self_modulate")
+tracks/27/interp = 0
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.36, 1.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 0.823529, 0, 0), Color(1, 0.823529, 0, 1), Color(1, 1, 1, 1), Color(1, 0.823529, 0, 1)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("race/plate:visible")
+tracks/28/interp = 0
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 2.56, 2.68, 2.8, 2.92, 3.04, 3.16, 3.28, 3.4, 3.52, 3.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("race/value:self_modulate")
+tracks/29/interp = 0
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 2.56, 2.68, 2.8, 2.92, 3.04, 3.16, 3.28, 3.4, 3.52, 3.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m5_ready"]
+_data = {
+&"ready": SubResource("anim_m5_ready")
+}
+
+[node name="m5_ready" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("14_mpf_slide")
+editor_description = "mode_5 shot made, shot 4 (hand-made 2026-12-27, idea 5A): the engine order telegraph slams to FLANK (red); cut to our destroyer racing over the scrolling sea with bow wave, wake and speed lines, FLANK SPEED slams in, the ship pulls away out of the picture, the shot value (m5value) blinks below FLANK SPEED (on a black plate that cuts the speed lines). Art: art/m5_telegraph, m5_ship_fx, m5_sea .aseprite (m5_sea = m7f_sea one step darker, so the ship stands out on the panel); the ship is images/m4_destroyer.png. Timing: ReadyAnim, written by build_m5.py, 3.72 s; COMPLETED (sh_mode_5_ready restarts mode_finish) cuts it at 3.5 s."
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="telegraph" type="Node2D" parent="."]
+editor_description = "Shot 1 (0-0.72 s): the telegraph pointer slams from FULL to FLANK (2 px shake), the FLANK window lights red, the bell rings fast."
+
+[node name="face" type="Sprite2D" parent="telegraph"]
+z_index = 10
+texture = ExtResource("1_m5_tg_face")
+centered = false
+
+[node name="win_prev" type="Sprite2D" parent="telegraph"]
+z_index = 20
+self_modulate = Color(0.627451, 0.431373, 0, 1)
+texture = ExtResource("2_m5_tg_win_full")
+centered = false
+
+[node name="win_new" type="Sprite2D" parent="telegraph"]
+visible = false
+z_index = 20
+texture = ExtResource("3_m5_tg_win_flank")
+centered = false
+
+[node name="pointer" type="Sprite2D" parent="telegraph"]
+z_index = 30
+texture = ExtResource("4_m5_tg_pointer_spritesheet")
+centered = false
+hframes = 32
+metadata/no_anim = true
+
+[node name="hub" type="Sprite2D" parent="telegraph"]
+z_index = 40
+texture = ExtResource("5_m5_tg_hub")
+centered = false
+
+[node name="bell" type="Sprite2D" parent="telegraph"]
+z_index = 50
+texture = ExtResource("6_m5_tg_bell")
+centered = false
+
+[node name="ring" type="Sprite2D" parent="telegraph"]
+visible = false
+z_index = 50
+texture = ExtResource("7_m5_tg_ring")
+centered = false
+
+[node name="race" type="Node2D" parent="."]
+visible = false
+editor_description = "Shot 2 (0.72-3.52 s): our destroyer races in over the scrolling sea (bow wave, wake, speed lines), FLANK SPEED slams in, the ship pulls away out of the picture, the shot value blinks below FLANK SPEED."
+
+[node name="sea_a" type="Sprite2D" parent="race"]
+z_index = 10
+texture = ExtResource("8_m5_sea")
+centered = false
+
+[node name="sea_b" type="Sprite2D" parent="race"]
+z_index = 10
+position = Vector2(128, 0)
+texture = ExtResource("8_m5_sea")
+centered = false
+
+[node name="line_0" type="ColorRect" parent="race"]
+z_index = 20
+layout_mode = 0
+offset_left = 0.0
+offset_top = 14.0
+offset_right = 18.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.745098, 0.862745, 0.941176, 1)
+
+[node name="line_1" type="ColorRect" parent="race"]
+z_index = 20
+layout_mode = 0
+offset_left = 0.0
+offset_top = 17.0
+offset_right = 10.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.54902, 0.705882, 0.823529, 1)
+
+[node name="line_2" type="ColorRect" parent="race"]
+z_index = 20
+layout_mode = 0
+offset_left = 0.0
+offset_top = 20.0
+offset_right = 22.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="line_3" type="ColorRect" parent="race"]
+z_index = 20
+layout_mode = 0
+offset_left = 0.0
+offset_top = 23.0
+offset_right = 12.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.54902, 0.705882, 0.823529, 1)
+
+[node name="line_4" type="ColorRect" parent="race"]
+z_index = 20
+layout_mode = 0
+offset_left = 0.0
+offset_top = 16.0
+offset_right = 14.0
+offset_bottom = 17.0
+mouse_filter = 2
+color = Color(0.392157, 0.54902, 0.666667, 1)
+
+[node name="line_5" type="ColorRect" parent="race"]
+z_index = 20
+layout_mode = 0
+offset_left = 0.0
+offset_top = 22.0
+offset_right = 8.0
+offset_bottom = 23.0
+mouse_filter = 2
+color = Color(0.745098, 0.862745, 0.941176, 1)
+
+[node name="line_6" type="ColorRect" parent="race"]
+z_index = 20
+layout_mode = 0
+offset_left = 0.0
+offset_top = 19.0
+offset_right = 16.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.392157, 0.54902, 0.666667, 1)
+
+[node name="line_7" type="ColorRect" parent="race"]
+z_index = 20
+layout_mode = 0
+offset_left = 0.0
+offset_top = 24.0
+offset_right = 6.0
+offset_bottom = 25.0
+mouse_filter = 2
+color = Color(0.54902, 0.705882, 0.823529, 1)
+
+[node name="line_8" type="ColorRect" parent="race"]
+z_index = 20
+layout_mode = 0
+offset_left = 0.0
+offset_top = 12.0
+offset_right = 8.0
+offset_bottom = 13.0
+mouse_filter = 2
+color = Color(0.392157, 0.54902, 0.666667, 1)
+
+[node name="line_9" type="ColorRect" parent="race"]
+z_index = 20
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 10.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.392157, 0.54902, 0.666667, 1)
+
+[node name="ship" type="Node2D" parent="race"]
+editor_description = "Moves with the ship (position keys); the wake and the bow wave are drawn on a 128 x 16 canvas with the ship at x 50 (art/m5_ship_fx.aseprite)."
+
+[node name="wake" type="Sprite2D" parent="race/ship"]
+z_index = 30
+position = Vector2(-50, 0)
+texture = ExtResource("9_m5_wake_spritesheet")
+centered = false
+hframes = 3
+metadata/no_anim = true
+
+[node name="hull" type="Sprite2D" parent="race/ship"]
+z_index = 40
+texture = ExtResource("10_m4_destroyer")
+centered = false
+
+[node name="bow" type="Sprite2D" parent="race/ship"]
+z_index = 45
+position = Vector2(-50, 0)
+texture = ExtResource("11_m5_bow_wave_spritesheet")
+centered = false
+hframes = 3
+metadata/no_anim = true
+
+[node name="title" type="Label" parent="race"]
+z_index = 60
+self_modulate = Color(1, 0.823529, 0, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 128.0
+offset_bottom = 13.0
+text = "FLANK SPEED"
+label_settings = ExtResource("12_font_10_b")
+horizontal_alignment = 1
+
+[node name="plate" type="ColorRect" parent="race"]
+visible = false
+z_index = 55
+layout_mode = 0
+offset_left = 31.0
+offset_top = 14.0
+offset_right = 97.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="value" type="Label" parent="race"]
+z_index = 60
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = 13.0
+offset_right = 128.0
+offset_bottom = 27.0
+text = "(m5value)"
+label_settings = ExtResource("12_font_10_b")
+horizontal_alignment = 1
+script = ExtResource("13_mpf_variable")
+variable_name = "m5value"
+comma_separate = true
+min_digits = 2
+
+[node name="ReadyAnim" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2026-12-27, written by build_m5.py), not touched by the importer or the generator. One discrete key per change at 25 FPS (0.04 s steps), whole-pixel values."
+libraries = {
+&"": SubResource("lib_m5_ready")
+}
+autoplay = "ready"

@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://c0sx5fv26jxkq"
+path="res://.godot/imported/m1_fire_die.gif-195c59e988b017ab1eaab84285eb86fe.tres"
+
+[deps]
+
+source_file="res://images/m1_fire_die.gif"
+dest_files=["res://.godot/imported/m1_fire_die.gif-195c59e988b017ab1eaab84285eb86fe.tres"]
+
+[params]
+
+frames_per_second=30

@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://df3nqy1xr6xdv"
+path="res://.godot/imported/m7_break_fire.gif-edf341781c674971159b8b5568c2c071.tres"
+
+[deps]
+
+source_file="res://images/m7_break_fire.gif"
+dest_files=["res://.godot/imported/m7_break_fire.gif-edf341781c674971159b8b5568c2c071.tres"]
+
+[params]
+
+frames_per_second=30

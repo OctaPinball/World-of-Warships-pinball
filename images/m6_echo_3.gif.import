@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://cb1gkexml8m2v"
+path="res://.godot/imported/m6_echo_3.gif-7de48e870c3d3341fecdd384f619a9af.tres"
+
+[deps]
+
+source_file="res://images/m6_echo_3.gif"
+dest_files=["res://.godot/imported/m6_echo_3.gif-7de48e870c3d3341fecdd384f619a9af.tres"]
+
+[params]
+
+frames_per_second=30

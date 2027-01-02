@@ -28,6 +28,20 @@ event_player:
     - show_m9_normal_value
   player_entry_modification{current_player.m9shotmade == 3}:
     - show_m9_final_value
+  # Shells (2026-12-27, see widget_player): once the status slide and its widgets are there,
+  # place the shells already loaded and flash the new one. Posted from the slide's creation, so
+  # it is queued after the widget plays of the same event (as refresh_m7_widgets in mode_7).
+  slide_mode_9_shot_made_created:
+    - refresh_m9_widgets
+  refresh_m9_widgets{current_player.m9shotmade == 1}:
+    - m9_turret_gun_1_active
+  refresh_m9_widgets{current_player.m9shotmade == 2}:
+    - m9_turret_gun_2_active
+    - m9_turret_gun_1_instant
+  refresh_m9_widgets{current_player.m9shotmade == 3}:
+    - m9_turret_gun_3_active
+    - m9_turret_gun_1_instant
+    - m9_turret_gun_2_instant
 
 variable_player:
   m9calculate:
@@ -101,8 +115,55 @@ variable_player:
 
 
 
+widget_player:
+  # The status picture (2026-12-27, after the m9_load close-up, both in sh_mode_9_shot_made):
+  # the triple turret from above with the roof cut away; each gun's shell + lamp is a widget,
+  # hidden until refresh_m9_widgets starts its animation (m9_turret_gun_N_active: the new shell
+  # flashes three times, _instant: an earlier one, steady; hand-made players in
+  # design/mode_9_shot_made.tscn). Since 2027-01-01 the text is on the picture (short turret
+  # left): LOADED slides in at 0.6 s, the value at 0.72 s.
+  slide_mode_9_shot_made_created:
+    m9_turret_gun_1:
+      slide: mode_9_shot_made
+    m9_turret_gun_2:
+      slide: mode_9_shot_made
+    m9_turret_gun_3:
+      slide: mode_9_shot_made
+  m9_turret_gun_1_active:
+    m9_turret_gun_1:
+      action: animation
+      animation: m9_turret_gun_1_active
+      slide: mode_9_shot_made
+  m9_turret_gun_1_instant:
+    m9_turret_gun_1:
+      action: animation
+      animation: m9_turret_gun_1_instant
+      slide: mode_9_shot_made
+  m9_turret_gun_2_active:
+    m9_turret_gun_2:
+      action: animation
+      animation: m9_turret_gun_2_active
+      slide: mode_9_shot_made
+  m9_turret_gun_2_instant:
+    m9_turret_gun_2:
+      action: animation
+      animation: m9_turret_gun_2_instant
+      slide: mode_9_shot_made
+  m9_turret_gun_3_active:
+    m9_turret_gun_3:
+      action: animation
+      animation: m9_turret_gun_3_active
+      slide: mode_9_shot_made
+
 show_player:
+  # shots 1-3 (m9calculate): the load, sh_mode_9_shot_made (m9_load close-up, then the turret
+  # status picture). The 4th, citadel shot (m9calculatefinal): the finale sh_mode_9_final
+  # (2027-01-01, 5.92 s; COMPLETED waits for the 6 s mode_finish_long timer, mode_manager.yaml).
   m9calculate:
     sh_mode_9_shot_made:
+      loops: 0
+      priority: 400
+  m9calculatefinal:
+    sh_mode_9_final:
       loops: 0
       priority: 400

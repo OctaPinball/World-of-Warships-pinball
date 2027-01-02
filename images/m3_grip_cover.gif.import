@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://bxvgbecx2dvto"
+path="res://.godot/imported/m3_grip_cover.gif-39cfd1858f2f1da8cd9b49c5e088b0f8.tres"
+
+[deps]
+
+source_file="res://images/m3_grip_cover.gif"
+dest_files=["res://.godot/imported/m3_grip_cover.gif-39cfd1858f2f1da8cd9b49c5e088b0f8.tres"]
+
+[params]
+
+frames_per_second=30

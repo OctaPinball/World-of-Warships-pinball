@@ -1,0 +1,11 @@
+#show_version=6
+# mode_3 (FIGHTER) shot made, shot 2 of 4: m3_chase (design/m3_chase.tscn, one 3.0 s animation): the pilot close-up, the bomber
+# formation slides into his goggle lenses, he shoves the stick forward and the horizon tilts; hard cut: the
+# dive onto the formation low over a parallax sea; ATTACK DIVE and the blinking value.
+# The four mode_3 shots tell one short film (shot made storyboard, 2026-12-27); each part also reads
+# on its own. Played by modes/mode_3/config/mode_3.yaml on player_m3shotmade == 2.
+- time: 0
+  slides:
+    m3_chase:
+      action: play
+- time: "+3.0"

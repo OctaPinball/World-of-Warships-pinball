@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://bfbjgwabvq6h2"
+path="res://.godot/imported/m2_flak.gif-38055efea9ca99e655c10d7e493b8381.tres"
+
+[deps]
+
+source_file="res://images/m2_flak.gif"
+dest_files=["res://.godot/imported/m2_flak.gif-38055efea9ca99e655c10d7e493b8381.tres"]
+
+[params]
+
+frames_per_second=30

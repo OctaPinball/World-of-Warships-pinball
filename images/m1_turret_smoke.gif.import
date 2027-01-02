@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://ddwdcjobrr7v2"
+path="res://.godot/imported/m1_turret_smoke.gif-acbbea53ac06157b58503fecbb59e595.tres"
+
+[deps]
+
+source_file="res://images/m1_turret_smoke.gif"
+dest_files=["res://.godot/imported/m1_turret_smoke.gif-acbbea53ac06157b58503fecbb59e595.tres"]
+
+[params]
+
+frames_per_second=30

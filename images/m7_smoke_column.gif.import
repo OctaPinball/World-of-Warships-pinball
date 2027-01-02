@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://6th3yx3e6me2"
+path="res://.godot/imported/m7_smoke_column.gif-068000ad8b6c52ee9f692e17b66e0163.tres"
+
+[deps]
+
+source_file="res://images/m7_smoke_column.gif"
+dest_files=["res://.godot/imported/m7_smoke_column.gif-068000ad8b6c52ee9f692e17b66e0163.tres"]
+
+[params]
+
+frames_per_second=30

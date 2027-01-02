@@ -1,0 +1,11 @@
+#show_version=6
+# mode_3 (FIGHTER) shot made, shot 1 of 4: m3_takeoff (design/m3_takeoff.tscn, one 3.0 s animation): close-up of our cruiser's
+# catapult, the alarm lamp blinks, the fighter shoots off the rail; wide: it dips toward the sea and climbs
+# away, bomber dots on the horizon; FIGHTER UP and the blinking value.
+# The four mode_3 shots tell one short film (shot made storyboard, 2026-12-27); each part also reads
+# on its own. Played by modes/mode_3/config/mode_3.yaml on player_m3shotmade == 1.
+- time: 0
+  slides:
+    m3_takeoff:
+      action: play
+- time: "+3.0"

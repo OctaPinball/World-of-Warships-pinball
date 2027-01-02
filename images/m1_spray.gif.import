@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://b82xjgsbfslnp"
+path="res://.godot/imported/m1_spray.gif-7ac57a65449e3d9f82b3c948a476cdf4.tres"
+
+[deps]
+
+source_file="res://images/m1_spray.gif"
+dest_files=["res://.godot/imported/m1_spray.gif-7ac57a65449e3d9f82b3c948a476cdf4.tres"]
+
+[params]
+
+frames_per_second=30

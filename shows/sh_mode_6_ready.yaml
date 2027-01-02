@@ -1,0 +1,20 @@
+#show_version=6
+# mode_6 shot made, shot 4 (2026-12-27, idea 6A v3): m6_ready (design/m6_ready.tscn, one 3.5 s
+# animation): the 4th ping slows down on the scope, cut on the 4th contact; underwater the sonar
+# wave reveals the submarine and its torpedoes, their outlines blink red with the shot value.
+#
+# Timing (as sh_mode_8_spotted): the 4th shot makes modeshotremaining 0, and mode_manager.yaml
+# restarts the shared mode_finish timer (2 s, mode_timer.yaml); its end posts mode_completed,
+# which plays the COMPLETED show and stops mode_6 (that also clears m6_ready). 2 s would cut into
+# this 3.5 s scene, so this show restarts the same timer 1.5 s in: it ends 3.5 s after the shot,
+# as the scene ends. The shared timer itself is unchanged.
+# The last step is later than 3.5 s on purpose: the mode stop removes the slide in the same
+# moment the COMPLETED show starts, so the show's own end cannot uncover the slide below first.
+- time: 0
+  slides:
+    m6_ready:
+      action: play
+- time: "+1.5"
+  events:
+    - mode_finish_timer_restart
+- time: "+3.0"

@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://beuii30nhr40q"
+path="res://.godot/imported/m1_engine_bg.gif-a27d26aadbd4686cd56f59ce27712d2f.tres"
+
+[deps]
+
+source_file="res://images/m1_engine_bg.gif"
+dest_files=["res://.godot/imported/m1_engine_bg.gif-a27d26aadbd4686cd56f59ce27712d2f.tres"]
+
+[params]
+
+frames_per_second=30

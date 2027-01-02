@@ -8,13 +8,38 @@ event_player:
   ball_will_end{device.state_machines.global_state.state == "mode"}:
     - end_mode
     - enable_mode_total
-  player_modeshotremaining{value == 0}:
+  player_modeshotremaining{value == 0 and current_player.m7_active != 1 and current_player.m1_active != 1 and current_player.m9_active != 1}:
     - mode_finish_timer_restart
     - total_mode_timer_reset
     - total_mode_timer_stop
     - mode_state_machine_reset
     - disable_mode_shots
+  # mode_7 (2026-12-27): the last shot plays the 5.5 s finale (sh_mode_7_final), so COMPLETED
+  # waits for the 6 s mode_finish_long timer instead of the 2 s one, or it would cut in.
+  player_modeshotremaining{value == 0 and current_player.m7_active == 1}:
+    - mode_finish_long_timer_restart
+    - total_mode_timer_reset
+    - total_mode_timer_stop
+    - mode_state_machine_reset
+    - disable_mode_shots
+  # mode_1 (2027-01-01): the last shot plays the 8 s finale (sh_mode_1_final), so it waits for its
+  # own 8 s mode_finish_m1 timer.
+  player_modeshotremaining{value == 0 and current_player.m1_active == 1}:
+    - mode_finish_m1_timer_restart
+    - total_mode_timer_reset
+    - total_mode_timer_stop
+    - mode_state_machine_reset
+    - disable_mode_shots
+  # mode_9 (2027-01-01): the citadel shot plays the 5.92 s finale (sh_mode_9_final), the same way.
+  player_modeshotremaining{value == 0 and current_player.m9_active == 1}:
+    - mode_finish_long_timer_restart
+    - total_mode_timer_reset
+    - total_mode_timer_stop
+    - mode_state_machine_reset
+    - disable_mode_shots
   timer_mode_finish_complete: mode_completed
+  timer_mode_finish_long_complete: mode_completed
+  timer_mode_finish_m1_complete: mode_completed
   timer_mode_overtime_complete: end_mode
   end_mode{current_player.m1_active == 1}:
     - end_mode_1

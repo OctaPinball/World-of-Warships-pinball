@@ -1,23 +1,28 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_jpeq0"]
-[ext_resource type="Texture2D" path="res://images/match_ship.png" id="2_23tlh"]
-[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="3_teyg7"]
-[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_0rl8f"]
-[ext_resource type="LabelSettings" path="res://fonts/font_8_m.tres" id="5_3vick"]
-[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="6_er3v7"]
-[ext_resource type="Texture2D" path="res://images/aa_1_spritesheet.png" id="7_klarp"]
-[ext_resource type="Texture2D" path="res://images/aa_2_spritesheet.png" id="8_2j8qb"]
-[ext_resource type="Texture2D" path="res://images/aa_3_spritesheet.png" id="9_3coeb"]
-[ext_resource type="Texture2D" path="res://images/aa_4_spritesheet.png" id="10_ep72b"]
+[ext_resource type="Script" path="res://scripts/m2_air_defense.gd" id="1_m2_air_defense"]
+[ext_resource type="Texture2D" path="res://images/m2_sky_dusk.png" id="2_m2_sky_dusk"]
+[ext_resource type="Texture2D" path="res://images/m2_sky_moon.png" id="3_m2_sky_moon"]
+[ext_resource type="Texture2D" path="res://images/m2_sky_night.png" id="4_m2_sky_night"]
+[ext_resource type="Texture2D" path="res://images/m2_sky_fire.png" id="5_m2_sky_fire"]
+[ext_resource type="Texture2D" path="res://images/m2_sea_dusk.png" id="6_m2_sea_dusk"]
+[ext_resource type="Texture2D" path="res://images/m2_sea_moon.png" id="7_m2_sea_moon"]
+[ext_resource type="Texture2D" path="res://images/m2_sea_night.png" id="8_m2_sea_night"]
+[ext_resource type="Texture2D" path="res://images/m2_sea_fire.png" id="9_m2_sea_fire"]
+[ext_resource type="Texture2D" path="res://images/m2_ship.png" id="10_m2_ship"]
+[ext_resource type="LabelSettings" path="res://fonts/font_5px.tres" id="11_font_5px"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="12_mpf_variable"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="13_font_10_b"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="14_mpf_slide"]
+
 
 [node name="mode_2_shot_made_slide" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 128.0
 offset_bottom = 32.0
-script = ExtResource("1_jpeq0")
-metadata/mpf_source = "modes/mode_2/config/mode_2.yaml"
+script = ExtResource("14_mpf_slide")
+editor_description = "mode_2 (DEF. AA) shot made, variant A (2026-12-28, storyboard): hand-made, not touched by the importer. Everything is in the scripted widget m2_air_defense, played by mode_2.yaml on add_aa_slide."
 
 [node name="background" type="ColorRect" parent="."]
 layout_mode = 0
@@ -26,104 +31,412 @@ offset_bottom = 32.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="match_ship" type="Sprite2D" parent="."]
-position = Vector2(27, 20)
-texture = ExtResource("2_23tlh")
-centered = false
-metadata/mpf_source = "modes/mode_2/config/mode_2.yaml: mode_2_shot_made_slide #1"
+[node name="m2_air_defense" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+script = ExtResource("1_m2_air_defense")
+editor_description = "Scripted widget (scripts/m2_air_defense.gd): the formation, the shots, the falls, the wave change. It follows m2shotmade; see the script header."
+metadata/layout_aware = true
+metadata/no_anim = true
 
-[node name="Label" type="Label" parent="."]
+[node name="sky_dusk" type="Sprite2D" parent="m2_air_defense"]
+texture = ExtResource("2_m2_sky_dusk")
+centered = false
+
+[node name="sky_moon" type="Sprite2D" parent="m2_air_defense"]
+visible = false
+texture = ExtResource("3_m2_sky_moon")
+centered = false
+
+[node name="sky_night" type="Sprite2D" parent="m2_air_defense"]
+visible = false
+texture = ExtResource("4_m2_sky_night")
+centered = false
+
+[node name="sky_fire" type="Sprite2D" parent="m2_air_defense"]
+visible = false
+texture = ExtResource("5_m2_sky_fire")
+centered = false
+
+[node name="beams_layer" type="Node2D" parent="m2_air_defense"]
+
+[node name="flak_layer" type="Node2D" parent="m2_air_defense"]
+
+[node name="trail_layer" type="Node2D" parent="m2_air_defense"]
+
+[node name="planes_layer" type="Node2D" parent="m2_air_defense"]
+
+[node name="sea_dusk" type="Sprite2D" parent="m2_air_defense"]
+texture_repeat = 2
+texture = ExtResource("6_m2_sea_dusk")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 32)
+
+[node name="sea_moon" type="Sprite2D" parent="m2_air_defense"]
+visible = false
+texture_repeat = 2
+texture = ExtResource("7_m2_sea_moon")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 32)
+
+[node name="sea_night" type="Sprite2D" parent="m2_air_defense"]
+visible = false
+texture_repeat = 2
+texture = ExtResource("8_m2_sea_night")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 32)
+
+[node name="sea_fire" type="Sprite2D" parent="m2_air_defense"]
+visible = false
+texture_repeat = 2
+texture = ExtResource("9_m2_sea_fire")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 32)
+
+[node name="sea_fx_layer" type="Node2D" parent="m2_air_defense"]
+
+[node name="splash_layer" type="Node2D" parent="m2_air_defense"]
+
+[node name="ship" type="Sprite2D" parent="m2_air_defense"]
+texture = ExtResource("10_m2_ship")
+centered = false
+
+[node name="fx_layer" type="Node2D" parent="m2_air_defense"]
+
+[node name="wave" type="Node2D" parent="m2_air_defense"]
+
+[node name="wave_shadow_1" type="Label" parent="m2_air_defense/wave"]
+self_modulate = Color(0, 0, 0, 1)
 layout_mode = 0
-offset_left = -130.0
-offset_top = 8.0
+offset_left = 79.0
+offset_top = 16.0
 offset_right = 126.0
-offset_bottom = 72.0
-grow_horizontal = 0
-text = "(m2shotremaining) MORE"
-label_settings = ExtResource("3_teyg7")
+offset_bottom = 24.0
+text = "WAVE 1/4"
+label_settings = ExtResource("11_font_5px")
 horizontal_alignment = 2
-script = ExtResource("4_0rl8f")
-variable_name = "m2shotremaining"
-template_string = "%s MORE"
-metadata/mpf_ink_shift = -3.0
-metadata/mpf_source = "modes/mode_2/config/mode_2.yaml: mode_2_shot_made_slide #2"
 
-[node name="Label_2" type="Label" parent="."]
+[node name="wave_shadow_2" type="Label" parent="m2_air_defense/wave"]
+self_modulate = Color(0, 0, 0, 1)
 layout_mode = 0
-offset_left = -130.0
-offset_right = 126.0
-offset_bottom = 64.0
-grow_horizontal = 0
-text = "DEF. AA"
-label_settings = ExtResource("5_3vick")
+offset_left = 80.0
+offset_top = 16.0
+offset_right = 127.0
+offset_bottom = 24.0
+text = "WAVE 1/4"
+label_settings = ExtResource("11_font_5px")
 horizontal_alignment = 2
-metadata/mpf_ink_shift = -2.0
-metadata/mpf_source = "modes/mode_2/config/mode_2.yaml: mode_2_shot_made_slide #3"
 
-[node name="aa_fire_1" type="Control" parent="."]
-anchors_preset = 0
+[node name="wave_shadow_3" type="Label" parent="m2_air_defense/wave"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 81.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 24.0
+text = "WAVE 1/4"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+
+[node name="wave_shadow_4" type="Label" parent="m2_air_defense/wave"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 79.0
+offset_top = 17.0
+offset_right = 126.0
+offset_bottom = 25.0
+text = "WAVE 1/4"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+
+[node name="wave_shadow_5" type="Label" parent="m2_air_defense/wave"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 81.0
+offset_top = 17.0
+offset_right = 128.0
+offset_bottom = 25.0
+text = "WAVE 1/4"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+
+[node name="wave_shadow_6" type="Label" parent="m2_air_defense/wave"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 79.0
+offset_top = 18.0
+offset_right = 126.0
+offset_bottom = 26.0
+text = "WAVE 1/4"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+
+[node name="wave_shadow_7" type="Label" parent="m2_air_defense/wave"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 80.0
+offset_top = 18.0
+offset_right = 127.0
+offset_bottom = 26.0
+text = "WAVE 1/4"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+
+[node name="wave_shadow_8" type="Label" parent="m2_air_defense/wave"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 81.0
+offset_top = 18.0
+offset_right = 128.0
+offset_bottom = 26.0
+text = "WAVE 1/4"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+
+[node name="wave_text" type="Label" parent="m2_air_defense/wave"]
+self_modulate = Color(1, 0.6667, 0, 1)
+layout_mode = 0
+offset_left = 80.0
+offset_top = 17.0
+offset_right = 127.0
+offset_bottom = 25.0
+text = "WAVE 1/4"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+
+[node name="value" type="Node2D" parent="m2_air_defense"]
+modulate = Color(1, 1, 1, 0)
+
+[node name="value_shadow_1" type="Label" parent="m2_air_defense/value"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 77.0
+offset_top = 22.0
+offset_right = 126.0
+offset_bottom = 30.0
+text = "(m2value)"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+script = ExtResource("12_mpf_variable")
+variable_name = "m2value"
+comma_separate = true
+
+[node name="value_shadow_2" type="Label" parent="m2_air_defense/value"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 78.0
+offset_top = 22.0
+offset_right = 127.0
+offset_bottom = 30.0
+text = "(m2value)"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+script = ExtResource("12_mpf_variable")
+variable_name = "m2value"
+comma_separate = true
+
+[node name="value_shadow_3" type="Label" parent="m2_air_defense/value"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 79.0
+offset_top = 22.0
+offset_right = 128.0
+offset_bottom = 30.0
+text = "(m2value)"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+script = ExtResource("12_mpf_variable")
+variable_name = "m2value"
+comma_separate = true
+
+[node name="value_shadow_4" type="Label" parent="m2_air_defense/value"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 77.0
+offset_top = 23.0
+offset_right = 126.0
+offset_bottom = 31.0
+text = "(m2value)"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+script = ExtResource("12_mpf_variable")
+variable_name = "m2value"
+comma_separate = true
+
+[node name="value_shadow_5" type="Label" parent="m2_air_defense/value"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 79.0
+offset_top = 23.0
+offset_right = 128.0
+offset_bottom = 31.0
+text = "(m2value)"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+script = ExtResource("12_mpf_variable")
+variable_name = "m2value"
+comma_separate = true
+
+[node name="value_shadow_6" type="Label" parent="m2_air_defense/value"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 77.0
+offset_top = 24.0
+offset_right = 126.0
+offset_bottom = 32.0
+text = "(m2value)"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+script = ExtResource("12_mpf_variable")
+variable_name = "m2value"
+comma_separate = true
+
+[node name="value_shadow_7" type="Label" parent="m2_air_defense/value"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 78.0
+offset_top = 24.0
+offset_right = 127.0
+offset_bottom = 32.0
+text = "(m2value)"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+script = ExtResource("12_mpf_variable")
+variable_name = "m2value"
+comma_separate = true
+
+[node name="value_shadow_8" type="Label" parent="m2_air_defense/value"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 79.0
+offset_top = 24.0
 offset_right = 128.0
 offset_bottom = 32.0
-script = ExtResource("6_er3v7")
-metadata/mpf_source = "modes/mode_2/config/mode_2.yaml"
-metadata/anim_loop = false
-metadata/anim_autoplay = true
-metadata/mpf_expire = "0.9s"
+text = "(m2value)"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+script = ExtResource("12_mpf_variable")
+variable_name = "m2value"
+comma_separate = true
 
-[node name="aa_1" type="Sprite2D" parent="aa_fire_1"]
-z_index = 50
-texture = ExtResource("7_klarp")
-centered = false
-hframes = 9
-metadata/mpf_source = "modes/mode_2/config/mode_2.yaml: aa_fire_1 #1"
+[node name="value_text" type="Label" parent="m2_air_defense/value"]
+self_modulate = Color(1, 1, 1, 1)
+layout_mode = 0
+offset_left = 78.0
+offset_top = 23.0
+offset_right = 127.0
+offset_bottom = 31.0
+text = "(m2value)"
+label_settings = ExtResource("11_font_5px")
+horizontal_alignment = 2
+script = ExtResource("12_mpf_variable")
+variable_name = "m2value"
+comma_separate = true
 
-[node name="aa_fire_2" type="Control" parent="."]
-anchors_preset = 0
+[node name="banner" type="Node2D" parent="m2_air_defense"]
+modulate = Color(1, 1, 1, 0)
+
+[node name="banner_shadow_1" type="Label" parent="m2_air_defense/banner"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = -1.0
+offset_top = -2.0
+offset_right = 127.0
+offset_bottom = 12.0
+text = "WAVE 1/4 DOWN"
+label_settings = ExtResource("13_font_10_b")
+horizontal_alignment = 1
+
+[node name="banner_shadow_2" type="Label" parent="m2_air_defense/banner"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 0.0
+offset_top = -2.0
 offset_right = 128.0
-offset_bottom = 32.0
-script = ExtResource("6_er3v7")
-metadata/mpf_source = "modes/mode_2/config/mode_2.yaml"
-metadata/anim_loop = false
-metadata/anim_autoplay = true
-metadata/mpf_expire = "1.2s"
+offset_bottom = 12.0
+text = "WAVE 1/4 DOWN"
+label_settings = ExtResource("13_font_10_b")
+horizontal_alignment = 1
 
-[node name="aa_2" type="Sprite2D" parent="aa_fire_2"]
-z_index = 50
-texture = ExtResource("8_2j8qb")
-centered = false
-hframes = 12
-metadata/mpf_source = "modes/mode_2/config/mode_2.yaml: aa_fire_2 #1"
+[node name="banner_shadow_3" type="Label" parent="m2_air_defense/banner"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 1.0
+offset_top = -2.0
+offset_right = 129.0
+offset_bottom = 12.0
+text = "WAVE 1/4 DOWN"
+label_settings = ExtResource("13_font_10_b")
+horizontal_alignment = 1
 
-[node name="aa_fire_3" type="Control" parent="."]
-anchors_preset = 0
+[node name="banner_shadow_4" type="Label" parent="m2_air_defense/banner"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 127.0
+offset_bottom = 13.0
+text = "WAVE 1/4 DOWN"
+label_settings = ExtResource("13_font_10_b")
+horizontal_alignment = 1
+
+[node name="banner_shadow_5" type="Label" parent="m2_air_defense/banner"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 129.0
+offset_bottom = 13.0
+text = "WAVE 1/4 DOWN"
+label_settings = ExtResource("13_font_10_b")
+horizontal_alignment = 1
+
+[node name="banner_shadow_6" type="Label" parent="m2_air_defense/banner"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = -1.0
+offset_top = 0.0
+offset_right = 127.0
+offset_bottom = 14.0
+text = "WAVE 1/4 DOWN"
+label_settings = ExtResource("13_font_10_b")
+horizontal_alignment = 1
+
+[node name="banner_shadow_7" type="Label" parent="m2_air_defense/banner"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
 offset_right = 128.0
-offset_bottom = 32.0
-script = ExtResource("6_er3v7")
-metadata/mpf_source = "modes/mode_2/config/mode_2.yaml"
-metadata/anim_loop = false
-metadata/anim_autoplay = true
-metadata/mpf_expire = "1.3s"
+offset_bottom = 14.0
+text = "WAVE 1/4 DOWN"
+label_settings = ExtResource("13_font_10_b")
+horizontal_alignment = 1
 
-[node name="aa_3" type="Sprite2D" parent="aa_fire_3"]
-z_index = 50
-texture = ExtResource("9_3coeb")
-centered = false
-hframes = 13
-metadata/mpf_source = "modes/mode_2/config/mode_2.yaml: aa_fire_3 #1"
+[node name="banner_shadow_8" type="Label" parent="m2_air_defense/banner"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 0.0
+offset_right = 129.0
+offset_bottom = 14.0
+text = "WAVE 1/4 DOWN"
+label_settings = ExtResource("13_font_10_b")
+horizontal_alignment = 1
 
-[node name="aa_fire_4" type="Control" parent="."]
-anchors_preset = 0
+[node name="banner_text" type="Label" parent="m2_air_defense/banner"]
+self_modulate = Color(1, 0.8235, 0, 1)
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
 offset_right = 128.0
-offset_bottom = 32.0
-script = ExtResource("6_er3v7")
-metadata/mpf_source = "modes/mode_2/config/mode_2.yaml"
-metadata/anim_loop = false
-metadata/anim_autoplay = true
-metadata/mpf_expire = "1.2s"
-
-[node name="aa_4" type="Sprite2D" parent="aa_fire_4"]
-z_index = 50
-texture = ExtResource("10_ep72b")
-centered = false
-hframes = 12
-metadata/mpf_source = "modes/mode_2/config/mode_2.yaml: aa_fire_4 #1"
+offset_bottom = 13.0
+text = "WAVE 1/4 DOWN"
+label_settings = ExtResource("13_font_10_b")
+horizontal_alignment = 1

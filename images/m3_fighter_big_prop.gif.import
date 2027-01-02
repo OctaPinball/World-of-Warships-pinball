@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://c6ftth8k32gc5"
+path="res://.godot/imported/m3_fighter_big_prop.gif-a5411a2e2f15a0a01dec333dd0fddd80.tres"
+
+[deps]
+
+source_file="res://images/m3_fighter_big_prop.gif"
+dest_files=["res://.godot/imported/m3_fighter_big_prop.gif-a5411a2e2f15a0a01dec333dd0fddd80.tres"]
+
+[params]
+
+frames_per_second=30

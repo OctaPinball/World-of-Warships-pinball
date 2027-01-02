@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://coddepog36yoy"
+path="res://.godot/imported/m1_weld_seam.gif-16a0deb16ff55562d51727124818f874.tres"
+
+[deps]
+
+source_file="res://images/m1_weld_seam.gif"
+dest_files=["res://.godot/imported/m1_weld_seam.gif-16a0deb16ff55562d51727124818f874.tres"]
+
+[params]
+
+frames_per_second=30

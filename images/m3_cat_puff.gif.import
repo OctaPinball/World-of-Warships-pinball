@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://bt1c63mi2jah1"
+path="res://.godot/imported/m3_cat_puff.gif-a4677973dd041f9081c8e7ea9a49f331.tres"
+
+[deps]
+
+source_file="res://images/m3_cat_puff.gif"
+dest_files=["res://.godot/imported/m3_cat_puff.gif-a4677973dd041f9081c8e7ea9a49f331.tres"]
+
+[params]
+
+frames_per_second=30

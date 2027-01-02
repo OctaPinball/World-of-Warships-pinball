@@ -1,4 +1,19 @@
 #show_version=6
+# mode_9 shot made, shots 1-3 (2026-12-27): first the shell load close-up m9_load
+# (design/m9_load.tscn, 2.56 s, slowed down 2027-01-01 from 1.44 s: the gun breech in section; the chain rammer rams the shell from
+# the loading tray into the chamber, runs back, the two powder bags drop onto the tray and are
+# rammed in behind it, the sliding block rises, slams home and locks, the lamp lights), then the status picture
+# mode_9_shot_made (the turret from above, the loaded shells in their chambers, the new one
+# flashing; since 2027-01-01 LOADED and the value on the same picture, at 0.6 / 0.72 s; 2.0 s). 4.6 s in all. The
+# hand-over is ONE step, play first, then remove (docs/gmc-slide-stacking.md section 6).
 - time: 0
-#TODO
-- time: "+3.1"
+  slides:
+    m9_load:
+      action: play
+- time: "+2.6"
+  slides:
+    mode_9_shot_made:
+      action: play
+    m9_load:
+      action: remove
+- time: "+2.0"

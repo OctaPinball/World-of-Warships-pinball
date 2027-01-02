@@ -1,0 +1,487 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://images/m3_pilot_horizon_spritesheet.png" id="1_m3_pilot_horizon_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m3_pilot_canopy.png" id="2_m3_pilot_canopy"]
+[ext_resource type="Texture2D" path="res://images/m3_pilot.png" id="3_m3_pilot"]
+[ext_resource type="Texture2D" path="res://images/m3_pilot_down.png" id="4_m3_pilot_down"]
+[ext_resource type="Texture2D" path="res://images/m3_stick_spritesheet.png" id="5_m3_stick_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m3_goggles.png" id="6_m3_goggles"]
+[ext_resource type="Texture2D" path="res://images/m3_goggles_reflect_spritesheet.png" id="7_m3_goggles_reflect_spritesheet"]
+[ext_resource type="Texture2D" path="res://images/m7f_sea.png" id="8_m7f_sea"]
+[ext_resource type="Texture2D" path="res://images/m3_bomber.png" id="9_m3_bomber"]
+[ext_resource type="Texture2D" path="res://images/m3_fighter_spritesheet.png" id="10_m3_fighter_spritesheet"]
+[ext_resource type="LabelSettings" path="res://fonts/font_10_b.tres" id="11_font_10_b"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="12_mpf_variable"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="13_mpf_slide"]
+
+[sub_resource type="Animation" id="anim_m3_chase"]
+length = 3.00
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pilot:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.84, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("pilot:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.92, 0.96, 1, 1.04),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, 0), Vector2(0, 0), Vector2(1, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("pilot/horizon:frame")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.88, 0.92, 0.96, 1, 1.04, 1.08),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("pilot/ahead:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.24),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("pilot/down:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.24),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("pilot/down:position")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.92),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(1, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("pilot/stick:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("pilot/stick:frame")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.88, 0.92, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("goggles:visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.84),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("goggles/reflect:frame")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("dive:visible")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("dive/sea0_a:position")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 29), Vector2(-1, 29), Vector2(-2, 29), Vector2(-3, 29), Vector2(-4, 29), Vector2(-5, 29), Vector2(-6, 29), Vector2(-7, 29), Vector2(-8, 29), Vector2(-9, 29), Vector2(-10, 29), Vector2(-11, 29), Vector2(-12, 29), Vector2(-13, 29), Vector2(-14, 29), Vector2(-15, 29), Vector2(-16, 29), Vector2(-17, 29), Vector2(-18, 29), Vector2(-19, 29), Vector2(-20, 29), Vector2(-21, 29), Vector2(-22, 29), Vector2(-23, 29), Vector2(-24, 29), Vector2(-25, 29), Vector2(-26, 29), Vector2(-27, 29), Vector2(-28, 29), Vector2(-29, 29), Vector2(-30, 29), Vector2(-31, 29), Vector2(-32, 29), Vector2(-33, 29), Vector2(-34, 29), Vector2(-35, 29), Vector2(-36, 29), Vector2(-37, 29), Vector2(-38, 29), Vector2(-39, 29), Vector2(-40, 29), Vector2(-41, 29), Vector2(-42, 29), Vector2(-43, 29), Vector2(-44, 29), Vector2(-45, 29), Vector2(-46, 29), Vector2(-47, 29), Vector2(-48, 29), Vector2(-49, 29), Vector2(-50, 29), Vector2(-51, 29), Vector2(-52, 29), Vector2(-53, 29), Vector2(-54, 29), Vector2(-55, 29), Vector2(-56, 29), Vector2(-57, 29), Vector2(-58, 29), Vector2(-59, 29), Vector2(-60, 29), Vector2(-61, 29), Vector2(-62, 29), Vector2(-63, 29), Vector2(-64, 29), Vector2(-65, 29), Vector2(-66, 29), Vector2(-67, 29), Vector2(-68, 29), Vector2(-69, 29), Vector2(-70, 29), Vector2(-71, 29), Vector2(-72, 29), Vector2(-73, 29), Vector2(-74, 29)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("dive/sea0_b:position")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(128, 29), Vector2(127, 29), Vector2(126, 29), Vector2(125, 29), Vector2(124, 29), Vector2(123, 29), Vector2(122, 29), Vector2(121, 29), Vector2(120, 29), Vector2(119, 29), Vector2(118, 29), Vector2(117, 29), Vector2(116, 29), Vector2(115, 29), Vector2(114, 29), Vector2(113, 29), Vector2(112, 29), Vector2(111, 29), Vector2(110, 29), Vector2(109, 29), Vector2(108, 29), Vector2(107, 29), Vector2(106, 29), Vector2(105, 29), Vector2(104, 29), Vector2(103, 29), Vector2(102, 29), Vector2(101, 29), Vector2(100, 29), Vector2(99, 29), Vector2(98, 29), Vector2(97, 29), Vector2(96, 29), Vector2(95, 29), Vector2(94, 29), Vector2(93, 29), Vector2(92, 29), Vector2(91, 29), Vector2(90, 29), Vector2(89, 29), Vector2(88, 29), Vector2(87, 29), Vector2(86, 29), Vector2(85, 29), Vector2(84, 29), Vector2(83, 29), Vector2(82, 29), Vector2(81, 29), Vector2(80, 29), Vector2(79, 29), Vector2(78, 29), Vector2(77, 29), Vector2(76, 29), Vector2(75, 29), Vector2(74, 29), Vector2(73, 29), Vector2(72, 29), Vector2(71, 29), Vector2(70, 29), Vector2(69, 29), Vector2(68, 29), Vector2(67, 29), Vector2(66, 29), Vector2(65, 29), Vector2(64, 29), Vector2(63, 29), Vector2(62, 29), Vector2(61, 29), Vector2(60, 29), Vector2(59, 29), Vector2(58, 29), Vector2(57, 29), Vector2(56, 29), Vector2(55, 29), Vector2(54, 29)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("dive/sea1_a:position")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 30), Vector2(-2, 30), Vector2(-4, 30), Vector2(-6, 30), Vector2(-8, 30), Vector2(-10, 30), Vector2(-12, 30), Vector2(-14, 30), Vector2(-16, 30), Vector2(-18, 30), Vector2(-20, 30), Vector2(-22, 30), Vector2(-24, 30), Vector2(-26, 30), Vector2(-28, 30), Vector2(-30, 30), Vector2(-32, 30), Vector2(-34, 30), Vector2(-36, 30), Vector2(-38, 30), Vector2(-40, 30), Vector2(-42, 30), Vector2(-44, 30), Vector2(-46, 30), Vector2(-48, 30), Vector2(-50, 30), Vector2(-52, 30), Vector2(-54, 30), Vector2(-56, 30), Vector2(-58, 30), Vector2(-60, 30), Vector2(-62, 30), Vector2(-64, 30), Vector2(-66, 30), Vector2(-68, 30), Vector2(-70, 30), Vector2(-72, 30), Vector2(-74, 30), Vector2(-76, 30), Vector2(-78, 30), Vector2(-80, 30), Vector2(-82, 30), Vector2(-84, 30), Vector2(-86, 30), Vector2(-88, 30), Vector2(-90, 30), Vector2(-92, 30), Vector2(-94, 30), Vector2(-96, 30), Vector2(-98, 30), Vector2(-100, 30), Vector2(-102, 30), Vector2(-104, 30), Vector2(-106, 30), Vector2(-108, 30), Vector2(-110, 30), Vector2(-112, 30), Vector2(-114, 30), Vector2(-116, 30), Vector2(-118, 30), Vector2(-120, 30), Vector2(-122, 30), Vector2(-124, 30), Vector2(-126, 30), Vector2(0, 30), Vector2(-2, 30), Vector2(-4, 30), Vector2(-6, 30), Vector2(-8, 30), Vector2(-10, 30), Vector2(-12, 30), Vector2(-14, 30), Vector2(-16, 30), Vector2(-18, 30), Vector2(-20, 30)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("dive/sea1_b:position")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(128, 30), Vector2(126, 30), Vector2(124, 30), Vector2(122, 30), Vector2(120, 30), Vector2(118, 30), Vector2(116, 30), Vector2(114, 30), Vector2(112, 30), Vector2(110, 30), Vector2(108, 30), Vector2(106, 30), Vector2(104, 30), Vector2(102, 30), Vector2(100, 30), Vector2(98, 30), Vector2(96, 30), Vector2(94, 30), Vector2(92, 30), Vector2(90, 30), Vector2(88, 30), Vector2(86, 30), Vector2(84, 30), Vector2(82, 30), Vector2(80, 30), Vector2(78, 30), Vector2(76, 30), Vector2(74, 30), Vector2(72, 30), Vector2(70, 30), Vector2(68, 30), Vector2(66, 30), Vector2(64, 30), Vector2(62, 30), Vector2(60, 30), Vector2(58, 30), Vector2(56, 30), Vector2(54, 30), Vector2(52, 30), Vector2(50, 30), Vector2(48, 30), Vector2(46, 30), Vector2(44, 30), Vector2(42, 30), Vector2(40, 30), Vector2(38, 30), Vector2(36, 30), Vector2(34, 30), Vector2(32, 30), Vector2(30, 30), Vector2(28, 30), Vector2(26, 30), Vector2(24, 30), Vector2(22, 30), Vector2(20, 30), Vector2(18, 30), Vector2(16, 30), Vector2(14, 30), Vector2(12, 30), Vector2(10, 30), Vector2(8, 30), Vector2(6, 30), Vector2(4, 30), Vector2(2, 30), Vector2(128, 30), Vector2(126, 30), Vector2(124, 30), Vector2(122, 30), Vector2(120, 30), Vector2(118, 30), Vector2(116, 30), Vector2(114, 30), Vector2(112, 30), Vector2(110, 30), Vector2(108, 30)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("dive/sea2_a:position")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 31), Vector2(-3, 31), Vector2(-6, 31), Vector2(-9, 31), Vector2(-12, 31), Vector2(-15, 31), Vector2(-18, 31), Vector2(-21, 31), Vector2(-24, 31), Vector2(-27, 31), Vector2(-30, 31), Vector2(-33, 31), Vector2(-36, 31), Vector2(-39, 31), Vector2(-42, 31), Vector2(-45, 31), Vector2(-48, 31), Vector2(-51, 31), Vector2(-54, 31), Vector2(-57, 31), Vector2(-60, 31), Vector2(-63, 31), Vector2(-66, 31), Vector2(-69, 31), Vector2(-72, 31), Vector2(-75, 31), Vector2(-78, 31), Vector2(-81, 31), Vector2(-84, 31), Vector2(-87, 31), Vector2(-90, 31), Vector2(-93, 31), Vector2(-96, 31), Vector2(-99, 31), Vector2(-102, 31), Vector2(-105, 31), Vector2(-108, 31), Vector2(-111, 31), Vector2(-114, 31), Vector2(-117, 31), Vector2(-120, 31), Vector2(-123, 31), Vector2(-126, 31), Vector2(-1, 31), Vector2(-4, 31), Vector2(-7, 31), Vector2(-10, 31), Vector2(-13, 31), Vector2(-16, 31), Vector2(-19, 31), Vector2(-22, 31), Vector2(-25, 31), Vector2(-28, 31), Vector2(-31, 31), Vector2(-34, 31), Vector2(-37, 31), Vector2(-40, 31), Vector2(-43, 31), Vector2(-46, 31), Vector2(-49, 31), Vector2(-52, 31), Vector2(-55, 31), Vector2(-58, 31), Vector2(-61, 31), Vector2(-64, 31), Vector2(-67, 31), Vector2(-70, 31), Vector2(-73, 31), Vector2(-76, 31), Vector2(-79, 31), Vector2(-82, 31), Vector2(-85, 31), Vector2(-88, 31), Vector2(-91, 31), Vector2(-94, 31)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("dive/sea2_b:position")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8, 1.84, 1.88, 1.92, 1.96, 2, 2.04, 2.08, 2.12, 2.16, 2.2, 2.24, 2.28, 2.32, 2.36, 2.4, 2.44, 2.48, 2.52, 2.56, 2.6, 2.64, 2.68, 2.72, 2.76, 2.8, 2.84, 2.88, 2.92, 2.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(128, 31), Vector2(125, 31), Vector2(122, 31), Vector2(119, 31), Vector2(116, 31), Vector2(113, 31), Vector2(110, 31), Vector2(107, 31), Vector2(104, 31), Vector2(101, 31), Vector2(98, 31), Vector2(95, 31), Vector2(92, 31), Vector2(89, 31), Vector2(86, 31), Vector2(83, 31), Vector2(80, 31), Vector2(77, 31), Vector2(74, 31), Vector2(71, 31), Vector2(68, 31), Vector2(65, 31), Vector2(62, 31), Vector2(59, 31), Vector2(56, 31), Vector2(53, 31), Vector2(50, 31), Vector2(47, 31), Vector2(44, 31), Vector2(41, 31), Vector2(38, 31), Vector2(35, 31), Vector2(32, 31), Vector2(29, 31), Vector2(26, 31), Vector2(23, 31), Vector2(20, 31), Vector2(17, 31), Vector2(14, 31), Vector2(11, 31), Vector2(8, 31), Vector2(5, 31), Vector2(2, 31), Vector2(127, 31), Vector2(124, 31), Vector2(121, 31), Vector2(118, 31), Vector2(115, 31), Vector2(112, 31), Vector2(109, 31), Vector2(106, 31), Vector2(103, 31), Vector2(100, 31), Vector2(97, 31), Vector2(94, 31), Vector2(91, 31), Vector2(88, 31), Vector2(85, 31), Vector2(82, 31), Vector2(79, 31), Vector2(76, 31), Vector2(73, 31), Vector2(70, 31), Vector2(67, 31), Vector2(64, 31), Vector2(61, 31), Vector2(58, 31), Vector2(55, 31), Vector2(52, 31), Vector2(49, 31), Vector2(46, 31), Vector2(43, 31), Vector2(40, 31), Vector2(37, 31), Vector2(34, 31)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("dive/bomber_0:position")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.32, 0.64, 0.96, 1.28, 1.6, 1.92, 2.24, 2.56, 2.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(31, 20), Vector2(31, 21), Vector2(31, 20), Vector2(31, 21), Vector2(31, 20), Vector2(31, 21), Vector2(31, 20), Vector2(31, 21), Vector2(31, 20), Vector2(31, 21)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("dive/bomber_1:position")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.44, 0.76, 1.08, 1.4, 1.72, 2.04, 2.36, 2.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(64, 21), Vector2(64, 22), Vector2(64, 21), Vector2(64, 22), Vector2(64, 21), Vector2(64, 22), Vector2(64, 21), Vector2(64, 22), Vector2(64, 21), Vector2(64, 22)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("dive/bomber_2:position")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.52, 0.84, 1.16, 1.48, 1.8, 2.12, 2.44, 2.76),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(97, 20), Vector2(97, 19), Vector2(97, 20), Vector2(97, 19), Vector2(97, 20), Vector2(97, 19), Vector2(97, 20), Vector2(97, 19), Vector2(97, 20), Vector2(97, 19)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("dive/fighter:position")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.92, 2.08, 2.24, 2.4, 2.56, 2.72, 2.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-26, -14), Vector2(-24, -11), Vector2(-22, -8), Vector2(-20, -5), Vector2(-18, -2), Vector2(-16, 1), Vector2(-14, 3), Vector2(-12, 6), Vector2(-10, 8), Vector2(-8, 10), Vector2(-6, 11), Vector2(-4, 12), Vector2(-2, 13), Vector2(0, 14), Vector2(2, 14), Vector2(3, 14), Vector2(4, 14), Vector2(5, 14), Vector2(6, 14), Vector2(7, 14), Vector2(8, 14), Vector2(9, 14)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("dive/fighter:frame")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 1.28, 1.4, 1.56, 1.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 7, 6, 5, 4]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("title:position")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 2.04, 2.08, 2.12, 2.16, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, -2), Vector2(96, -2), Vector2(48, -2), Vector2(16, -2), Vector2(-1, -2), Vector2(0, -2)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("title:self_modulate")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 2.04),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(0, 1, 0.588235, 0), Color(0, 1, 0.588235, 1)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("value:self_modulate")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 2.16, 2.28, 2.4, 2.52, 2.64, 2.76, 2.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m3_chase"]
+_data = {
+&"film": SubResource("anim_m3_chase")
+}
+
+[node name="m3_chase" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("13_mpf_slide")
+editor_description = "mode_3 shot made, shot 2 of 4 (hand-made 2026-12-27, the FIGHTER short film): the pilot close-up (1.2 s): he looks down, the bomber formation slides into his goggle lenses, he shoves the stick forward and the horizon tilts; hard cut: the dive onto the formation low over a parallax sea; ATTACK DIVE and the shot value (m3value). Art: art/m3_pilot, m3_stick, m3_goggles, m3_bomber, m3_fighter .aseprite; the sea bands are rows of images/m7f_sea.png. Timing: FilmAnim, written by build_m3.py, 3.0 s."
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="pilot" type="Node2D" parent="."]
+editor_description = "Shots 1 and 3 (0-0.4 s, 0.84-1.2 s): the pilot; he looks down at 0.24 s; then the stick goes forward, the horizon rises and tilts."
+
+[node name="horizon" type="Sprite2D" parent="pilot"]
+z_index = 5
+texture = ExtResource("1_m3_pilot_horizon_spritesheet")
+centered = false
+hframes = 7
+metadata/no_anim = true
+
+[node name="canopy" type="Sprite2D" parent="pilot"]
+z_index = 10
+texture = ExtResource("2_m3_pilot_canopy")
+centered = false
+
+[node name="ahead" type="Sprite2D" parent="pilot"]
+z_index = 20
+texture = ExtResource("3_m3_pilot")
+centered = false
+
+[node name="down" type="Sprite2D" parent="pilot"]
+z_index = 20
+texture = ExtResource("4_m3_pilot_down")
+centered = false
+
+[node name="stick" type="Sprite2D" parent="pilot"]
+z_index = 30
+texture = ExtResource("5_m3_stick_spritesheet")
+centered = false
+hframes = 4
+metadata/no_anim = true
+
+[node name="goggles" type="Node2D" parent="."]
+editor_description = "Shot 2 (0.4-0.84 s): the goggles; the formation slides into both lenses, a glint runs over them."
+
+[node name="frame" type="Sprite2D" parent="goggles"]
+z_index = 10
+texture = ExtResource("6_m3_goggles")
+centered = false
+
+[node name="reflect" type="Sprite2D" parent="goggles"]
+z_index = 20
+texture = ExtResource("7_m3_goggles_reflect_spritesheet")
+centered = false
+hframes = 11
+metadata/no_anim = true
+
+[node name="dive" type="Node2D" parent="."]
+editor_description = "Shot 4 (1.2-3.0 s): the dive from top left onto the three bombers; the sea in three bands at 1, 2 and 3 px per frame."
+
+[node name="sea0_a" type="Sprite2D" parent="dive"]
+z_index = 5
+texture = ExtResource("8_m7f_sea")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 21, 128, 1)
+
+[node name="sea0_b" type="Sprite2D" parent="dive"]
+z_index = 5
+texture = ExtResource("8_m7f_sea")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 21, 128, 1)
+
+[node name="sea1_a" type="Sprite2D" parent="dive"]
+z_index = 5
+texture = ExtResource("8_m7f_sea")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 22, 128, 1)
+
+[node name="sea1_b" type="Sprite2D" parent="dive"]
+z_index = 5
+texture = ExtResource("8_m7f_sea")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 22, 128, 1)
+
+[node name="sea2_a" type="Sprite2D" parent="dive"]
+z_index = 5
+texture = ExtResource("8_m7f_sea")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 23, 128, 1)
+
+[node name="sea2_b" type="Sprite2D" parent="dive"]
+z_index = 5
+texture = ExtResource("8_m7f_sea")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 23, 128, 1)
+
+[node name="bomber_0" type="Sprite2D" parent="dive"]
+z_index = 20
+texture = ExtResource("9_m3_bomber")
+centered = false
+
+[node name="bomber_1" type="Sprite2D" parent="dive"]
+z_index = 20
+texture = ExtResource("9_m3_bomber")
+centered = false
+
+[node name="bomber_2" type="Sprite2D" parent="dive"]
+z_index = 20
+texture = ExtResource("9_m3_bomber")
+centered = false
+
+[node name="fighter" type="Sprite2D" parent="dive"]
+z_index = 30
+texture = ExtResource("10_m3_fighter_spritesheet")
+centered = false
+hframes = 9
+metadata/no_anim = true
+
+[node name="title" type="Label" parent="."]
+z_index = 60
+self_modulate = Color(0, 1, 0.588235, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = -2.0
+offset_right = 128.0
+offset_bottom = 12.0
+text = "ATTACK DIVE"
+label_settings = ExtResource("11_font_10_b")
+horizontal_alignment = 1
+
+[node name="value" type="Label" parent="."]
+z_index = 60
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 0.0
+offset_top = 9.0
+offset_right = 128.0
+offset_bottom = 23.0
+text = "(m3value)"
+label_settings = ExtResource("11_font_10_b")
+horizontal_alignment = 1
+script = ExtResource("12_mpf_variable")
+variable_name = "m3value"
+comma_separate = true
+min_digits = 2
+
+[node name="FilmAnim" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2026-12-27, written by build_m3.py), not touched by the importer or the generator. One discrete key per change at 25 FPS (0.04 s steps), whole-pixel values."
+libraries = {
+&"": SubResource("lib_m3_chase")
+}
+autoplay = "film"

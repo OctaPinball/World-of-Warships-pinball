@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://c8qbxhvllc7bo"
+path="res://.godot/imported/m3_engine_fire.gif-dd1bbab13ddd5a75ea6ae26d1d8e9c78.tres"
+
+[deps]
+
+source_file="res://images/m3_engine_fire.gif"
+dest_files=["res://.godot/imported/m3_engine_fire.gif-dd1bbab13ddd5a75ea6ae26d1d8e9c78.tres"]
+
+[params]
+
+frames_per_second=30

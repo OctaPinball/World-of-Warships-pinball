@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://dm8617sxnbp03"
+path="res://.godot/imported/m7_water_column.gif-f2f542299f00ee2726fe41e7da52b2a2.tres"
+
+[deps]
+
+source_file="res://images/m7_water_column.gif"
+dest_files=["res://.godot/imported/m7_water_column.gif-f2f542299f00ee2726fe41e7da52b2a2.tres"]
+
+[params]
+
+frames_per_second=30

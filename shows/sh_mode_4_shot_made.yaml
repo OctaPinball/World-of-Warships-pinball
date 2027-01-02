@@ -1,9 +1,15 @@
 #show_version=6
-# mode_4 (smoke generator) shot made, i.e. the ball in the main hole during mode_4. Temporary
-# text slide (2026-12-22, design/mode_4_shot_made.tscn): the mode name and its value, until the
-# final art. The show's length is how long the ball waits in the main hole: when it stops,
-# mode_4.yaml posts mode_4_shot_made_end, which ends phase 1 of the main hole queue.
+# mode_4 (smoke generator) shot made, shots 1-3 (2026-12-27, idea 4A of the shot made storyboard):
+# m4_load (design/m4_load.tscn, one 3.0 s animation): close-up of the stern smoke generator (the
+# valve wheel turns, the gauge needle jumps, a puff of smoke; 1.2 s), then the rack of 4 smoke
+# canisters: the new one fills, SMOKE n/4 and the value (blinking). Which canister comes from
+# m4shotmade (MPFConditionalChildren in the scene). Played by modes/mode_4/config/mode_4.yaml on
+# player_m4shotmade 1..3; shot 4 plays sh_mode_4_ready instead.
+# The ball waits in the main hole while this show runs: when it stops, mode_4.yaml posts
+# mode_4_shot_made_end, which ends phase 1 of the main hole queue. So its length (3.0 s) is the
+# player's wait; keep it short.
 - time: 0
   slides:
-    mode_4_shot_made
-- time: "+3.1"
+    m4_load:
+      action: play
+- time: "+3.0"

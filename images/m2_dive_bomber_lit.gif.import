@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://bvdp6xi1u4n5i"
+path="res://.godot/imported/m2_dive_bomber_lit.gif-403ae473b592aaf7f8c6b0cfb8354fe0.tres"
+
+[deps]
+
+source_file="res://images/m2_dive_bomber_lit.gif"
+dest_files=["res://.godot/imported/m2_dive_bomber_lit.gif-403ae473b592aaf7f8c6b0cfb8354fe0.tres"]
+
+[params]
+
+frames_per_second=30

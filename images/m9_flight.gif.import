@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://c5qvk4k1s2bip"
+path="res://.godot/imported/m9_flight.gif-e898d940060f200228dfc8794d68389e.tres"
+
+[deps]
+
+source_file="res://images/m9_flight.gif"
+dest_files=["res://.godot/imported/m9_flight.gif-e898d940060f200228dfc8794d68389e.tres"]
+
+[params]
+
+frames_per_second=30

@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://efmbucfpm2yd"
+path="res://.godot/imported/m8_radar_antenna.gif-9d8ff4e02dbe173ac7ee9cb7ec8becbf.tres"
+
+[deps]
+
+source_file="res://images/m8_radar_antenna.gif"
+dest_files=["res://.godot/imported/m8_radar_antenna.gif-9d8ff4e02dbe173ac7ee9cb7ec8becbf.tres"]
+
+[params]
+
+frames_per_second=30

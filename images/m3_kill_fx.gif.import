@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://csraao4u785j7"
+path="res://.godot/imported/m3_kill_fx.gif-85a87258058e1c4187d8801bd123e82f.tres"
+
+[deps]
+
+source_file="res://images/m3_kill_fx.gif"
+dest_files=["res://.godot/imported/m3_kill_fx.gif-85a87258058e1c4187d8801bd123e82f.tres"]
+
+[params]
+
+frames_per_second=30

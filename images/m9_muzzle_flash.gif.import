@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://deuq5sr0nfvk8"
+path="res://.godot/imported/m9_muzzle_flash.gif-30f4da2640e0afca90dbb5816dd2b0d7.tres"
+
+[deps]
+
+source_file="res://images/m9_muzzle_flash.gif"
+dest_files=["res://.godot/imported/m9_muzzle_flash.gif-30f4da2640e0afca90dbb5816dd2b0d7.tres"]
+
+[params]
+
+frames_per_second=30

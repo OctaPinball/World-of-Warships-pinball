@@ -1,0 +1,25 @@
+#show_version=6
+# mode_8 shot made, shot 4 (2026-12-27, idea 8A): ENEMY SPOTTED, m8_ready (design/m8_ready.tscn,
+# one 5.1 s animation): the scope searches and locks on the 4th contact (1.4 s), a radar line
+# sweeps the night horizon and reveals the enemy ship, red outline + spotted eye, then ENEMY
+# SPOTTED and the value on that same picture (no separate text slide, 2027-01-01).
+#
+# Timing: the 4th shot makes modeshotremaining 0, and mode_manager.yaml restarts the shared
+# mode_finish timer (2 s, mode_timer.yaml); its end posts mode_completed, which plays the
+# COMPLETED show and stops mode_8 (that also clears m8_ready). 2 s would cut into this 5.1 s
+# scene, so this show restarts the same timer at 1.5 s and again at 3.1 s (a restart only
+# helps while the timer still runs, i.e. within 2 s of the previous one): it ends 5.1 s after
+# the shot, as the scene ends. Only mode_8 does this; the timer itself is unchanged for the other modes.
+# The last step is later than 5.1 s on purpose: the mode stop removes the slide in the same
+# moment the COMPLETED show starts, so the show's own end cannot uncover the slide below first.
+- time: 0
+  slides:
+    m8_ready:
+      action: play
+- time: "+1.5"
+  events:
+    - mode_finish_timer_restart
+- time: "+1.6"
+  events:
+    - mode_finish_timer_restart
+- time: "+3.0"

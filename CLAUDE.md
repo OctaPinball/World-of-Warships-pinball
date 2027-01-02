@@ -32,6 +32,19 @@ A `shows/*.yaml` file's root is a **list**, not a dict — any parser must handl
 The DMD resolution is **128 × 32**. `slides/dmd_window.tscn` renders it at 2× scale inside a
 256 × 64 window. Every position calculation is against the 128 × 32 canvas.
 
+**The real panel is a colour PIN2DMD, and it shows colours differently from a monitor.** GMC
+captures the window and sends it to MPF, and MPF's `pin2dmd` platform puts every channel through
+a gamma ≈ 2.5 table, keeping 6 bits (`GAMMA_TABLE` in `mpf/platforms/pin2dmd.py`).
+- Inputs 0–7 → black, 8–53 → level 1, 54–70 → level 2, 128 → level 11 of 63.
+- So colours whose channels are all below ~128 come out dim and nearly the same, e.g. the grey
+  planes on the mode_2 day sky.
+- Judge colours on the panel, not on screenshots.
+- Calibration (2026-12-28): `scripts/dmd_calibration.gd` lives in `dmd_window.tscn`. In the GMC
+  window, F5 / F6 step through output curves (`scripts/dmd_output_curve.gdshader` on the
+  captured picture) and F7 / F8 / F9 step through the test pictures of
+  `tools/dmd_calibration/make_pictures.py`. Its `default_curve` is the curve in use; 0 means
+  unchanged.
+
 ## The design → generated pipeline
 
 ```
@@ -51,6 +64,31 @@ design/*.tscn  ──(mpf_design_tools)──>  slides/_generated/  +  widgets/_
   (see the README there — GMC classes must be loaded after the first frame).
 - The generator wraps each widget's contents in an inner `Control` named `_design_layout`. That
   is not cosmetic — see the GMC pitfalls below.
+
+**Hand-drawn art (Aseprite, since 2026-12-23):** `art/*.aseprite` are versioned sources;
+`tools/art/export_art.py` (venv python) writes every layer to `images/` under the layer's name
+(`<layer>.png`, or `<layer>_spritesheet.png` + `<layer>.gif` when animated), skipping `ref*` / `_*`
+layers. It only overwrites images listed in `art/exported.txt`. Scene pieces are drawn on the full
+128 × 32 canvas at their final place, so they sit at (0,0) in Godot. Rules for the user:
+`art/README.md` (Hungarian). The palette is `art/palette/wows_dmd.gpl`.
+
+**The palette is made for the real panel (2026-12-28), not for a monitor.** Source of truth:
+`tools/art/panel_palette.py` (`NEW` = the palette, `OLD_TO_NEW` = the map from the old monitor
+palette, which is kept as `art/palette/wows_dmd_v1_monitor.gpl`); running it rewrites the `.gpl`.
+Rules learned by eye on the PIN2DMD (curve C7):
+- Neighbouring tones must differ about 2× in panel brightness, or they merge. Greys are
+  0 / 40 / 110 / 135 / 160 / 200 / 255; below ~16 is black, and 36 / 53 / 71 looked the same.
+- A secondary channel below ~100 vanishes (255,37,0 and 255,90,0 were the same red).
+- Dark scenes on black read well. Bright, daytime backgrounds could not be saved, so mode_2
+  is night only.
+- Use colours from the palette. Recolouring tools, for when the palette changes:
+  `tools/art/recolour_art.py` (every cel of every `.aseprite`, then re-export) and
+  `tools/art/recolour_scenes.py` (`Color` / `Color8` literals in scenes). The panel rules for
+  the user are in `art/README.md` ("Színek a valódi panelen").
+
+**Before a new animation job, read `docs/dmd-animation-lessons.md`**: what the shot made rework
+taught about process, pace, text, effects and wiring (the user wanted every first version slower,
+no score-only slides, no boxes behind text).
 
 Scenes under `design/` are meant to be hand-edited. The migration importer writes into this
 directory and will not overwrite an existing design scene unless explicitly told to.
@@ -214,9 +252,8 @@ instances; a plain `instantiate()` flattens them.
   100 never (`tools/mpf_yaml_import/normalize_z.py`). Details: `docs/gmc-slide-stacking.md` §2.
 - **Slide backgrounds:** every slide migrated from yaml has a black full-screen `ColorRect`
   named `background` as its first child (z 0). Delete it where a slide should be see-through.
-  The hand-made slides in `slides/` (mode_N_start, container_*, mode_1_shot_made_1,
-  mode_3_shot_made) have one too (2026-12-22): their GIFs are transparent, the score showed
-  through. Details: `docs/gmc-slide-stacking.md` §3.
+  The hand-made slides in `slides/` (mode_N_start, container_*) have one too (2026-12-22):
+  their GIFs are transparent, the score showed through. Details: `docs/gmc-slide-stacking.md` §3.
 
 ## Working style
 

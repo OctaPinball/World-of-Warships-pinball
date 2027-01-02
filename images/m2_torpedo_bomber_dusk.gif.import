@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://dw52yiskav7qd"
+path="res://.godot/imported/m2_torpedo_bomber_dusk.gif-d283927ab7ba574854a9feb7012a2075.tres"
+
+[deps]
+
+source_file="res://images/m2_torpedo_bomber_dusk.gif"
+dest_files=["res://.godot/imported/m2_torpedo_bomber_dusk.gif-d283927ab7ba574854a9feb7012a2075.tres"]
+
+[params]
+
+frames_per_second=30

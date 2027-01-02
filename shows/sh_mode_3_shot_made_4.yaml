@@ -1,0 +1,21 @@
+#show_version=6
+# mode_3 (FIGHTER) shot made, shot 4 of 4: m3_kill (design/m3_kill.tscn, one 3.52 s animation): through
+# the sight, tracers, the engine catches fire, a wing breaks off, the bomber drops; wide: it spirals into
+# the sea, white frame, water column and splash, our fighter pulls up past the camera; SKY CLEAR and the
+# blinking value. Played by modes/mode_3/config/mode_3.yaml on player_m3shotmade == 4.
+#
+# Timing (as sh_mode_5_ready / sh_mode_8_spotted): the 4th shot makes modeshotremaining 0, and
+# mode_manager.yaml restarts the shared mode_finish timer (2 s, mode_timer.yaml); its end posts
+# mode_completed, which plays the COMPLETED show and stops mode_3 (that also clears m3_kill).
+# 2 s would cut into this 3.5 s scene, so this show restarts the same timer 1.5 s in: it ends
+# 3.5 s after the shot, as the scene ends. The shared timer itself is unchanged.
+# The last step is later than 3.5 s on purpose: the mode stop removes the slide in the same
+# moment the COMPLETED show starts, so the show's own end cannot uncover the slide below first.
+- time: 0
+  slides:
+    m3_kill:
+      action: play
+- time: "+1.5"
+  events:
+    - mode_finish_timer_restart
+- time: "+3.0"

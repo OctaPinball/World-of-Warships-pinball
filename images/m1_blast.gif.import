@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://c2yjaur1o1eye"
+path="res://.godot/imported/m1_blast.gif-119d9b8c5adff55b74acec008f1e6c0c.tres"
+
+[deps]
+
+source_file="res://images/m1_blast.gif"
+dest_files=["res://.godot/imported/m1_blast.gif-119d9b8c5adff55b74acec008f1e6c0c.tres"]
+
+[params]
+
+frames_per_second=30

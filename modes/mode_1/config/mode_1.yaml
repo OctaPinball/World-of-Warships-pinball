@@ -65,45 +65,18 @@ variable_player:
       action: set
 
 show_player:
-  m1calculate{current_player.m1shotmade == 0}:
-    sh_mode_1_shot_made_1:
+  # Shot made (2027-01-01, idea 1A): shots 1-3 play the damage control charge (m1_charge), the 4th
+  # the 6 s finale (m1_final). Chosen on the player variable event, which comes after m1calculate's
+  # variable_player has counted the shot (a condition on m1calculate itself sees the old count),
+  # so the slide's MPFConditionalChildren see the new m1shotmade too. m1shotmade is not reset when
+  # the mode restarts, so an unfinished mode_1 goes on with the next repair.
+  player_m1shotmade{value > 0 and value < 4}:
+    sh_mode_1_shot_made:
       loops: 0
       priority: 400
-  m1calculate{current_player.m1shotmade == 1}:
-    sh_mode_1_shot_made_2:
+  player_m1shotmade{value == 4}:
+    sh_mode_1_final:
       loops: 0
       priority: 400
-  m1calculate{current_player.m1shotmade == 2}:
-    sh_mode_1_shot_made_3:
-      loops: 0
-      priority: 400
-  m1calculate{current_player.m1shotmade == 3}:
-    sh_mode_1_shot_made_4:
-      loops: 0
-      priority: 400
-
-#~~ Migrated to Godot design scenes (res://design). Kept for reference; read back by tools/mpf_yaml_import.
-#~ widgets:
-#~   mode_1_shot_made_score_widget:
-#~       - type: text
-#~         text: (m1value)
-#~         style: small
-#~         anchor_y: bottom
-#~         y: bottom+2
-#~         z: 2
-#~         round_anchor_x: left
-#~         round_anchor_y: top
-#~         number_grouping: true
-#~         min_digits: 2
-#~         animations:
-#~           add_to_slide:
-#~             - property: opacity
-#~               value: 0
-#~               duration: 0.1s
-#~               easing: in_out_expo
-#~             - property: opacity
-#~               timing: after_previous
-#~               value: 1
-#~               duration: 0.1s
-#~               easing: in_out_expo
-#~               repeat: true
+    sh_mode_1_shot_made:
+      action: stop

@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://cemlx7suv1ywy"
+path="res://.godot/imported/m1_leak_jet.gif-7e844e80c3f666776e6dc5a439546db6.tres"
+
+[deps]
+
+source_file="res://images/m1_leak_jet.gif"
+dest_files=["res://.godot/imported/m1_leak_jet.gif-7e844e80c3f666776e6dc5a439546db6.tres"]
+
+[params]
+
+frames_per_second=30

@@ -58,7 +58,17 @@ variable_player:
       action: set
 
 show_player:
-  m8calculate:
+  # Shot made (2026-12-27): the shots 1-3 play the radar load, the 4th the ENEMY SPOTTED scene.
+  # Chosen on the player variable event, which comes after m8calculate's variable_player has
+  # counted the shot (a condition on m8calculate itself could see the old count).
+  # sh_mode_8_spotted also delays the COMPLETED show to the end of its scene (see that file).
+  player_m8shotmade{value > 0 and value < 4}:
     sh_mode_8_shot_made:
       loops: 0
       priority: 400
+  player_m8shotmade{value == 4}:
+    sh_mode_8_spotted:
+      loops: 0
+      priority: 410
+    sh_mode_8_shot_made:
+      action: stop

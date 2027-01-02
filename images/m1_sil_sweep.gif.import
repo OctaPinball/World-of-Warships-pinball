@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://c7yxcq8rxanpu"
+path="res://.godot/imported/m1_sil_sweep.gif-c1fbc933ed20b8fc132a1b9add7bf1fe.tres"
+
+[deps]
+
+source_file="res://images/m1_sil_sweep.gif"
+dest_files=["res://.godot/imported/m1_sil_sweep.gif-c1fbc933ed20b8fc132a1b9add7bf1fe.tres"]
+
+[params]
+
+frames_per_second=30

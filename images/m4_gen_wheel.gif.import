@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://bh7j0mg7fghyl"
+path="res://.godot/imported/m4_gen_wheel.gif-6d77e21e1343d6bd8cff5d4c78cf0c36.tres"
+
+[deps]
+
+source_file="res://images/m4_gen_wheel.gif"
+dest_files=["res://.godot/imported/m4_gen_wheel.gif-6d77e21e1343d6bd8cff5d4c78cf0c36.tres"]
+
+[params]
+
+frames_per_second=30

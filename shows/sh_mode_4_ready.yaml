@@ -1,0 +1,26 @@
+#show_version=6
+# mode_4 shot made, shot 4 (2026-12-27, idea 4A): SMOKE READY, m4_ready (design/m4_ready.tscn,
+# one 3.5 s animation): our destroyer crosses the screen laying smoke, the enemy's red reticle
+# loses it in the smoke and searches, TARGET LOST -> SMOKE READY with the value.
+#
+# Timing (as sh_mode_8_spotted / sh_mode_6_ready): the 4th shot makes modeshotremaining 0, and
+# mode_manager.yaml restarts the shared mode_finish timer (2 s, mode_timer.yaml); its end posts
+# mode_completed, which plays the COMPLETED show and stops mode_4. 2 s would cut into this 3.5 s
+# scene, so this show restarts the same timer 1.5 s in: COMPLETED comes 3.5 s after the shot, as
+# the scene ends. The shared timer itself is unchanged.
+#
+# The ball: it waits in the main hole through this show and the whole COMPLETED show after it
+# (~9 s); sh_mode_4_completed's end posts mode_4_shot_made_end, which ends phase 1 of the main
+# hole queue, then phase 2 starts the next lit mode and the ball comes out (2026-12-27, the user's
+# wish: before, the ball came out at mode_completed and the next mode's start covered COMPLETED).
+# The last step is later than 3.5 s on purpose: the mode stop at 3.5 s always ends the show, in
+# the same moment the COMPLETED show starts, so the show's own end cannot uncover the slide below
+# first. A mode_7-style 6 s timer was not used: COMPLETED would come 2.5 s after the scene ends.
+- time: 0
+  slides:
+    m4_ready:
+      action: play
+- time: "+1.5"
+  events:
+    - mode_finish_timer_restart
+- time: "+3.0"

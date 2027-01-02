@@ -1,0 +1,323 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_slide"]
+[ext_resource type="Texture2D" path="res://images/m7_loading_tray.png" id="2_m7_loading_tray"]
+[ext_resource type="Texture2D" path="res://images/m7_torpedo_side_long.png" id="3_m7_torpedo_side_long"]
+[ext_resource type="Texture2D" path="res://images/m7_torpedo_rammer.png" id="4_m7_torpedo_rammer"]
+[ext_resource type="Texture2D" path="res://images/m7_tube.png" id="5_m7_tube"]
+[ext_resource type="Texture2D" path="res://images/m7_tube_hatch_open.png" id="6_m7_tube_hatch_open"]
+[ext_resource type="Texture2D" path="res://images/m7_tube_hatch_mid.png" id="7_m7_tube_hatch_mid"]
+[ext_resource type="Texture2D" path="res://images/m7_tube_hatch_closed.png" id="8_m7_tube_hatch_closed"]
+[ext_resource type="Texture2D" path="res://images/m7_tube_light_on.png" id="9_m7_tube_light_on"]
+
+[sub_resource type="Animation" id="anim_m7_load"]
+length = 1.60
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shake:position:x")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.28, 1.32, 1.36, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.0, 1.0, -1.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shake/torpedo:position:x")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [-87.0, -85.0, -81.0, -74.0, -65.0, -55.0, -45.0, -34.0, -23.0, -13.0, -3.0, 6.0, 13.0, 20.0, 25.0, 29.0, 32.0, 34.0, 35.0, 34.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shake/torpedo/streaks:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.28, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Shake/rammer:position:x")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.96, 1, 1.04, 1.08, 1.12, 1.16, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [-121.0, -119.0, -115.0, -108.0, -99.0, -89.0, -79.0, -68.0, -57.0, -47.0, -37.0, -28.0, -21.0, -14.0, -9.0, -5.0, -2.0, 0.0, 1.0, 0.0, -4.0, -10.0, -18.0, -30.0, -45.0, -60.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Shake/rammer:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.24),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Shake/hatch_open:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.24),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Shake/hatch_mid:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.24, 1.28),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Shake/hatch_closed:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.28),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Shake/lamp:visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.28),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Shake/spark_a:visible")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.28, 1.32),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Shake/spark_b:visible")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1.32, 1.36),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_m7_load"]
+_data = {
+&"load": SubResource("anim_m7_load")
+}
+
+[node name="m7_load" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 32.0
+script = ExtResource("1_slide")
+editor_description = "mode_7 torpedo load close-up (hand-made 2026-12-27): the torpedo slides in on the loading tray, the chain rammer pushes it home and pulls back, the hatch slams shut (2 frames), lamp on, 1 px shake. Slowed down 2027-01-01: 1.6 s. Art: art/m7_tube_side.aseprite (export with tools/art/export_art.py). Timing: the LoadAnim player, 25 FPS, one discrete key per change."
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Shake" type="Node2D" parent="."]
+editor_description = "Everything that shakes at the CLANK (LoadAnim moves this node by 1 px)."
+
+[node name="tray" type="Sprite2D" parent="Shake"]
+z_index = 20
+texture = ExtResource("2_m7_loading_tray")
+centered = false
+
+[node name="torpedo" type="Sprite2D" parent="Shake"]
+z_index = 30
+position = Vector2(-87, 0)
+texture = ExtResource("3_m7_torpedo_side_long")
+centered = false
+
+[node name="streaks" type="Node2D" parent="Shake/torpedo"]
+visible = false
+editor_description = "Speed lines behind the tail while the torpedo is fast."
+
+[node name="streak_1" type="ColorRect" parent="Shake/torpedo/streaks"]
+offset_left = -12.0
+offset_top = 12.0
+offset_right = -2.0
+offset_bottom = 13.0
+mouse_filter = 2
+color = Color(0.784314, 0.784314, 0.784314, 1)
+
+[node name="streak_2" type="ColorRect" parent="Shake/torpedo/streaks"]
+offset_left = -18.0
+offset_top = 15.0
+offset_right = -2.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.784314, 0.784314, 0.784314, 1)
+
+[node name="streak_3" type="ColorRect" parent="Shake/torpedo/streaks"]
+offset_left = -10.0
+offset_top = 18.0
+offset_right = -2.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.627451, 0.627451, 0.627451, 1)
+
+[node name="rammer" type="Sprite2D" parent="Shake"]
+z_index = 40
+position = Vector2(-121, 0)
+texture = ExtResource("4_m7_torpedo_rammer")
+centered = false
+
+[node name="tube" type="Sprite2D" parent="Shake"]
+z_index = 50
+texture = ExtResource("5_m7_tube")
+centered = false
+
+[node name="hatch_open" type="Sprite2D" parent="Shake"]
+z_index = 60
+texture = ExtResource("6_m7_tube_hatch_open")
+centered = false
+
+[node name="hatch_mid" type="Sprite2D" parent="Shake"]
+visible = false
+z_index = 60
+texture = ExtResource("7_m7_tube_hatch_mid")
+centered = false
+
+[node name="hatch_closed" type="Sprite2D" parent="Shake"]
+visible = false
+z_index = 60
+texture = ExtResource("8_m7_tube_hatch_closed")
+centered = false
+
+[node name="lamp" type="Sprite2D" parent="Shake"]
+visible = false
+z_index = 70
+texture = ExtResource("9_m7_tube_light_on")
+centered = false
+
+[node name="spark_a" type="Node2D" parent="Shake"]
+visible = false
+z_index = 80
+editor_description = "Sparks at the hatch latch, one frame."
+
+[node name="p1" type="ColorRect" parent="Shake/spark_a"]
+offset_left = 26.0
+offset_top = 20.0
+offset_right = 27.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="p2" type="ColorRect" parent="Shake/spark_a"]
+offset_left = 25.0
+offset_top = 18.0
+offset_right = 26.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(1, 1, 0, 1)
+
+[node name="p3" type="ColorRect" parent="Shake/spark_a"]
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 25.0
+offset_bottom = 23.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="p4" type="ColorRect" parent="Shake/spark_a"]
+offset_left = 27.0
+offset_top = 24.0
+offset_right = 28.0
+offset_bottom = 25.0
+mouse_filter = 2
+color = Color(1, 1, 0, 1)
+
+[node name="p5" type="ColorRect" parent="Shake/spark_a"]
+offset_left = 23.0
+offset_top = 19.0
+offset_right = 24.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="spark_b" type="Node2D" parent="Shake"]
+visible = false
+z_index = 80
+editor_description = "Sparks at the hatch latch, one frame."
+
+[node name="p1" type="ColorRect" parent="Shake/spark_b"]
+offset_left = 23.0
+offset_top = 17.0
+offset_right = 24.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="p2" type="ColorRect" parent="Shake/spark_b"]
+offset_left = 21.0
+offset_top = 21.0
+offset_right = 22.0
+offset_bottom = 22.0
+mouse_filter = 2
+color = Color(1, 1, 0, 1)
+
+[node name="p3" type="ColorRect" parent="Shake/spark_b"]
+offset_left = 24.0
+offset_top = 25.0
+offset_right = 25.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="LoadAnim" type="AnimationPlayer" parent="."]
+editor_description = "Hand-made (2026-12-27), not touched by the importer or the generator. One discrete key per change at 25 FPS (0.04 s steps), whole-pixel positions."
+libraries = {
+&"": SubResource("lib_m7_load")
+}
+autoplay = "load"
