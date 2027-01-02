@@ -1,0 +1,7 @@
+# outputs of the draw / preview scripts
+layers/
+preview/
+trial*/
+*.png
+*.gif
+__pycache__/

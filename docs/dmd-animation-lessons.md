@@ -89,10 +89,10 @@ art") and `art/README.md` ("Színek a valódi panelen"); this file does not repe
   run, and vpin can run one game at a time. So sessions build in parallel but stop before the
   generator + vpin, and one session runs those for everybody, one mode after the other.
 - **Builder scripts** (Python that writes `design/*.tscn` with discrete AnimationPlayer keys at
-  25 FPS, and draws or exports the art) were kept in the sessions' shared notes folder, outside
-  the repo: `side-session-notes/local_f4d8e02e-…/art_tools*/`. Useful ones for a new job:
-  `art_tools_m1/preview_tscn.py` (renders a scene to a GIF without Godot; `PANEL=1` simulates the
-  panel's gamma), `art_tools_m1/weak_edges.py` (marks neighbouring tones too close on the panel),
-  `art_tools/tscn_render.py`.
+  25 FPS, and draws the placeholder art) are in `tools/art/builders/` (see its README; a draw +
+  build_ase run overwrites `art/*.aseprite`). Useful ones for a new job:
+  `m1/preview_tscn.py` (renders a scene to a GIF without Godot; `PANEL=1` simulates the panel's
+  gamma), `m1/weak_edges.py` (marks neighbouring tones too close on the panel),
+  `m7_m9/tscn_render.py`.
 - `vpin.py trigger` events never reach GMC (MPF does not echo events that came in over BCP), so
   GMC-side test tools listen to keys (the calibration tool: F5–F9).
